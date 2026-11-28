@@ -673,5 +673,15 @@
   "date_pt": "2026-11-28",
   "wiki": "The Adventures of Tom Sawyer",
   "date": "2026-11-28"
+ },
+ {
+  "title_en": "Adventures of Huckleberry Finn",
+  "title_fa": "ماجراهای هاکلبری فین",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-11-28",
+  "wiki": "Adventures of Huckleberry Finn",
+  "date": "2026-11-28"
  }
 ]
