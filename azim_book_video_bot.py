@@ -1123,6 +1123,8 @@ def drop_unsupported_cane(chars, source_text=""):
     return chars
 
 
+_ONE_LEG_CHAR_RX = re.compile(r"one[- ]legged|one leg\b|peg[- ]leg|wooden leg|missing (?:a |his |one )?leg|lost (?:a |his |one )?leg|amputee", re.I)
+ONE_LEG_EN = "a man with exactly ONE leg: the other trouser leg is empty and pinned up, leaning on a wooden crutch"
 _HUNCH_RX = re.compile(r"hunch|hump|crooked back|bent back|stooped", re.I)
 HUNCH_EN = "a grown ADULT man (not a boy) with a big visible hunchback hump on his back and a stooped body"
 
@@ -1131,7 +1133,11 @@ def body_trait(c):
     """A visible body trait of the source (a hunchback) is pasted into every picture of the character: the picture model
     otherwise draws a normal, graceful and even child-like person."""
     t = " ".join(str(c.get(k) or "") for k in ("look_en", "tag_en", "signature_en"))
-    return HUNCH_EN if _HUNCH_RX.search(t) and not c.get("nonhuman") else ""
+    if c.get("nonhuman"):
+        return ""
+    if _ONE_LEG_CHAR_RX.search(t):
+        return ONE_LEG_EN if not re.search(r"peg|wooden leg", t, re.I) else "a man with one real leg and one thin wooden peg leg"
+    return HUNCH_EN if _HUNCH_RX.search(t) else ""
 
 
 def char_tag(c):
@@ -1526,6 +1532,9 @@ Return JSON with exactly these keys:
   character that is NOT human is drawn as what it is, never as a person: its "look_en" (25 to 60 English words) describes its
   body (the shape and size, colors, markings, how many parts it has, eyes and mouth if it has them, how it moves and ONE
   distinctive feature), "tag_en" is a short version, and "face_type" 0, "age" 0 and every hair, top, bottom and eye field "".
+  A race or species of ANIMALS (wise horses, talking dogs, apes...) is cast as that animal even when it thinks and speaks like a person:
+  its "look_en" describes an ANIMAL body (four legs, hooves or paws, fur, mane, tail, an animal head), never a human body, human face or
+  human clothes.
   The three booleans are true ONLY when the SOURCE TEXT itself states this person's hair color, eye color, or the color of
   his or her clothes (otherwise false: the program then varies them). Headwear (hat, cap, bonnet, headscarf) is written ONLY
   when the job, the weather or the custom of the era requires it (a soldier, a sailor, a nun, a judge); never as a default
@@ -1563,7 +1572,8 @@ Rules:
   person looks old. The age must FIT THE ROLE: a person who marries, is engaged, is a bride or a groom, has a love story,
   has children or works at an adult job is drawn as a grown person of at least 18 years (when the source gives a younger
   age, choose 18 to 20 for the look sheet); a child is never a bride, a groom or a lover, and never wears a wedding dress.
-  A child looks like a child and a grown person never looks like a child.
+  A child looks like a child and a grown person never looks like a child. A character that the source calls OLD (an old sailor, an
+  old man, an old woman) is at least 60 years old with white or gray hair, deep wrinkles and an aged body, never young.
 - FACES: every character has a clearly different face: a different face shape, hair color and style, eye color and
   distinctive feature. Skin tone fits the place and the people of the story. Nobody looks like a twin of somebody else
   unless the source says they are twins.
@@ -1579,8 +1589,8 @@ Rules:
 - CLOTHES FIT THE JOB: the outfit shows the real job and class of the person (a merchant in a merchant's coat or
   waistcoat, a farmer in work clothes, a priest in a cassock, a nurse in a nurse's dress); uniforms and armor ONLY for
   soldiers, officers or guards. Say the job at the start of "look_en".
-- SIGNATURE BODY TRAIT (very important): a visible body trait that the SOURCE gives a character (a hunchback or hump, a limp, one eye, a
-  giant or very small body) is written FIRST in "look_en" and "tag_en" with the real adult age of the source (a hunchback man is a
+- SIGNATURE BODY TRAIT (very important): a visible body trait that the SOURCE gives a character (a hunchback or hump, a limp, one eye,
+  ONE LEG or a wooden leg, one arm, a giant or very small body) is written FIRST in "look_en" and "tag_en" with the real adult age of the source (a hunchback man is a
   grown man with a big hump on the back and a stooped body, NEVER a boy and never straight and graceful). This trait overrides
   the attractive-cast rule below.
 - ATTRACTIVE CAST: every main character is good-looking in the way of an animated feature film: a harmonious, appealing face
@@ -3321,10 +3331,11 @@ _THING_LEXICON = [
     (_pw("سفینه|فضاپیما"), "a large spaceship with metal walls and lights, clearly visible", ("spaceship", "ship")),
     (_pw("ربات"), "a metal robot with clear arms and legs, clearly visible", ("robot",)),
     (_pw("عقاب|شاهین"), "a big eagle with wide wings, clearly visible", ("eagle", "hawk")),
-    (_pw("اسب"), "a strong horse, clearly visible", ("horse",)),
+    (_pw("اسب"), "real horses with four legs, hooves, long faces and flowing manes, whole animal bodies (animals, never people), calm and wise", ("horse",)),
     (_pw("کالسکه|درشکه|گاری|ارابه|عرابه|فایتون"), "a horse-drawn carriage with two strong harnessed horses in front of it, both whole horses clearly visible with four legs each, the wheels turning on the road", ("horse",)),
     (rf"(?<![{_PERS}])(?:مار|افعی)(?:ها)?(?![{_PERS}])", "a long snake, clearly visible", ("snake",)),
     (_pw("کشتی بزرگ|ناو", False), "a large ship on the water, clearly visible", ("ship",)),
+    (_pw("کشتی(?!\\s*(?:گرفت|گیر|بگیر))"), "a big wooden sailing ship with a high hull, tall masts and sails, whole ship visible (a ship, not a small boat)", ("ship",)),
 ]
 
 
@@ -3347,7 +3358,7 @@ _EVENT_LEXICON = [
 
 _SEA_STRONG = re.compile(_pw("دریا|اقیانوس|قایق|پارو|کوسه|مارلین|بادبان|موج|خلیج|گلف\\W?استریم"))
 _SEA_WEAK = re.compile(_pw("ماهی|ماهیگیر|قلاب|طعمه|نیزه|ریسمان|طناب|صید"))
-_SHORE_FA = re.compile(_pw("ساحل|بندر|کلبه|روستا|شهر|کافه|ماسه|شن|خانه|اسکله|کنار آب"))
+_SHORE_FA = re.compile(_pw("ساحل|بندر|کلبه|روستا|شهر|کافه|ماسه|شن|خانه|اسکله|کنار آب|پناهگاه|سرپناه|پناه\\W?گاه|آلونک|کپر|غار"))
 SEA_STORY = {"on": False}        # set in main(): the whole narration is about the sea (a boat, fishing)
 
 
@@ -3360,6 +3371,12 @@ def sea_story_of(scenes):
     """True when the narration speaks of the sea (boat, oars, sharks...) at least 4 times: a sea story."""
     t = DIAC.sub("", " ".join(str(x.get("narration_fa") or "") for x in scenes)).replace("\u200c", " ")
     return len(_SEA_STRONG.findall(t)) >= 4
+
+
+def vessel_of(scenes):
+    """'ship' when the whole narration speaks more of ships (کشتی، ناخدا، ملوان، عرشه) than of boats (قایق، پارو), otherwise 'boat'."""
+    t = DIAC.sub("", " ".join(str(x.get("narration_fa") or "") for x in scenes)).replace("\u200c", " ")
+    return "ship" if len(_SHIPWORD_FA.findall(t)) > len(_BOAT_FA.findall(t)) else "boat"
 
 
 def at_sea(t):
@@ -3384,14 +3401,21 @@ _SEA_EVENTS = [
 ]
 
 SEA_PLACE = "Open sea, water and sky only, no shore; people sit INSIDE a small wooden skiff, whole boat visible, never on the water."
-SEA_CREATURE = "Sharks and fish stay IN the water, never in the sky; a shark never has a man's face."
+SEA_CREATURE = ("Sharks and fish swim IN the water outside the hull (never inside the boat or on the deck, never in the sky); "
+                "a shark never has a man's face.")
 SEA_STYLE = "Thin pencil wave lines, bare white sky, a pencil sketch not a photo."
 _SHORE_EN = re.compile(r"\b(?:(?:the|a|an|his|her|their)\s+)?(?:shore|beach|harbou?r|dock|pier|quay|village|hut|shack|town|sand(?:y)?|cliffs?|cafe|caf[eé]|terrace|lighthouse)\b", re.I)
 _SEA_CREATURE_EN = re.compile(r"\b(?:shark|sharks|marlin|fish|dolphin|whale|swordfish)\b", re.I)
 
 
 SEA_PLACE_BOAT = "Open sea, water and sky only, no shore; people sit INSIDE a wooden boat, whole boat visible, never on the water."
-SEA_PLACE_SHIP = "Open sea, water and sky only, no shore; people stand ON the deck of a sailing ship, whole ship visible, never on the water."
+SEA_PLACE_SHIP = ("Open sea, water and sky only, no shore; people stand ON the deck of a big wooden sailing ship with a high hull, "
+                  "tall masts, rigging and full sails, whole ship visible, never on the water.")
+_BOAT_EN = re.compile(r"\b(?:(?:small|little|tiny|wooden|old|rowing|fishing|row)\s+)*(?:boats?|skiffs?|dinghy|dinghies|rowboats?|canoes?)\b", re.I)
+_BOAT_FA = re.compile(_pw("قایق|پارو|زورق"))
+_SHARK_IN_VESSEL = re.compile(r"(\bsharks?\s+(?:swims?|swimming|lies|lying|is|are|thrashes|thrashing|flops?|lunges?|snaps?))\s+(?:inside|in|on|into)\s+(?:the\s+|a\s+|his\s+)?"
+                              r"(?:sailing ship|boat|skiff|ship|deck|hull)\b", re.I)
+_SHIPWORD_FA = re.compile(_pw("کشتی(?!\\s*(?:گرفت|گیر|بگیر))|ناخدا|ملوان|عرشه|دریانورد|کاپیتان"))
 SEA_VOYAGE = " The vessel is far out at sea; no shore, harbor or dock in the picture."
 _SHIP_EN = re.compile(r"\b(?:ship|ships|deck|captain|sailor|sailors|crew|mast|masts|galleon|schooner|frigate|brig|steamer|liner|sails?)\b", re.I)
 _ON_WATER_EN = re.compile(r"\b(?:walks?|walking|stands?|standing|runs?|running|strides?|striding|steps?|stepping|treads?|treading|dances?|dancing|floats?|floating)\s+"
@@ -3433,6 +3457,8 @@ def sea_fix(sc, beat_text):
         return sc
     txt0 = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en"))
     ship = bool(_SHIP_FA.search(t) or _SHIP_EN.search(txt0))
+    if not ship and SEA_STORY.get("vessel") == "ship" and not _BOAT_FA.search(t):
+        ship = True          # a story told with a SHIP: a beat that only says «sea» is drawn with the ship, never with a boat
     boat_phrase = "stands braced on the deck of the ship" if ship else "sits braced inside the boat"
     voyage = bool(_VOYAGE.search(t))
     for k_ in ("visual_en", "event_en", "setting_en", "action_en", "gentle_en"):
@@ -3440,8 +3466,15 @@ def sea_fix(sc, beat_text):
         if voyage:           # a person who sails away is aboard the vessel: «on the beach / at the dock» becomes «on the deck», other shore sentences go
             v_ = _aboard(v_, "on the deck of the ship" if ship else "inside the boat")
         v_ = _SHORE_EN.sub("open water", v_)
+        if ship:             # «ship» in the text of the story is never drawn as a boat
+            v_ = _BOAT_EN.sub("sailing ship", v_)
+            v_ = re.sub(r"\b(sits?|sitting|stands?|standing|crouch\w*|kneel\w*)\s+(?:inside|in)\s+(?:the\s+|a\s+)?sailing ship", r"\1 on the deck of the sailing ship", v_, flags=re.I)
+        v_ = _SHARK_IN_VESSEL.sub(r"\1 in the water beside the hull", v_)       # a shark is never inside the boat
         sc[k_] = " ".join(_ON_WATER_EN.sub(boat_phrase, v_).split())
-    sc["must_show"] = [_ON_WATER_EN.sub(boat_phrase, str(x)) for x in (sc.get("must_show") or []) if not _SHORE_EN.search(str(x))]
+    sc["must_show"] = [(_BOAT_EN.sub("sailing ship", str(x)) if ship else str(x)) for x in
+                       [_ON_WATER_EN.sub(boat_phrase, str(x)) for x in (sc.get("must_show") or []) if not _SHORE_EN.search(str(x))]]
+    if ship:
+        sc["creatures_en"] = [_BOAT_EN.sub("sailing ship", str(x)) for x in (sc.get("creatures_en") or [])]
     people = bool(sc.get("characters_present") or sc.get("others")) or bool(re.search(r"\b(?:man|fisherman|boy|person|people|he|she)\b", str(sc.get("visual_en") or ""), re.I))
     txt = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en")) + " " + " ".join(map(str, sc.get("creatures_en") or []))
     if ship:
@@ -3459,6 +3492,74 @@ def sea_fix(sc, beat_text):
     sc["sea_en"] = " ".join(pre)                 # build_prompt puts it BEFORE the picture text, where the length limit never cuts it
     if str(sc.get("gentle_en") or "").strip():
         sc["gentle_en"] = (pre[0] + " " + sc["gentle_en"]).strip()
+    return sc
+
+
+_CANE_SCENE_RX = re.compile(r"(?:,\s*|\s+)?(?:and\s+|with\s+|holding\s+|leaning on\s+|carrying\s+|using\s+|gripping\s+|supported by\s+)?"
+                            r"(?:an?\s+|his\s+|her\s+|their\s+|two\s+|the\s+)?(?:[\w-]+\s+){0,2}?(?:walking canes?|walking sticks?|canes?)\b", re.I)
+_SHELTER_FA = re.compile(_pw("پناهگاه|سرپناه|پناه\\W?گاه|آلونک|کپر"))
+_VESSEL_EN = re.compile(r"\b(?:(?:broken|wrecked|old|small|wooden|half-sunk|capsized)\s+)*(?:boats?|ships?|skiffs?|wrecks?|shipwrecks?|hulls?|rafts?)\b", re.I)
+_ANIMALS_FA = ((r"اسب", "horses"), (r"الاغ|خر", "donkeys"), (r"سگ", "dogs"), (r"گربه", "cats"), (r"گاو", "cows"), (r"خوک", "pigs"),
+               (r"گوسفند", "sheep"), (r"میمون", "monkeys"), (r"روباه", "foxes"), (r"خرگوش", "rabbits"), (r"شتر", "camels"))
+ANIMAL_EN_RX = re.compile(r"\b(?:horses?|stallions?|mares?|donkeys?|dogs?|cats?|cows?|oxen|pigs?|sheep|monkeys?|apes?|foxes|fox|rabbits?|camels?|"
+                          r"sharks?|fish|marlin|whales?|dolphins?|wolf|wolves|bears?|tigers?|lions?|snakes?|eagles?|birds?|owls?|deer|elephants?)\b", re.I)
+_ONE_LEG_RX = re.compile(r"one[- ]legged|one leg\b|peg[- ]leg|wooden leg|missing (?:a |his |one )?leg|lost (?:a |his |one )?leg|amputee", re.I)
+_OLD_FA = re.compile(_pw("پیر|پیری|پیرمرد|پیرزن|پیران|سالخورده|سالخوردگان|کهنسال|سالمند|سالمندان|فرتوت", False))
+
+
+def cane_in_source():
+    return bool(re.search(r"\b(?:cane|canes|walking stick|crutch|crutches)\b", SRC_LOWER.get("t", "")))
+
+
+_CANE_CLAUSE_RX = re.compile(r"\s*(?:and\s+)?(?:(?:an?|the|two|his|her|their)\s+)?(?:[\w-]+\s+){0,2}?(?:walking canes?|walking sticks?|canes?)\b", re.I)
+
+
+def strip_canes_text(v):
+    """A clause that starts with the cane («two canes lean on the wall») goes away completely; a cane inside another clause is cut out."""
+    parts = re.split(r"(?<=[.;])\s+", str(v or ""))
+    out = []
+    for part in parts:
+        if _CANE_CLAUSE_RX.match(part):
+            continue
+        out.append(_CANE_SCENE_RX.sub("", part))
+    return " ".join(" ".join(out).split()).strip(" ,;")
+
+
+def literal_fix(sc, beat_text):
+    """Free checks in code, one per mistake of the picture model that was seen in real videos:
+    1. a walking cane that the source never mentions is removed from the picture text (many people held one, some two);
+    2. a shelter (پناهگاه) is a wooden BUILDING on land, never a broken boat;
+    3. an animal of the narration (horses) is a real animal, never a person;
+    4. a one-legged man has ONE leg; 5. an old person is drawn old (white hair, wrinkles), never young."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    keys = ("visual_en", "event_en", "setting_en", "action_en", "gentle_en", "people_en")
+    if not cane_in_source():
+        for k_ in keys:
+            if sc.get(k_):
+                sc[k_] = strip_canes_text(sc[k_])
+        for k_ in ("must_show", "creatures_en", "others"):
+            if sc.get(k_):
+                sc[k_] = [x for x in (strip_canes_text(x) for x in sc[k_]) if x]
+        if isinstance(sc.get("roles"), dict):
+            sc["roles"] = {k: strip_canes_text(v) for k, v in sc["roles"].items()}
+    if _SHELTER_FA.search(t) and not re.search(_pw("قایق|کشتی|زورق|پارو"), t):
+        for k_ in keys:
+            if sc.get(k_):
+                sc[k_] = " ".join(_VESSEL_EN.sub("hut", str(sc[k_])).split())
+        sc["must_show"] = [_VESSEL_EN.sub("hut", str(x)) for x in (sc.get("must_show") or [])]
+        sc["shelter_en"] = "The shelter is a small old wooden hut with plank walls and a roof, a real building standing on dry land, clearly a building, not a boat or a wreck."
+    animals = [en for pat, en in _ANIMALS_FA if re.search(_pw(pat), t)]
+    if animals:
+        sc["animal_en"] = (f"The {animals[0]} are REAL animals with animal bodies on four legs, animal heads, hooves or paws; "
+                           f"never a human body, human face, human hands or human clothes.")
+    allt = " ".join([str(sc.get(k_) or "") for k_ in keys] + [str(x) for x in (sc.get("must_show") or [])] + [str(x) for x in (sc.get("others") or [])])
+    if _ONE_LEG_RX.search(allt):
+        peg = re.search(r"peg|wooden leg", allt, re.I)
+        sc["leg_en"] = ("The one-legged man has one real leg and a thin wooden peg leg in place of the other, so only two leg shapes in total, "
+                        "no third leg." if peg else
+                        "The one-legged man has exactly ONE leg: the other trouser leg is empty and pinned up, and he leans on a wooden crutch.")
+    if _OLD_FA.search(t):
+        sc["old_en"] = "The old person is clearly elderly: white or gray hair, deep wrinkles, a thin aged body, never young."
     return sc
 
 
@@ -4878,7 +4979,11 @@ _FORCE_REGEX = ((rf"(?<![{_PL}]){_dtol('جیب‌بر')}(?=(?:ی|ان|ها|ها�
                 (rf"(?<![{_PL}]){_dtol('پاک‌طینت')}", "پاکْ\u200cتینَت"),
                 (rf"(?<![{_PL}]){_dtol('توطئه')}", "تَوْتِعِه"),
                 (rf"(?<![{_PL}]){_dtol('ورطه')}", "وَرْتِه"),
-                (rf"(?<![{_PL}]){_dtol('پشیمان')}", "پَ\u200cشیمان"))
+                (rf"(?<![{_PL}]){_dtol('پشیمان')}", "پَ\u200cشیمان"),
+                # «کشتی» = ship: ک with FATHA (the voice read «کُشتی» = wrestling); the wrestling phrases keep their reading
+                (rf"(?<![{_PL}]){_dtol('کشتی')}(?![\u200c ]?(?:گیر|گرفت|بگیر|می\u200c?گیر|بازی))", "کَشتی"),
+                # «ملوان / ملوانان»: م and ل with FATHA (مَلَوان); the voice read the ل with sukun
+                (rf"(?<![{_PL}]){_dtol('ملوان')}", "مَلَوان"))
 
 
 _PIP_RE = re.compile(rf"(?<![{_PL}]){_dtol('پیپ')}(?=(?:\u200c?ها|\u200c?های)?(?![{_PL}]))")
@@ -5354,9 +5459,9 @@ def _wc(t):
 KLEIN_WORDS = 300         # FLUX.2 klein reads a longer text than the old square model
 MAX_PEOPLE = 2          # at most this many people with a LARGE clear face in one picture (more of them blend their faces);
                         # every other person is small and far away or seen from behind
-ANATOMY = ("Each person: one head with exactly one face (no extra face or face-like shape anywhere), two arms, two hands with five fingers, "
-           "two long legs (legs about half of the body height), small head (one eighth of the height), two feet, each in one single shoe (never doubled or extra shoes), no overlapping limbs, "
-           "head only on the neck, feet only at the leg ends")
+ANATOMY = ("Each person has their OWN separate body (two people never share one body, bodies never merge) with one head and one face on the neck, "
+           "the face turned the same way as the chest (the head is never turned backward), small head (one eighth of the height), "
+           "two arms, two hands with five fingers, two long legs (half of the body height), two feet each in one single shoe")
 NO_EXTRA = "No eyeglasses, no other person anywhere, no crowd, no faces in windows, no second copy, twin, reflection or extra head"
 
 
@@ -5372,7 +5477,8 @@ PROMPT_WORDS = 200        # FLUX schnell reads only about the first 256 tokens: 
 
 _STYLE_DRIFT = re.compile(r"\b(?:photograph(?:ic|y)?|photo-?realistic|photo|realistic|hyper-?realistic|cinematic|3d|render(?:ed|ing)?|"
                          r"oil paint\w*|water-?colou?r\w*|anime|manga|cartoon\w*|pixar|disney|comic|vector|digital art|colou?rful|"
-                         r"vibrant colou?rs?|neon|painterly)\b", re.I)
+                         r"vibrant colou?rs?|neon|painterly|bokeh|depth of field|volumetric|film still|dramatic lighting|moody lighting|lifelike|ultra[- ]detailed|8k|hdr|"
+                         r"sharp focus|golden hour|backlit|lens flare|chiaroscuro)\b", re.I)
 
 
 def _trim_words(t, n):
@@ -5465,7 +5571,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
-    for k_ in ("fig_en", "alone_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
+    for k_ in ("fig_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
         note_ = " ".join(str(scene.get(k_) or "").split())
         if note_:
             subject += note_ + " "
@@ -5474,13 +5580,24 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     if people_en:
         count = people_en[0].upper() + people_en[1:] + ". "
     elif total:
-        count = f"Exactly {total} {'person' if total == 1 else 'people'} in the picture, nobody else. "
+        nh_n = sum(1 for c in present if c.get("nonhuman"))
+        h_n = total - nh_n
+        if nh_n and h_n:         # people AND an animal / creature: the animal is not counted as a person
+            count = (f"Exactly {h_n} {'person' if h_n == 1 else 'people'} and {nh_n} animal or creature{'s' if nh_n > 1 else ''} "
+                     f"in the picture, nobody else. ")
+        elif nh_n:
+            count = f"Exactly {nh_n} character{'s' if nh_n > 1 else ''} in the picture, nobody else. "
+        else:
+            count = f"Exactly {total} {'person' if total == 1 else 'people'} in the picture, nobody else. "
     else:
         count = ""
     if creatures:
         count = count.replace("nobody else", "no other people")
     if total >= 2:
-        count += "Different faces, hairstyles and clothes; same head size; bodies never overlap. "
+        count += "Different faces, hairstyles and clothes; same head size; each person has a separate body. "
+    if any(0 < (int((re.findall(r"\d+", str(c.get("age") or "")) or ["99"])[0])) < 16 for c in present if not c.get("nonhuman")) \
+            or re.search(r"\b(?:child|children|boy|boys|girl|girls|kid|kids|baby|son|daughter)\b", " ".join(others) + " " + people_en, re.I):
+        count += "Children have smooth hairless faces. "
     if any(re.search(r"\b(man|boy|male|father|husband|king|prince|gentleman)\b", str(c.get("tag_en") or c.get("look_en") or "")[:60], re.I)
            and not re.search(r"\b(woman|girl|female|mother|wife|queen|lady)\b", str(c.get("tag_en") or c.get("look_en") or "")[:60], re.I)
            for c in present):
@@ -5488,7 +5605,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     if ((present or others) and not sea_note
             and not BED_WORDS.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en")) + " "
                                      + " ".join(map(str, scene.get("must_show") or [])))):
-        count += "Everybody wears proper day clothes. "
+        count += ("The people wear proper day clothes. " if any(c.get("nonhuman") for c in present) else "Everybody wears proper day clothes. ")
     nh_all = bool(present) and all(c.get("nonhuman") for c in present) and not others
     nh_any = any(c.get("nonhuman") for c in present)
     if nh_all:
@@ -5504,12 +5621,14 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     if has_people and scene.get("kind") in (None, "", "event"):
         count += ("Every person mid-action (pulling, rowing, striking, gripping), never idle. " if sea_note else
                   "Every character mid-action in a dynamic pose (running, reaching, gripping, turning, kneeling), never standing still; legs simple and natural, feet flat on the ground or hidden behind foreground objects. ")
+        if not cane_in_source():
+            count += "Hands hold only the objects of the action. "
     if total > MAX_PEOPLE:
         count += f"Only {MAX_PEOPLE} people have large clear faces; the others are small, far away or from behind. "
     if has_people and not BED_WORDS.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en"))):
         count += "Everybody alive and upright. "
-    if not creatures:
-        count += "No animals. "
+    if not creatures and not ANIMAL_EN_RX.search(_vt) and not scene.get("animal_en"):
+        count += "No animals. "          # never when the sentence itself has an animal: «No animals» turned wise horses into people
 
     def people(full):
         if not (present or others):
@@ -5541,6 +5660,11 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
                 desc += ", " + body_trait(c)
             if age_n and not c.get("nonhuman") and "years old" not in desc:
                 desc += f", exactly {age_n} years old"
+            if 0 < age_n < 16 and not c.get("nonhuman"):
+                desc += ", a smooth hairless child's face"
+            if c.get("nonhuman") and re.search(r"horse|dog|cat|rabbit|wolf|fox|bear|lion|tiger|monkey|ape|pig|cow|bull|sheep|goat|bird|owl|mouse|rat|deer|elephant|donkey|camel|fish|shark",
+                                               str(c.get("species_en") or ""), re.I):
+                desc += ", animal anatomy, never a human body or human face"
             parts.append(("character " if c.get("nonhuman") else "person ") + f"{k + 1}" + (f" = reference image {ri}" if ri else "") + f": {desc}"
                          + role_txt(c["name"]))
         slots = max(MAX_PEOPLE - len(present), 0)
@@ -5619,7 +5743,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         out = compose(main, False, era_short, CLEAN_SHORT)
     if len(out) > 1850:        # still too long (many people with references): the general rules get shorter, the end of the prompt (era, shot, style) must not be cut
         for old_, new_ in ((no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
-                           ("No animals. ", ""), (ANATOMY, "Each person: one head with one face, two arms, two hands, two long legs, one shoe per foot, small head")):
+                           ("No animals. ", ""), (ANATOMY, "Each person: own body, one head facing forward on the neck, two arms, two hands, two long legs, one shoe per foot, small head")):
             count = count.replace(old_, new_)
             out = compose(main, False, era_short, CLEAN_SHORT)
             if len(out) <= 1850:
@@ -6413,6 +6537,9 @@ def design_author(book, src):
 - "age": the age of the writer when the book was written (a number).
 - "look_en": 25 to 35 English words: gender, age, hair (length and style, visible from behind), build and the clothes (colors)
   of that writer in the time when the book was written. The gender in the words is the one of "gender" above. No face details.
+  Starting points so that the writers of different videos do not look alike (the real gender, age and era of the writer always win):
+  main outfit color {WRITER_OUTFITS[writer_slot(None, book) % len(WRITER_OUTFITS)]}, hair {WRITER_HAIRS[(writer_slot(None, book) // 3) % len(WRITER_HAIRS)]} (a writer who was old then may have gray or white hair),
+  build {WRITER_BUILDS[(writer_slot(None, book) // 5) % len(WRITER_BUILDS)]}.
 - "scenes_en": 4 English texts of 25 to 40 words, each ONE different INDOOR place and activity that has to do with
   writing, fitting the writer's own time (a writing desk with pen and ink; a typewriter only if typewriters already existed;
   a library reading table with stacks of books; an armchair with a manuscript...). Each starts with "the writer sits" and
@@ -6481,6 +6608,28 @@ def library_room(author=None):
     return LIBRARY_ROOMS[(int(_VARIETY.get("n", 0)) * 5 + zlib.crc32(name.encode("utf-8"))) % len(LIBRARY_ROOMS)]
 
 
+WRITER_POSES = (
+    "sits low at a table in the lower part, seen from the SIDE (face turned down to the paper), ACTIVELY WRITING: the pen tip touches a manuscript page, the arm and shoulder show the writing movement, the other hand rests flat",
+    "stands at a tall wooden writing lectern in the lower part, seen from the SIDE, leaning forward and WRITING with a quill pen on a sheet, the other hand holding the edge of the lectern",
+    "sits sideways in a leather armchair in the lower part, a big open notebook on the knees, WRITING with a pen, the head bowed over the page",
+    "kneels beside a low table covered with papers in the lower part, seen from the SIDE, WRITING quickly on a sheet with a pen",
+    "sits on a stool at a high wooden bench in the lower part, seen three-quarter from BEHIND, bent over a page, WRITING with a pen, a stack of pages beside the elbow",
+    "leans with one elbow on a table in the lower part, seen from the SIDE, WRITING with a pen while the other hand holds the page flat, a lamp beside it",
+)
+WRITER_OUTFITS = ("deep green", "burgundy", "navy blue", "mustard yellow", "charcoal gray", "dark teal", "chestnut brown", "plum purple")
+WRITER_HAIRS = ("black", "dark brown", "gray", "white", "light brown", "copper red", "blond")
+WRITER_BUILDS = ("slim", "stocky", "tall and thin", "broad-shouldered", "heavy-set", "short and wiry")
+
+
+def writer_slot(author=None, book=None):
+    """A number that is different for every video (the number of videos already posted + the name of the writer): it picks the pose,
+    the outfit color, the hair and the build of the writer, so the writers of different videos never look and sit alike."""
+    import zlib
+    a = author or {}
+    name = str(a.get("name") or a.get("author_en") or (book or {}).get("author_en") or "")
+    return int(_VARIETY.get("n", 0)) * 7 + zlib.crc32(name.encode("utf-8"))
+
+
 def author_library_plan(author=None):
     """The ONE picture about the writer: the first picture of the video. A library; on its wall a framed painting of a samurai."""
     a = author or {}
@@ -6489,9 +6638,8 @@ def author_library_plan(author=None):
     visual = (f"Vertical pencil sketchbook scene INDOORS in {library_room(a)}. The back wall rises to the very top edge of the picture "
               f"(NO ceiling, NO beams visible) and its upper middle is a large completely EMPTY plain smooth wall area, about 36 percent of the "
               f"picture width and height (nothing hangs on it: no frame, picture, shelf, lamp, window, plant or text). "
-              f"A {gender} writer, {_no_uniform(who)}, in plain ordinary clothes of his or her era, sits low at a table in the lower part, seen from the "
-              f"SIDE (face turned down to the paper, never toward the viewer), ACTIVELY WRITING: the pen tip touches a manuscript page, the arm "
-              f"and shoulder show the writing movement, the other hand rests flat. On the table only a notebook, paper and a lamp "
+              f"A {gender} writer, {_no_uniform(who)}, in plain ordinary clothes of his or her era, {WRITER_POSES[writer_slot(a) % len(WRITER_POSES)]}. "
+              f"The face is turned down to the paper, never toward the viewer. On the table only a notebook, paper and a lamp "
               f"(no insects, no animals). One head, two arms, two hands.")
     return {"kind": "author", "visual_en": visual, "event_en": "the writer sits in a library", "cover": False,
             "characters_present": [], "others": [], "roles": {}, "emotion_en": "",
@@ -8051,6 +8199,7 @@ def main():
 
     SRC_LOWER["t"] = (str(src.get("text") or "") + " " + json.dumps(script.get("spine") or {}, ensure_ascii=False)).lower()
     SEA_STORY["on"] = sea_story_of(scenes)
+    SEA_STORY["vessel"] = vessel_of(scenes)
     ISLAND["on"] = False
     if SEA_STORY["on"]:
         print("Sea story: the pictures at sea get a boat, creatures in the water and no shore.", flush=True)
@@ -8093,6 +8242,7 @@ def main():
             sea_fix(sc, beat)                      # at sea: a boat under the people, creatures in the water, no shore, no merged faces
             if str(s.get("part") or "story") == "story":
                 island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
+            literal_fix(sc, beat)                  # no cane out of nowhere, a shelter is a building, real animals, one leg, old people look old
             if dead and not any((events_by_id.get(x_) or {}).get("flashback") for x_ in (s.get("ev_ids") or [])):
                 drop_dead_from_pic(sc, is_dead)    # a character who died in an earlier picture is never drawn again (alive)
             card_kind = None
