@@ -683,5 +683,15 @@
   "date_pt": "2026-11-28",
   "wiki": "Adventures of Huckleberry Finn",
   "date": "2026-11-28"
+ },
+ {
+  "title_en": "Little Women",
+  "title_fa": "زنان کوچک",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-11-29",
+  "wiki": "Little Women",
+  "date": "2026-11-29"
  }
 ]
