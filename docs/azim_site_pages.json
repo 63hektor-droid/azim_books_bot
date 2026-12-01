@@ -232,5 +232,14 @@
   "author_en": "Mikhail Bulgakov",
   "date": "2026-11-30",
   "cover": true
+ },
+ {
+  "slug": "fahrenheit-451",
+  "title_fa": "فارنهایت ۴۵۱",
+  "title_en": "Fahrenheit 451",
+  "author_fa": "ری بردبری",
+  "author_en": "Ray Bradbury",
+  "date": "2026-12-01",
+  "cover": true
  }
 ]

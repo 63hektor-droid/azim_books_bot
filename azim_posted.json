@@ -703,5 +703,15 @@
   "date_pt": "2026-11-30",
   "wiki": "The Master and Margarita",
   "date": "2026-11-30"
+ },
+ {
+  "title_en": "Fahrenheit 451",
+  "title_fa": "فارنهایت ۴۵۱",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-11-30",
+  "wiki": "Fahrenheit 451",
+  "date": "2026-12-01"
  }
 ]
