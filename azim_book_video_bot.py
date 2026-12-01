@@ -449,7 +449,19 @@ AUTHOR_EN_FA = {"leo tolstoy": "لئو تولستوی", "lev tolstoy": "لئو �
 
 # Names that the voice read wrongly: the ONE spelling with vowel marks that the voice gets (subtitles show the name in English letters).
 # «Steinbeck»: «ش» (not «س») and the letter «ب» with a fatha (the voice said «استاین‌بِک»).
-FIXED_NAMES_FA = {"john steinbeck": "جان اِشتاین\u200cبَک", "steinbeck": "اِشتاین\u200cبَک"}
+FIXED_NAMES_FA = {"john steinbeck": "جان اِشتاین\u200cبَک", "steinbeck": "اِشتاین\u200cبَک",
+                  "friedrich": "فِریدْریش"}      # «Friedrich»: the end is «ش» (the voice said «فردریخ» in one place and «فردریش» in another)
+
+
+def _german_ich_fix(en, fa):
+    """A name that ends in «-ich» (Friedrich, Heinrich, Ulrich...) is read with the sound «ش» at its end, never «خ», «چ» or «ک»."""
+    words_en = str(en or "").split()
+    if not words_en or not re.search(r"(?i)ich$", words_en[-1]):
+        return fa
+    parts = str(fa or "").split(" ")
+    if parts and re.search(r"[\u062E\u0686\u06A9][\u064B-\u0655\u0670]*$", parts[-1]):
+        parts[-1] = re.sub(r"[\u062E\u0686\u06A9][\u064B-\u0655\u0670]*$", "\u0634", parts[-1])
+    return " ".join(parts)
 
 
 def apply_fixed_names(names):
@@ -459,6 +471,14 @@ def apply_fixed_names(names):
         v = FIXED_NAMES_FA.get(" ".join(k.lower().split()))
         if v:
             out[k] = v
+        else:
+            out[k] = _german_ich_fix(k, out[k])
+    # the same first name in a longer name (Friedrich Schmidt) is spelled the same way everywhere
+    for k in list(out):
+        first = " ".join(k.lower().split()).split(" ")[0] if k.strip() else ""
+        if first in FIXED_NAMES_FA and " " in k.strip() and " ".join(k.lower().split()) not in FIXED_NAMES_FA:
+            rest = out[k].split(" ", 1)[1] if " " in out[k] else ""
+            out[k] = (FIXED_NAMES_FA[first] + " " + rest).strip()
     for k, v in FIXED_NAMES_FA.items():
         if not any(" ".join(x.lower().split()) == k for x in out):
             out[" ".join(w.capitalize() for w in k.split())] = v
@@ -723,11 +743,13 @@ STYLES = {
     # expressive eyes, hair drawn as many fine flowing strands, semi-realistic attractive characters with animated-film appeal, on
     # white paper. Only the first 4 comma pieces go into most prompts, so the style is inside those 4 pieces.
     "storybook": (("hand-drawn pencil sketchbook illustration with thin confident contour lines and loose sketch strokes, "
-                  "semi-realistic attractive characters with animated-film appeal, large expressive eyes and hair of many fine flowing strand lines, "
+                  "gray and black graphite pencil only with no color at all, "
                   "soft graphite shading with light hatching on white paper, "
+                  "attractive characters with animated-film appeal and large expressive eyes, "
+                  "hair of many fine flowing strand lines, "
                   "natural proportions with a small head and long legs, "
-                  "lightly sketched detailed backgrounds fading softly into bare paper, "
-                  "gray and black pencil only, whole picture in this one style"),
+                  "richly detailed backgrounds drawn with many small pencil-line objects and textures, "
+                  "whole picture in this one style, never a photograph"),
                   "every book (this is the only style)"),
 }
 FIXED_STYLE = STYLES["storybook"][0]
@@ -741,6 +763,10 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   reference («اما»، «بعد از آن»، «برای همین»، «در همین حال»، «تا این‌که»، «با این همه»، «چون»). It must NEVER be a list of
   short, separate statements. Sentences of 8 to 22 words (a few short ones only for emphasis), 3 to 5 sentences per
   paragraph, and the last sentence of a paragraph leads into the next paragraph.
+  ROSARY-THREAD RULE: every sentence after the first of a paragraph hangs on the one before it like a bead on a thread: it begins
+  with a connector («چون»، «برای همین»، «اما»، «سپس»، «در نتیجه»، «تا این‌که») or with the person, thing or result of the sentence
+  before it, and the thing the previous sentence ended with is the thing this one starts from. Two sentences in a row never begin
+  with the same word. NEVER say the same fact twice: a sentence that repeats an earlier one is simply not written.
   Use vivid concrete verbs; show the character's state of mind when the source states it.
   Clean standard spoken Iranian Persian (no slang contractions such as «میگم» or «اون»); never stiff written-style forms
   such as «نمود»، «گردید»، «می‌باشد»، «لذا»، «مذکور»; no advertising tone.
@@ -2439,6 +2465,52 @@ def recheck_story(data, book, src):
     return data
 
 
+def _sent_words(t):
+    t = DIAC.sub("", str(t or "")).replace("\u200c", " ").replace("ي", "ی").replace("ك", "ک")
+    return [w for w in re.findall(r"[\w]+", t.lower(), flags=re.UNICODE) if len(w) > 1]
+
+
+def drop_repeated_sentences(data, window=10, limit=0.72):
+    """Free check in code (no Gemini call): several sentences were told again one after another. A sentence is removed when its words
+    are almost the same as the words of one of the 10 sentences before it (or one is inside the other), and when the paragraph, the
+    opening, the author and the wrap-up keep at least one sentence. The first telling stays."""
+    scenes = data.get("scenes") or []
+    seen = []                                   # word sets of the sentences kept so far
+    removed = 0
+    for sc in scenes:
+        if sc.get("part") == "author":
+            continue
+        sents = split_sentences(sc.get("narration_fa") or "")
+        spoken = split_sentences(sc.get("spoken_fa") or "") if sc.get("spoken_fa") else []
+        keep, keep_sp = [], []
+        for n_, t in enumerate(sents):
+            w = set(_sent_words(t))
+            dup = False
+            if len(w) >= 4:
+                for old in seen[-window:]:
+                    if len(old) < 4:
+                        continue
+                    inter = len(w & old)
+                    if inter / len(w | old) >= limit or (inter / min(len(w), len(old)) >= 0.9 and min(len(w), len(old)) >= 5):
+                        dup = True
+                        break
+            if dup and (keep or len(sents) > 1):
+                removed += 1
+                print(f"Repeated sentence removed: {t[:70]}", flush=True)
+                continue
+            keep.append(t)
+            if len(spoken) == len(sents):
+                keep_sp.append(spoken[n_])
+            seen.append(w)
+        if keep and len(keep) != len(sents):
+            sc["narration_fa"] = " ".join(keep)
+            # the voice text loses the same sentence (it keeps its vowel marks); when it does not match, it says the plain text
+            sc["spoken_fa"] = " ".join(keep_sp) if len(keep_sp) == len(keep) else sc["narration_fa"]
+    if removed:
+        print(f"Repeat check: {removed} repeated sentence(s) removed.", flush=True)
+    return data
+
+
 def polish_script(data, book, src):
     """All the steps after the draft: viewer test with repair, wrap-up scrub, fact check + voice text, a second connection check
     when the fact check cut a link, cast scene, sanitize, pictures. Gemini quota problems pass up (the draft is already saved)."""
@@ -2446,12 +2518,14 @@ def polish_script(data, book, src):
     data = story_gate(data, book, src)       # blind test with sentence-level repair
     data = scrub_wrap(data, spine)           # the wrap-up never retells the story or names a hero
     data = review_script(data, book, src)    # facts + wording + voice text (last: the voice text must fit the final text)
+    data = drop_repeated_sentences(data)     # free check in code: a sentence that repeats an earlier one is removed
     if len(unlinked_sentences(data["scenes"])) > 3:      # the review may have cut a link: one more look
         print("Connection check after the review: several sentences do not follow from the one before: viewer test again.", flush=True)
         data = recheck_story(data, book, src)
     if CAST_SCENE:
         data = add_cast_scene(data)
     data = sanitize_narration(data, book)
+    data = drop_repeated_sentences(data)     # once more after the last text changes
     data["polished"] = True
     return align_visuals(data, book, src)
 
@@ -2840,7 +2914,7 @@ def unlinked_sentences(scenes, max_total=8):
             prev_names = set(re.findall(r"[A-Za-z][A-Za-z'’-]{2,}", sents[k - 1]))
             ok = bool(_LINK_START.match(t)) or (bool(re.match(r"[A-Za-z]", first)) and re.sub(r"[^A-Za-z'’-]", "", first) in prev_names)
             linked.append(ok)
-        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.4:
+        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.6:
             out += [(f"{i}.{k}", sents[k]) for k in range(1, len(sents)) if not linked[k]][:3]
     return out[:max_total]
 
@@ -2875,7 +2949,7 @@ Return JSON with exactly these keys, in this order:
   again instead of saying what the book means, its message and why it matters; each {{"id": "9.0"}}. Empty list if none.
 - "irrelevant": ids of sentences that tell nothing the story needs (the removal test: without them the chain of cause and
   effect stays complete): praise, trivia, background, the author's life, a detail that no later event needs, a repeated
-  point, a description of a place or a mood, the name of a side person, a second example of something already shown.
+  point, a description of a place or a mood, the name of a side person, a second example of something already shown, and EVERY sentence that says again (in the same or other words) what an earlier sentence already said.
   Be strict: when in doubt, list it. Empty list if none.
 - "order_problems": ids of sentences that tell something BEFORE the thing that causes it, or whose time order contradicts the
   rest (a later event or the ending told too early, a jump ahead and then back again, an earlier event told after a later
@@ -3088,7 +3162,11 @@ A) "narration_fa" (also shown as the subtitle)
    Do not remove a sentence that tells a main event, a turning point, the introduction of a hero, the author sentence, the
    ending or the wrap-up. A sentence about a minor detail or a side person that no main event needs may be removed (never
    leave a hole in the chain of cause and effect).
-2. WORDING: keep exactly the same sentences in the same order (do not merge, split, add or delete a sentence); only fix
+1b. NO REPEATS: a sentence that says again what an earlier sentence (in this paragraph or in the two paragraphs before it) already
+   said, with the same facts in other words, is deleted (the only case where you delete a sentence for style). ACCURACY: the order of
+   events, who does what to whom, who is whose relative, every cause and every result must be exactly as in the SOURCE TEXT; a
+   sentence that swaps people, causes or the order, or says something the source does not say, is corrected.
+2. WORDING: keep exactly the same sentences in the same order (do not merge, split or add a sentence and delete none except the repeats of 1b); only fix
    grammar, word choice, spelling and half-spaces, a literal translation (MEANING above), and make the connectors between the sentences natural. Do NOT add new
    facts. Keep the order and the number of paragraphs. Keep names in English (Latin) letters exactly as they are.
    {TONE_RULES}
@@ -3108,7 +3186,9 @@ diacritics so the voice cannot misread it:
 
 The novel is "{book['title_en']}" by {book['author_en']}.
 Also return "names": an object that maps EACH English name used in your texts to its Persian phonetic spelling with vowel
-marks (used only if the English voice is not available), for example {{"Holden Caulfield": "هُلدِن کالفیلد"}}.
+marks (used only if the English voice is not available), for example {{"Holden Caulfield": "هُلدِن کالفیلد"}}. ONE name has ONE
+spelling in the whole video (the same first name is spelled the same way inside every longer name). A German name that ends in
+«-ich» ends with the sound «ش» (Friedrich = «فِریدْریش»), never «خ», «چ» or «ک».
 Return JSON {{"results": [{{"i": 0, "narration_fa": "...", "spoken_fa": "..."}}, ...], "names": {{...}}}}, one item per
 paragraph, in order.
 Paragraphs: {json.dumps(items, ensure_ascii=False)}"""
@@ -3698,6 +3778,137 @@ def figurative_fix(sc, beat_text):
     return sc
 
 
+
+# ----- «فرار از شکست عشقی»: an inner escape from a feeling is never drawn as a person running away
+_FLEE_FA = re.compile(_pw(r"فرار|گریز|می\W?گریخت|گریخت|می\W?گریزد|گریزان|فرار\W?کرد|فرار\W?می\W?کرد|فرار\W?می\W?کند|بگریزد|بگریزند", False))
+_ABSTRACT_FA = re.compile(_pw(r"شکست|عشق|غم|اندوه|ناکامی|حسرت|گذشته|خاطره|خاطرات|واقعیت|تنهایی|درد|رنج|مسئولیت|سرنوشت|زندگی|مشکلات|مشکل|"
+                              r"شرم|شرمندگی|رسوایی|بدنامی|پشیمانی|افکار|فکر|یاد|خود|فقر|بیکاری|عذاب|وجدان|گناه|حقیقت|خیانت|فراق|جدایی|"
+                              r"سوگ|داغ|ناامیدی|ترس|افسردگی|بی\W?عدالتی|آشوب|هیاهو|روزمرگی|ناراحتی|دلتنگی", False))
+_CHASER_FA = re.compile(_pw(r"پلیس|سرباز|سربازان|دشمن|مأمور|ماموران|مامور|زندان|زندانبان|گرگ|خرس|حیوان|هیولا|آتش|سیل|طوفان|حمله|تعقیب|"
+                            r"دنبالش|دنبال\W?او|شلیک|گلوله|قاتل|دزد|شکارچی|ببر|شیر|مار|اژدها|دایناسور|بمب|جنگ", False))
+_RUN_EN = re.compile(r"\b(?:running|runs|ran|run|fleeing|flees|fled|flee|sprinting|sprints|sprinted|dashing|dashes|dashed|racing|races|raced|"
+                     r"bolting|bolts|bolted|escaping|escapes|escaped|escape|rushing|rushes|rushed|hurrying|hurries|hurried|fleeing)\b"
+                     r"(?:\s+(?:away|off|out|desperately|frantically|wildly|blindly|headlong))*", re.I)
+_RUN_MAP = {"running": "walking slowly", "runs": "walks slowly", "ran": "walked slowly", "run": "walk slowly",
+            "fleeing": "walking slowly away", "flees": "walks slowly away", "fled": "walked slowly away", "flee": "walk slowly away",
+            "sprinting": "walking slowly", "sprints": "walks slowly", "sprinted": "walked slowly", "dashing": "walking slowly",
+            "dashes": "walks slowly", "dashed": "walked slowly", "racing": "walking slowly", "races": "walks slowly", "raced": "walked slowly",
+            "bolting": "walking slowly", "bolts": "walks slowly", "bolted": "walked slowly", "escaping": "walking slowly away",
+            "escapes": "walks slowly away", "escaped": "walked slowly away", "escape": "walk slowly away", "rushing": "walking slowly",
+            "rushes": "walks slowly", "rushed": "walked slowly", "hurrying": "walking slowly", "hurries": "walks slowly", "hurried": "walked slowly"}
+FLEE_NOTE_EN = ("An inner escape from a feeling or a memory, not a chase: the person walks slowly or sits alone or travels, with a tired sad "
+                "face and lowered head; nobody runs, nobody is chased.")
+
+
+def flee_fix(sc, beat_text):
+    """Free check in code: «فرار از شکست عشقی» (a figure of speech: escape from a failed love, grief, the past, shame...) was drawn as a
+    person running away. When the Persian part has an escape word followed by an abstract thing and no physical chaser, every
+    running / fleeing word of the picture text becomes a slow, sad walk."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    m = _FLEE_FA.search(t)
+    if not m or _CHASER_FA.search(t):
+        return sc
+    tail = t[m.end():m.end() + 40]
+    if not re.match(r"\s*(?:از|ز)\s+", tail) or not _ABSTRACT_FA.search(tail):
+        return sc
+
+    def sub(mm):
+        word = re.match(r"[A-Za-z]+", mm.group(0)).group(0).lower()
+        return _RUN_MAP.get(word, "walking slowly")
+
+    for k_ in ("visual_en", "event_en", "gentle_en", "visual_full_en"):
+        if sc.get(k_):
+            sc[k_] = _RUN_EN.sub(sub, str(sc[k_]))
+    for k_ in ("must_show", "creatures_en", "others"):
+        if sc.get(k_):
+            sc[k_] = [_RUN_EN.sub(sub, str(x)) for x in sc[k_]]
+    if isinstance(sc.get("roles"), dict):
+        sc["roles"] = {k: _RUN_EN.sub(sub, str(v)) for k, v in sc["roles"].items()}
+    sc["flee_en"] = FLEE_NOTE_EN
+    print("Inner escape (a figure of speech): the person is not drawn running.", flush=True)
+    return sc
+
+
+# ----- a child appears only when the sentence names a child or a childhood
+_CHILD_FA = re.compile(_pw(r"کودک|کودکی|بچه|بچگی|طفل|نوزاد|خردسال|خردسالی|نونهال|نوجوان|نوجوانی|پسرک|دخترک|پسربچه|دختربچه|پسر\W?بچه|دختر\W?بچه|"
+                           r"شیرخوار|بچه\W?ها|فرزندان|فرزندانش|بچگی|طفولیت|کودکانه", False))
+_CHILD_EN = re.compile(r"(?:\b(?:little|small|young|tiny)\s+)?\b(?:boy|boys|girl|girls|child|children|kid|kids|toddler|baby|babies|infant|schoolboy|schoolgirl|lad)\b", re.I)
+
+
+def _adult_word(m):
+    w = m.group(0).lower()
+    plural = w.rstrip().endswith("s") and not w.rstrip().endswith("ss")
+    if re.search(r"girl|schoolgirl", w):
+        return "young women" if plural else "young woman"
+    if re.search(r"boy|lad|schoolboy", w):
+        return "young men" if plural else "young man"
+    return "adults" if plural or "children" in w else "adult"
+
+
+def child_guard(sc, beat_text, chars):
+    """Free check in code: a character whose sheet is an adult suddenly became a child in one picture. A child word of the picture
+    text («a little girl», «children») is kept ONLY when the Persian part itself names a child or a childhood, or when the
+    character sheet of a person in the picture is a child; otherwise it becomes a grown person."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    if _CHILD_FA.search(t):
+        return sc
+    byname = {c.get("name"): c for c in (chars or []) if isinstance(c, dict)}
+    for n in (sc.get("characters_present") or []):
+        c = byname.get(n) or {}
+        try:
+            a = int(re.findall(r"\d+", str(c.get("age") or ""))[0])
+        except (IndexError, ValueError):
+            a = 99
+        if 0 < a < 16 and not c.get("nonhuman"):
+            return sc                            # the character really is a child in the story
+    changed = False
+    for k_ in ("visual_en", "event_en", "gentle_en", "visual_full_en", "people_en"):
+        v = str(sc.get(k_) or "")
+        if v and _CHILD_EN.search(v):
+            sc[k_] = _CHILD_EN.sub(_adult_word, v)
+            changed = True
+    for k_ in ("must_show", "creatures_en", "others"):
+        if sc.get(k_):
+            new = [_CHILD_EN.sub(_adult_word, str(x)) for x in sc[k_]]
+            if new != [str(x) for x in sc[k_]]:
+                changed = True
+            sc[k_] = new
+    if isinstance(sc.get("roles"), dict):
+        sc["roles"] = {k: _CHILD_EN.sub(_adult_word, str(v)) for k, v in sc["roles"].items()}
+    if changed:
+        sc["age_en"] = "Every person in this picture is a grown adult, exactly the age of the character sheet; no child anywhere."
+        print("Age guard: a child that the sentence does not mention became an adult.", flush=True)
+    return sc
+
+
+# ----- people that the sentence never mentions are not drawn
+_PERSON_FA = re.compile(_pw(r"مردم|جمعیت|مرد|مردان|زن|زنان|پسر|دختر|کودک|بچه|سرباز|سربازان|پلیس|پزشک|دکتر|معلم|همسایه|همسایگان|دوست|دوستان|"
+                            r"همراه|همراهان|خدمتکار|نگهبان|کشیش|قاضی|وکیل|دزد|مامور|ماموران|کارگر|کارگران|کشاورز|کشاورزان|ملوان|ملوانان|ماهیگیر|"
+                            r"ماهیگیران|پیرمرد|پیرزن|آدم|آدمها|نفر|افراد|گروه|خانواده|برادر|برادران|خواهر|پدر|مادر|عمو|دایی|خاله|عمه|شوهر|همسر|"
+                            r"نوه|فرزند|فرزندان|ارباب|مهمان|مهمانان|بازرس|شاهزاده|پادشاه|ملکه|بانو|آقا|خانم|دشمن|دشمنان|یاران|رفقا|شاگرد|استاد|"
+                            r"دانشجو|رئیس|مدیر|کارمند|راننده|پیشخدمت|گدا|تاجر|فروشنده|راهب|راهبه|ناخدا|فرمانده|اهالی|روستاییان|همسفر|همسفران|"
+                            r"دو\W?نفر|سه\W?نفر|بیگانه|غریبه|مسافر|مسافران|"
+                            r"مأموران|پیشوا|امام|مرشد|عاشق|معشوق|بیمار|مجرم|متهم|قربانی|شاهد|شاهدان|پرستار|"
+                            r"سربازها|پسرها|دخترها|مردها|زنها|بچه\W?ها|اشراف|اعیان|ثروتمندان|فقرا|بردگان|برده", False))
+
+
+def others_guard(sc, beat_text, chars):
+    """Free check in code: several standing people that have nothing to do with the sentence. «others» (unnamed people) are kept only
+    when the Persian part names or implies a person or a group (a word for a person, a group, a pronoun) or names a character; a part
+    about a place, an object or a feeling gets no unnamed people. The count text is made again from the people really drawn."""
+    if not sc.get("others"):
+        return sc
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    if _PERSON_FA.search(t):
+        return sc
+    if re.search(r"[A-Za-z]{3,}", str(beat_text or "")):        # a name in English letters: a person is meant
+        return sc
+    sc["others"] = []
+    sc["people_en"] = ""
+    print("People guard: unnamed people that the sentence does not mention were left out of the picture.", flush=True)
+    return sc
+
+
 # ----- a deserted island where the hero is alone: nobody else, no street, no houses
 ISLAND = {"on": False}
 _ISLAND_FA = re.compile(_pw("جزیره", False))
@@ -3855,7 +4066,7 @@ def diversify_visuals(vis, items, book):
 below. Each one must still show exactly what its narration says, but with a DIFFERENT shot (choose from
 {json.dumps(SHOTS)}), a different part of the place or a different background detail, different light or time of day
 where the story allows, and different foreground objects than "previous_picture" and "next_picture".
-Keep the same characters, the SAME PLACE (its concrete details stay, only the viewpoint and the part of the place change) and the SAME EVENT (what happens in the narration must stay the main thing), no names, no text, 90 to 110 English words, start with the shot type, no person that is not already in the picture. Medium-wide pictures with large people: nobody cropped by the border, no extreme close-ups.
+Keep the same characters, the SAME PLACE (its concrete details stay, only the viewpoint and the part of the place change) and the SAME EVENT (what happens in the narration must stay the main thing), no names, no text, 105 to 130 English words, start with the shot type, no person that is not already in the picture. Medium-wide pictures with large people: nobody cropped by the border, no extreme close-ups.
 Return JSON {{"visuals": [{{"i": 0, "shot": "...", "visual_en": "..."}}]}}
 Pictures: {json.dumps(jobs, ensure_ascii=False)}"""
     try:
@@ -4067,7 +4278,7 @@ Check EVERY plan:
    legs), hands simple; rewrite a plan that asks for a walking stride, crossed legs or many hands.
 For a plan WITHOUT a mistake return {{"i": n, "ok": true}}. For a plan WITH a mistake return {{"i": n, "ok": false,
 "problem": "short", "fix": {{...}}}} where "fix" holds ONLY the fields that change, among: "event_en", "visual_en"
-(English, 90 to 110 words, starts with the shot type, written again completely whenever the people or the event change),
+(English, 105 to 130 words, starts with the shot type, written again completely whenever the people or the event change),
 "people_en", "must_show", "characters_present" (names exactly as in the characters), "others" (one short English
 description per unnamed person), "roles", "creatures_en".
 Return JSON {{"checks": [...]}} with one item per plan, in the same order.
@@ -4384,7 +4595,7 @@ Rules:
   what that person does, WHO does it to WHOM, exactly as the sentence says (for example "the mother, sitting at the bed
   and nursing her sick daughter" and "the sick daughter, lying in the bed"). Never swap who gives and who receives
   (caregiver and patient, parent and child, killer and victim, speaker and listener).
-- "visual_en": English, 90 to 110 words. It STARTS with the shot type, then the event of "event_en" with the people doing it,
+- "visual_en": English, 105 to 130 words. It STARTS with the shot type, then the event of "event_en" with the people doing it,
   then the PLACE in three layers: (1) the foreground: 4 concrete objects of THIS moment, each with its color and state; (2) the
   middle ground: the architecture or landscape around the people with its materials, colors and 6 to 8 characteristic details
   copied from the place description of the chosen location (furniture, machines, windows, doors, trees, walls, floor, tools...);
@@ -4395,8 +4606,17 @@ Rules:
   background) and the light and atmosphere come last in a few words. NO unnamed people in
   the background unless the part itself names them (a crowd, soldiers, villagers...); then they are counted in
   \"people_en\". Otherwise \"visual_en\" ends with: no other person anywhere in the picture. Everything belongs to the era of the story; nothing modern in an old story.
+- EVENT DETAILS (very important): the picture tells the event of its sentence with its small concrete details: the exact action of each
+  hand and body, the object that is used or touched, the traces of what just happened (spilled, broken, wet, burning, torn), the
+  weather and the light, and at least 3 characteristic details of THIS place. Never a bare background and never a calm
+  generic scene.
+- INNER ESCAPE IS NOT RUNNING: «فرار / گریز از» a feeling or a thing that is not a pursuer (a failed love, grief, shame, the past,
+  loneliness, poverty, a duty) is drawn as a sad person who walks slowly, sits alone or travels, never as a person who runs.
+  Running or fleeing is drawn only when the sentence says that a person physically runs away from something that chases him.
+- AGE: every person keeps the age of his or her character sheet in every picture; a child is drawn only when the sentence names a
+  child or a childhood.
 - ACTION POSES (very important): every person is caught IN THE MIDDLE of a concrete body action of THIS sentence, never standing or
-  posing: write for each person a body verb in "visual_en" and in "roles" (running, fleeing, climbing, pulling, pushing, reaching,
+  posing: write for each person a body verb in "visual_en" and in "roles" (climbing, pulling, pushing, reaching,
   gripping, kneeling, turning, bending, leaning, pointing, carrying, hiding, falling, embracing...), with the whole body, the head
   and the eyes turned toward what happens; an emotion-only or talking sentence is shown by a leaning, turning, stepping or
   gesturing body, never a straight standing pose.
@@ -5248,6 +5468,9 @@ def latin_to_fa(word):
     """Last-resort Persian spelling of an English word (only when the English voice is not available and Gemini
     gave no spelling): the voice must never crash on Latin letters."""
     w = word.lower()
+    tail = ""
+    if w.endswith("ich") and len(w) > 4:       # German «-ich» (Friedrich) ends with the sound «ش»
+        w, tail = w[:-3], "یش"
     out, i = [], 0
     while i < len(w):
         ch = w[i]
@@ -5271,7 +5494,7 @@ def latin_to_fa(word):
             if not (out and out[-1] == _LETTERS[ch] and ch not in "ln"):     # collapse doubled letters
                 out.append(_LETTERS[ch])
         i += 1
-    return "".join(out)
+    return "".join(out) + tail
 
 
 def phonetic_text(text, names):
@@ -5571,7 +5794,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
-    for k_ in ("fig_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
+    for k_ in ("fig_en", "flee_en", "age_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
         note_ = " ".join(str(scene.get(k_) or "").split())
         if note_:
             subject += note_ + " "
@@ -5620,7 +5843,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
             count += ("No other character anywhere: no crowd, no figures in windows or doorways" if nh_all else no_extra_for(present)) + ". "
     if has_people and scene.get("kind") in (None, "", "event"):
         count += ("Every person mid-action (pulling, rowing, striking, gripping), never idle. " if sea_note else
-                  "Every character mid-action in a dynamic pose (running, reaching, gripping, turning, kneeling), never standing still; legs simple and natural, feet flat on the ground or hidden behind foreground objects. ")
+                  "Every character busy with the exact action of this sentence in a natural pose that fits its mood (reaching, gripping, turning, kneeling, sitting, walking), never standing in a row or posing, and never running unless the sentence itself says that someone runs; legs simple and natural, feet flat on the ground or hidden behind foreground objects. ")
         if not cane_in_source():
             count += "Hands hold only the objects of the action. "
     if total > MAX_PEOPLE:
@@ -6046,7 +6269,11 @@ def _draw_ref(c, k, prompt, cseed):
     raw, small = WORK / f"refraw_{k}.jpg", WORK / f"ref_{k}.jpg"
     if cf_image(CF_MODEL, prompt, raw, cseed, None, size=(512, 512)) != "ok":
         return None
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", raw.name, "-vf", f"scale=-2:{REF_SIDE}", small.name], cwd=WORK)
+    if photo_like(raw):          # a coloured or photo-like portrait would pull every later picture away from the pencil style
+        print(f"Reference picture {k} is coloured or photo-like: drawn once again as a gray pencil sketch.", flush=True)
+        if cf_image(CF_MODEL, "a LIGHT hand-drawn gray pencil sketch on bright white paper, thin pencil lines, no color. " + prompt, raw, cseed + 7, None, size=(512, 512)) != "ok":
+            return None
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", raw.name, "-vf", f"scale=-2:{REF_SIDE},hue=s=0", small.name], cwd=WORK)
     keep_saved(small, f"ref_{k}.jpg")
     return small
 
@@ -6933,6 +7160,24 @@ PHOTO_FIX = ("a LIGHT hand-drawn pencil sketch on bright WHITE paper: thin gray 
              "background, NOT a photograph and NOT a dark cinematic picture")
 
 
+def _chroma(path):
+    """Mean colour strength (max channel - min channel, 0..255) of a picture. A gray pencil sketch on paper is below 10;
+    a coloured picture or a photo is far above."""
+    try:
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=54:96,format=rgb24", "-f", "rawvideo", "-"],
+                                      timeout=60)
+        n = len(raw) // 3
+        if n < 200:
+            return 0.0
+        tot = 0
+        for k in range(n):
+            r, g, b = raw[3 * k], raw[3 * k + 1], raw[3 * k + 2]
+            tot += max(r, g, b) - min(r, g, b)
+        return tot / n
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def photo_like(path):
     """Free check in code: the style of the channel is a pencil sketch on WHITE paper. A picture that is mostly dark with almost no
     white paper (a photo-like or cinematic picture) is not that style. Measured on the pictures of a real video: the pencil
@@ -6942,6 +7187,8 @@ def photo_like(path):
                                       timeout=60)
         if len(raw) < 500:
             return False
+        if _chroma(path) > 22:                           # a pencil sketch is gray: a coloured picture is another style
+            return True
         mean = sum(raw) / len(raw)
         white = sum(1 for b in raw if b > 200) / len(raw)
         if mean < 75 and white < 0.08:                  # a dark, cinematic picture
@@ -8239,6 +8486,9 @@ def main():
             inject_subjects(sc, beat, script.get("subjects"))
             inject_event(sc, beat)
             figurative_fix(sc, beat)               # «a monstrous storm»: the storm is drawn, never a monster
+            flee_fix(sc, beat)                     # «escape from a failed love»: a sad slow walk, never a person running away
+            child_guard(sc, beat, script.get("characters", []))      # a child only when the sentence names a child
+            others_guard(sc, beat, script.get("characters", []))     # no unnamed people that the sentence never mentions
             sea_fix(sc, beat)                      # at sea: a boat under the people, creatures in the water, no shore, no merged faces
             if str(s.get("part") or "story") == "story":
                 island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
