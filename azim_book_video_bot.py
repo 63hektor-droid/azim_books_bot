@@ -682,6 +682,66 @@ def attribution_text(src):
     return "\n".join(lines)
 
 
+GUTENBERG_ON = os.environ.get("AZIM_GUTENBERG", "1") != "0"
+
+
+def gutenberg_digest(book):
+    """Public-domain novels only: the full text from Project Gutenberg (free, 2 s pause) is read by ONE Gemini call and turned into a
+    chapter-by-chapter plot digest (order of events, who is who). Any problem returns "" and the Wikipedia source is used alone."""
+    if not GUTENBERG_ON:
+        return ""
+    try:
+        last = re.sub(r"[^a-z]", "", str(book.get("author_en") or "").lower().split()[-1]) if book.get("author_en") else ""
+        r = requests.get("https://gutendex.com/books/", params={"search": f"{book['title_en']} {book.get('author_en') or ''}"},
+                         headers=WIKI_HEADERS, timeout=40)
+        time.sleep(2)
+        if r.status_code != 200:
+            return ""
+        url = None
+        for it in (r.json().get("results") or [])[:8]:
+            names = " ".join(a.get("name", "") for a in (it.get("authors") or [])).lower()
+            title_ok = norm(book["title_en"]) in norm(it.get("title") or "") or norm(it.get("title") or "") in norm(book["title_en"])
+            fm = it.get("formats") or {}
+            u = next((fm[k] for k in fm if k.startswith("text/plain") and not k.endswith(".zip")), None)
+            if u and title_ok and last and last in re.sub(r"[^a-z ]", "", names):
+                url = u
+                break
+        if not url:
+            print("Gutenberg: no full text for this novel (not public domain or not found).", flush=True)
+            return ""
+        t = requests.get(url, headers=WIKI_HEADERS, timeout=90)
+        time.sleep(2)
+        if t.status_code != 200 or len(t.text) < 30000:
+            return ""
+        txt = t.text
+        a = re.search(r"\*\*\* ?START OF[^\n]*\n", txt)
+        b = re.search(r"\*\*\* ?END OF", txt)
+        txt = txt[a.end():b.start()] if a and b and b.start() > a.end() else txt
+        txt = re.sub(r"\r", "", txt)
+        if len(txt) > 330000:                       # a very long novel: 14 even slices across the whole book
+            n_, sl = 14, 330000 // 14
+            step = (len(txt) - sl) // (n_ - 1)
+            txt = "\n[...]\n".join(txt[k * step:k * step + sl] for k in range(n_))
+        prompt = f"""Below is the full text (or evenly spaced parts of it, separated by [...]) of the novel "{book['title_en']}" by {book.get('author_en')}.
+Write a PLOT DIGEST in English of 700 to 1000 words: who the main people are (age or job, relation to the hero, what each wants),
+then every important event in the exact order of the book, each with its cause and its result, and the ending. Only what the text
+says; nothing from memory; write every name as in the text.
+Return JSON {{"digest": "..."}}
+TEXT:
+{txt}"""
+        d = gemini_json(prompt, minutes=10, models=CHEAP_MODELS)
+        dg = " ".join(str(d.get("digest") or "").split())
+        if len(dg.split()) < 300:
+            return ""
+        print(f"Gutenberg: plot digest from the full text, {len(dg.split())} words.", flush=True)
+        return dg
+    except (GeminiBlocked, GeminiQuotaExhausted):
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"Gutenberg digest skipped: {e}", flush=True)
+        return ""
+
+
 def fetch_source(book):
     """Facts for the video: ONLY the Plot section of the English Wikipedia article (+ its introduction and a short
     significance text for the closing wrap-up). Nothing comes from memory. None if the novel has no usable Plot."""
@@ -713,6 +773,11 @@ def fetch_source(book):
     if en["sig"]:
         parts.append("SIGNIFICANCE (themes, reception, legacy: use ONLY for the closing wrap-up, to say why the "
                      "novel matters):\n" + en["sig"][:1500])
+    dg_ = gutenberg_digest(book)
+    if dg_:
+        parts.insert(2, "FULL-TEXT DIGEST (written from the book's own full text: it fixes the ORDER of events, who is who and every "
+                        "cause and result; when it differs from the PLOT, use the digest for order and relations):\n" + dg_)
+        n_core += 1
     core = list(parts[:n_core])
     if en["sig"]:
         core.append("SIGNIFICANCE (themes, reception, legacy: use ONLY for the closing wrap-up, to say why the "
@@ -763,6 +828,14 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   reference («اما»، «بعد از آن»، «برای همین»، «در همین حال»، «تا این‌که»، «با این همه»، «چون»). It must NEVER be a list of
   short, separate statements. Sentences of 8 to 22 words (a few short ones only for emphasis), 3 to 5 sentences per
   paragraph, and the last sentence of a paragraph leads into the next paragraph.
+  CAUSE-AND-EFFECT CHAIN: the story is told as one chain of links. Before the events, the hero and his or her goal are introduced; then
+  every sentence is ONE link: what happens, why («چون…»), and what follows («پس…»، «در نتیجه…»); the next sentence starts from the
+  result of this one. Every important event of the source has exactly ONE sentence, in the order of the source; a sentence that is
+  not a link of the chain is not written.
+  CLARITY RULE (the listener must never be confused): at the FIRST mention every person gets a few words that tell who he or she
+  is (age or job, and the relation to the hero); every place and time change is announced; a pronoun always points to ONE
+  clear person; every event is told with its cause («چون…») and its result; the hero's goal is said before the events that
+  serve it; a vague sentence («اوضاع بد شد») is replaced by the concrete thing that happened.
   ROSARY-THREAD RULE: every sentence after the first of a paragraph hangs on the one before it like a bead on a thread: it begins
   with a connector («چون»، «برای همین»، «اما»، «سپس»، «در نتیجه»، «تا این‌که») or with the person, thing or result of the sentence
   before it, and the thing the previous sentence ended with is the thing this one starts from. Two sentences in a row never begin
@@ -2919,6 +2992,43 @@ def unlinked_sentences(scenes, max_total=8):
     return out[:max_total]
 
 
+_ROLE_FA = re.compile(_pw(r"پسر|دختر|مرد|زن|پیر|پیرمرد|پیرزن|جوان|نوجوان|کودک|معلم|پزشک|دکتر|سرباز|ناخدا|ملوان|ماهیگیر|کشاورز|تاجر|نویسنده|"
+                          r"شاهزاده|پادشاه|ملکه|خدمتکار|همسر|شوهر|برادر|خواهر|پدر|مادر|دوست|همسایه|قاضی|وکیل|کشیش|استاد|شاگرد|دانشجو|کارگر|"
+                          r"افسر|مأمور|پلیس|بازرس|دزد|قاتل|ساله|دایی|عمو|عمه|خاله|نوه|فرزند|بانو|کارآگاه|شاعر|نقاش|هنرمند|منشی|پرستار|"
+                          r"راهب|گدا|برده|ارباب|رئیس|مدیر|ثروتمند|فقیر|کاپیتان|فرمانده|سرهنگ|ژنرال|خانم|آقا|عاشق|دانشمند|محقق|جاسوس|مسافر", False))
+
+
+def unintroduced_characters(data, max_n=4):
+    """Free check in code: the FIRST sentence in which a character's name appears must tell who he or she is (a word for age, job or
+    relation, in that sentence or the one before). Returns [(sentence id, name)]."""
+    rows = sentence_table(data["scenes"])
+    out = []
+    for c in (data.get("characters") or [])[:6]:
+        if not isinstance(c, dict) or not c.get("name") or c.get("nonhuman"):
+            continue
+        first = (re.findall(r"[A-Za-z][A-Za-z'’\-]{2,}", c["name"]) or [""])[0]
+        if not first:
+            continue
+        rx = re.compile(rf"(?<![A-Za-z]){re.escape(first)}(?![A-Za-z])")
+        for k, r in enumerate(rows):
+            if data["scenes"][r["i"]].get("part") == "author":
+                continue
+            if rx.search(r["fa"]):
+                prev = rows[k - 1]["fa"] if k and rows[k - 1]["i"] == r["i"] else ""
+                t = DIAC.sub("", r["fa"] + " " + prev).replace("\u200c", " ")
+                if not _ROLE_FA.search(t):
+                    out.append((r["id"], c["name"]))
+                break
+    return out[:max_n]
+
+
+def uncovered_events(data):
+    """Free check in code: a key event of the spine that no paragraph of the narration is written for (ids)."""
+    evs = [e["id"] for e in ((data.get("spine") or {}).get("events") or []) if isinstance(e, dict) and "id" in e and not e.get("flashback")]
+    covered = {x for sc in data["scenes"] for x in (sc.get("ev_ids") or [])}
+    return [e for e in evs if e not in covered][:3]
+
+
 def story_gate(data, book, src, round_=1):
     """Step C (1 to 4 Gemini calls): a viewer who NEVER read the book hears ONLY the narration, retells the story and says
     after which sentence he got lost, which sentences do not belong to the story and which key event he did not hear.
@@ -2998,9 +3108,15 @@ Return JSON with exactly these keys, in this order:
             if gid in valid and gid not in protect and gid not in [c["id"] for c in confusing] and gid not in irrelevant:
                 confusing.append({"id": gid, "problem": "it does not follow from the sentence before it: join it with a natural "
                                                         "connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"})
+        for gid, nm_ in unintroduced_characters(data):          # who is this person? found by code
+            if gid in valid and gid not in protect and gid not in [c["id"] for c in confusing] and gid not in irrelevant:
+                confusing.append({"id": gid, "problem": f"first mention of {nm_}: add a few words that tell who this person is (age or job and the relation to the hero)"})
         confusing = confusing[:14]
         ev_ids = {e["id"] for e in (spine.get("events") or [])}
         missing = [int(x) for x in (t.get("missing_events") or []) if str(x).lstrip("-").isdigit() and int(x) in ev_ids][:4]
+        for e_ in uncovered_events(data):                      # an event without any paragraph: found by code
+            if e_ not in missing and len(missing) < 4:
+                missing.append(e_)
         print(f"Story gate (round {round_}): confusing={len(confusing)} irrelevant={len(irrelevant)} "
               f"missing_events={missing}", flush=True)
         data["gate_notes"] = {"round": round_, "retelling": retell, "confusing": confusing, "irrelevant": irrelevant, "missing": missing}
@@ -5183,7 +5299,7 @@ _VOICE_REGEX = ((rf"(?<![\u0600-\u06FF]){_dtol('کشنده')}(?![{_PL}])", "کُ
 #   کندوکاو  -> first letter with fatha (کَندوکاو)
 #   نورزیده  -> «ن» and «و» with fatha (نَوَرزیده), also نورزید / نورزیدند
 #   ییلاق    -> the FIRST ی with kasra (یِیلاق), also ییلاقی / ییلاقات (the voice read it as «یالاق»)
-_FORCE_MARKS = (("کتاب", "کِتاب"), ("کولی", "کُولی"), ("رشوه", "رِشوه"), ("زیرشیروانی", "زیرشِیرْوانی"), ("وقار", "وَقار"), ("باوقار", "باوَقار"), ("گراز", "گُراز"), ("کورکورانه", "کُورکُورانه"), ("پرشور", "پُرشور"), ("\u06cc\u06cc\u0644\u0627\u0642", "\u06cc\u0650\u06cc\u0644\u0627\u0642"), ("کندوکاو", "کَندوکاو"), ("نورزید", "نَوَرزید"),
+_FORCE_MARKS = (("فراق", "فَراق"), ("کتاب", "کِتاب"), ("کولی", "کُولی"), ("رشوه", "رِشوه"), ("زیرشیروانی", "زیرشِیرْوانی"), ("وقار", "وَقار"), ("باوقار", "باوَقار"), ("گراز", "گُراز"), ("کورکورانه", "کُورکُورانه"), ("پرشور", "پُرشور"), ("\u06cc\u06cc\u0644\u0627\u0642", "\u06cc\u0650\u06cc\u0644\u0627\u0642"), ("کندوکاو", "کَندوکاو"), ("نورزید", "نَوَرزید"),
                 ("فرافکن", "فَرافْکَن"),
                 ("سرکش", "سَرکِش"),          # «سرکش / سرکشی / سرکشان»: ک with KASRA (the voice read it with fatha)
                 ("ثروت", "سَروَت"), ("کشنده", "کُوشَنده"),
@@ -5709,6 +5825,16 @@ def _trim_words(t, n):
     return " ".join(w[:n]).rstrip(",;:- ")
 
 
+LIP_TYPES = ("thin straight lips", "full rounded lips", "wide lips with a high upper lip", "small narrow lips",
+             "a full lower lip and a thin upper lip", "broad flat lips")
+MECH_RX = re.compile(r"\b(?:mechanical|robot(?:ic)?|clockwork|cyborg|android|metal(?:lic)?|machine)\b", re.I)
+
+
+def lips_of(chars, name):
+    names = [c.get("name") for c in chars if isinstance(c, dict) and not c.get("nonhuman")]
+    return LIP_TYPES[names.index(name) % len(LIP_TYPES)] if name in names else ""
+
+
 def pick_present(chars, names):
     """At most MAX_PEOPLE people with a large clear face plus ONE creature or other non-human character: a creature is never
     dropped to make room for a person (the event of the story often IS the creature)."""
@@ -5791,6 +5917,12 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         creatures = ([HORSE_VEHICLE_EN] + creatures)[:2]          # a carriage is never drawn without its horses
     subject = ("Main subject, drawn large: " + "; ".join(_trim_words(x, 28) for x in creatures) + ". "
                if creatures else "")
+    mech_c = [c for c in present if c.get("nonhuman") and MECH_RX.search(" ".join(str(c.get(k) or "") for k in ("species_en", "look_en", "key_en")))]
+    mech_h = [c for c in present if not c.get("nonhuman") and MECH_RX.search(str(c.get("look_en") or ""))]
+    if mech_c or (creatures and any(MECH_RX.search(x) for x in creatures)):
+        if not mech_h:
+            subject += ("ONLY the animal or machine creature is mechanical; every person has real human skin, flesh arms, hands and legs, "
+                        "no metal or machine parts on any person. ")
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
@@ -5879,6 +6011,8 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
                 age_n = int(re.findall(r"\d+", str(c.get("age") or ""))[0])
             except (IndexError, ValueError):
                 age_n = 0
+            if not c.get("nonhuman") and lips_of(chars, c.get("name")):
+                desc += ", " + lips_of(chars, c.get("name"))
             if body_trait(c) and "ADULT" not in desc:
                 desc += ", " + body_trait(c)
             if age_n and not c.get("nonhuman") and "years old" not in desc:
@@ -7200,12 +7334,128 @@ def photo_like(path):
         return False
 
 
+# ---------------------------------------------------------------- style fingerprint, place references, picture report
+PLACE_REF_OF = {}                 # scene number -> reference picture of its place
+PLACE_CALLS = {"n": 0}            # Cloudflare pictures drawn for place references (taken from the redraw budget)
+PLACE_NOTE = ("The last reference picture shows this place: draw the same place with the same buildings, objects and light, "
+              "with the people and the event of this sentence in it.")
+PLACE_MAX = int(os.environ.get("AZIM_PLACE_REFS") or 3)
+_PLACE_STOP = set("the a an of in on at and with by to from inside outside near during night day morning evening afternoon dawn dusk light warm "
+                  "soft cold dark bright early late old small large big long same under over main place story time summer winter spring autumn "
+                  "that this there their his her its while where when into onto across through toward towards other some very shot wide".split())
+
+
+def place_groups(scenes):
+    """Free: the story paragraphs whose place (setting_en) is the same place are grouped by their words; only the places that come back
+    in 3 or more paragraphs get one reference picture (at most PLACE_MAX places per video)."""
+    items = []
+    for i, sc in enumerate(scenes):
+        if sc.get("part") != "story" or sc.get("kind") == "author":
+            continue
+        w = {x for x in re.findall(r"[a-z]{4,}", str(sc.get("setting_en") or "").lower()) if x not in _PLACE_STOP}
+        if len(w) >= 2:
+            items.append((i, w))
+    clusters = []
+    for i, w in items:
+        best = None
+        for c in clusters:
+            if len(w & c["w"]) / len(w | c["w"]) >= 0.34:
+                best = c
+                break
+        if best is None:
+            clusters.append({"w": set(w), "idx": [i]})
+        else:
+            best["idx"].append(i)
+            best["w"] |= w
+    clusters = [c for c in clusters if len(c["idx"]) >= 3]
+    clusters.sort(key=lambda c: -len(c["idx"]))
+    return clusters[:PLACE_MAX]
+
+
+def make_place_refs(scenes, era, seed):
+    """One small empty-place picture for each place that comes back 3 or more times; every picture of that place gets it as the last
+    reference, so the place keeps the same look. At most PLACE_MAX Cloudflare pictures; a coloured one is dropped (no second try)."""
+    PLACE_REF_OF.clear()
+    PLACE_CALLS["n"] = 0
+    if PLACE_MAX <= 0:
+        return
+    art = ", ".join(FIXED_STYLE.split(", ")[:4])
+    for g, c in enumerate(place_groups(scenes)):
+        name = f"placeref_{g}.jpg"
+        small = WORK / name
+        try:
+            if (SAVE_DIR / name).exists():
+                shutil.copy(SAVE_DIR / name, small)
+            else:
+                setting = str(scenes[c["idx"][0]].get("setting_en") or "")
+                prompt = (f"{art}. A hand-drawn wide view of this place with NO people and no animals: {_trim_words(setting, 40)}. "
+                          f"World and time: {_trim_words(era, 25)}. Many small characteristic objects and textures drawn in pencil lines, "
+                          f"vertical 9:16 composition, {CLEAN_SHORT}")
+                raw = WORK / f"placeraw_{g}.jpg"
+                PLACE_CALLS["n"] += 1
+                if cf_image(CF_MODEL, prompt, raw, seed + 500 + g, None, size=(448, 768)) != "ok":
+                    continue
+                if photo_like(raw):
+                    print(f"Place reference {g + 1} is not a pencil sketch: dropped.", flush=True)
+                    continue
+                sh(["ffmpeg", "-y", "-loglevel", "error", "-i", raw.name, "-vf", f"scale=-2:{REF_SIDE},hue=s=0", small.name], cwd=WORK)
+                keep_saved(small, name)
+            for i in c["idx"]:
+                PLACE_REF_OF[i] = small
+            print(f"Place reference {g + 1}: {len(c['idx'])} paragraphs share this place.", flush=True)
+        except ImageServiceUnavailable:
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"Place reference {g + 1} not made ({e}).", flush=True)
+
+
+def _gray_stats(path):
+    """(share of white paper, mean brightness) of a picture: the fingerprint of its drawing style."""
+    try:
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=54:96,format=gray", "-f", "rawvideo", "-"], timeout=60)
+        if len(raw) < 200:
+            return None
+        return (sum(1 for b in raw if b > 200) / len(raw), sum(raw) / len(raw))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def pencil_filter(path):
+    """Every finished picture is made gray (the story style is gray pencil only): even a picture that slipped through with a colour cast
+    ends up in the same palette as the others. Free, no quota."""
+    try:
+        tmp = Path(str(path) + ".gray.jpg")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-vf", "hue=s=0", "-q:v", "2", str(tmp)], check=True, timeout=120)
+        if tmp.exists() and tmp.stat().st_size > 2000:
+            tmp.replace(path)
+    except Exception as e:  # noqa: BLE001
+        print(f"Pencil filter skipped ({e}).", flush=True)
+
+
+def write_picture_report(jobs, notes, redrawn, final_scores):
+    """A short table for each video (GitHub run Summary + file azim_picture_report.md): what was flagged, drawn again, and the last score."""
+    try:
+        rows = ["", "### گزارش تصاویر", "", f"- تعداد تصویر: {len(jobs)} | بازکشی‌شده: {redrawn} | تصویر مکان: {PLACE_CALLS['n']}", "",
+                "| # | نمره | یادداشت |", "|---|---|---|"]
+        for k in range(len(jobs)):
+            rows.append(f"| {k + 1} | {final_scores.get(k, '-')} | {'; '.join(notes.get(k, [])) or '-'} |")
+        text = "\n".join(rows) + "\n"
+        (WORK / "azim_picture_report.md").write_text(text, encoding="utf-8")
+        path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if path:
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(text)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def check_and_fix_images(jobs):
     """Every picture is checked (4 per Gemini call). A picture with a low score is drawn again with the missing
     thing at the START of the prompt, up to 2 times; the best picture of all tries is kept. If the check or the
     redraw is not available, the pictures that already exist are kept: the video never fails because of this step."""
     best = {}                                              # picture number -> (score, bytes)
     redrawn = 0
+    notes = {}                                             # picture number -> what was found (for the report)
     todo = list(range(len(jobs)))     # every picture is checked (the writer pictures too); a copied (failed) one as well
     for rnd in range(3):
         results = {}
@@ -7239,6 +7489,24 @@ def check_and_fix_images(jobs):
             r0 = results.get(k) or (10, "", None)
             results[k] = (min(r0[0], 3), (PHOTO_FIX + "; " + str(r0[1]))[:230], r0[2] if len(r0) > 2 else None)
             print(f"Picture {k + 1} is a dark, photo-like picture (not a pencil sketch on white paper): drawn again.", flush=True)
+            notes.setdefault(k, []).append("عکس‌گونه/رنگی")
+        # style fingerprint of THIS video: a picture far from the middle of the other pictures (paper white, brightness) is another style
+        fp = {k: _gray_stats(jobs[k]["img"]) for k in range(len(jobs)) if not jobs[k].get("card") and (jobs[k].get("sc") or {}).get("kind") != "author"}
+        fp = {k: v for k, v in fp.items() if v}
+        if len(fp) >= 6:
+            med_w = sorted(v[0] for v in fp.values())[len(fp) // 2]
+            med_m = sorted(v[1] for v in fp.values())[len(fp) // 2]
+            for k in todo:
+                v = fp.get(k)
+                if not v or (v[0] < med_w - 0.25 or v[1] < med_m - 45 or v[1] > med_m + 45):
+                    if not v:
+                        continue
+                    r0 = results.get(k) or (10, "", None)
+                    if r0[0] <= 2:
+                        continue
+                    results[k] = (2, (PHOTO_FIX + "; " + str(r0[1]))[:230], r0[2] if len(r0) > 2 else None)
+                    notes.setdefault(k, []).append("سبک دور از بقیهٔ تصویرها")
+                    print(f"Picture {k + 1} has another drawing style than the other pictures of this video: drawn again.", flush=True)
         if not results:
             break
         for k in sorted(results):                           # near-copies of one of the 2 pictures before: drawn again, different
@@ -7272,7 +7540,7 @@ def check_and_fix_images(jobs):
         todo = []
         # free quota is precious: the total number of redraws of one video is limited and the WORST pictures go first
         low.sort(key=lambda kv: best[kv[0]][0] if kv[0] in best else 0)
-        budget = max(2, int(len(jobs) * REDRAW_FRAC)) - redrawn
+        budget = max(2, int(len(jobs) * REDRAW_FRAC) - PLACE_CALLS["n"]) - redrawn     # the place references come out of this budget
         low = low[:max(budget, 0)]
         if not low:
             print("Redraw budget of this video is used: the best pictures so far are kept.", flush=True)
@@ -7295,6 +7563,10 @@ def check_and_fix_images(jobs):
     for k, (score, data, box) in best.items():             # keep the best picture of all tries
         jobs[k]["img"].write_bytes(data)
         jobs[k]["painting_box"] = box
+    for k, j_ in enumerate(jobs):                          # one palette for the whole video: gray pencil (the writer's painting keeps its red signature)
+        if not j_.get("card") and (j_.get("sc") or {}).get("kind") != "author":
+            pencil_filter(j_["img"])
+    write_picture_report(jobs, notes, redrawn, {k: v[0] for k, v in best.items()})
     if best:
         low_left = sum(1 for sc_, _, _ in best.values() if sc_ < MIN_SCORE)
         print(f"Image check done: {len(best)} pictures, {low_left} still below {MIN_SCORE}/10.", flush=True)
@@ -8421,6 +8693,12 @@ def main():
     cast_refs = make_cast_refs(script.get("characters", []), script.get("era_en", ""), book, seed)
     CAST_REFS.clear()
     CAST_REFS.update(cast_refs)
+    try:
+        make_place_refs(script.get("scenes", []), script.get("era_en", ""), seed)
+    except ImageServiceUnavailable:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"Place references skipped ({e}).", flush=True)
     n_pics = sum(len(sc.get("beats") or [1]) for sc in scenes)
     done_pics = 0
     last_img = None
@@ -8507,13 +8785,18 @@ def main():
                                  if isinstance(c, dict) and c.get("name") in (sc.get("characters_present") or [])]
             img = WORK / f"img_{i:02d}_{j}.jpg"
             reused = False
-            def build(fix="", use_refs=True, limit=None, sc=sc):
+            def build(fix="", use_refs=True, limit=None, sc=sc, i=i):
                 chars = script.get("characters", [])
                 names = pick_present(chars, [n for n in (sc.get("characters_present") or [])])
                 rn = [n for n in names if n in cast_refs][:MAX_REFS] if use_refs else []
                 sref = STYLE_REF["path"] if (STYLE_REF_GEN and use_refs and STYLE_REF["path"] and Path(STYLE_REF["path"]).exists() and sc.get("kind") != "author") else None
-                return (build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref)),
-                        [cast_refs[n] for n in rn] + ([str(sref)] if sref else []))
+                prompt_ = build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref))
+                refs_ = [cast_refs[n] for n in rn] + ([str(sref)] if sref else [])
+                pr_ = PLACE_REF_OF.get(i) if use_refs else None
+                if pr_ and len(refs_) < 4 and sc.get("kind") != "author" and Path(pr_).exists():
+                    refs_.append(str(pr_))
+                    prompt_ += " " + PLACE_NOTE
+                return (prompt_, refs_)
 
             def safe_build(level, limit=None, sc=sc):
                 """Gentler wordings for a picture the safety filter refused (positive words only)."""
