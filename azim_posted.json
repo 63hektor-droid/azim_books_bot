@@ -713,5 +713,15 @@
   "date_pt": "2026-11-30",
   "wiki": "Fahrenheit 451",
   "date": "2026-12-01"
+ },
+ {
+  "title_en": "Dune",
+  "title_fa": "تلماسه",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-02",
+  "wiki": "Dune (novel)",
+  "date": "2026-12-02"
  }
 ]

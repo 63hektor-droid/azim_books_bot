@@ -241,5 +241,14 @@
   "author_en": "Ray Bradbury",
   "date": "2026-12-01",
   "cover": true
+ },
+ {
+  "slug": "dune",
+  "title_fa": "تلماسه",
+  "title_en": "Dune",
+  "author_fa": "فرانک هربرت",
+  "author_en": "Frank Herbert",
+  "date": "2026-12-02",
+  "cover": true
  }
 ]
