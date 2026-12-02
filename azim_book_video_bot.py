@@ -2992,6 +2992,14 @@ def unlinked_sentences(scenes, max_total=8):
     return out[:max_total]
 
 
+_PERS = "\u0600-\u06FF"
+
+
+def _pw(stems, suffix=True):
+    """A Persian WORD (not a piece of a longer word: «مشغول» is not «غول», «قفسه» is not «قفس»)."""
+    return rf"(?<![{_PERS}])(?:{stems})" + (r"(?:ها|های|ی|ای|ان|هایی)?" if suffix else "") + rf"(?![{_PERS}])"
+
+
 _ROLE_FA = re.compile(_pw(r"پسر|دختر|مرد|زن|پیر|پیرمرد|پیرزن|جوان|نوجوان|کودک|معلم|پزشک|دکتر|سرباز|ناخدا|ملوان|ماهیگیر|کشاورز|تاجر|نویسنده|"
                           r"شاهزاده|پادشاه|ملکه|خدمتکار|همسر|شوهر|برادر|خواهر|پدر|مادر|دوست|همسایه|قاضی|وکیل|کشیش|استاد|شاگرد|دانشجو|کارگر|"
                           r"افسر|مأمور|پلیس|بازرس|دزد|قاتل|ساله|دایی|عمو|عمه|خاله|نوه|فرزند|بانو|کارآگاه|شاعر|نقاش|هنرمند|منشی|پرستار|"
@@ -3500,14 +3508,6 @@ def cast_visual(chars, name):
     return {"visual_en": "Close-up face portrait of this character, head and shoulders, looking at the viewer with a "
                          "calm expression, simple plain background.",
             "characters_present": [name]}
-
-
-_PERS = "\u0600-\u06FF"
-
-
-def _pw(stems, suffix=True):
-    """A Persian WORD (not a piece of a longer word: «مشغول» is not «غول», «قفسه» is not «قفس»)."""
-    return rf"(?<![{_PERS}])(?:{stems})" + (r"(?:ها|های|ی|ای|ان|هایی)?" if suffix else "") + rf"(?![{_PERS}])"
 
 
 _THING_LEXICON = [
