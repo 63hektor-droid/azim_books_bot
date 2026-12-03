@@ -723,5 +723,15 @@
   "date_pt": "2026-12-02",
   "wiki": "Dune (novel)",
   "date": "2026-12-02"
+ },
+ {
+  "title_en": "The Lord of the Rings",
+  "title_fa": "ارباب حلقه‌ها",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-12-02",
+  "wiki": "The Lord of the Rings",
+  "date": "2026-12-03"
  }
 ]
