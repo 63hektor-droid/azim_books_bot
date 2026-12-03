@@ -845,6 +845,10 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   such as «نمود»، «گردید»، «می‌باشد»، «لذا»، «مذکور»; no advertising tone.
   Punctuation guides the voice: commas for breath, «…» for suspense, «؟» for a real question (rare), «!» only for
   strong emotion.
+  ACCURACY RULE (exact, never vague): every sentence states ONE concrete fact that the SOURCE TEXT states (who did what, to whom, where, why, with
+  what result); a claim, motive, number or name that the source does not have is never written; who did what to whom is never swapped; the events keep
+  EXACTLY the order of the source (a later event is never told earlier and then repeated); a sentence that is only a mood, a comment or a general
+  remark is not written; an event is told with the thing that made it important (the cause, the price or the result).
   MAKE THE LISTENER CURIOUS AND MOVED (a retelling that is only correct is boring): the video opens with ONLY the name of the book
   and its author (NO summary, NO hook, NO teaser: nothing of the story is told before its turn); the WANT and the FEAR of
   each hero (what he or she risks) are said in plain words the first time he or she matters; every turning point, loss,
@@ -1738,7 +1742,7 @@ Rules:
         chars = vary_free_traits(chars[:6], d.get("natural_hair_colors"), d.get("natural_eye_colors"))
         chars = apply_age_gaps(chars, d.get("relations"))
         chars = fix_nightwear(chars, src["text"], era)
-        chars = add_signatures(enforce_distinct_cast(enforce_distinct_faces(chars, picks)))
+        chars = unique_scars(add_signatures(enforce_distinct_cast(enforce_distinct_faces(chars, picks))))
         chars = drop_unsupported_cane(chars, src["text"])
         chars = apply_glasses(chars, src["text"])
         if not era:
@@ -2592,7 +2596,7 @@ def polish_script(data, book, src):
     data = scrub_wrap(data, spine)           # the wrap-up never retells the story or names a hero
     data = review_script(data, book, src)    # facts + wording + voice text (last: the voice text must fit the final text)
     data = drop_repeated_sentences(data)     # free check in code: a sentence that repeats an earlier one is removed
-    if len(unlinked_sentences(data["scenes"])) > 3:      # the review may have cut a link: one more look
+    if len(unlinked_sentences(data["scenes"])) > 2:      # the review may have cut a link: one more look
         print("Connection check after the review: several sentences do not follow from the one before: viewer test again.", flush=True)
         data = recheck_story(data, book, src)
     if CAST_SCENE:
@@ -2987,7 +2991,7 @@ def unlinked_sentences(scenes, max_total=8):
             prev_names = set(re.findall(r"[A-Za-z][A-Za-z'’-]{2,}", sents[k - 1]))
             ok = bool(_LINK_START.match(t)) or (bool(re.match(r"[A-Za-z]", first)) and re.sub(r"[^A-Za-z'’-]", "", first) in prev_names)
             linked.append(ok)
-        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.6:
+        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.7:
             out += [(f"{i}.{k}", sents[k]) for k in range(1, len(sents)) if not linked[k]][:3]
     return out[:max_total]
 
@@ -3468,9 +3472,135 @@ Paragraphs: {json.dumps(items, ensure_ascii=False)}"""
     return data
 
 
+
+_NAME_TITLES = set(_TITLE_WORDS) | {"baron", "duke", "duchess", "emperor", "empress", "padishah", "reverend", "general", "colonel", "major",
+                                    "lieutenant", "sergeant", "professor", "sister", "brother", "don", "herr", "frau", "archduke", "tsar", "czar",
+                                    "sheikh", "pastor", "doctor", "judge", "inspector", "constable", "officer", "chief", "madam", "mistress"}
+_NAME_JOINERS = {"of", "the", "in", "on", "and", "de", "del", "della", "di", "da", "du", "la", "le", "van", "von", "der", "den", "el", "al", "bin", "ibn", "ben", "y"}
+
+
+def _name_tokens(text):
+    return re.findall(r"[A-Za-z][A-Za-z'’\-]*", str(text or ""))
+
+
+def _core_tokens(text):
+    return [t for t in _name_tokens(text) if t.lower() not in _NAME_TITLES and t.lower() not in _NAME_JOINERS]
+
+
+def short_name_map(chars):
+    """{full name: short name} for every person whose name has several parts: the FIRST name (titles and family names dropped); when two people
+    would get the same short name, the last name of the later one is used instead."""
+    full = []
+    for c in chars or []:
+        if not isinstance(c, dict) or c.get("nonhuman"):
+            continue
+        nm = " ".join(str(c.get("name") or "").split())
+        if re.search(r"[A-Za-z]", nm) and len(_name_tokens(nm)) >= 2 and nm not in full:
+            full.append(nm)
+    out, used = {}, set()
+    firsts = [(_core_tokens(n) or _name_tokens(n))[0] for n in full]
+    for nm, first in zip(full, firsts):
+        core = _core_tokens(nm) or _name_tokens(nm)
+        short = first
+        if short.lower() in used or firsts.count(first) > 1 and short.lower() in used:
+            short = core[-1]
+        used.add(short.lower())
+        if short != nm:
+            out[nm] = short
+    return out
+
+
+def shorten_names(data, book):
+    """Free fix in code: a person with a name of several parts (title, first, middle, family name) is called by ONE short name in every sentence
+    (the narration AND the voice text), so the listener never meets a long confusing name. The title and the author of the book stay complete."""
+    chars = data.get("characters") or []
+    smap = short_name_map(chars)
+    if not smap:
+        return data
+    protect = [str(book.get(k_) or "") for k_ in ("title_en", "author_en") if book.get(k_)]
+    tok_owner = {}
+    for nm in smap:
+        for t in set(x.lower() for x in _core_tokens(nm)):
+            tok_owner.setdefault(t, set()).add(nm)
+
+    def fix(text):
+        text = str(text or "")
+        masks = {}
+        for n_, k_ in enumerate(protect):
+            if k_ and k_ in text:
+                tok = f"\u0001{n_}\u0001"
+                masks[tok] = k_
+                text = text.replace(k_, tok)
+
+        def one(m):
+            run = m.group(0)
+            toks = _name_tokens(run)
+            core = [t for t in toks if t.lower() not in _NAME_TITLES and t.lower() not in _NAME_JOINERS]
+            if not core:
+                return run
+            owners = None
+            for t in core:
+                o = tok_owner.get(t.lower())
+                if not o:
+                    return run
+                owners = set(o) if owners is None else owners & o
+                if not owners:
+                    return run
+            if len(owners) != 1:
+                return run
+            nm = next(iter(owners))
+            if len(core) == 1 and len(toks) == 1 and core[0].lower() != _core_tokens(nm)[0].lower():
+                return smap[nm]       # a family name alone that belongs to ONE person: his short name
+            if len(core) == 1 and len(toks) == 1:
+                return run            # the first name alone is already short
+            return smap[nm]
+
+        text = NAME_RUN.sub(one, text)
+        for tok, k_ in masks.items():
+            text = text.replace(tok, k_)
+        return text
+
+    n_changed = 0
+    for sc in data.get("scenes") or []:
+        for k_ in ("narration_fa", "spoken_fa"):
+            if sc.get(k_):
+                new = fix(sc[k_])
+                if new != sc[k_]:
+                    sc[k_] = new
+                    n_changed += 1
+    if n_changed:
+        print(f"Short names: {n_changed} text(s) changed ({', '.join(f'{a} -> {b}' for a, b in list(smap.items())[:6])}).", flush=True)
+    return data
+
+
+_SCAR_RX = re.compile(r"(?:\b(?:with|and|has|having|bearing)\s+)?(?:\b(?:an?|his|her)\s+)?(?:[a-z-]+\s+){0,2}\bscar(?:s|red)?\b"
+                      r"(?:\s+(?:across|on|over|along|above|below|near|under|down|through)\s+(?:his\s+|her\s+|the\s+|one\s+)?(?:[a-z-]+\s+){0,2}"
+                      r"(?:cheek|brow|eyebrow|eye|face|forehead|chin|lip|nose|jaw|temple|neck|hand|arm))?", re.I)
+
+
+def unique_scars(chars):
+    """Free fix in code: a face scar belongs to ONE person (the first of the cast that has one): every other sheet loses it, so no two people
+    share the same mark on the face."""
+    seen = False
+    for c in chars or []:
+        if not isinstance(c, dict):
+            continue
+        has = any(re.search(r"\bscar", str(c.get(k_) or ""), re.I) for k_ in ("look_en", "key_en", "tag_en"))
+        if not has:
+            continue
+        if not seen:
+            seen = True
+            continue
+        for k_ in ("look_en", "key_en", "tag_en"):
+            if c.get(k_):
+                c[k_] = re.sub(r"\s{2,}", " ", re.sub(r",\s*,", ",", _SCAR_RX.sub("", str(c[k_])))).strip(" ,")
+    return chars
+
+
 def sanitize_narration(data, book):
     for s_ in data["scenes"]:
         s_["narration_fa"] = fix_common_english(s_["narration_fa"], book)       # «Shark» -> «کوسه» before anything else
+    data = shorten_names(data, book)                                          # one short name per person, in the text and the voice text
     before = [s["narration_fa"].replace("ي", "ی").replace("ك", "ک") for s in data["scenes"]]
     data = _sanitize_core(data, book)
     for s in data["scenes"]:
@@ -3575,9 +3705,20 @@ def vessel_of(scenes):
     return "ship" if len(_SHIPWORD_FA.findall(t)) > len(_BOAT_FA.findall(t)) else "boat"
 
 
+_RIVER_FA = re.compile(r"(?<![\u0600-\u06FF])(?:رودخانه|جویبار|نهر|دریاچه|برکه|چشمه|(?<![\u200c])(?<!می )(?<!نمی )رود)(?![\u0600-\u06FF])")
+_SEAWORD_FA = re.compile(_pw("دریا|اقیانوس|کوسه|مارلین|کشتی|ناخدا|ملوان|عرشه|دریانورد|بادبان|خلیج|امواج|نهنگ"))
+
+
+def is_river(t):
+    """The sentence is about a river or a lake (not the sea)."""
+    return bool(_RIVER_FA.search(t)) and not _SEAWORD_FA.search(t)
+
+
 def at_sea(t):
     """This picture is a picture AT SEA: its sentence names the sea / a boat / a sea creature (a fish word counts only in a sea story),
     and it does not say that the people are on the shore or in a village."""
+    if is_river(t):
+        return False            # a river is not the sea: no shark, no sea creature, no open sea
     if _SHORE_FA.search(t) and not re.search(_pw("قایق|پارو|بادبان|کوسه|مارلین"), t) and not _VOYAGE.search(t):
         return False
     return bool(_SEA_STRONG.search(t) or _SEA_EXTRA.search(t) or _VOYAGE.search(t)
@@ -3893,6 +4034,115 @@ def figurative_fix(sc, beat_text):
     print(f"Figurative creature word {words}: no monster is drawn for it.", flush=True)
     return sc
 
+
+
+
+def _strip_sentences(text, rx):
+    """The sentences of a picture text that do NOT match rx (a text that would become empty is returned empty)."""
+    parts = re.split(r"(?<=[.;])\s+", str(text or ""))
+    return " ".join(x for x in parts if not rx.search(x)).strip()
+
+
+_SEA_ANIMAL_EN = re.compile(r"\b(?:sharks?|whales?|marlins?|dolphins?|swordfish|sea[- ]monsters?|stingrays?|rays|seagulls?)\b", re.I)
+_FISH_EN = re.compile(r"\b(?:fish|fishes|trout|salmon)\b", re.I)
+RIVER_NOTE_EN = ("A calm river with two grassy banks, ripples on the water and a bare pale sky; only water, banks, reeds and the people "
+                 "(and their small wooden boat when the sentence has one, whole boat sitting on the water).")
+
+
+def river_fix(sc, beat_text):
+    """Free check in code: a sentence about a river or a lake is drawn on a river: the sea animals (shark, whale, marlin) and the open
+    sea are removed from the plan, fish only when the sentence itself speaks of fish, the boat sits on the river."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    if not is_river(t):
+        return sc
+    fish_said = bool(re.search(_pw("ماهی|ماهیگیر|قلاب|صید"), t))
+    boat = bool(re.search(_pw("قایق|پارو|زورق|کشتی"), t))
+    rx = _SEA_ANIMAL_EN if fish_said else re.compile(_SEA_ANIMAL_EN.pattern + "|" + _FISH_EN.pattern, re.I)
+    for k_ in ("visual_en", "event_en", "setting_en", "action_en", "gentle_en"):
+        v_ = str(sc.get(k_) or "")
+        if v_:
+            v2 = _strip_sentences(v_, rx)
+            if len(v2.split()) < 10 and k_ == "visual_en":
+                v2 = (v2 + " The people on the grassy river bank or in their small boat on the river, busy with the action of the sentence.").strip()
+            elif not v2 and k_ == "event_en":
+                v2 = "the people go along the river"
+            v_ = v2
+            v_ = re.sub(r"\b(?:open sea|the sea|the ocean|ocean|sea)\b", "river", v_, flags=re.I)
+            v_ = re.sub(r"\b(?:crashing |huge |towering )?waves\b", "gentle ripples", v_, flags=re.I)
+            sc[k_] = " ".join(v_.split())
+    sc["creatures_en"] = [x for x in (sc.get("creatures_en") or []) if not rx.search(str(x))]
+    sc["must_show"] = [x for x in (sc.get("must_show") or []) if not rx.search(str(x))]
+    sc.pop("sea_en", None)
+    sc["river_en"] = RIVER_NOTE_EN if boat else RIVER_NOTE_EN.replace(" (and their small wooden boat when the sentence has one, whole boat sitting on the water)", "")
+    print("River sentence: drawn on a river, no sea animals.", flush=True)
+    return sc
+
+
+_ANY_CREATURE_FA = re.compile(_pw("موجود|جانور|حیوان|ماهی|نهنگ|کوسه|عنکبوت|مار|گرگ|خرس|ببر|عقاب|پرنده|حشره|ملخ|کرم|اژدها|دایناسور|هیولا|غول|دیو|شیر|اسب|سگ|گربه|گاو|خوک|میمون|شتر|فیل|پلنگ|روباه|خرگوش|مورچه|سوسک|عقرب|روح|ارواح|شبح|ارواح|مارلین|پیکره"))
+_FORCE_FA2 = re.compile(_pw("نیروی امنیتی|نیروهای امنیتی|نیروها|نیروی|نیرو|سرکوب|تعقیب|سایه|گارد|نگهبان|مامور|ماموران|سرباز|پلیس|دشمن|ارتش|امپریال|امپراتوری|شکارچی|مهاجم|مهاجمان|تعقیب\\W?کننده"))
+_MONSTER_ANY_EN = re.compile(r"\b(?:(?:huge|giant|gigantic|dark|shadowy|terrifying|fearsome|horrible|hideous|ghostly|sea|shadow|monstrous)[ -]+){0,2}"
+                             r"(?:monsters?|beasts?|demons?|fiends?|ogres?|trolls?|kraken|leviathan|devils?|creatures?|serpents?|dragons?|ghosts?|spectres?|specters?|phantoms?|wraiths?|"
+                             r"giants?(?!\s+(?:waves?|swells?|clouds?|storm|rollers?|breakers?|sails?)))\b", re.I)
+_MONSTER_SUB = re.compile(r"(?:\b(?:an?|the|some)\s+)?" + _MONSTER_ANY_EN.pattern, re.I)
+FORCE_NOTE_EN = ("Pursuers, guards, soldiers and security forces are ordinary human men in plain uniforms with two arms and two legs; a shadow is a flat "
+                 "dark shadow of a man on the ground or the wall.")
+
+
+def monster_gate(sc, beat_text, chars=None):
+    """Free check in code: a monster, ghost or creature is drawn ONLY when the sentence (or a creature of the cast in the picture) speaks of one.
+    «The imperial security forces» or «the shadow of the pursuers» are men and shadows, never a monster."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    present = set(sc.get("characters_present") or [])
+    if any(isinstance(c, dict) and c.get("nonhuman") and c.get("name") in present for c in (chars or [])):
+        return sc
+    if _ANY_CREATURE_FA.search(t):
+        return sc
+    force = bool(_FORCE_FA2.search(t))
+    changed = False
+    for k_ in ("visual_en", "event_en", "gentle_en"):
+        v_ = str(sc.get(k_) or "")
+        if v_ and _MONSTER_ANY_EN.search(v_):
+            sc[k_] = " ".join(_MONSTER_SUB.sub("armed men in plain uniforms" if force else "ordinary people", v_).split())
+            changed = True
+    for k_ in ("creatures_en", "must_show"):
+        old = list(sc.get(k_) or [])
+        new = [x for x in old if not _MONSTER_ANY_EN.search(str(x))]
+        if len(new) != len(old):
+            sc[k_] = new
+            changed = True
+    if force or changed:
+        sc["force_en"] = FORCE_NOTE_EN
+    if changed:
+        print("Monster word in the plan but not in the sentence: removed.", flush=True)
+    return sc
+
+
+_PROP_EN = re.compile(r"\b(?:needles?|syringes?|injections?|hypodermic|scalpels?|surgical (?:knife|knives|tools?)|scissors)\b", re.I)
+_PROP_FA = re.compile(_pw("سوزن|سرنگ|تزریق|آمپول|جراحی|نشتر|قیچی|دوخت|خیاط|بخیه|پزشک|پزشکی|دکتر|بیمارستان|درمان|مریض|بیمار|طب|پرستار"))
+
+
+def prop_fix(sc, beat_text):
+    """Free check in code: a needle, syringe or scalpel is drawn ONLY when the sentence speaks of one (an «experiment» or «pain» is not a needle)."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    if _PROP_FA.search(t):
+        return sc
+    changed = False
+    for k_ in ("visual_en", "event_en", "gentle_en"):
+        v_ = str(sc.get(k_) or "")
+        if v_ and _PROP_EN.search(v_):
+            nv = _strip_sentences(v_, _PROP_EN)
+            sc[k_] = nv if len(nv.split()) >= 8 else " ".join(re.sub(r"\b(?:an?|the)\s+(?=object)", "", _PROP_EN.sub("object", v_)).split())
+            changed = True
+    for k_ in ("creatures_en", "must_show"):
+        old = list(sc.get(k_) or [])
+        new = [x for x in old if not _PROP_EN.search(str(x))]
+        if len(new) != len(old):
+            sc[k_] = new
+            changed = True
+    if changed:
+        sc["prop_en"] = "Hands are empty or hold only what the sentence names."
+        print("Needle / medical tool in the plan but not in the sentence: removed.", flush=True)
+    return sc
 
 
 # ----- «فرار از شکست عشقی»: an inner escape from a feeling is never drawn as a person running away
@@ -5787,7 +6037,7 @@ def _make_voice(scenes, kind, names, use_gemini):
 
 # ---------------------------------------------------------------- images
 # Positive wording only: FLUX has no negative prompt, so "no ..." words could even add those things.
-CLEAN = "clean clear pencil linework with visible pencil strokes, hand-drawn pencil sketchbook illustration on light paper, bright paper tone, the same drawing style in every picture"
+CLEAN = "clean clear pencil linework with visible pencil strokes, hand-drawn pencil sketchbook illustration on light paper, bright paper tone, flat gray pencil lines on white paper, never a photograph, the same drawing style in every picture"
 CLEAN_SHORT = "visible pencil strokes, hand-drawn pencil sketch on light paper, natural head size"
 
 
@@ -5800,7 +6050,10 @@ MAX_PEOPLE = 2          # at most this many people with a LARGE clear face in on
                         # every other person is small and far away or seen from behind
 ANATOMY = ("Each person has their OWN separate body (two people never share one body, bodies never merge) with one head and one face on the neck, "
            "the face turned the same way as the chest (the head is never turned backward), small head (one eighth of the height), "
-           "two arms, two hands with five fingers, two long legs (half of the body height), two feet each in one single shoe")
+           "two arms, two hands with five fingers at the end of the arms, two long legs (half of the body height), two feet each fully covered by one closed shoe or boot")
+FIGHT_RX = re.compile(r"\b(?:fight\w*|duel\w*|battle\w*|combat\w*|wrestl\w*|brawl\w*|clash\w*|sword\w*|struggl\w*|attack\w*|stab\w*|strike|strikes|struck)\b", re.I)
+FIGHT_NOTE = ("Fight drawn simply: two fighters in side view standing apart, each with ONE whole straight weapon in ONE hand, same kind and length, "
+              "bodies complete and symmetrical. ")
 NO_EXTRA = "No eyeglasses, no other person anywhere, no crowd, no faces in windows, no second copy, twin, reflection or extra head"
 
 
@@ -5926,7 +6179,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
-    for k_ in ("fig_en", "flee_en", "age_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
+    for k_ in ("fig_en", "flee_en", "age_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en", "river_en", "prop_en", "force_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
         note_ = " ".join(str(scene.get(k_) or "").split())
         if note_:
             subject += note_ + " "
@@ -5978,10 +6231,14 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
                   "Every character busy with the exact action of this sentence in a natural pose that fits its mood (reaching, gripping, turning, kneeling, sitting, walking), never standing in a row or posing, and never running unless the sentence itself says that someone runs; legs simple and natural, feet flat on the ground or hidden behind foreground objects. ")
         if not cane_in_source():
             count += "Hands hold only the objects of the action. "
+    if has_people and FIGHT_RX.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en")) + " " + " ".join(map(str, scene.get("must_show") or []))):
+        count += FIGHT_NOTE
     if total > MAX_PEOPLE:
         count += f"Only {MAX_PEOPLE} people have large clear faces; the others are small, far away or from behind. "
     if has_people and not BED_WORDS.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en"))):
         count += "Everybody alive and upright. "
+    if has_people and ERR_HINT["t"] and scene.get("kind") != "author":
+        count += ERR_HINT["t"]          # the most frequent recent mistakes of the channel, as positive reminders
     if not creatures and not ANIMAL_EN_RX.search(_vt) and not scene.get("animal_en"):
         count += "No animals. "          # never when the sentence itself has an animal: «No animals» turned wise horses into people
 
@@ -6099,8 +6356,9 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         main = _trim_words(main, len(main.split()) - 4)
         out = compose(main, False, era_short, CLEAN_SHORT)
     if len(out) > 1850:        # still too long (many people with references): the general rules get shorter, the end of the prompt (era, shot, style) must not be cut
-        for old_, new_ in ((no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
-                           ("No animals. ", ""), (ANATOMY, "Each person: own body, one head facing forward on the neck, two arms, two hands, two long legs, one shoe per foot, small head")):
+        for old_, new_ in ((FIGHT_NOTE, "Two fighters apart, one whole weapon each. "), (no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
+                           ("No animals. ", ""), (ANATOMY, "Each person: own body, one head facing forward on the neck, two arms, two hands at the end of the arms, two long legs, closed shoes fully covering the feet, small head"),
+                           (ERR_HINT["t"] or "\u0001", "")):
             count = count.replace(old_, new_)
             out = compose(main, False, era_short, CLEAN_SHORT)
             if len(out) <= 1850:
@@ -6369,7 +6627,7 @@ def saved_pics_dir(book):
     try:
         if not (marker.exists() and marker.read_text(encoding="utf-8").strip() == key):
             if SAVE_DIR.exists():
-                shutil.rmtree(SAVE_DIR, ignore_errors=True)
+                wipe_save_dir()
             SAVE_DIR.mkdir(parents=True, exist_ok=True)
             marker.write_text(key, encoding="utf-8")
     except Exception as e:  # noqa: BLE001
@@ -6383,6 +6641,120 @@ def keep_saved(src_file, name):
             shutil.copy(src_file, SAVE_DIR / name)
     except Exception as e:  # noqa: BLE001
         print(f"Picture could not be saved for the next run ({e}).", flush=True)
+
+
+ERR_FILE_NAME = "azim_error_memory.json"      # lives in azim_saved_pics (committed by the workflow like azim_cf_state.json) and survives the wipe
+ERR_RULES = (            # (key, words in the judge's text, a POSITIVE reminder for the picture prompt)
+    ("hands", r"hand|finger|arm\b|arms\b", "every hand clearly drawn with five fingers at the end of its arm"),
+    ("head", r"head|turned backward|big head", "a small natural head facing the way the chest faces"),
+    ("legs", r"\bleg|\bfoot|\bfeet|shoe|\btoes?\b|knee", "two legs, each foot fully inside a closed shoe"),
+    ("bodies", r"merge|share one body|two bodies|extra body|separate body|six legs|extra legs?|three legs", "every person has a separate complete body"),
+    ("style", r"photo|style|pencil|dark|colou?r|paper", "light gray pencil lines on white paper"),
+    ("people", r"exactly \d+ (?:person|people)|extra person|other person|nobody else", "only the named people are in the picture"),
+    ("face", r"reference|same person|\bface", "each face and hairstyle exactly as in its reference"),
+    ("weapon", r"weapon|sword|gun|knife|axe|spear", "each weapon whole and straight in one hand"),
+    ("animal", r"animal|shark|horse|creature|monster", "animals with correct bodies, only those the sentence names"),
+    ("invented", r"invented|not name|needle|syringe|ghost|striking object", "only the things and creatures that the sentence names"),
+)
+ERR_HINT = {"t": ""}          # the most frequent recent mistakes as positive reminders (set at the start of the run)
+
+
+def classify_errors(text):
+    t = str(text or "")
+    return [k_ for k_, rx_, _h in ERR_RULES if re.search(rx_, t, re.I)]
+
+
+def error_memory_load():
+    d = load_json(SAVE_DIR / ERR_FILE_NAME, {})
+    return d if isinstance(d, dict) else {}
+
+
+def error_memory_add(counts):
+    """Adds the mistakes found in THIS video; old counts fade (x0.85 per video) so that fixed problems stop appearing in the prompts."""
+    try:
+        if not counts:
+            return
+        d = error_memory_load()
+        d = {k_: round(float(v_) * 0.85, 2) for k_, v_ in d.items() if isinstance(v_, (int, float)) and float(v_) * 0.85 >= 0.3}
+        for k_, v_ in counts.items():
+            d[k_] = round(float(d.get(k_, 0)) + float(v_), 2)
+        SAVE_DIR.mkdir(parents=True, exist_ok=True)
+        save_json(SAVE_DIR / ERR_FILE_NAME, d)
+        print("Error memory:", d, flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Error memory not saved ({e}).", flush=True)
+
+
+def error_hints_text(d=None):
+    """The (at most 3) most frequent recent mistakes as one short positive sentence for every picture prompt ('' while nothing is frequent)."""
+    d = error_memory_load() if d is None else d
+    hint = {k_: h_ for k_, _rx, h_ in ERR_RULES}
+    top = [k_ for k_, v_ in sorted(d.items(), key=lambda kv: -float(kv[1])) if k_ in hint and float(v_) >= 3][:3]
+    return ("Take extra care: " + "; ".join(hint[k_] for k_ in top) + ". ") if top else ""
+
+
+def wipe_save_dir():
+    """Empties azim_saved_pics (a new book / a finished book) but keeps the error memory."""
+    keep = error_memory_load()
+    shutil.rmtree(SAVE_DIR, ignore_errors=True)
+    try:
+        SAVE_DIR.mkdir(parents=True, exist_ok=True)
+        if keep:
+            save_json(SAVE_DIR / ERR_FILE_NAME, keep)
+    except Exception as e:  # noqa: BLE001
+        print(f"Error memory could not be kept ({e}).", flush=True)
+
+
+SAFE_BELOW = int(os.environ.get("AZIM_SAFE_BELOW") or 5)      # a picture whose best score stays below this is replaced by a safe picture without people
+SAFE_MAX = int(os.environ.get("AZIM_SAFE_MAX") or 4)           # at most this many safe pictures per video (each costs one free Cloudflare picture)
+_PERSON_EN = re.compile(r"\b(?:man|men|woman|women|boy|boys|girl|girls|child|children|people|person|persons|he|she|they|his|her|their|soldiers?|guards?|"
+                        r"police|king|queen|father|mother|son|daughter|crowd|figures?|fisherman|fishermen|sailors?|writer|hero|heroine|villagers?|"
+                        r"workers?|lovers?|couple|family|doctor|nurse|captain|prisoner|servant|friends?|brothers?|sisters?)\b", re.I)
+
+
+def safe_place_prompt(sc):
+    """A picture of the PLACE (and the important things) of this moment, without any person: nothing in it can have a third hand or a merged body."""
+    era = str(sc.get("era_en") or "").split(". Clothing of that time")[0]
+    if sc.get("river_en"):
+        place = "a calm river between two grassy banks, ripples on the water"
+    elif sc.get("sea_en"):
+        place = "the open sea, thin pencil waves and a bare sky"
+    else:
+        sents = re.split(r"(?<=[.;])\s+", str(sc.get("setting_en") or sc.get("visual_en") or ""))
+        place = _trim_words(" ".join(x for x in sents if not _PERSON_EN.search(x) and len(x.split()) > 4), 40)
+    objs = [_trim_words(x, 14) for x in (sc.get("must_show") or []) if str(x).strip() and not _PERSON_EN.search(str(x))][:2]
+    subject = "; ".join(x for x in [place] + objs if x) or "a quiet atmospheric place of the story with its typical objects"
+    art_s = ", ".join(FIXED_STYLE.split(", ")[:4])
+    return (f"Hand-drawn pencil sketchbook illustration of an empty place without any person or animal: {subject}. Setting: {_trim_words(era, 40)}. "
+            f"Style: {art_s}. Vertical 9:16 composition, wide framing, richly detailed environment, {CLEAN_SHORT}")
+
+
+def safe_replace(jobs, best, notes):
+    """A picture that is STILL bad after the redraw (best score below SAFE_BELOW) never reaches the video: it is replaced by a safe picture of
+    its place without people (worst pictures first, at most SAFE_MAX per video). If the drawing fails, the old picture stays."""
+    cand = sorted((v_[0], k_) for k_, v_ in best.items() if v_[0] < SAFE_BELOW)
+    done = 0
+    for _score, k in cand:
+        if done >= SAFE_MAX:
+            break
+        j = jobs[k]
+        sc = j.get("sc") or {}
+        if j.get("card") or sc.get("kind") in ("author", "book", "theme") or not (sc.get("characters_present") or sc.get("others")):
+            continue
+        old = j["img"].read_bytes()
+        try:
+            make_image(lambda fix="", use_refs=True, limit=None, sc=sc: (safe_place_prompt(sc), []), j["img"], j["seed"] + 777, 0)
+            j["safe"], j["painting_box"] = True, None
+            notes.setdefault(k, []).append("تصویر امن بدون آدم")
+            done += 1
+            print(f"Picture {k + 1} stayed bad (score {_score}): replaced by a safe picture of its place without people.", flush=True)
+        except ImageServiceUnavailable:
+            j["img"].write_bytes(old)
+            raise
+        except Exception as e:  # noqa: BLE001
+            j["img"].write_bytes(old)
+            print(f"Safe picture for {k + 1} failed ({e}): the old picture is kept.", flush=True)
+
 
 
 def _ref_prompt(c, era_short, extra=""):
@@ -6612,6 +6984,12 @@ For EACH picture return:
     animal's head: at most 2 and "extra_face" true;
   * LIMBS ON THE HEAD: feet, legs, hands or arms that grow out of or are stuck to the head, or a head attached to a limb: at most 2
     and "limbs_ok" false;
+  * ANATOMY COUNT (count it for EVERY person): one head, two arms, two hands, two legs, two feet. Toes sticking out of a shoe, a hand inside or
+    touching a shoe, three or more legs, two bodies standing side by side that have six legs, a head clearly bigger than one fifth of the body,
+    a person with no hands: at most 2 and "limbs_ok" false;
+  * FIGHT WEAPONS: weapons that merge into each other or into the hands, bent, unequal or incomplete weapons, or two fighters melted into one shape: at most 3;
+  * INVENTED THINGS: a monster, ghost, needle, syringe or another striking object that its narration does not name (guards, forces, shadows or
+    pain are people and shadows, not monsters; an experiment is not a needle): at most 2;
   * HIGH POINT: the narration tells a fight, a catch, a hunt or another high point but the picture does not show that action (the creature
     or the opponent missing, the person only sitting or standing calmly): at most 3;
   * SIGNATURE TRAIT: a character whose sheet names a visible body trait (a hunchback, a limp...) must clearly show it and look like
@@ -7329,7 +7707,7 @@ def photo_like(path):
             return True
         paper = sum(1 for b in raw if b > 228) / len(raw)
         mid = sum(1 for b in raw if 60 <= b <= 200) / len(raw)
-        return paper < 0.03 and mid > 0.80              # a bright photo-like picture: smooth gray tones everywhere, no bare white paper at all
+        return paper < 0.06 and mid > 0.72              # a bright photo-like picture: smooth gray tones everywhere, no bare white paper at all
     except Exception:  # noqa: BLE001
         return False
 
@@ -7454,6 +7832,7 @@ def check_and_fix_images(jobs):
     thing at the START of the prompt, up to 2 times; the best picture of all tries is kept. If the check or the
     redraw is not available, the pictures that already exist are kept: the video never fails because of this step."""
     best = {}                                              # picture number -> (score, bytes)
+    err_counts = {}                                        # mistakes found in this video (for the error memory)
     redrawn = 0
     notes = {}                                             # picture number -> what was found (for the report)
     todo = list(range(len(jobs)))     # every picture is checked (the writer pictures too); a copied (failed) one as well
@@ -7498,7 +7877,7 @@ def check_and_fix_images(jobs):
             med_m = sorted(v[1] for v in fp.values())[len(fp) // 2]
             for k in todo:
                 v = fp.get(k)
-                if not v or (v[0] < med_w - 0.25 or v[1] < med_m - 45 or v[1] > med_m + 45):
+                if not v or (v[0] < med_w - 0.18 or v[1] < med_m - 35 or v[1] > med_m + 40):
                     if not v:
                         continue
                     r0 = results.get(k) or (10, "", None)
@@ -7534,6 +7913,9 @@ def check_and_fix_images(jobs):
             if score < MIN_SCORE:
                 print(f"Image check: picture {k + 1} score {score}/10 - {missing}", flush=True)
                 low.append((k, missing))
+                if rnd == 0:
+                    for key_ in classify_errors(missing):
+                        err_counts[key_] = err_counts.get(key_, 0) + 1
         print(f"Image check round {rnd + 1}: {len(results)} checked, {len(low)} to draw again.", flush=True)
         if rnd >= REDRAW_ROUNDS or not low:
             break
@@ -7563,6 +7945,16 @@ def check_and_fix_images(jobs):
     for k, (score, data, box) in best.items():             # keep the best picture of all tries
         jobs[k]["img"].write_bytes(data)
         jobs[k]["painting_box"] = box
+    try:
+        safe_replace(jobs, best, notes)                    # still bad after the redraw: a safe picture of the place, without people
+    except ImageServiceUnavailable as e:
+        print(f"Safe pictures stopped ({e}).", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Safe pictures skipped ({e}).", flush=True)
+    for ns_ in notes.values():
+        if any(("عکس" in n_ or "سبک" in n_) for n_ in ns_):
+            err_counts["style"] = err_counts.get("style", 0) + 1
+    error_memory_add(err_counts)                           # the error memory of the channel (read at the start of every run)
     for k, j_ in enumerate(jobs):                          # one palette for the whole video: gray pencil (the writer's painting keeps its red signature)
         if not j_.get("card") and (j_.get("sc") or {}).get("kind") != "author":
             pencil_filter(j_["img"])
@@ -8513,7 +8905,132 @@ def cf_quota_finished_today():
     return isinstance(st, dict) and st.get("exhausted_utc_date") == datetime.now(timezone.utc).date().isoformat()
 
 
+_SHOT_LEAD = re.compile(r"^\s*((?:(?:low|high)[- ]angle|over[- ]the[- ]shoulder|side[- ]view|eye[- ]level)?[^.]*?\bshot\b[^.]*\.)", re.I)
+_SHOT_FEET = re.compile(r"knees|full[- ]body|medium[- ]wide|\bwide\b|long shot|feet|head to", re.I)
+WAIST_SHOT = "medium shot from the waist up with the place clearly visible behind"
+
+
+def frame_guard(sc):
+    """Free fix in code: when 2 or more people (or a fight) are in the picture, the shot is ALWAYS from the waist up: the feet, the shoes and the
+    crossed legs (the source of toes out of shoes, a hand in a shoe, a third leg, six legs for two bodies) are simply not in the picture."""
+    present = [n for n in (sc.get("characters_present") or []) if n]
+    vis = str(sc.get("visual_en") or "")
+    fight = bool(FIGHT_RX.search(vis + " " + str(sc.get("event_en") or "")))
+    if sc.get("kind") in ("author", "book", "theme") or not vis or not (len(present) >= 2 or (fight and present)):
+        return sc
+    m = _SHOT_LEAD.match(vis)
+    if m:
+        lead = m.group(1)
+        if not _SHOT_FEET.search(lead):
+            return sc
+        angle = re.match(r"\s*((?:low|high)[- ]angle|over[- ]the[- ]shoulder|side[- ]view)", lead, re.I)
+        new = ((angle.group(1).capitalize() + " " if angle else "") + WAIST_SHOT + ". ").capitalize()
+        sc["visual_en"] = new + vis[m.end():].lstrip()
+    else:
+        sc["visual_en"] = (WAIST_SHOT.capitalize() + ". " + vis).strip()
+    sc["shot"] = WAIST_SHOT
+    return sc
+
+
+# Every error the user reported, with the guard that stops it and the automatic test of that guard (None = only the prompt / the picture judge
+# guard it, no test is possible without a picture). A new error from the user is added HERE (and gets a test) before the bot is delivered.
+KNOWN_ERRORS = (
+    ("E01", "سبک تصاویر عوض می‌شود / تصویر شبیه عکس می‌شود", "تشخیص عکس‌گونه در کد + اثر انگشت سبک + داور + بازکشی", "سبک مداد"),
+    ("E02", "در جملهٔ فرار از شکست عشقی شخصیت می‌دوید", "اصلاح فرار درونی در کد", None),
+    ("E03", "شخصیت ناگهان کودک شد", "سن ثابت در برگهٔ شخصیت + داور", None),
+    ("E04", "اسم فردریش یک جا فردریخ خوانده شد", "فهرست املای صدا برای اسم‌ها", None),
+    ("E05", "تصویر چند شخصیت ایستاده بی‌ربط به داستان", "سقف دو نفر + تقسیم صحنه + داور", None),
+    ("E06", "چکیده مبهم و نادقیق است", "قانون دقت در دستور نوشتن + بازبینی داستان", "قانون دقت"),
+    ("E07", "قانون نخ تسبیح کم رعایت می‌شود", "آستانهٔ سخت‌گیرانه‌تر پیوند جمله‌ها", None),
+    ("E08", "چند جمله پشت‌سرهم تکرار شد", "بازبینی تکرار", None),
+    ("E09", "تصویر اتفاقات جزئیات کم دارد", "دستور جزئیات پیش‌زمینه / میانه / پس‌زمینه", None),
+    ("E10", "تصویر شخصیت یا هیولایی که به داستان ربطی ندارد", "دروازهٔ هیولا در کد", "هیولای بی‌ربط"),
+    ("E11", "چهرهٔ کاراکتر در چند جا عوض می‌شود", "تصویر مرجع هر شخصیت + داور", None),
+    ("E12", "مدل مو یک بار صاف و یک بار فرفری", "مدل مو در برگهٔ شخصیت + مرجع", None),
+    ("E13", "دو شخصیت چهره و لباس یکسان", "تمایز اجباری چهره و لباس در کد", None),
+    ("E14", "چند شخصیت جای زخم یکسان روی صورت", "زخم فقط برای یک نفر", "زخم یکسان"),
+    ("E15", "اسم‌ها بلند و چندتکه است", "کوتاه‌کردن اسم در متن و صدا", "اسم کوتاه"),
+    ("E16", "سوزن در دست شخصیت برای «آزمایش و درد»", "دروازهٔ ابزار بی‌ربط در کد", "سوزن بی‌ربط"),
+    ("E17", "سر شخصیت بزرگ‌تر از بدن است", "دستور اندام + داور", None),
+    ("E18", "انگشت پا از کفش بیرون زده / دست داخل کفش", "قاب از کمر به بالا برای دو نفر + کفش بسته", "قاب کمر به بالا"),
+    ("E19", "«نیروی امنیتی امپریال» به شکل هیولا کشیده شد", "دروازهٔ هیولا + یادداشت نیرو", "هیولای بی‌ربط"),
+    ("E20", "در نبرد تن‌به‌تن سلاح‌ها درهم و نامتقارن است", "یادداشت نبرد ساده + قاب کمر به بالا", "نبرد ساده و طول دستور"),
+    ("E21", "بسیاری از شخصیت‌ها بدون دست‌اند", "دستور دست + داور اندام", None),
+    ("E22", "عنوان رمان Dune در توضیح ویدئو «تلماسه» ترجمه شده", "عنوان فارسی با اصل انگلیسی کنارش", None),
+    ("E23", "«سایهٔ تعقیب‌کنندگان» به شکل هیولا کشیده شد", "دروازهٔ هیولا + یادداشت نیرو", "هیولای بی‌ربط"),
+    ("E24", "بدن بدشکل / دو بدن کنار هم با ۶ پا", "قاب کمر به بالا + داور شمارش اندام + تصویر امن", "قاب کمر به بالا"),
+    ("E25", "در جملهٔ رودخانه و قایق کوسه و ماهی در آسمان", "اصلاح رودخانه در کد", "رودخانه: بدون کوسه و ماهی"),
+    ("E26", "سبک عکس‌گونه دوباره برگشت", "آستانهٔ سخت‌گیرانهٔ تشخیص عکس", "سبک مداد"),
+)
+
+
+def run_self_tests():
+    """Free guard against REPEATED errors (no network, no quota): at the start of every run the fixes for the known recurring mistakes are tried on
+    small samples. If a later edit of this file breaks one of them, the run summary says so at once (the run itself continues)."""
+    bad, n, res = [], [0], {}
+
+    def check(name, ok):
+        n[0] += 1
+        res[name] = bool(ok)
+        if not ok:
+            bad.append(name)
+
+    try:
+        txt = lambda sc, ks=("visual_en", "event_en"): " ".join(str(sc.get(k_) or "") for k_ in ks) + " " + " ".join(map(str, sc.get("creatures_en") or []))
+        beat = "آنها با قایق از رودخانه گذشتند"
+        sc = river_fix({"visual_en": "Medium-wide shot. A shark attacks the boat on the sea. Two men row a boat while fish fly in the sky.",
+                        "event_en": "a shark lunges at the boat", "creatures_en": ["a gray shark"], "must_show": ["boat"]}, beat)
+        check("رودخانه: بدون کوسه و ماهی", not re.search(r"shark|fish", txt(sc), re.I) and not at_sea(beat))
+        sc = monster_gate({"visual_en": "Soldiers chase him. A shadowy monster looms behind them.", "event_en": "a monster chases him",
+                           "creatures_en": ["a huge monster"], "must_show": [], "characters_present": []}, "سایه تعقیب‌کنندگان او را دنبال کرد", [])
+        check("هیولای بی‌ربط", not re.search(r"monster", txt(sc), re.I))
+        sc = prop_fix({"visual_en": "A man holds a needle over a table in the lab.", "event_en": "an experiment with a needle"}, "آزمایش و درد سوزناک")
+        check("سوزن بی‌ربط", "needle" not in txt(sc).lower())
+        d = shorten_names({"characters": [{"name": "Paul Atreides"}, {"name": "Lady Jessica"}],
+                           "scenes": [{"narration_fa": "Paul Atreides با Lady Jessica فرار کرد.", "spoken_fa": ""}]}, {"title_en": "Dune", "author_en": "Frank Herbert"})
+        check("اسم کوتاه", d["scenes"][0]["narration_fa"] == "Paul با Jessica فرار کرد.")
+        ch = unique_scars([{"name": "A", "look_en": "a man with a thin scar on his cheek"}, {"name": "B", "look_en": "a man with a scar on his cheek, blond"}])
+        check("زخم یکسان", "scar" not in ch[1]["look_en"].lower() and "scar" in ch[0]["look_en"].lower())
+        check("کفش بسته و دست", "closed shoe" in ANATOMY and "end of the arms" in ANATOMY)
+        chars = [{"name": "Paul", "look_en": "tall boy with black hair", "tag_en": "tall boy", "age": 16, "key_en": "tall boy with black hair"},
+                 {"name": "Duncan", "look_en": "strong man blond", "tag_en": "strong blond man", "age": 40, "key_en": "strong blond man"}]
+        out = build_prompt(FIXED_STYLE, chars, {"visual_en": "Medium-wide shot. Two men fight with swords in a stone hall.", "event_en": "Paul fights Duncan",
+                                                "characters_present": ["Paul", "Duncan"], "era_en": "far future desert planet", "kind": "event", "must_show": []})
+        check("نبرد ساده و طول دستور", len(out) <= 1850 and "Fight drawn simply" in out or "Two fighters apart" in out)
+        check("سبک مداد", "never a photograph" in CLEAN)
+        check("قانون دقت", "ACCURACY RULE" in TONE_RULES)
+        fg = frame_guard({"visual_en": "Medium-wide shot from head to knees. Two men stand close and talk.", "characters_present": ["A", "B"], "kind": "event"})
+        check("قاب کمر به بالا", fg["visual_en"].lower().startswith("medium shot from the waist up") and "knees" not in fg["visual_en"].split(".")[0].lower())
+        check("حافظهٔ خطا", "invented" in classify_errors("a needle that the narration does not name") and "bodies" in classify_errors("six legs"))
+        sp = safe_place_prompt({"setting_en": "A man stands in a stone hall with tall windows and a long table.", "visual_en": "x", "must_show": ["a man", "an old iron key"], "era_en": "medieval Europe"})
+        check("تصویر امن بدون آدم", not re.search(r"\b(?:man|woman|people|person)\b", sp.split("Setting:")[0].split("without any person or animal")[1], re.I) and "iron key" in sp)
+        check("حافظهٔ خطا", classify_errors("a third hand and a big head") == ["hands", "head"] and error_hints_text({"hands": 5, "head": 1}).startswith("Take extra care: every hand"))
+    except Exception as e:  # noqa: BLE001
+        bad.append(f"خطای آزمون: {e}")
+    todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
+    lines_ = []
+    for e_, d_, g_, t_ in KNOWN_ERRORS:
+        st_ = "○ فقط دستور/داور" if t_ is None else ("✔" if res.get(t_) else "✘ آزمون رد شد")
+        lines_.append(f"{e_} {st_} | {d_} | {g_}")
+    print("ایرادهای ثبت‌شدهٔ کاربر (" + str(len(KNOWN_ERRORS)) + " مورد، " + str(len(KNOWN_ERRORS) - len(todo_)) + " با آزمون خودکار):\n" + "\n".join(lines_), flush=True)
+    if bad:
+        print("SELF-TEST FAILED:", bad, flush=True)
+        try:
+            status_line("⚠️ آزمون داخلی ایرادهای تکراری رد شد: " + "، ".join(bad))
+        except Exception:  # noqa: BLE001
+            pass
+    else:
+        print(f"Self-test: {n[0]} checks of the known recurring errors passed.", flush=True)
+
+
 def main():
+    run_self_tests()
+    try:
+        ERR_HINT["t"] = error_hints_text()
+        if ERR_HINT["t"]:
+            print("Error memory hints:", ERR_HINT["t"], flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Error memory not read ({e}).", flush=True)
     if cf_quota_finished_today():
         print("The free Cloudflare picture quota was already finished earlier today (it resets at 00:00 UTC, "
               "03:30 Iran time). Nothing is started now, so no Gemini quota is wasted. The next run continues.", flush=True)
@@ -8688,6 +9205,7 @@ def main():
         sys.exit(1)
 
     apply_glasses(script.get("characters", []), str(src.get("text") or ""))     # a saved script of an older version gets its glasses too
+    unique_scars(script.get("characters", []))                                   # one scar for one person only
     seed = int(time.time()) % 100000
     saved_pics_dir(book)
     cast_refs = make_cast_refs(script.get("characters", []), script.get("era_en", ""), book, seed)
@@ -8764,6 +9282,10 @@ def main():
             inject_subjects(sc, beat, script.get("subjects"))
             inject_event(sc, beat)
             figurative_fix(sc, beat)               # «a monstrous storm»: the storm is drawn, never a monster
+            monster_gate(sc, beat, script.get("characters", []))   # security forces / shadows of pursuers are men, never a monster
+            prop_fix(sc, beat)                     # a needle only when the sentence names one
+            river_fix(sc, beat)                    # a river is not the sea: no shark, no fish in the sky
+            frame_guard(sc)                        # 2+ people or a fight: waist-up shot, no feet, no shoes, no third leg
             flee_fix(sc, beat)                     # «escape from a failed love»: a sad slow walk, never a person running away
             child_guard(sc, beat, script.get("characters", []))      # a child only when the sentence names a child
             others_guard(sc, beat, script.get("characters", []))     # no unnamed people that the sentence never mentions
@@ -8868,7 +9390,9 @@ def main():
     total = build_video(scenes, durs, final, script.get("names") or {})
     print(f"video length = {total:.1f}s, size = {final.stat().st_size / 1e6:.1f} MB", flush=True)
 
-    head_ = f"{book.get('title_fa') or book['title_en']}\n{book.get('author_fa') or book['author_en']}"
+    _tfa, _ten = str(book.get("title_fa") or "").strip(), str(book["title_en"]).strip()
+    _title = f"{_tfa} ({_ten})" if (_tfa and re.search(r"[A-Za-z]", _ten) and norm(_tfa) != norm(_ten)) else (_tfa or _ten)    # the English original beside the Persian title: no doubt about which book
+    head_ = f"{_title}\n{book.get('author_fa') or book['author_en']}"
     caption = f"{head_}\n\n{attribution_text(src)}"[:1000]     # short and complete: everything is in the caption, no reply under the video
     caption_full = caption                                       # Instagram gets the same short caption
     wait_for_publish_time()
@@ -8893,7 +9417,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"Website page skipped: {e}", flush=True)
     PENDING_FILE.unlink(missing_ok=True)
-    shutil.rmtree(SAVE_DIR, ignore_errors=True)
+    wipe_save_dir()
     shutil.rmtree(WORK, ignore_errors=True)
     set_status("✅", f"ویدئوی «{book.get('title_fa') or book['title_en']}» ({book['title_en']}) در کانال منتشر شد.")
     status_line(f"صدا: {kind} / موتور {VOICE_USED.get('engine')}")
