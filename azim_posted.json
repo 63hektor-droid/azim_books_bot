@@ -733,5 +733,15 @@
   "date_pt": "2026-12-02",
   "wiki": "The Lord of the Rings",
   "date": "2026-12-03"
+ },
+ {
+  "title_en": "Harry Potter and the Philosopher's Stone",
+  "title_fa": "هری پاتر و سنگ جادو",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-03",
+  "wiki": "Harry Potter and the Philosopher's Stone",
+  "date": "2026-12-04"
  }
 ]
