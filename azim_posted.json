@@ -743,5 +743,15 @@
   "date_pt": "2026-12-03",
   "wiki": "Harry Potter and the Philosopher's Stone",
   "date": "2026-12-04"
+ },
+ {
+  "title_en": "Twenty Thousand Leagues Under the Seas",
+  "title_fa": "بیست هزار فرسنگ زیر دریا",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-12-04",
+  "wiki": "Twenty Thousand Leagues Under the Seas",
+  "date": "2026-12-04"
  }
 ]
