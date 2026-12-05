@@ -67,8 +67,8 @@ BEAT_WORDS = int(os.environ.get("AZIM_BEAT_WORDS") or 44)   # a new picture abou
 MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 860)   # about 5 minutes 55 seconds of narration
 MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 560)   # about 3 minutes 50 seconds of narration (never below 3 minutes)
 MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 470)   # the finished script (after cleaning) must still have this many words
-VISUAL_VERSION = 29       # pictures of a saved script written by an older version are planned again (1 Gemini call)
-SCRIPT_VERSION = 24       # a saved script of another version is not resumed
+VISUAL_VERSION = 30       # pictures of a saved script written by an older version are planned again (1 Gemini call)
+SCRIPT_VERSION = 25       # a saved script of another version is not resumed
 
 # ----- the ONLY source of the story: the "Plot" section of the novel's English Wikipedia article.
 # It is an editor-reviewed, concise summary (the Wikipedia guideline asks for about 400-700 words), free to reuse
@@ -807,10 +807,10 @@ STYLES = {
     # illustration - thin confident contour lines, loose visible sketch strokes, soft graphite shading with light hatching, large
     # expressive eyes, hair drawn as many fine flowing strands, semi-realistic attractive characters with animated-film appeal, on
     # white paper. Only the first 4 comma pieces go into most prompts, so the style is inside those 4 pieces.
-    "storybook": (("hand-drawn pencil sketchbook illustration with thin confident contour lines and loose sketch strokes, "
+    "storybook": (("finished hand-drawn pencil illustration with thin confident contour lines and clean precise fine hatching, "
                   "gray and black graphite pencil only with no color at all, "
                   "soft graphite shading with light hatching on white paper, "
-                  "attractive characters with animated-film appeal and large expressive eyes, "
+                  "beautiful attractive characters with symmetrical well-drawn faces and animated-film appeal and large expressive eyes, "
                   "hair of many fine flowing strand lines, "
                   "natural proportions with a small head and long legs, "
                   "richly detailed backgrounds drawn with many small pencil-line objects and textures, "
@@ -849,6 +849,13 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   what result); a claim, motive, number or name that the source does not have is never written; who did what to whom is never swapped; the events keep
   EXACTLY the order of the source (a later event is never told earlier and then repeated); a sentence that is only a mood, a comment or a general
   remark is not written; an event is told with the thing that made it important (the cause, the price or the result).
+  ROSARY-THREAD AND CLARITY RULE (exact, checked by code and by a viewer test): the story is ONE chain like beads on a thread: every sentence
+  answers the question that the sentence before it raised (why? what happened next? with what result?) and begins with a connector
+  («چون»، «برای همین»، «اما»، «بعد از آن»، «در نتیجه»، «تا این‌که») or with the name or pronoun that points back; every event is told as
+  WANT or cause, then action, then result; a jump of place or time always has a bridge sentence («سه سال بعد»، «همان شب»، «در شهر دیگر»);
+  every person is introduced ONCE, in the sentence where he or she first matters, with who he or she is (the relation to the hero or
+  the job), never a bare name; one paragraph tells ONE important event of the spine from its cause to its result; no sentence that only
+  comments, repeats or decorates. The viewer must be able to retell the whole story from the narration alone, with nothing unclear.
   MAKE THE LISTENER CURIOUS AND MOVED (a retelling that is only correct is boring): the video opens with ONLY the name of the book
   and its author (NO summary, NO hook, NO teaser: nothing of the story is told before its turn); the WANT and the FEAR of
   each hero (what he or she risks) are said in plain words the first time he or she matters; every turning point, loss,
@@ -1696,8 +1703,8 @@ Rules:
   ONE LEG or a wooden leg, one arm, a giant or very small body) is written FIRST in "look_en" and "tag_en" with the real adult age of the source (a hunchback man is a
   grown man with a big hump on the back and a stooped body, NEVER a boy and never straight and graceful). This trait overrides
   the attractive-cast rule below.
-- ATTRACTIVE CAST: every main character is good-looking in the way of an animated feature film: a harmonious, appealing face
-  with expressive eyes, well-groomed hair, and a fit or graceful figure that suits the age; write the build in "look_en"
+- ATTRACTIVE CAST (work hard on it): every main character is good-looking in the way of an animated feature film: a harmonious, appealing, symmetrical face
+  with big bright expressive eyes, clear skin, stylish well-groomed hair, a confident posture, elegant detailed clothes of the era, and a fit or graceful figure that suits the age; write the build in "look_en"
   (slim, athletic, graceful, broad-shouldered...). Keep what the source says (old, ill, ugly, fat, scarred) only when the story
   needs it.
 - FACIAL HAIR: every man of 16 or older has "facial_hair": exactly one of "clean-shaven", "a neat mustache", "a full beard",
@@ -2991,7 +2998,7 @@ def unlinked_sentences(scenes, max_total=8):
             prev_names = set(re.findall(r"[A-Za-z][A-Za-z'’-]{2,}", sents[k - 1]))
             ok = bool(_LINK_START.match(t)) or (bool(re.match(r"[A-Za-z]", first)) and re.sub(r"[^A-Za-z'’-]", "", first) in prev_names)
             linked.append(ok)
-        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.7:
+        if sum(linked[1:]) / max(1, len(linked) - 1) < 0.8:
             out += [(f"{i}.{k}", sents[k]) for k in range(1, len(sents)) if not linked[k]][:3]
     return out[:max_total]
 
@@ -3648,6 +3655,8 @@ _THING_LEXICON = [
     (_pw("ببر|پلنگ"), "a big striped tiger, powerful and alert, its whole body visible", ("tiger", "leopard")),
     (_pw("خرس"), "a huge brown bear on its hind legs, its whole body visible", ("bear",)),
     (_pw("کوسه"), "a big gray shark with a pointed snout, tall dorsal fin and crescent tail, swimming in the water, whole body visible", ("shark",)),
+    (_pw(r"اختاپوس|هشت\W?پا"), "a giant octopus with a big round soft head, two large eyes and eight long curling tentacles with suckers, no fins, no teeth, clearly an octopus and never a shark, whole body visible", ("octopus", "tentacle")),
+    (_pw(r"سگ|توله\W?سگ|سگ\W?ها"), "a real dog on four legs with fur, a dog's snout, ears and a tail, a dog's head (not a monster), whole body visible", ("dog", "hound", "puppy")),
     (_pw("مارلین|ماهی بزرگ|ماهی غول\\W?پیکر|ماهی عظیم|ماهی غول"), "a giant marlin with a long sharp bill, tall dorsal fin and slim silver body, leaping from the water beside the boat", ("marlin",)),
     (_pw("نهنگ"), "a gigantic whale, its whole body visible", ("whale",)),
     (_pw("هیولا|غول"), "a gigantic monster, much taller than the people, its whole body visible", ("monster", "giant")),
@@ -3862,6 +3871,106 @@ def strip_canes_text(v):
     return " ".join(" ".join(out).split()).strip(" ,;")
 
 
+# ----- Dec 6, 2026: more free guards in code for mistakes that were seen again (every one has a self-test below)
+_OCTO_FA = re.compile(_pw(r"اختاپوس|هشت\W?پا"))
+_SHARK_EN = re.compile(r"\b(?:sharks?|great white sharks?)\b", re.I)
+_MONSTERISH_EN = re.compile(r"\b(?:(?:huge|giant|gigantic|dark|terrifying|fearsome|horrible|monstrous|dangerous)\s+)*(?:monsters?|beasts?|creatures?|fiends?)\b", re.I)
+_ANIMAL_WORD_FA = re.compile(_pw(r"حیوان|جانور|درنده|وحشی|حیوانات|جانوران"))
+_REAL_ANIMAL_RX = re.compile(r"dog|hound|wolf|horse|bear|lion|tiger|cat\b|fox|rat\b|snake|bull|boar|pig|eagle|hawk|crow|monkey|ape\b|elephant|deer|donkey|sheep|goat|cow|camel|rabbit|mouse|owl", re.I)
+_KID_FA2 = re.compile(_pw(r"بچه|کودک|پسربچه|دخترک|دختربچه|نوزاد|طفل|خردسال|نونهال|پسرک|بچه\W?ها|کودکان"))
+_WHEEL_FA = re.compile(_pw(r"سکان|سکان\W?دار|دفه|چرخ\W?کشتی|چرخ\W?سکان"))
+_SIT_FA = re.compile(_pw(r"مبل|صندلی|نیمکت|کاناپه|تاب|نشست|نشسته|می\W?نشست"))
+_CARRY_FA = re.compile(r"(?:در\s*آغوش|آغوش|بغل\s*(?:گرفت|کرد)|بر\s*دوش|روی\s*دست|حمل\s*کرد|کول\s*(?:گرفت|کرد)|به\s*دوش)")
+_DIVE_FA = re.compile(_pw(r"غواص|غواصی|کلاه\W?غواصی|زیر\s*آب|زیردریایی|اعماق|شیرجه|غوطه"))
+_DIVE_EN = re.compile(r"(?:,\s*|\s+and\s+|\s+with\s+|\s+wearing\s+)?(?:an?\s+|the\s+)?(?:[\w-]+\s+){0,2}?(?:diving\s+(?:helmets?|suits?|masks?|gear)|diver'?s?\s+(?:helmets?|suits?|masks?)|scuba\s+\w+|brass\s+helmets?)\b", re.I)
+_SIGN_EN = re.compile(r"(?:,\s*|\s+)?(?:and\s+|with\s+|on\s+)?(?:an?\s+|the\s+)?(?:[\w-]+\s+){0,3}?(?:signs?|signboards?|plaques?|planks?|boards?|pieces? of wood|wooden (?:piece|tag|stick)|name ?tags?|labels?|banners?|posters?|tombstones?|gravestones?|headstones?)\b"
+                      r"(?:\s+(?:with|bearing|reading|saying|showing|inscribed(?: with)?|carved(?: with)?|written)\b[^.;,]*)?", re.I)
+_WRITING_EN = re.compile(r"\b(?:name|names|written|writing|inscription|inscribed|engraved|carved name|letters|text|words|label)\b", re.I)
+_EMPTY_EN = re.compile(r"\b(?:empty|deserted|vacant|bare|abandoned|unoccupied)\s+(?:room|landscape|street|hall|field|table|chair|house|place|scene|yard|road|bedroom|kitchen)\b|"
+                       r"\b(?:a|an|the)\s+(?:lone|single|solitary)\s+(?:table|chair|desk|lamp|bed|tree)\b|\bno\s+(?:people|person)\b", re.I)
+
+
+def _map_scene_text(sc, fn):
+    """Applies a text function to every English text of a picture plan."""
+    for k_ in ("visual_en", "event_en", "gentle_en", "setting_en", "action_en", "visual_full_en", "people_en"):
+        if sc.get(k_):
+            sc[k_] = " ".join(fn(str(sc[k_])).split())
+    for k_ in ("must_show", "creatures_en", "others"):
+        if sc.get(k_):
+            sc[k_] = [x for x in (" ".join(fn(str(x)).split()) for x in sc[k_]) if x]
+    if isinstance(sc.get("roles"), dict):
+        sc["roles"] = {k: " ".join(fn(str(v)).split()) for k, v in sc["roles"].items()}
+
+
+def new_guards(sc, beat_text, chars):
+    """Free checks in code (no Gemini call, no extra picture) for mistakes of the picture model that came back again and again:
+    1 an octopus drawn as a shark; 2 a real animal of the story (a dog) drawn as a monster; 3 children drawn as adults;
+    4 a person bigger than the ship; 5 a body inside the ship's wheel; 6 a seated person with one leg; 7 a carried body with extra legs on the
+    ground; 8 a diving helmet on a person in uniform; 9 a picture that is only a name on a piece of wood; 10 an empty room, a bare
+    landscape or a table instead of the event. The notes are short, positive and kept in front of the prompt (at most 3)."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    notes = []
+    kind = str(sc.get("kind") or "event")
+    txt = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en")) + " " + " ".join(map(str, sc.get("creatures_en") or []))
+    # 1. octopus
+    if _OCTO_FA.search(t) and not re.search(_pw("کوسه"), t):
+        _map_scene_text(sc, lambda v: _SHARK_EN.sub("giant octopus", v))
+        notes.append("The sea creature is a giant OCTOPUS: round head, eight tentacles, not a shark.")
+    # 2. a real animal of the story is never a monster
+    if _ANIMAL_WORD_FA.search(t) and not re.search(_pw("هیولا|غول|دیو|اژدها"), t):
+        pool = [c for c in (chars or []) if isinstance(c, dict) and c.get("nonhuman")
+                and _REAL_ANIMAL_RX.search(" ".join(str(c.get(k_) or "") for k_ in ("species_en", "look_en", "key_en")))]
+        sp = None
+        if pool:
+            m_ = _REAL_ANIMAL_RX.search(" ".join(str(pool[0].get(k_) or "") for k_ in ("species_en", "look_en", "key_en")))
+            sp = m_.group(0).lower().strip() if m_ else None
+        if sp is None and re.search(r"\b(?:dog|dogs)\b", SRC_LOWER.get("t", "")) and not re.search(r"\b(?:monster|monsters)\b", SRC_LOWER.get("t", "")):
+            sp = "dog"
+        if sp and _MONSTERISH_EN.search(txt + " " + " ".join(map(str, sc.get("must_show") or []))):
+            _map_scene_text(sc, lambda v: _MONSTERISH_EN.sub(f"real {sp}", v))
+            notes.append(f"The dangerous animal is a real {sp} on four legs, never a monster.")
+    # 3. children are drawn as small children
+    kid_char = False
+    byname = {c.get("name"): c for c in (chars or []) if isinstance(c, dict)}
+    for n_ in (sc.get("characters_present") or []):
+        c_ = byname.get(n_) or {}
+        try:
+            a_ = int(re.findall(r"\d+", str(c_.get("age") or ""))[0])
+        except (IndexError, ValueError):
+            a_ = 99
+        if 0 < a_ < 13 and not c_.get("nonhuman"):
+            kid_char = True
+    if (_KID_FA2.search(t) or kid_char) and kind in ("event", ""):
+        notes.append("Children are small kids, waist-high to adults, with round childlike faces.")
+    # 4. scale of a ship
+    if (_SHIP_FA.search(t) or re.search(r"\b(?:ship|galleon|schooner|frigate)\b", txt, re.I)) and (sc.get("characters_present") or sc.get("others")):
+        notes.append("The ship is far bigger than the people: small figures, one fifth of its height.")
+    # 5. the ship's wheel
+    if _WHEEL_FA.search(t) or re.search(r"\b(?:ship'?s wheel|helm)\b", txt, re.I):
+        notes.append("The helmsman stands behind the ship's wheel, hands on its spokes, never inside it.")
+    # 6. a seated person
+    if _SIT_FA.search(t) or re.search(r"\b(?:sofa|couch|armchair|bench|sits? on a chair)\b", txt, re.I):
+        notes.append("A seated person has two legs and both feet visible.")
+    # 7. a body carried in the arms
+    if _CARRY_FA.search(t) or re.search(r"\b(?:carr(?:ies|ying)|holds? in (?:his|her) arms|cradl\w+)\b", txt, re.I):
+        notes.append("The carried person lies across the arms; no other legs on the ground.")
+    # 8. a diving helmet only in a diving sentence
+    if not _DIVE_FA.search(t):
+        _map_scene_text(sc, lambda v: _DIVE_EN.sub("", v))
+    # 9. a name or a text on a sign, a plank or a piece of wood is never a picture
+    for k_ in ("visual_en", "event_en", "gentle_en"):
+        v_ = str(sc.get(k_) or "")
+        if v_ and _SIGN_EN.search(v_) and _WRITING_EN.search(v_):
+            sc[k_] = " ".join(_SIGN_EN.sub("", v_).split())
+    sc["must_show"] = [x for x in (sc.get("must_show") or []) if not (_SIGN_EN.search(str(x)) and _WRITING_EN.search(str(x)))]
+    # 10. an event is never an empty room, a bare landscape or a lone table
+    if kind in ("event", "") and _EMPTY_EN.search(txt) and (sc.get("characters_present") or sc.get("others") or re.search(_pw(r"او|آنها|مرد|زن|پسر|دختر|کودک|بچه|سرباز|مردم"), t)):
+        notes.append("Show the people doing the action, never an empty room or lone table.")
+    if notes:
+        sc["guard_en"] = " ".join(notes[:3])
+    return sc
+
+
 def literal_fix(sc, beat_text):
     """Free checks in code, one per mistake of the picture model that was seen in real videos:
     1. a walking cane that the source never mentions is removed from the picture text (many people held one, some two);
@@ -3907,7 +4016,13 @@ def inject_event(sc, beat_text):
     have = (str(sc.get("event_en") or "") + " " + str(sc.get("visual_en") or "")).lower()
     if at_sea(t):
         # AT SEA the generic events are wrong (running people, a hunt, mourners at a death: the fisherman «kills» a FISH): sea events only
-        hints = [en for pat, keys, en in _SEA_EVENTS if re.search(pat, t) and not any(k in have for k in keys)][:1]
+        fisher_story = bool(re.search(r"fisherman|fishermen|harpoon|marlin|fishing", SRC_LOWER.get("t", "")))
+        shark_ok = bool(re.search(_pw("کوسه"), t))
+        # these events were written for ONE book («The Old Man and the Sea»): they are used ONLY in a fishing story, and the shark ONLY
+        # when the sentence itself names a shark (before: every sea or river sentence got a shark that attacks the boat)
+        hints = [en for pat, keys, en in _SEA_EVENTS
+                 if fisher_story and re.search(pat, t) and not any(k in have for k in keys)
+                 and (shark_ok or "shark" not in en.lower())][:1]
         if re.search(_pw("کوسه"), t):
             hints = [h.replace("down into the giant fish beside the boat, no blood", "at the gray shark beside the boat, no blood") for h in hints]
         hints += [en for pat, keys, en in _EVENT_LEXICON if en.startswith("a heavy storm") and re.search(pat, t) and not any(k in have for k in keys)][:1]
@@ -5024,6 +5139,16 @@ Rules:
   with its mouth open and the people fleeing; a person trapped behind the bars of a cage; the creature rearing over the
   empty place where the person stood, a fallen hat or bag on the ground; the mourners with bowed heads, a lit candle and a flower with the creature far away; a hanging is shown ONLY by an
   empty rope above a toppled chair.
+- NO EMPTY OR UNRELATED PICTURES (very important): every picture shows the people or the creature of ITS OWN sentence DOING what that sentence says,
+  in the place where it happens. NEVER an empty room, an empty landscape, an empty street, a table or a chair alone, an object alone, a name or a
+  text on a piece of wood or a sign, or people standing in a row. An object alone is allowed only when the sentence is only about that object, and
+  even then a hand or the person who uses it is in the picture. A sentence that tells something that happens to people (a talk, a meeting, a death, a
+  journey, a quarrel, a discovery) shows those people and that event.
+- EXACT KIND OF CREATURE (very important): a creature is drawn as the exact kind that the story or the sentence names: an octopus has a round head
+  and eight tentacles (never a shark), a dog is a dog on four legs (never a monster), a horse is a horse, a bird has two legs and wings; a
+  «dangerous animal» is the real animal of the story, never an invented monster. Children are drawn as small children (their heads reach only an
+  adult's waist or chest), never as grown people. A person is always smaller than the ship, the house or the door near him or her, a seated
+  person has two legs, a carried person lies across the arms with no extra legs on the ground, a helmsman stands behind the ship's wheel (never inside it).
 - "creatures_en": the creatures, animals, monsters, vehicles, machines, cages, fences or other THINGS that are the subject of the
   event of this part or that the part names, and that are NOT in the list of characters (a dinosaur, a wolf, a jeep, a
   cage...): each one described in 12 to 25 English words (what it is, its size compared with the people, colors, pose and
@@ -5561,7 +5686,10 @@ _FORCE_MARKS = (("فراق", "فَراق"), ("کتاب", "کِتاب"), ("کول
 #   پاک‌طینت: ک with sukun (no ezafe), «طینت» written with ت so that ط never gets a kasra of its own
 #   توطئه: the voice read «توطیه»: written with ع (glottal stop) so that it is said tav-te-e
 #   ورطه: «وَرْطه» (the voice said «وارطه»);  پشیمان: «پَ‌شیمان» (the voice said «پِشیمان»)
-_FORCE_REGEX = ((rf"(?<![{_PL}]){_dtol('جیب‌بر')}(?=(?:ی|ان|ها|هایی?|ی\u200c?ها)?(?![{_PL}]))", "جیبْ\u200cبُر"),
+_FORCE_REGEX = ((rf"(?<![{_PL}]){_dtol('خدمتکار')}", "خِدمَتْ\u200cکار"),            # «خدمتکار»: the voice dropped the ت («خدمکار»)
+                (rf"(?<![{_PL}]){_dtol('هندوستان')}", "هِندوستان"),
+                (rf"(?<![{_PL}]){_dtol('هند')}(?=(?:ی|ی\u200c?ها|ها|ان)?(?![{_PL}]))", "هِند"),   # «هند» (India): ه with kasra (the voice read it with fatha)
+                (rf"(?<![{_PL}]){_dtol('جیب‌بر')}(?=(?:ی|ان|ها|هایی?|ی\u200c?ها)?(?![{_PL}]))", "جیبْ\u200cبُر"),
                 (rf"(?<![{_PL}]){_dtol('پاک‌طینت')}", "پاکْ\u200cتینَت"),
                 (rf"(?<![{_PL}]){_dtol('توطئه')}", "تَوْتِعِه"),
                 (rf"(?<![{_PL}]){_dtol('ورطه')}", "وَرْتِه"),
@@ -6179,7 +6307,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
-    for k_ in ("fig_en", "flee_en", "age_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en", "river_en", "prop_en", "force_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
+    for k_ in ("fig_en", "flee_en", "age_en", "alone_en", "shelter_en", "animal_en", "leg_en", "old_en", "river_en", "prop_en", "force_en", "guard_en"):          # a figurative word is not a monster / a deserted island has nobody and no town: before the cut
         note_ = " ".join(str(scene.get(k_) or "").split())
         if note_:
             subject += note_ + " "
@@ -6356,6 +6484,10 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         main = _trim_words(main, len(main.split()) - 4)
         out = compose(main, False, era_short, CLEAN_SHORT)
     if len(out) > 1850:        # still too long (many people with references): the general rules get shorter, the end of the prompt (era, shot, style) must not be cut
+        g_ = " ".join(str(scene.get("guard_en") or "").split())
+        if g_ and g_ in subject:          # the guard notes (octopus, ship scale...) shrink to the first one
+            subject = subject.replace(g_, re.split(r"(?<=\.)\s+", g_)[0])
+            out = compose(main, False, era_short, CLEAN_SHORT)
         for old_, new_ in ((FIGHT_NOTE, "Two fighters apart, one whole weapon each. "), (no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
                            ("No animals. ", ""), (ANATOMY, "Each person: own body, one head facing forward on the neck, two arms, two hands at the end of the arms, two long legs, closed shoes fully covering the feet, small head"),
                            (ERR_HINT["t"] or "\u0001", "")):
@@ -6363,6 +6495,19 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
             out = compose(main, False, era_short, CLEAN_SHORT)
             if len(out) <= 1850:
                 break
+    if len(out) > 1880:        # the service reads only 1900 characters: the END (setting, shot, style) must never be cut away, so the least important rules go first
+        for frag_ in ("Men wear men's clothes. ", "Children have smooth hairless faces. ", "Hands hold only the objects of the action. ",
+                      "Different faces, hairstyles and clothes; same head size; each person has a separate body. ",
+                      "Everybody wears proper day clothes. ", "The people wear proper day clothes. ", "Everybody alive and upright. ",
+                      "Serious, tense, frightened or sad faces with closed lips: nobody smiles. "):
+            if frag_ in count:
+                count = count.replace(frag_, "")
+                out = compose(main, False, era_short, CLEAN_SHORT)
+                if len(out) <= 1880:
+                    break
+        while len(out) > 1880 and len(main.split()) > 14:
+            main = _trim_words(main, len(main.split()) - 3)
+            out = compose(main, False, era_short, CLEAN_SHORT)
     return out
 
 
@@ -6655,6 +6800,10 @@ ERR_RULES = (            # (key, words in the judge's text, a POSITIVE reminder 
     ("weapon", r"weapon|sword|gun|knife|axe|spear", "each weapon whole and straight in one hand"),
     ("animal", r"animal|shark|horse|creature|monster", "animals with correct bodies, only those the sentence names"),
     ("invented", r"invented|not name|needle|syringe|ghost|striking object", "only the things and creatures that the sentence names"),
+    ("empty", r"empty|bare place|lone table|no action|name on|text on|piece of wood|no people", "the people or the creature of the sentence clearly doing its action"),
+    ("species", r"octopus|dog drawn|wrong kind|instead of a (?:dog|octopus|horse)|monster instead", "each creature is exactly the kind that the sentence names"),
+    ("child", r"child|adult body|kid", "children are small kids with childlike faces and short bodies"),
+    ("scale", r"scale|bigger than|taller than the (?:ship|house|door)|wheel|sofa|one leg|helmet", "every person smaller than the ship, with two legs and the right gear"),
 )
 ERR_HINT = {"t": ""}          # the most frequent recent mistakes as positive reminders (set at the start of the run)
 
@@ -6729,6 +6878,16 @@ def safe_place_prompt(sc):
             f"Style: {art_s}. Vertical 9:16 composition, wide framing, richly detailed environment, {CLEAN_SHORT}")
 
 
+def _simple_event_scene(sc):
+    """The same EVENT told simply (at most two people, no crowd, no weapon details): a safe picture that still shows what happens."""
+    sc2 = dict(sc)
+    sc2["characters_present"] = list(sc.get("characters_present") or [])[:2]
+    sc2["others"] = [] if sc2["characters_present"] else list(sc.get("others") or [])[:1]
+    sc2["must_show"] = list(sc.get("must_show") or [])[:2]
+    sc2["people_en"] = ""
+    return sc2
+
+
 def safe_replace(jobs, best, notes):
     """A picture that is STILL bad after the redraw (best score below SAFE_BELOW) never reaches the video: it is replaced by a safe picture of
     its place without people (worst pictures first, at most SAFE_MAX per video). If the drawing fails, the old picture stays."""
@@ -6743,11 +6902,17 @@ def safe_replace(jobs, best, notes):
             continue
         old = j["img"].read_bytes()
         try:
-            make_image(lambda fix="", use_refs=True, limit=None, sc=sc: (safe_place_prompt(sc), []), j["img"], j["seed"] + 777, 0)
+            if sc.get("characters_present") or sc.get("others") or sc.get("creatures_en"):
+                sc_s = _simple_event_scene(sc)
+                bld = j.get("build")
+                make_image(lambda fix="", use_refs=True, limit=None, sc=sc_s, bld=bld: (bld("the same event in a simple wide shot: at most two people, whole bodies, each with two arms and two legs, doing the action", False, KLEIN_WORDS, sc=sc)[0], []),
+                           j["img"], j["seed"] + 777, 0)
+            else:
+                make_image(lambda fix="", use_refs=True, limit=None, sc=sc: (safe_place_prompt(sc), []), j["img"], j["seed"] + 777, 0)
             j["safe"], j["painting_box"] = True, None
-            notes.setdefault(k, []).append("تصویر امن بدون آدم")
+            notes.setdefault(k, []).append("تصویر امن ساده‌شدهٔ همان رویداد")
             done += 1
-            print(f"Picture {k + 1} stayed bad (score {_score}): replaced by a safe picture of its place without people.", flush=True)
+            print(f"Picture {k + 1} stayed bad (score {_score}): replaced by a simple safe picture of the SAME event (never an empty place).", flush=True)
         except ImageServiceUnavailable:
             j["img"].write_bytes(old)
             raise
@@ -7007,6 +7172,15 @@ For EACH picture return:
   * EVENT AND CREATURE: the narration tells an event (an attack, a chase, a trap, a fall, a death, a rescue...) or names a
     creature or a thing (a dinosaur, a cage, a vehicle) but the picture shows only people standing or walking calmly, or the
     creature is missing: at most 3;
+  * EMPTY PICTURE: an empty room, an empty landscape, an empty street, a lone table, chair or object, a name or a text on a piece of wood, or any
+    picture without the people or the creature that do the action of ITS narration sentence, while the sentence tells an event: at most 2 and "text_ok" false;
+  * WRONG KIND OF CREATURE: a creature that is not the kind that the sentence names (an octopus drawn as a shark, a dog drawn as a monster,
+    a horse as a person, a sea creature in the sky): at most 2 and "animal_ok" false;
+  * CHILD AS ADULT: a person that the narration calls a child (or a character sheet under 13 years) who has an adult body, an adult face or
+    the height of the adults: at most 3 and "age_ok" false;
+  * SCALE: a person bigger than the ship, the boat, the house or the door next to him or her: at most 3 and "proportion_ok" false;
+  * SEATED OR CARRIED: a person sitting with one leg or without legs, a body carried in the arms that has extra legs standing on the ground,
+    a body inside the wheel of a ship, or a person with a diving helmet who is not diving: at most 2 and "limbs_ok" false;
   * PLACE MATCH: the place that is visible (jungle, laboratory, road, cage, room...) is not the place that the narration
     names: at most 4;
   * PLACE DETAIL: a bare, empty or generic place that lacks the objects, materials and light that "intended_picture" names
@@ -8961,6 +9135,24 @@ KNOWN_ERRORS = (
     ("E24", "بدن بدشکل / دو بدن کنار هم با ۶ پا", "قاب کمر به بالا + داور شمارش اندام + تصویر امن", "قاب کمر به بالا"),
     ("E25", "در جملهٔ رودخانه و قایق کوسه و ماهی در آسمان", "اصلاح رودخانه در کد", "رودخانه: بدون کوسه و ماهی"),
     ("E26", "سبک عکس‌گونه دوباره برگشت", "آستانهٔ سخت‌گیرانهٔ تشخیص عکس", "سبک مداد"),
+    ("E27", "سبک تصاویر عوض می‌شود و نقاشی کم‌کیفیت/سطح پایین است", "واژه‌های سبک «نقاشی تمام‌شده، خط تمیز، هاشور ریز» + داور + بازکشی", "سبک نهایی‌شده"),
+    ("E28", "تصویر اتاق خالی / منظرهٔ خالی / میز وسط اتاق در حالی که اتفاقی در جریان است", "دروازهٔ تصویر خالی + قانون برنامه + داور + تصویر امنِ همان رویداد (نه مکان خالی)", "تصویر خالی"),
+    ("E29", "چکیده مبهم است و مخاطب سردرگم می‌شود", "قانون «نخ تسبیح و وضوح» در دستور نوشتن + آستانهٔ سخت‌گیرانهٔ ۸۰٪ پیوند جمله‌ها", "قانون نخ تسبیح"),
+    ("E30", "اختاپوس غول‌پیکر به شکل کوسه کشیده شد", "فهرست موجودات + دروازهٔ گونه (کوسه→اختاپوس) + داور", "اختاپوس نه کوسه"),
+    ("E31", "حیوان خطرناکِ داستان (سگ) به شکل هیولا کشیده شد", "دروازهٔ حیوان واقعی داستان + فهرست موجودات + داور", "سگ نه هیولا"),
+    ("E32", "تصویر بچه‌ها به اشتباه بزرگسال کشیده شد", "یادداشت «بچهٔ کوچک» در پرامپت + داور سن", "بچه کوچک"),
+    ("E33", "تصویری فقط شامل اسم شخص روی یک تکه چوب", "حذف تابلو/چوب نوشته‌دار در کد + قانون برنامه + داور", "اسم روی چوب"),
+    ("E34", "کاراکتر با لباس نظامی و کلاه غواصی", "حذف تجهیزات غواصی جز در جملهٔ غواصی + داور", "کلاه غواصی"),
+    ("E35", "بدن شخصی در آغوش کسی دو پای اضافه روی زمین داشت", "یادداشت «بدن در آغوش» + داور اندام", "بدن در آغوش"),
+    ("E36", "ابعاد کاراکتر از کشتی بزرگ‌تر بود", "یادداشت مقیاس کشتی + داور تناسب", "مقیاس کشتی"),
+    ("E37", "بدن شخص داخل سکان کشتی کشیده شد", "یادداشت سکان + داور اندام", "سکان کشتی"),
+    ("E38", "شخص روی مبل یک پا داشت", "یادداشت «نشسته دو پا دارد» + داور اندام", "نشسته دو پا"),
+    ("E39", "در هر جملهٔ دریا/قایق کوسهٔ حمله‌کننده و ماهی در آسمان", "ریشه: رویدادهای «پیرمرد و دریا» فقط در داستان ماهیگیری و کوسه فقط وقتی جمله کوسه دارد", "ریشهٔ کوسه"),
+    ("E40", "کاراکتر روی دریا ایستاده بود", "اصلاح دریا در کد (روی قایق/عرشه)", "ایستادن روی دریا"),
+    ("E41", "«خدمتکار» خدمکار و «هند» با فتحه خوانده شد", "فهرست اجباری اعراب صدا", "تلفظ خدمتکار و هند"),
+    ("E42", "رویدادهای مهم با تصویر بی‌ربط و کم‌کیفیت", "رویداد مهم اول + داور «نقطهٔ اوج» + بازکشی (۴۰٪) + تصویر امن ساده", None),
+    ("E43", "جذابیت شخصیت‌ها پایین است", "قانون «شخصیت جذاب» در برگهٔ شخصیت + واژه‌های سبک", "سبک نهایی‌شده"),
+    ("E44", "انتهای دستور تصویر (سبک و محیط) با تصویر مرجع بریده می‌شد و سبک عوض می‌شد", "کوتاه‌کردن قانون‌های کم‌اهمیت تا ۱۸۸۰ نویسه؛ سبک و محیط هرگز بریده نمی‌شود", "پایان دستور تصویر"),
 )
 
 
@@ -9005,6 +9197,65 @@ def run_self_tests():
         sp = safe_place_prompt({"setting_en": "A man stands in a stone hall with tall windows and a long table.", "visual_en": "x", "must_show": ["a man", "an old iron key"], "era_en": "medieval Europe"})
         check("تصویر امن بدون آدم", not re.search(r"\b(?:man|woman|people|person)\b", sp.split("Setting:")[0].split("without any person or animal")[1], re.I) and "iron key" in sp)
         check("حافظهٔ خطا", classify_errors("a third hand and a big head") == ["hands", "head"] and error_hints_text({"hands": 5, "head": 1}).startswith("Take extra care: every hand"))
+        # ---- Dec 6, 2026: the new recurring errors
+        import inspect
+        _old_src = SRC_LOWER.get("t", "")
+        try:
+            SRC_LOWER["t"] = "a story about a boy, a dog and a ship"
+            sc = new_guards({"visual_en": "A giant shark rises from the sea and wraps a ship.", "event_en": "a shark attacks the ship", "kind": "event",
+                             "characters_present": [], "others": [], "creatures_en": ["a giant shark"], "must_show": ["a shark"]},
+                            "اختاپوس غول‌پیکر به کشتی حمله کرد", [])
+            check("اختاپوس نه کوسه", "shark" not in txt(sc).lower() and "octopus" in txt(sc).lower() and "OCTOPUS" in sc.get("guard_en", ""))
+            dog = [{"name": "Rex", "nonhuman": True, "species_en": "dog", "look_en": "a large black dog", "key_en": "black dog"}]
+            sc = new_guards({"visual_en": "A dangerous monster growls at the boy in the yard.", "event_en": "a monster growls", "kind": "event",
+                             "characters_present": ["Rex"], "others": [], "creatures_en": ["a huge monster"], "must_show": ["a monster"]},
+                            "حیوان خطرناک به پسر نزدیک شد", dog)
+            check("سگ نه هیولا", "monster" not in txt(sc).lower() and "real dog" in txt(sc).lower() and "never a monster" in sc.get("guard_en", ""))
+            sc = new_guards({"visual_en": "Children play in a yard.", "event_en": "play", "kind": "event", "characters_present": [], "others": ["two children"]},
+                            "بچه‌ها در حیاط بازی می‌کردند", [])
+            check("بچه کوچک", "small kids" in sc.get("guard_en", ""))
+            sc = new_guards({"visual_en": "The captain stands on the ship.", "event_en": "x", "kind": "event", "characters_present": ["Cap"], "others": []},
+                            "ناخدا پشت سکان کشتی ایستاد", [])
+            check("مقیاس کشتی", "far bigger than the people" in sc.get("guard_en", ""))
+            check("سکان کشتی", "never inside it" in sc.get("guard_en", ""))
+            sc = new_guards({"visual_en": "A man sits on a sofa.", "event_en": "x", "kind": "event", "characters_present": ["A"], "others": []}, "او روی مبل نشست", [])
+            check("نشسته دو پا", "two legs" in sc.get("guard_en", ""))
+            sc = new_guards({"visual_en": "A man carries a woman in his arms.", "event_en": "x", "kind": "event", "characters_present": ["A", "B"], "others": []}, "او را در آغوش گرفت", [])
+            check("بدن در آغوش", "no other legs" in sc.get("guard_en", ""))
+            sc = new_guards({"visual_en": "A soldier in a gray uniform with a diving helmet stands guard.", "event_en": "a soldier stands", "kind": "event",
+                             "characters_present": ["S"], "others": [], "must_show": ["a brass helmet"]}, "سرباز نگهبانی می‌داد", [])
+            check("کلاه غواصی", "helmet" not in txt(sc).lower() or "diving" not in txt(sc).lower())
+            sc = new_guards({"visual_en": "A wooden sign with the name Marta written on it hangs on a post.", "event_en": "x", "kind": "event",
+                             "characters_present": [], "others": [], "must_show": ["a piece of wood with the name written on it"]}, "نام او روی تخته بود", [])
+            check("اسم روی چوب", "written" not in txt(sc).lower() and not sc.get("must_show"))
+            sc = new_guards({"visual_en": "An empty room with a table in the middle.", "event_en": "x", "kind": "event", "characters_present": ["A"], "others": []}, "او وارد شد", [])
+            check("تصویر خالی", "never an empty room" in sc.get("guard_en", ""))
+            SRC_LOWER["t"] = "a story about a boy and a ship"
+            sc = inject_event({"event_en": "", "visual_en": "Medium-wide shot. Men on a ship."}, "جنگ دریایی با قایق آغاز شد")
+            check("ریشهٔ کوسه", not re.search(r"shark|fisherman|harpoon", str(sc.get("event_en") or ""), re.I))
+            SRC_LOWER["t"] = "the old man was a fisherman with a harpoon"
+            sc = inject_event({"event_en": "", "visual_en": "Medium-wide shot. A man in a skiff."}, "کوسه در دریا حمله کرد")
+            check("ریشهٔ کوسه", "shark" in str(sc.get("event_en") or "").lower())
+        finally:
+            SRC_LOWER["t"] = _old_src
+        sc = sea_fix({"visual_en": "A man stands on the crashing waves of the sea.", "event_en": "a man walks on the waves", "kind": "event",
+                      "characters_present": ["A"], "others": [], "must_show": []}, "او در دریا قایق می‌راند")
+        check("ایستادن روی دریا", not re.search(r"(?:stands|walks) on the (?:crashing )?waves", txt(sc), re.I))
+        fm = force_marks("خدمتکار و خدمتکاران، هند و هندی و هندوستان، هندسه و هندوانه")
+        check("تلفظ خدمتکار و هند", "خِدمَتْ\u200cکار" in fm and "هِند " in fm + " " and "هِندی" in fm and "هِندوستان" in fm and "هندسه" in fm and "هندوانه" in fm)
+        check("سبک نهایی‌شده", "finished hand-drawn pencil" in FIXED_STYLE and "never a photograph" in FIXED_STYLE and "no color at all" in FIXED_STYLE)
+        check("قانون نخ تسبیح", "ROSARY-THREAD AND CLARITY RULE" in TONE_RULES)
+        s2 = _simple_event_scene({"characters_present": ["A", "B", "C"], "others": ["x"], "must_show": ["1", "2", "3"]})
+        check("تصویر امن همان رویداد", len(s2["characters_present"]) == 2 and s2["others"] == [] and len(s2["must_show"]) == 2)
+        _ch2 = [{"name": "Mara", "look_en": "a graceful young woman with long dark hair, green dress, tall, slim", "tag_en": "young woman", "age": 24, "key_en": "young woman dark hair green dress"},
+                {"name": "Tim", "look_en": "a small boy with curly brown hair, blue shirt", "tag_en": "small boy", "age": 7, "key_en": "small boy curly hair blue shirt"}]
+        _sc2 = {"visual_en": "Medium-wide shot. A woman holds a boy in her arms on a sofa in a warm room full of small objects and soft light from a window.", "event_en": "she holds him",
+                "kind": "event", "characters_present": ["Mara", "Tim"], "others": [], "must_show": [], "era_en": "19th century", "people_en": "", "emotion_en": "fear"}
+        new_guards(_sc2, "تیم را در آغوش گرفت و روی مبل نشست", _ch2)
+        _o2 = build_prompt(FIXED_STYLE, _ch2, _sc2, ref_names=["Mara", "Tim"], limit=KLEIN_WORDS)
+        check("پایان دستور تصویر", len(_o2) <= 1890 and "natural head size" in _o2[-90:])
+        check("داور: تصویر خالی و گونه", "EMPTY PICTURE" in inspect.getsource(check_images) and "WRONG KIND OF CREATURE" in inspect.getsource(check_images))
+        check("حافظهٔ خطا ۲", "species" in classify_errors("an octopus drawn as a shark") and "empty" in classify_errors("an empty room instead of the event"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -9293,6 +9544,7 @@ def main():
             if str(s.get("part") or "story") == "story":
                 island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
             literal_fix(sc, beat)                  # no cane out of nowhere, a shelter is a building, real animals, one leg, old people look old
+            new_guards(sc, beat, script.get("characters", []))   # octopus is not a shark, a dog is not a monster, kids are small, ship scale, wheel, legs, no signs, no empty scene
             if dead and not any((events_by_id.get(x_) or {}).get("flashback") for x_ in (s.get("ev_ids") or [])):
                 drop_dead_from_pic(sc, is_dead)    # a character who died in an earlier picture is never drawn again (alive)
             card_kind = None
@@ -9339,6 +9591,10 @@ def main():
                     return (f"Hand-drawn pencil sketchbook illustration, no people: {'; '.join(_trim_words(x, 30) for x in cr)}. "
                             f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, wide framing, "
                             f"the creature large in the middle, atmospheric detailed environment, {CLEAN_SHORT}")
+                if sc.get("characters_present") or sc.get("others"):          # the event is NEVER replaced by an empty quiet place
+                    return (f"Hand-drawn pencil sketchbook illustration, wide shot, at most two people with whole bodies, two arms and two legs each, "
+                            f"a gentle storybook moment of this event: {_trim_words(gentle or str(sc.get('event_en') or ''), 40)}. "
+                            f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, {CLEAN_SHORT}")
                 return (f"Hand-drawn pencil sketchbook illustration of a calm, quiet place in a peaceful moment. "
                         f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, wide framing, "
                         f"soft warm light, {CLEAN_SHORT}")
