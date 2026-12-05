@@ -753,5 +753,15 @@
   "date_pt": "2026-12-04",
   "wiki": "Twenty Thousand Leagues Under the Seas",
   "date": "2026-12-04"
+ },
+ {
+  "title_en": "Around the World in Eighty Days",
+  "title_fa": "دور دنیا در هشتاد روز",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-05",
+  "wiki": "Around the World in Eighty Days",
+  "date": "2026-12-05"
  }
 ]
