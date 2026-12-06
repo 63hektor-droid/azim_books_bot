@@ -48,6 +48,88 @@ FEATURED, GOOD = "Q17437796", "Q17437798"      # Wikidata badges of Featured / G
 PLOT_HEAD = re.compile(r"^(plot|synopsis|summary|story|storyline)\b", re.I)
 PLOT_SKIP = re.compile(r"adaptation|film|television|reception|translation|publication|criticism|history", re.I)
 HEAD = re.compile(r"^(={2,6})\s*(.+?)\s*\1\s*$", re.M)
+# novels about aliens and monsters: the bot draws their pictures badly, so they are never put in the list
+EXCLUDE_TITLES = {
+    "'Salem's Lot",
+    "2001: A Space Odyssey (novel)",
+    "A Fire Upon the Deep",
+    "A Princess of Mars",
+    "Annihilation (VanderMeer novel)",
+    "At the Earth's Core",
+    "At the Mountains of Madness",
+    "Carmilla",
+    "Cell (novel)",
+    "Childhood's End",
+    "Children of Time",
+    "Congo (novel)",
+    "Consider Phlebas",
+    "Contact (novel)",
+    "Coraline",
+    "Dracula",
+    "Eaters of the Dead",
+    "Ender's Game",
+    "Frankenstein",
+    "Frankenstein in Baghdad",
+    "Interview with the Vampire",
+    "It (novel)",
+    "Jaws (novel)",
+    "Jurassic Park (novel)",
+    "Leviathan Wakes",
+    "Life, the Universe and Everything",
+    "Martian Time-Slip",
+    "Metro 2033",
+    "Old Man's War",
+    "Out of the Silent Planet",
+    "Pet Sematary",
+    "Phantoms (novel)",
+    "Prey (Crichton novel)",
+    "Project Hail Mary",
+    "Rendezvous with Rama",
+    "Ringworld",
+    "Roadside Picnic",
+    "Shikasta",
+    "Slaughterhouse-Five",
+    "Solaris (novel)",
+    "Speaker for the Dead",
+    "Sphere (novel)",
+    "Starship Troopers",
+    "Strange Case of Dr Jekyll and Mr Hyde",
+    "Stranger in a Strange Land",
+    "The Andromeda Strain",
+    "The Call of Cthulhu",
+    "The Colour Out of Space",
+    "The Day of the Triffids",
+    "The First Men in the Moon",
+    "The Food of the Gods and How It Came to Earth",
+    "The Forever War",
+    "The Gods Themselves",
+    "The Hitchhiker's Guide to the Galaxy (novel)",
+    "The Island of Doctor Moreau",
+    "The Kraken Wakes",
+    "The Land That Time Forgot",
+    "The Last Wish",
+    "The Lightning Thief",
+    "The Lost Hero",
+    "The Lost World (Doyle novel)",
+    "The Martian Chronicles",
+    "The Midwich Cuckoos",
+    "The Mist (novella)",
+    "The Player of Games",
+    "The Restaurant at the End of the Universe",
+    "The Sea of Monsters",
+    "The Shadow over Innsmouth",
+    "The Sirens of Titan",
+    "The Son of Neptune",
+    "The Storm Runner",
+    "The Three-Body Problem (novel)",
+    "The Vampire Lestat",
+    "The War of the Worlds",
+    "Twilight (novel)",
+    "Under the Dome (novel)",
+    "War with the Newts",
+    "Watchers",
+}
+
 BAD_TITLE = re.compile(
     r"^(List of|Lists of|Category:|Template:|Portal:|Outline of)|"
     r"\((film|TV|miniseries|series|disambiguation|franchise|comics|manga|anime|video game|play|musical|opera|"
@@ -411,6 +493,7 @@ def main():
     if len(cands) < 200:
         log("Too few candidates: the Wikipedia API may be unreachable.")
         sys.exit(1)
+    cands = [c for c in cands if c[0] not in EXCLUDE_TITLES]
     log(f"{len(cands)} candidates ({int(time.time() - t0)} s).")
     log(f"2/5 Reading the Plot section of the candidates, most famous first "
         f"(keeps {PLOT_MIN}-{PLOT_MAX} words; stops at {int(TARGET * 1.4)} good ones)...")
@@ -433,7 +516,7 @@ def main():
     final, seen = [], set()
     for it in good:
         key = it["title_en"].lower()
-        if not complete(it) or key in seen:
+        if not complete(it) or key in seen or it["wiki_en"] in EXCLUDE_TITLES:
             continue
         seen.add(key)
         final.append({k: it[k] for k in ("title_en", "title_fa", "author_en", "author_fa", "wiki_en", "wiki_fa")}
