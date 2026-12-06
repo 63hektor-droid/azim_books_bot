@@ -67,7 +67,7 @@ BEAT_WORDS = int(os.environ.get("AZIM_BEAT_WORDS") or 44)   # a new picture abou
 MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 860)   # about 5 minutes 55 seconds of narration
 MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 560)   # about 3 minutes 50 seconds of narration (never below 3 minutes)
 MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 470)   # the finished script (after cleaning) must still have this many words
-VISUAL_VERSION = 30       # pictures of a saved script written by an older version are planned again (1 Gemini call)
+VISUAL_VERSION = 31       # pictures of a saved script written by an older version are planned again (1 Gemini call)
 SCRIPT_VERSION = 25       # a saved script of another version is not resumed
 
 # ----- the ONLY source of the story: the "Plot" section of the novel's English Wikipedia article.
@@ -1250,10 +1250,77 @@ def body_trait(c):
     return HUNCH_EN if _HUNCH_RX.search(t) else ""
 
 
+_FEM_RX = re.compile(r"\b(?:woman|women|girl|female|lady|mother|wife|queen|grandmother|maid|nun|princess|she|her)\b", re.I)
+_MAL_RX = re.compile(r"\b(?:man|men|boy|male|gentleman|father|husband|king|grandfather|monk|prince|he|his|him)\b", re.I)
+_OLDW_RX = re.compile(r"\b(?:old|elderly|aged|aging|ageing|gray[- ]haired|grey[- ]haired|white[- ]haired|wrinkled|senior)\b", re.I)
+
+
+def identity_word(c):
+    """«elderly woman», «young man», «boy»...: the gender and the age group of a human character from his or her sheet (\"\" = unknown).
+    One fixed word pair in EVERY prompt: an old man can never turn into an old woman and a young man can never turn into a child."""
+    if not isinstance(c, dict) or c.get("nonhuman"):
+        return ""
+    txt = " ".join(str(c.get(k) or "") for k in ("look_en", "tag_en", "key_en"))
+    fem, mal = len(_FEM_RX.findall(txt)), len(_MAL_RX.findall(txt))
+    m0, f0 = _MAL_RX.search(txt), _FEM_RX.search(txt)
+    if not (fem or mal):
+        return ""
+    female = (fem > mal) or (fem == mal and f0 and m0 and f0.start() < m0.start())
+    try:
+        age = int(re.findall(r"\d+", str(c.get("age") or ""))[0])
+    except (IndexError, ValueError):
+        age = 0
+    if 0 < age < 13:
+        return "little girl" if female else "little boy"
+    if 13 <= age < 18:
+        return "teenage girl" if female else "teenage boy"
+    base = "woman" if female else "man"
+    if age >= 60 or (not age and _OLDW_RX.search(txt)):
+        return "elderly " + base
+    if 18 <= age <= 32:
+        return "young " + base
+    return base
+
+
+def lock_identity(chars):
+    """Free fix in code, run once after the cast is designed: the look sheet and the face tag of every human start with the fixed
+    gender + age words (see identity_word), so that a picture can never turn an old man into an old woman or a young man into a child.
+    A monster or any other creature wears NO human clothes (user error, Dec 6, 2026)."""
+    for c in chars or []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("nonhuman"):
+            sp_ = " ".join(str(c.get(k) or "") for k in ("species_en", "look_en"))
+            if re.search(r"monster|dragon|beast|dinosaur|demon|creature|giant|ogre|troll|alien|werewolf|vampire|serpent", sp_, re.I):
+                for k_ in ("look_en", "tag_en", "key_en"):
+                    if c.get(k_):
+                        c[k_] = _strip_creature_clothes(str(c[k_]))
+                if "no clothes" not in str(c.get("look_en") or "").lower():
+                    c["look_en"] = (str(c.get("look_en") or "").rstrip(" .") + ". Bare creature: its own skin, fur or scales, no clothes, no shoes, no hat.").strip()
+            continue
+        w = identity_word(c)
+        if not w:
+            continue
+        gw = "woman" if "woman" in w or "girl" in w else "man"
+        for k_ in ("tag_en", "look_en"):
+            v_ = " ".join(str(c.get(k_) or "").split())
+            if not v_:
+                continue
+            head = " ".join(v_.split()[:14]).lower()
+            has_g = re.search(r"\b(?:woman|women|girl|female|lady|mother|wife|queen|grandmother|nun|princess)\b" if gw == "woman" else
+                              r"\b(?:man|men|boy|male|gentleman|father|husband|king|grandfather|monk|prince)\b", head)
+            if not has_g:
+                c[k_] = f"{w}, {v_}"
+    return chars
+
+
 def char_tag(c):
     """A SHORT face tag (the image model reads only the first ~250 tokens, so long sheets get cut)."""
     t = " ".join(str(c.get("tag_en") or "").split())
     t = t or " ".join(str(c.get("look_en") or "").split()[:26])
+    _w = identity_word(c)
+    if _w and _w.split()[-1] not in t.lower() and not re.search(r"\b(?:woman|girl|lady|mother|wife|queen|man|boy|father|husband|king)\b", t.lower()):
+        t = f"{_w}, {t}"
     tr = body_trait(c)
     return (t + ", " + tr) if (tr and "hump" not in t.lower()) else t
 
@@ -1752,6 +1819,7 @@ Rules:
         chars = unique_scars(add_signatures(enforce_distinct_cast(enforce_distinct_faces(chars, picks))))
         chars = drop_unsupported_cane(chars, src["text"])
         chars = apply_glasses(chars, src["text"])
+        chars = lock_identity(chars)
         if not era:
             return None
         print(f"Cast designed: {len(chars)} character(s), era: {era}", flush=True)
@@ -2121,6 +2189,15 @@ def protected_events(spine):
     return prot
 
 
+def open_line(book):
+    """The opening sentence of EVERY video: the PERSIAN translation of the book title comes first (the viewer must understand the name), then
+    the original title in English letters, then the author (user rule, Dec 6, 2026: «اسم کتاب در اول ویدئو حتما ترجمه شود»)."""
+    ten, tfa, aen = str(book.get("title_en") or "").strip(), str(book.get("title_fa") or "").strip(), str(book.get("author_en") or "").strip()
+    if tfa and tfa.lower() != ten.lower() and re.search(r"[\u0600-\u06FF]", tfa):
+        return f"در این ویدیو، رمان «{tfa}»، با نام اصلی {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
+    return f"در این ویدیو، رمان {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
+
+
 def tagged_to_scenes(raw, n_ev, strict=True, max_words=None, open_text="", protected=None):
     """The writer tags EVERY sentence with the story event it tells (or with its part). The program joins the
     sentences of a scene into the narration and DROPS every sentence whose tag is not allowed for its part, so that a
@@ -2223,7 +2300,7 @@ def tagged_to_scenes(raw, n_ev, strict=True, max_words=None, open_text="", prote
                        "setting_en": str(s.get("setting_en") or ""), "action_en": str(s.get("action_en") or ""),
                        "mood_en": str(s.get("mood_en") or "")})
     for x in scenes:                         # the opening is ONLY the title line: a longer one hides a summary or a teaser
-        if x["part"] == "open" and open_text and len(x["narration_fa"].split()) > 30:
+        if x["part"] == "open" and open_text and (len(x["narration_fa"].split()) > 36 or ("«" in open_text and "«" not in x["narration_fa"])):
             print("Script check: the opening was longer than a title line: replaced by the plain title line.", flush=True)
             x["narration_fa"] = open_text
     if open_text and scenes and not any(x["part"] == "open" for x in scenes):
@@ -2314,7 +2391,7 @@ AUTHOR SENTENCE SOURCE: {author_src}
 AUTHOR GENDER: {author_g}
 HEROES: {json.dumps([{'name': h['name'], 'role_en': _soft_text(h.get('role_en'), soft)} for h in heroes], ensure_ascii=False)}
 {('WORLD: ' + spine['world_en']) if spine.get('world_en') else ''}
-Return JSON {{"open": [1 or 2 short Persian sentences, 12 to 30 words in all: ONLY the name of the novel and of its author in English letters and,
+Return JSON {{"open": [1 or 2 short Persian sentences, 14 to 34 words in all: ONLY the PERSIAN TRANSLATION of the title of the novel («{book.get('title_fa') or book['title_en']}», written in Persian letters inside « »), then its original title in English letters, then the name of its author in English letters and,
 only if the author sentence source says so, when it was published; NOTHING about the story: no summary, no hook, no hero, no problem, no teaser, no situation],
 "heroes": []}}"""
     d1 = gemini_json(p1, minutes=8, models=WRITE_MODELS)
@@ -2686,8 +2763,9 @@ Return JSON with exactly these keys:
   exact age, face, skin tone, eyes, hair, one distinctive feature, usual clothes with colors). If CHARACTERS are given
   above, copy them unchanged. Empty list if there are no characters.
 - "scenes": a list of scene objects in EXACTLY this order of "part" ({min_sc} to {max_sc + 2} scenes in all):
-    1. ONE scene with part "open": the introduction, 1 or 2 short sentences (12 to 30 words): ONLY the name of the novel and of its
-       author in English letters and, only if the AUTHOR SENTENCE SOURCE says so, when it was published. NOTHING about the story: no
+    1. ONE scene with part "open": the introduction, 1 or 2 short sentences (14 to 34 words): ONLY the PERSIAN TRANSLATION of the title of the
+       novel (the Persian title of the book, always translated, in Persian letters), then its original title in English letters, then the author's
+       name in English letters and, only if the AUTHOR SENTENCE SOURCE says so, when it was published. NOTHING about the story: no
        summary, no hook, no situation, no hero, no problem, no teaser and no question about the plot (the story starts only after
        the introduction). Nothing else about the author (no biography), no praise.
     2. NO "heroes" scene and NO summary of any kind: right after the introduction the first "story" scene starts telling the
@@ -2825,7 +2903,7 @@ Rules for the visuals:
             scenes, problems = tagged_to_scenes(data.get("scenes"), n_ev, strict=attempt < 3,
                                                 max_words=int(hi_words * 1.2) if hi_words else None,
                                                 protected=protected_events(spine),
-                                                open_text=f"در این ویدیو، رمان {book['title_en']}، نوشتهٔ {book['author_en']}، را مرور می‌کنیم.")
+                                                open_text=open_line(book))
         except Exception as e:  # noqa: BLE001
             scenes, problems = [], [f"unreadable script: {e}"]
         if cast:
@@ -3971,6 +4049,104 @@ def new_guards(sc, beat_text, chars):
     return sc
 
 
+_CLOTH_W = r"(?:clothes|clothing|shirts?|coats?|jackets?|trousers|pants|dress(?:es)?|robes?|hats?|caps?|shoes|boots|uniforms?|armou?r|cloaks?|vests?|tunics?|suits?|scarf|scarves)"
+_CLOTH_ITEM = r"(?:an?\s+|the\s+|some\s+)?(?:[\w-]+\s+){0,3}?" + _CLOTH_W + r"\b"
+_CREATURE_CLOTHES_RX = re.compile(r"(?:,\s*|\s+)(?:and\s+)?(?:wearing|dressed in|clad in|in|with)\s+" + _CLOTH_ITEM + r"(?:\s*(?:,\s*and|,|and)\s*" + _CLOTH_ITEM + r")*", re.I)
+
+
+def _strip_creature_clothes(v):
+    return " ".join(_CREATURE_CLOTHES_RX.sub("", str(v or "")).split())
+
+
+_VESSEL_ANY_EN = re.compile(r"\b(?:(?:small|little|tiny|wooden|old|rowing|fishing|row|sailing|big|large|broken)\s+)*(?:boats?|skiffs?|dinghy|dinghies|rowboats?|canoes?|rafts?|ships?|vessels?|ferry|ferries|barges?|gondolas?|sailboats?)\b", re.I)
+_BOAT_FA2 = re.compile(_pw("قایق|پارو|زورق|کشتی(?!\\s*(?:گرفت|گیر|بگیر))|بلم|کرجی|لنج|ناخدا|ملوان|عرشه|بادبان|قایقران|کشتیبان|سفینه|ناو|اسکله|بندر", False))
+_FURN_EN = re.compile(r"\b(?:table|desk|chair|bench|stool|bed|sofa|couch|shelf|cabinet|wardrobe|bookcase)\b", re.I)
+_HUNTER_FA = re.compile(_pw("شکارچی|شکارچیان|بومی|بومیان|سرخ\\W?پوست|سرخپوست|کماندار|تیرانداز|نیزه\\W?دار"))
+_YOUNG_FA = re.compile(_pw("جوان|جوانی|جوانان|دختر جوان|مرد جوان|زن جوان", False))
+_THREE_FA = re.compile(r"(?:هر\s*سه|سه\s*(?:نفر|مرد|زن|دوست|برادر|خواهر|همراه|همسفر|جوان|پسر|دختر|سرباز|ملوان|شخص|تن)|سه\s*تن)")
+_MONSTER_CREATURE_EN = re.compile(r"monster|dragon|beast|dinosaur|demon|creature|giant|ogre|troll|alien|werewolf|vampire|serpent|kraken|raptor", re.I)
+
+
+def dec6_guards(sc, beat_text, chars, scene_text=""):
+    """Free checks in code (no Gemini call, no extra picture) for the errors of Dec 6, 2026 that the plan prompt alone did not stop:
+    1 a boat or ship in a picture although neither the sentence nor its paragraph says one; 2 a table, chair or bed without legs;
+    3 a monster dressed like a human; 4 a native hunter drawn as a child; 5 a young adult drawn as a child; 6 three people named in the
+    sentence but only two drawn (the cap is 3 only when the sentence itself says «three»). The notes are short and positive; the
+    guard text keeps at most 4 notes in all."""
+    t = DIAC.sub("", str(beat_text or "")).replace("\u200c", " ")
+    full = DIAC.sub("", str(scene_text or "")).replace("\u200c", " ")
+    notes = []
+    byname = {c.get("name"): c for c in (chars or []) if isinstance(c, dict)}
+    # 1. a boat that nobody mentions
+    if not _BOAT_FA2.search(t) and not _BOAT_FA2.search(full) and not (SEA_STORY["on"] and at_sea(t)):
+        jt = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en", "gentle_en", "setting_en")) + " " + " ".join(map(str, sc.get("must_show") or [])) \
+            + " " + " ".join(map(str, sc.get("creatures_en") or []))
+        if _VESSEL_ANY_EN.search(jt):
+            alt = "the people go on along the river bank" if is_river(t) else "the people go on their way on foot"
+            for k_ in ("visual_en", "event_en", "gentle_en", "setting_en", "action_en"):
+                v_ = str(sc.get(k_) or "")
+                if v_ and _VESSEL_ANY_EN.search(v_):
+                    v2 = _strip_sentences(v_, _VESSEL_ANY_EN)
+                    if k_ == "visual_en" and len(v2.split()) < 10:
+                        v2 = (v2 + " The people walk on along the " + ("grassy river bank." if is_river(t) else "path.")).strip()
+                    elif not v2 and k_ in ("event_en", "action_en"):
+                        v2 = alt
+                    sc[k_] = " ".join(v2.split())
+            sc["must_show"] = [x for x in (sc.get("must_show") or []) if not _VESSEL_ANY_EN.search(str(x))]
+            sc["creatures_en"] = [x for x in (sc.get("creatures_en") or []) if not _VESSEL_ANY_EN.search(str(x))]
+            if isinstance(sc.get("roles"), dict):
+                sc["roles"] = {k: (_VESSEL_ANY_EN.sub("", str(v)).strip() or "walking along") for k, v in sc["roles"].items()}
+            sc["river_en"] = str(sc.get("river_en") or "").replace(" (and their small wooden boat when the sentence has one, whole boat sitting on the water)", "")
+            notes.append("No boat or ship anywhere: the people are on land or on the river bank.")
+            print("Boat guard: a boat that the text never mentions was removed from the picture.", flush=True)
+    txt = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en")) + " " + " ".join(map(str, sc.get("must_show") or []))
+    # 2. furniture always stands on legs or a base
+    if _FURN_EN.search(txt):
+        notes.append("Every table, chair and bed stands on its own visible legs or base, floor contact drawn.")
+    # 3. a monster wears no human clothes
+    cre = [str(x) for x in (sc.get("creatures_en") or [])]
+    mon_chars = [n for n in (sc.get("characters_present") or []) if (byname.get(n) or {}).get("nonhuman")
+                 and _MONSTER_CREATURE_EN.search(" ".join(str(byname[n].get(k_) or "") for k_ in ("species_en", "look_en")))]
+    if any(_MONSTER_CREATURE_EN.search(x) for x in cre) or mon_chars:
+        sc["creatures_en"] = [(_strip_creature_clothes(x) if _MONSTER_CREATURE_EN.search(x) else x) for x in (sc.get("creatures_en") or [])]
+        notes.append("The creature is bare: its own skin, fur or scales, no human clothes, shoes or hat.")
+    # 4. a native hunter is a strong grown man with his weapon
+    if _HUNTER_FA.search(t) and not _CHILD_FA.search(t):
+        sc["others"] = [(_CHILD_EN.sub(_adult_word, str(o))) for o in (sc.get("others") or [])]
+        sc["must_show"] = ([x for x in (sc.get("must_show") or []) if not re.search(r"\b(?:boy|child|kid)\b", str(x), re.I)]
+                           + ["a strong grown hunter with a bow or spear"])[:5]
+        notes.append("The hunter is a strong grown man of about thirty with a bow or spear, never a child.")
+    # 5. a young adult is not a child
+    young_chars = []
+    for n_ in (sc.get("characters_present") or []):
+        c_ = byname.get(n_) or {}
+        try:
+            a_ = int(re.findall(r"\d+", str(c_.get("age") or ""))[0])
+        except (IndexError, ValueError):
+            a_ = 0
+        if 18 <= a_ <= 32 and not c_.get("nonhuman") and re.search(r"\byoung\b", str(c_.get("look_en") or c_.get("tag_en") or ""), re.I):
+            young_chars.append(n_)
+    if (_YOUNG_FA.search(t) or young_chars) and not _CHILD_FA.search(t):
+        notes.append("Young people are grown adults, full adult height, adult faces and bodies, never children.")
+    # 6. three people: the sentence says «three» -> three faces; otherwise two
+    hum = [n for n in (sc.get("characters_present") or []) if not (byname.get(n) or {}).get("nonhuman")]
+    if len(hum) > MAX_PEOPLE:
+        _low = str(beat_text or "").lower()
+        _named = [n_ for n_ in hum if any(tok.lower() in _low for tok in re.findall(r"[A-Za-z][A-Za-z'’\-]{2,}", n_))]
+        if _THREE_FA.search(t) or len(_named) >= 3:
+            sc["people_cap"] = MAX_PEOPLE + 1
+            notes.append("Three people side by side, each with a different face, hair and clothes; all three whole and clearly visible.")
+        else:
+            keep = hum[:MAX_PEOPLE]
+            sc["characters_present"] = [n for n in (sc.get("characters_present") or []) if n in keep or (byname.get(n) or {}).get("nonhuman")]
+    if notes:
+        old_ = str(sc.get("guard_en") or "").strip()
+        merged = (old_ + " " + " ".join(notes)).strip()
+        sents_ = re.split(r"(?<=[.])\s+", merged)
+        sc["guard_en"] = " ".join(sents_[:4])
+    return sc
+
+
 def literal_fix(sc, beat_text):
     """Free checks in code, one per mistake of the picture model that was seen in real videos:
     1. a walking cane that the source never mentions is removed from the picture text (many people held one, some two);
@@ -4490,13 +4666,17 @@ def key_events_of(scene, spine):
 
 
 def make_beats(text, words=None):
-    """Cut a paragraph into beats of about `words` (default BEAT_WORDS) words (whole sentences): one picture per beat."""
+    """Cut a paragraph into beats of about `words` (default BEAT_WORDS) words (whole sentences): one picture per beat.
+    The IMPORTANCE of the event decides how many sentences one picture may carry (user rule, Dec 6, 2026): the heart of the story
+    (BEAT_HEART words) at most 2 sentences per picture, a normal event at most 3, a light event at most 4; a picture never carries a
+    long run of sentences while another picture carries one sentence."""
     words = words or BEAT_WORDS
+    max_s = 2 if words <= BEAT_HEART else (4 if words >= BEAT_LIGHT else 3)
     sents = split_sentences(DIAC.sub("", text))
     beats, cur = [], []
     for x in sents:
         cur.append(x)
-        if sum(len(y.split()) for y in cur) >= words:
+        if sum(len(y.split()) for y in cur) >= words or len(cur) >= max_s:
             beats.append(" ".join(cur))
             cur = []
     if cur:
@@ -4579,7 +4759,7 @@ def force_named_characters(present, narration, chars):
         parts = [w for w in re.findall(r"[A-Za-z][A-Za-z'’\-]+", n) if len(w) >= 3 and w.lower() not in ("the", "and", "von", "van")]
         if n.lower() in low or any(re.search(rf"(?<![A-Za-z]){re.escape(w.lower())}(?![A-Za-z])", low) for w in parts):
             out.append(n)
-    return out[:MAX_PEOPLE]
+    return out[:MAX_PEOPLE + 1]      # a third person is kept here; dec6_guards cuts it to MAX_PEOPLE unless the sentence says «three»
 
 
 def _str_list(x, n):
@@ -4799,7 +4979,7 @@ Plans: {json.dumps(rows, ensure_ascii=False)}"""
             v["roles"] = fx["roles"]
         if isinstance(fx.get("characters_present"), list):
             ok = [n for n in fx["characters_present"] if n in names]
-            v["characters_present"] = ok[:MAX_PEOPLE]
+            v["characters_present"] = ok[:MAX_PEOPLE + 1]
         fixed += 1
         print(f"Plan review: picture plan {k} rewritten - {str(c.get('problem') or '')[:120]}", flush=True)
     print(f"Plan review: {len(idx)} plans read, {fixed} rewritten before drawing.", flush=True)
@@ -5259,6 +5439,15 @@ Rules:
 - TWO FACES AT MOST: in one picture at most 2 people have a large, clear face. Every other person (named or not) is a
   small figure far in the background or seen from behind, and "visual_en" says so. Only the people that the part really
   names or implies are drawn: never add a child, a crowd or a helper that the part does not mention.
+  EXCEPTION (the viewer must SEE everybody the sentence is about): when the Persian part says that THREE people act together
+  («سه نفر»، «هر سه»، three named characters in one sentence), all THREE are listed in "characters_present" and drawn whole, side by
+  side, each with a different face, hair color and clothes color. When a run of sentences is about three people, the pictures take
+  turns so that every one of them is seen while he or she is spoken about.
+- DEC 6 RULES (errors that came back again and again): (a) a boat, ship or raft is drawn ONLY when the Persian part or its paragraph
+  names one: «continued along the river» is people walking on the bank, never a boat; (b) every table, chair, bed and shelf stands on
+  its own visible legs or base; (c) a monster or other creature has its own skin, fur or scales and NEVER wears human clothes; (d) a
+  native hunter, a warrior or a young man or woman is a strong GROWN person, never a child; (e) a character keeps his or her gender and
+  age group of the character sheet in every picture (an old man never becomes an old woman).
 - VARIETY: when several parts are about the SAME place, the place stays the same (same walls, same objects, same
   landscape) but every picture shows another part of it, another angle, other light and other foreground objects; the event
   of its own sentence always stays the main thing.
@@ -5674,7 +5863,7 @@ _VOICE_REGEX = ((rf"(?<![\u0600-\u06FF]){_dtol('کشنده')}(?![{_PL}])", "کُ
 #   کندوکاو  -> first letter with fatha (کَندوکاو)
 #   نورزیده  -> «ن» and «و» with fatha (نَوَرزیده), also نورزید / نورزیدند
 #   ییلاق    -> the FIRST ی with kasra (یِیلاق), also ییلاقی / ییلاقات (the voice read it as «یالاق»)
-_FORCE_MARKS = (("فراق", "فَراق"), ("کتاب", "کِتاب"), ("کولی", "کُولی"), ("رشوه", "رِشوه"), ("زیرشیروانی", "زیرشِیرْوانی"), ("وقار", "وَقار"), ("باوقار", "باوَقار"), ("گراز", "گُراز"), ("کورکورانه", "کُورکُورانه"), ("پرشور", "پُرشور"), ("\u06cc\u06cc\u0644\u0627\u0642", "\u06cc\u0650\u06cc\u0644\u0627\u0642"), ("کندوکاو", "کَندوکاو"), ("نورزید", "نَوَرزید"),
+_FORCE_MARKS = (("آذرخش", "آذَرَخْش"), ("اذرخش", "آذَرَخْش"), ("فراق", "فَراق"), ("کتاب", "کِتاب"), ("کولی", "کُولی"), ("رشوه", "رِشوه"), ("زیرشیروانی", "زیرشِیرْوانی"), ("وقار", "وَقار"), ("باوقار", "باوَقار"), ("گراز", "گُراز"), ("کورکورانه", "کُورکُورانه"), ("پرشور", "پُرشور"), ("\u06cc\u06cc\u0644\u0627\u0642", "\u06cc\u0650\u06cc\u0644\u0627\u0642"), ("کندوکاو", "کَندوکاو"), ("نورزید", "نَوَرزید"),
                 ("فرافکن", "فَرافْکَن"),
                 ("سرکش", "سَرکِش"),          # «سرکش / سرکشی / سرکشان»: ک with KASRA (the voice read it with fatha)
                 ("ثروت", "سَروَت"), ("کشنده", "کُوشَنده"),
@@ -6216,13 +6405,14 @@ def lips_of(chars, name):
     return LIP_TYPES[names.index(name) % len(LIP_TYPES)] if name in names else ""
 
 
-def pick_present(chars, names):
+def pick_present(chars, names, cap=None):
     """At most MAX_PEOPLE people with a large clear face plus ONE creature or other non-human character: a creature is never
     dropped to make room for a person (the event of the story often IS the creature)."""
     byname = {c.get("name"): c for c in chars if isinstance(c, dict)}
     humans = [n for n in names if not (byname.get(n) or {}).get("nonhuman")]
     others = [n for n in names if (byname.get(n) or {}).get("nonhuman")]
-    return [n for n in names if n in humans[:MAX_PEOPLE] or n in others[:1]]
+    cap = int(cap or MAX_PEOPLE)
+    return [n for n in names if n in humans[:cap] or n in others[:1]]
 
 
 VEHICLE_RX = re.compile(r"\b(?:carriage|stagecoach|coach and (?:four|six|horses)|wagon|waggon|chariot|sleigh|sledge|hansom|buggy|phaeton|landau|brougham)\b", re.I)
@@ -6257,7 +6447,8 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     (ref_names, in the order in which the pictures are sent), the prompt points to it by number: the model copies the
     face from there."""
     byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
-    names = pick_present(chars, [n for n in (scene.get("characters_present") or []) if n in byname])
+    cap_ = int(scene.get("people_cap") or MAX_PEOPLE)
+    names = pick_present(chars, [n for n in (scene.get("characters_present") or []) if n in byname], cap_)
     present = [byname[n] for n in names]
     ref_idx = {n: k + 1 for k, n in enumerate(ref_names or [])}
     roles = scene.get("roles") if isinstance(scene.get("roles"), dict) else {}
@@ -6361,8 +6552,8 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
             count += "Hands hold only the objects of the action. "
     if has_people and FIGHT_RX.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en")) + " " + " ".join(map(str, scene.get("must_show") or []))):
         count += FIGHT_NOTE
-    if total > MAX_PEOPLE:
-        count += f"Only {MAX_PEOPLE} people have large clear faces; the others are small, far away or from behind. "
+    if total > cap_:
+        count += f"Only {cap_} people have large clear faces; the others are small, far away or from behind. "
     if has_people and not BED_WORDS.search(" ".join(str(scene.get(k) or "") for k in ("visual_en", "event_en"))):
         count += "Everybody alive and upright. "
     if has_people and ERR_HINT["t"] and scene.get("kind") != "author":
@@ -6409,7 +6600,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
                 desc += ", animal anatomy, never a human body or human face"
             parts.append(("character " if c.get("nonhuman") else "person ") + f"{k + 1}" + (f" = reference image {ri}" if ri else "") + f": {desc}"
                          + role_txt(c["name"]))
-        slots = max(MAX_PEOPLE - len(present), 0)
+        slots = max(cap_ - len(present), 0)
         duo = []
         for o in others:                      # «two agents» is two DIFFERENT people: the picture model would draw one face twice
             m = re.match(r"(?i)\s*(?:the\s+)?(?:two|both|a pair of|2)\s+(.*)", str(o))
@@ -7035,6 +7226,9 @@ def make_cast_refs(chars, era, book, seed):
             continue
         try:
             got = _draw_ref(c, k, _ref_prompt(c, era_short), cseed)
+            if not got:                                   # no reference = a face that changes in every picture: one more try, another seed
+                print(f"Reference picture of {c['name']} failed: drawn once more with another seed.", flush=True)
+                got = _draw_ref(c, k, _ref_prompt(c, era_short), cseed + 13)
             if got:
                 refs[c["name"]] = got
         except ImageServiceUnavailable:
@@ -7571,7 +7765,7 @@ def _wrap_latin(text, size, width_px):
     return textwrap.wrap(text, maxch, break_long_words=False) or [text]
 
 
-def cover_ass(title, author, font, bold):
+def cover_ass(title, author, font, bold, title_fa=""):
     """An ASS file (drawn by ffmpeg/libass, no extra library) with a BIG book standing in the background: leather cover,
     spine, page edges, gold frame, and the English title and author name on its cover."""
     X1, Y1, X2, Y2 = 80, 70, 640, 590                  # the cover (the upper part of the 720x1280 picture)
@@ -7602,6 +7796,12 @@ def cover_ass(title, author, font, bold):
     ty = 272
     ev.append(f"Dialogue: 6,0:00:00.00,0:00:10.00,Card,,0,0,0,,{{\\an5\\pos({cx},{ty})\\fs{size}\\1c&H37AFD4&\\3c&H000000&"
               f"\\bord2\\shad0\\fsp1}}" + "\\N".join(tl))
+    if title_fa:                                       # the PERSIAN translation of the title, under the gold line (user rule, Dec 6, 2026)
+        tfs = 46
+        while tfs > 28 and len(title_fa) * 0.55 * tfs > width:
+            tfs -= 4
+        ev.append(f"Dialogue: 6,0:00:00.00,0:00:10.00,Card,,0,0,0,,{{\\an5\\pos({cx},452)\\fs{tfs}\\1c&HE6F0F5&\\3c&H000000&\\bord2\\shad0}}"
+                  + "\u2067" + title_fa + "\u2069")
     if author:
         al, asz = [author], 34
         for size_try in (42, 36, 30):                  # one line if it fits, else two lines of a smaller size
@@ -7611,7 +7811,7 @@ def cover_ass(title, author, font, bold):
                 break
         else:
             al, asz = _wrap_latin(author, 32, width)[:2], 32
-        ev.append(f"Dialogue: 6,0:00:00.00,0:00:10.00,Card,,0,0,0,,{{\\an5\\pos({cx},{490 if len(al) == 1 else 480})\\fs{asz}\\1c&HE6F0F5&\\3c&H000000&"
+        ev.append(f"Dialogue: 6,0:00:00.00,0:00:10.00,Card,,0,0,0,,{{\\an5\\pos({cx},{514 if len(al) == 1 else 504})\\fs{asz}\\1c&HE6F0F5&\\3c&H000000&"
                   f"\\bord2\\shad0\\fsp3}}" + "\\N".join(al))
     return ("[Script Info]\nScriptType: v4.00+\nPlayResX: %d\nPlayResY: %d\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
@@ -7808,7 +8008,7 @@ def make_title_cards(jobs, book):
     if not title:
         return
     font = setup_sub_font()
-    (WORK / "azim_cover.ass").write_text(cover_ass(title, author, font, _sub_bold), encoding="utf-8")
+    (WORK / "azim_cover.ass").write_text(cover_ass(title, author, font, _sub_bold, esc(book.get("title_fa"))), encoding="utf-8")
     done = 0
     for k in cards:
         img = jobs[k]["img"]
@@ -9153,6 +9353,21 @@ KNOWN_ERRORS = (
     ("E42", "رویدادهای مهم با تصویر بی‌ربط و کم‌کیفیت", "رویداد مهم اول + داور «نقطهٔ اوج» + بازکشی (۴۰٪) + تصویر امن ساده", None),
     ("E43", "جذابیت شخصیت‌ها پایین است", "قانون «شخصیت جذاب» در برگهٔ شخصیت + واژه‌های سبک", "سبک نهایی‌شده"),
     ("E44", "انتهای دستور تصویر (سبک و محیط) با تصویر مرجع بریده می‌شد و سبک عوض می‌شد", "کوتاه‌کردن قانون‌های کم‌اهمیت تا ۱۸۸۰ نویسه؛ سبک و محیط هرگز بریده نمی‌شود", "پایان دستور تصویر"),
+    # ---- Dec 6, 2026 (second message)
+    ("E45", "نام کتاب در ابتدای ویدئو ترجمه نشده بود", "جملهٔ افتتاحیه با عنوان فارسی + عنوان اصلی + عنوان فارسی روی جلد (حتی برای فیلمنامهٔ ذخیره‌شده)", "ترجمهٔ عنوان در ابتدا"),
+    ("E46", "«آذرخش» اذرخش خوانده شد", "فهرست اجباری اعراب صدا (آذَرَخْش)", "تلفظ آذرخش"),
+    ("E47", "چهرهٔ شخصیت از پیرمرد به پیرزن تغییر کرد (جنسیت/سن عوض شد)", "کلمات ثابت جنسیت و سن در برگهٔ شخصیت و برچسب چهره در هر دستور تصویر", "قفل جنسیت و سن"),
+    ("E48", "هیولا مثل انسان لباس داشت", "حذف لباس از برگهٔ هیولا و از فهرست موجودات + یادداشت «هیولا برهنه و با پوست خودش»", "هیولا بدون لباس"),
+    ("E49", "شکارچی بومی به‌صورت کودک کشیده شد و شبیه شکارچی نبود", "یادداشت «شکارچی مرد بزرگسال قوی با تیر و کمان یا نیزه» + حذف واژهٔ کودک", "شکارچی بزرگسال"),
+    ("E50", "جوان به اشتباه کودک کشیده شد", "یادداشت «جوان = بزرگسال با قد و صورت بزرگسال» برای سنین ۱۷ تا ۳۲", "جوان بزرگسال"),
+    ("E51", "چند جمله دربارهٔ سه نفر بود ولی فقط دو نفر در تصویر بود", "اگر جمله «سه نفر / هر سه» بگوید یا سه نام بیاید، سقف چهره‌ها سه می‌شود وگرنه دو + نوبتی‌شدن تصویرها", "سه نفر در تصویر"),
+    ("E52", "یک تصویر برای چند جملهٔ پشت‌سرهم و جایی یک تصویر برای یک جمله", "تعداد جمله در هر تصویر از اهمیت رویداد: اوج حداکثر ۲ جمله، معمولی ۳، سبک ۴", "جمله به‌ازای تصویر"),
+    ("E53", "مسیر رود ادامه یافت و حرفی از قایق نبود ولی قایق کشیده شد", "حذف قایق/کشتی/کرجی از تصویر وقتی جمله و بند آن اسمی از قایق نمی‌آورند", "قایق بی‌ذکر"),
+    ("E54", "میز بدون پایه کشیده شد", "یادداشت «هر میز، صندلی و تخت روی پایهٔ دیدنی»", "پایهٔ میز"),
+    ("E55", "نفر سوم ابتدای داستان بدون تصویر بود و چهره‌های مختلف گرفت", "تصویر مرجع هر شخصیت؛ اگر نشد یک بار دیگر با بذر دیگر", "مرجع دوباره"),
+    ("E56", "از سه نفر داخل تصویر دو نفر دقیقاً شبیه هم بودند", "تمایز اجباری چهره/مو/لباس در کد + داور (همان E13)", None),
+    ("E57", "تصاویر بی‌ربط (منظرهٔ خالی، میز وسط اتاق) در حالی که اتفاقی در جریان است", "همان E28 + تصویر امنِ همان رویداد", "تصویر خالی"),
+    ("E58", "کیفیت نقاشی پایین و کاراکترها جذاب نیستند", "همان E27/E43 (سبک نهایی‌شده، داور، بازکشی)؛ مدل ۹B کلودفلر در سهمیهٔ رایگان جا نمی‌شود", "سبک نهایی‌شده"),
 )
 
 
@@ -9256,6 +9471,35 @@ def run_self_tests():
         check("پایان دستور تصویر", len(_o2) <= 1890 and "natural head size" in _o2[-90:])
         check("داور: تصویر خالی و گونه", "EMPTY PICTURE" in inspect.getsource(check_images) and "WRONG KIND OF CREATURE" in inspect.getsource(check_images))
         check("حافظهٔ خطا ۲", "species" in classify_errors("an octopus drawn as a shark") and "empty" in classify_errors("an empty room instead of the event"))
+        # ---- Dec 6, 2026 (second message)
+        ol = open_line({"title_en": "Dune", "title_fa": "تلماسه", "author_en": "Frank Herbert"})
+        check("ترجمهٔ عنوان در ابتدا", "«تلماسه»" in ol and "Dune" in ol and ol.index("تلماسه") < ol.index("Dune") and "title_fa" in inspect.getsource(cover_ass))
+        check("تلفظ آذرخش", "آذَرَخْش" in force_marks("آذرخش در آسمان درخشید") and "آذَرَخْش" in force_marks("اذرخش"))
+        _cc = lock_identity([{"name": "Anna", "look_en": "a weathered face with white hair and a long gray shawl", "tag_en": "white-haired grandmother", "age": 72, "key_en": "white-haired woman"},
+                             {"name": "Karl", "look_en": "a man with brown hair", "tag_en": "tall man", "age": 25}])
+        check("قفل جنسیت و سن", identity_word(_cc[0]) == "elderly woman" and identity_word(_cc[1]) == "young man" and "elderly woman" in char_tag(_cc[0]))
+        check("هیولا بدون لباس", not re.search(r"coat|trousers", _strip_creature_clothes("a huge monster in a torn coat and trousers")))
+        _g = dec6_guards({"visual_en": "Medium shot. A hunter draws a bow in the forest.", "event_en": "a hunter aims", "kind": "event", "characters_present": [], "others": ["a native boy"], "must_show": []},
+                         "شکارچی بومی کمان را کشید", [], "")
+        check("شکارچی بزرگسال", "never a child" in _g.get("guard_en", "") and not re.search(r"\bboy\b", " ".join(_g.get("others") or []), re.I))
+        _yc = [{"name": "Lena", "look_en": "a young woman with red hair", "age": 21}]
+        _g = dec6_guards({"visual_en": "A woman reads.", "event_en": "reads", "kind": "event", "characters_present": ["Lena"], "others": [], "must_show": []}, "لنا کتاب می‌خواند", _yc, "")
+        check("جوان بزرگسال", "grown adults" in _g.get("guard_en", ""))
+        _tc = [{"name": n_, "look_en": "a man", "age": 30} for n_ in ("A", "B", "C")]
+        _g3 = dec6_guards({"visual_en": "Three men enter.", "event_en": "enter", "kind": "event", "characters_present": ["A", "B", "C"], "others": [], "must_show": []}, "هر سه مرد وارد شدند", _tc, "")
+        _g2 = dec6_guards({"visual_en": "Three men enter.", "event_en": "enter", "kind": "event", "characters_present": ["A", "B", "C"], "others": [], "must_show": []}, "آنها وارد شدند", _tc, "")
+        check("سه نفر در تصویر", _g3.get("people_cap") == 3 and len(_g3["characters_present"]) == 3 and len(_g2["characters_present"]) == 2 and not _g2.get("people_cap"))
+        _bt = make_beats("جملهٔ یکم است. جملهٔ دوم است. جملهٔ سوم است. جملهٔ چهارم است. جملهٔ پنجم است. جملهٔ ششم است.", BEAT_HEART)
+        check("جمله به‌ازای تصویر", all(len(split_sentences(b_)) <= 2 for b_ in _bt) and len(_bt) >= 3)
+        _was = SEA_STORY["on"]
+        SEA_STORY["on"] = False
+        _g = dec6_guards({"visual_en": "Medium shot. Two men sit in a small wooden boat on the river. They talk.", "event_en": "they row the boat", "kind": "event", "characters_present": [],
+                          "others": [], "must_show": ["a wooden boat", "two men"], "creatures_en": []}, "آنها مسیر رود را ادامه دادند", [], "آنها مسیر رود را ادامه دادند")
+        SEA_STORY["on"] = _was
+        check("قایق بی‌ذکر", not _VESSEL_ANY_EN.search(" ".join([_g["visual_en"], _g["event_en"]] + _g["must_show"])))
+        _g = dec6_guards({"visual_en": "A man writes at a wooden table.", "event_en": "writes", "kind": "event", "characters_present": [], "others": [], "must_show": []}, "او نوشت", [], "")
+        check("پایهٔ میز", "visible legs" in _g.get("guard_en", ""))
+        check("مرجع دوباره", "drawn once more" in inspect.getsource(make_cast_refs))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -9382,6 +9626,11 @@ def main():
         book["author_fa"] = fa_author(book.get("author_fa"), book.get("author_en"))
     elif fa_author("", book.get("author_en")):
         book["author_fa"] = fa_author("", book.get("author_en"))
+    _o = next((x for x in script["scenes"] if x.get("part") == "open"), None)
+    if _o is not None and "«" in open_line(book) and "«" not in str(_o.get("narration_fa") or ""):
+        _o["narration_fa"] = open_line(book)          # a saved script: the Persian title of the book must be at the very start
+        _o["spoken_fa"] = _o["narration_fa"]
+        print("Opening line: the Persian title of the book was added to the title line.", flush=True)
     if script.get("visual_version") != VISUAL_VERSION:
         print("The pictures of this script are planned again (exact people, different looks, place from the sentence).",
               flush=True)
@@ -9545,6 +9794,7 @@ def main():
                 island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
             literal_fix(sc, beat)                  # no cane out of nowhere, a shelter is a building, real animals, one leg, old people look old
             new_guards(sc, beat, script.get("characters", []))   # octopus is not a shark, a dog is not a monster, kids are small, ship scale, wheel, legs, no signs, no empty scene
+            dec6_guards(sc, beat, script.get("characters", []), s.get("narration_fa", ""))   # no boat nobody mentions, table legs, bare monster, adult hunter, three people
             if dead and not any((events_by_id.get(x_) or {}).get("flashback") for x_ in (s.get("ev_ids") or [])):
                 drop_dead_from_pic(sc, is_dead)    # a character who died in an earlier picture is never drawn again (alive)
             card_kind = None
@@ -9561,7 +9811,7 @@ def main():
             reused = False
             def build(fix="", use_refs=True, limit=None, sc=sc, i=i):
                 chars = script.get("characters", [])
-                names = pick_present(chars, [n for n in (sc.get("characters_present") or [])])
+                names = pick_present(chars, [n for n in (sc.get("characters_present") or [])], sc.get("people_cap"))
                 rn = [n for n in names if n in cast_refs][:MAX_REFS] if use_refs else []
                 sref = STYLE_REF["path"] if (STYLE_REF_GEN and use_refs and STYLE_REF["path"] and Path(STYLE_REF["path"]).exists() and sc.get("kind") != "author") else None
                 prompt_ = build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref))
