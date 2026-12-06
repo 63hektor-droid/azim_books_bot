@@ -295,5 +295,14 @@
   "author_en": "Jules Verne",
   "date": "2026-12-05",
   "cover": true
+ },
+ {
+  "slug": "the-war-of-the-worlds",
+  "title_fa": "جنگ دنیاها",
+  "title_en": "The War of the Worlds",
+  "author_fa": "اچ. جی. ولز",
+  "author_en": "H. G. Wells",
+  "date": "2026-12-06",
+  "cover": true
  }
 ]

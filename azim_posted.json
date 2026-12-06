@@ -773,5 +773,15 @@
   "date_pt": "2026-12-05",
   "wiki": "Journey to the Centre of the Earth",
   "date": "2026-12-05"
+ },
+ {
+  "title_en": "The War of the Worlds",
+  "title_fa": "جنگ دنیاها",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-06",
+  "wiki": "The War of the Worlds",
+  "date": "2026-12-06"
  }
 ]
