@@ -783,5 +783,15 @@
   "date_pt": "2026-12-06",
   "wiki": "The War of the Worlds",
   "date": "2026-12-06"
+ },
+ {
+  "title_en": "The Time Machine",
+  "title_fa": "ماشین زمان",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-12-07",
+  "wiki": "The Time Machine",
+  "date": "2026-12-07"
  }
 ]
