@@ -793,5 +793,15 @@
   "date_pt": "2026-12-07",
   "wiki": "The Time Machine",
   "date": "2026-12-07"
+ },
+ {
+  "title_en": "The Invisible Man",
+  "title_fa": "مرد نامرئی",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-09",
+  "wiki": "The Invisible Man",
+  "date": "2026-12-09"
  }
 ]
