@@ -813,5 +813,15 @@
   "date_pt": "2026-12-11",
   "wiki": "Peter Pan (play and novel)",
   "date": "2026-12-11"
+ },
+ {
+  "title_en": "The Wonderful Wizard of Oz",
+  "title_fa": "جادوگر شهر از",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-13",
+  "wiki": "The Wonderful Wizard of Oz",
+  "date": "2026-12-13"
  }
 ]
