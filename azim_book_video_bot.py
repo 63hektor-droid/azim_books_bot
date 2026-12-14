@@ -8823,7 +8823,9 @@ def setup_sub_font():
             fam = f["name"].getBestFamilyName()
             d = WORK / "azim_fonts"
             d.mkdir(parents=True, exist_ok=True)
-            shutil.copy(path, d / Path(path).name)
+            dst_ = d / Path(path).name
+            if not (dst_.exists() and Path(path).resolve() == dst_.resolve()):     # the downloaded Vazirmatn already lives there
+                shutil.copy(path, dst_)
             print(f"Subtitle font: {fam} ({path})", flush=True)
             global _sub_bold
             _sub_bold = "bold" in Path(path).name.lower()
@@ -9696,6 +9698,7 @@ KNOWN_ERRORS = (
     ("E80", "یک شخصیت دو بار در کنار خودش کشیده شد", "نام تکراری در فهرست حاضران حذف می‌شود + داور «همان شخص دو بار»", "شخصیت یک بار"),
     ("E81", "تصاویر جمع‌بندی به داستان ربطی نداشت (دوباره)", "همان E63 (رویداد واقعی داستان) + داور: آدم ایستاده رو به بیننده نمرهٔ پایین", "رویداد جمع‌بندی"),
     ("E82", "خلاصهٔ داستان کیفیت پایین دارد (دوباره)", "همان E69 + بررسی شخصیت‌های توضیح‌داده‌نشده در آزمون بیننده", "زنجیرهٔ خلاصه"),
+    ("E83", "فونت وزیرمتن (زیرنویس) دانلود می‌شد ولی به‌خاطر خطای «همان فایل» کنار گذاشته می‌شد و زیرنویس با DejaVu ساخته می‌شد", "کپی فونت وقتی مبدأ و مقصد یکی است انجام نمی‌شود؛ لاگ باید «Subtitle font: Vazirmatn» بنویسد", "فونت زیرنویس"),
 )
 
 
@@ -9862,6 +9865,7 @@ def run_self_tests():
         _lv = level_tempos([{"narration_fa": " ".join(["کلمه"] * 20)}] * 5, [10, 10, 10, 5, 10])
         check("یکنواختی سرعت", _lv[3] < 0.9 and _lv[0] == 1.0 and all(0.86 <= t_ <= 1.18 for t_ in _lv))
         check("معرفی شخصیت", "WHO IS WHO" in TONE_RULES and "unexplained" in inspect.getsource(story_gate) and "جادوگر" in _ROLE_FA.pattern)
+        check("فونت زیرنویس", "resolve()" in inspect.getsource(setup_sub_font))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
