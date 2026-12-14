@@ -309,12 +309,22 @@ def save_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+SHORT_RETRIES = 2          # a book whose voice came out shorter than 3 minutes is tried again once; refused for good after this many failures
+
+
 def rejected_titles(rejected):
     # a book refused only because its Plot was too long/short for the OLD limits is tried again (the limits changed)
     tag = f"[{PLOT_MIN_WORDS}-{PLOT_MAX_WORDS}]"
+    # a famous book that failed only because its first script/voice was too short (a weak writing run) is NOT lost at the first failure
+    short_n = {}
+    for r in rejected:
+        if isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a 3-minute video"):
+            short_n[r.get("title_en")] = short_n.get(r.get("title_en"), 0) + 1
     return [r["title_en"] if isinstance(r, dict) else str(r) for r in rejected
             if not (isinstance(r, dict) and "no usable Plot section" in str(r.get("reason") or "")
-                    and tag not in str(r.get("reason") or ""))]
+                    and tag not in str(r.get("reason") or ""))
+            and not (isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a 3-minute video")
+                     and short_n.get(r.get("title_en"), 0) < SHORT_RETRIES)]
 
 
 def reject_book(rejected, book, reason):
@@ -9023,6 +9033,29 @@ PUBLISH_HOURS = (os.environ.get("AZIM_PUBLISH_HOURS") or "8,15").strip()     # I
 PUBLISH_MAX_WAIT = int(os.environ.get("AZIM_PUBLISH_MAX_WAIT") or 75) * 60   # never wait longer than this
 
 
+POST_MIN_GAP_H = float(os.environ.get("AZIM_MIN_GAP_H") or 4)      # two videos are at least this many hours apart
+POSTS_PER_DAY = int(os.environ.get("AZIM_POSTS_PER_DAY") or 2)     # at most this many videos per Iran calendar day
+
+
+def too_many_posts(posted, now=None):
+    """Backup schedules may start a run although the video of this slot is already posted. Returns a reason (text) when a new video
+    must NOT be made now, else None. Only entries with posted_at (Iran time) count; older entries are ignored."""
+    now = now or datetime.now(IRAN_TZ)
+    times = []
+    for p in posted:
+        try:
+            if p.get("posted_at"):
+                times.append(datetime.fromisoformat(p["posted_at"]).astimezone(IRAN_TZ))
+        except Exception:  # noqa: BLE001
+            continue
+    if sum(1 for t in times if t.date() == now.date()) >= POSTS_PER_DAY:
+        return f"{POSTS_PER_DAY} videos were already posted today (Iran date {now.date()})"
+    for t in times:
+        if 0 <= (now - t).total_seconds() < POST_MIN_GAP_H * 3600:
+            return f"the last video was posted at {t:%H:%M}, less than {POST_MIN_GAP_H:g} hours ago"
+    return None
+
+
 def wait_for_publish_time():
     """The finished video waits until the next publishing hour (Iran time, default 08:00 and 15:00) if that hour
     is at most PUBLISH_MAX_WAIT seconds away. A video that is already late, or a manual run far from a publishing
@@ -9699,6 +9732,8 @@ KNOWN_ERRORS = (
     ("E81", "تصاویر جمع‌بندی به داستان ربطی نداشت (دوباره)", "همان E63 (رویداد واقعی داستان) + داور: آدم ایستاده رو به بیننده نمرهٔ پایین", "رویداد جمع‌بندی"),
     ("E82", "خلاصهٔ داستان کیفیت پایین دارد (دوباره)", "همان E69 + بررسی شخصیت‌های توضیح‌داده‌نشده در آزمون بیننده", "زنجیرهٔ خلاصه"),
     ("E83", "فونت وزیرمتن (زیرنویس) دانلود می‌شد ولی به‌خاطر خطای «همان فایل» کنار گذاشته می‌شد و زیرنویس با DejaVu ساخته می‌شد", "کپی فونت وقتی مبدأ و مقصد یکی است انجام نمی‌شود؛ لاگ باید «Subtitle font: Vazirmatn» بنویسد", "فونت زیرنویس"),
+    ("E84", "کتاب مشهور (پینوکیو) به‌خاطر یک بار کوتاه‌شدن صدا برای همیشه رد شد", "رد «خیلی کوتاه» فقط بعد از دو بار شکست دائمی است؛ بار اول دوباره امتحان می‌شود", "رد نرم کتاب"),
+    ("E85", "اجرای زمان‌بندی‌شدهٔ گیت‌هاب روزی یک بار و دیر می‌آید و ویدئو ساعت ۸ و ۱۵ منتشر نمی‌شود", "ساعت‌های پشتیبان در workflow + نگهبان: حداکثر ۲ ویدئو در روز و فاصلهٔ ۴ ساعت (اجرای دستی هیچ‌وقت مسدود نمی‌شود)", "نگهبان زمان‌بندی"),
 )
 
 
@@ -9866,6 +9901,16 @@ def run_self_tests():
         check("یکنواختی سرعت", _lv[3] < 0.9 and _lv[0] == 1.0 and all(0.86 <= t_ <= 1.18 for t_ in _lv))
         check("معرفی شخصیت", "WHO IS WHO" in TONE_RULES and "unexplained" in inspect.getsource(story_gate) and "جادوگر" in _ROLE_FA.pattern)
         check("فونت زیرنویس", "resolve()" in inspect.getsource(setup_sub_font))
+        _rj = [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: x"}]
+        _r2 = _rj + [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: y"}]
+        _r3 = [{"title_en": "Old Book", "reason": "Gemini blocked the prompt: z"}]
+        check("رد نرم کتاب", "Pinocchio" not in rejected_titles(_rj) and "Pinocchio" in rejected_titles(_r2) and "Old Book" in rejected_titles(_r3))
+        _n = datetime(2026, 12, 15, 10, 0, tzinfo=IRAN_TZ)
+        _ps = lambda *hh: [{"posted_at": datetime(2026, 12, 15, h, 0, tzinfo=IRAN_TZ).isoformat()} for h in hh]
+        check("نگهبان زمان‌بندی", too_many_posts(_ps(8), _n) is not None and too_many_posts(_ps(), _n) is None
+              and too_many_posts([{"title_en": "old"}], _n) is None
+              and too_many_posts(_ps(1, 5), datetime(2026, 12, 15, 23, 0, tzinfo=IRAN_TZ)) is not None
+              and too_many_posts(_ps(8), datetime(2026, 12, 15, 15, 0, tzinfo=IRAN_TZ)) is None)
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -9907,6 +9952,12 @@ def main():
     posted = load_json(POSTED_FILE, [])
     rejected = load_json(REJECTED_FILE, [])
     _VARIETY["n"] = len(posted)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":          # a manual run (workflow_dispatch) is never blocked
+        why_ = too_many_posts(posted)
+        if why_:
+            print(f"Backup schedule: no new video is needed now ({why_}). Nothing is started, so no Gemini quota is spent.", flush=True)
+            set_status("⏸️", "این اجرای پشتیبان ویدئویی نساخت، چون ویدئوی این نوبت قبلاً منتشر شده است.")
+            return
     if len(posted) >= TOTAL_BOOKS:
         print("All books are done.")
         set_status("🏁", "همهٔ کتاب‌ها منتشر شده‌اند.")
@@ -10307,7 +10358,8 @@ def main():
         status_line(f"اینستاگرام: منتشر نشد ({str(e)[:140]}).")
 
     posted.append({"title_en": book["title_en"], "title_fa": book.get("title_fa") or "",
-                   "type": "novel", "voice": kind, "engine": VOICE_USED["engine"], "date_pt": pacific_today(), "wiki": src["title"], "date": date.today().isoformat()})
+                   "type": "novel", "voice": kind, "engine": VOICE_USED["engine"], "date_pt": pacific_today(), "wiki": src["title"], "date": date.today().isoformat(),
+                   "posted_at": datetime.now(IRAN_TZ).isoformat(timespec="minutes")})
     save_json(POSTED_FILE, posted)
     try:                                   # the website page: any problem here is only printed, the video is already posted
         cover_ = next((j["img"] for j in jobs if not j.get("card") and Path(j["img"]).exists()),

@@ -6,6 +6,11 @@ on:
     # Iran time (UTC+3:30): the video is POSTED at 08:00 and 15:00. The run starts one hour earlier
     # (07:00 and 14:00 Iran = 03:30 and 10:30 UTC); the bot holds the finished video until the exact hour.
     - cron: "30 3,10 * * *"
+    # BACKUP starts: GitHub often delays or drops scheduled runs (only about one run per day arrived). A backup run does nothing
+    # (no Gemini, no Cloudflare) when a video was already posted in the last 4 hours or 2 videos were posted today; otherwise it
+    # makes the missing video. Odd minutes are used on purpose: GitHub is busiest at :00 and :30.
+    - cron: "52 4,11 * * *"
+    - cron: "17 6,13 * * *"
 
 permissions:
   contents: write
