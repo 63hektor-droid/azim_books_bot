@@ -2,6 +2,11 @@ name: azim-book-video
 
 on:
   workflow_dispatch:
+    inputs:
+      from_clock:
+        description: "1 = started by the external clock (Cloudflare Worker): the same guard as a scheduled run applies. A manual run leaves it 0."
+        required: false
+        default: "0"
   schedule:
     # Iran time (UTC+3:30): the video is POSTED at 08:00 and 15:00. The run starts one hour earlier
     # (07:00 and 14:00 Iran = 03:30 and 10:30 UTC); the bot holds the finished video until the exact hour.
@@ -83,6 +88,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AZIM_FROM_CLOCK: ${{ github.event.inputs.from_clock }}
           # switches: Settings -> Secrets and variables -> Actions -> Variables (empty = default)
           HF_TOKEN: ${{ secrets.HF_TOKEN }}                                # optional: English words in the Pocket voice
           AZIM_TTS: ${{ vars.AZIM_TTS }}                                  # gemini (default) or pocket

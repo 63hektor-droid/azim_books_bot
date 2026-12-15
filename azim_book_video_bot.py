@@ -142,6 +142,7 @@ class GeminiQuotaExhausted(RuntimeError):
 
 CALLS = {"gemini": 0, "voice": 0, "cloudflare": 0}      # how many calls this run made (printed at the end)
 CALLS_BY_MODEL = {}
+CALLS_BY_STEP = {}      # "function: model" -> number of Gemini calls (which step spends which model quota)
 # Cloudflare accounting of THIS run (to compare with the dashboard "Neurons used today"): picture calls that
 # worked / failed and the neurons they should cost by the official price list (an ESTIMATE, not the real bill).
 CF_STATS = {"ok": 0, "fail": 0, "est_neurons": 0.0, "by_status": {}}
@@ -152,6 +153,8 @@ def print_call_counts():
     per = ", ".join(f"{m}: {n}" for m, n in sorted(CALLS_BY_MODEL.items()))
     print(f"CALLS THIS RUN: Gemini text/picture/audio {CALLS['gemini']} ({per or '-'}), "
           f"Gemini voice {CALLS['voice']}, Cloudflare pictures {CALLS['cloudflare']}", flush=True)
+    if CALLS_BY_STEP:
+        print("GEMINI CALLS BY STEP: " + "; ".join(f"{k} x{n}" for k, n in sorted(CALLS_BY_STEP.items())), flush=True)
     if CALLS["cloudflare"]:
         print(f"CLOUDFLARE THIS RUN: {CF_STATS['ok']} pictures drawn, {CF_STATS['fail']} calls failed "
               f"(by status: {CF_STATS['by_status']}); estimated neurons by the official price list: "
@@ -238,6 +241,8 @@ def gemini_json(prompt, minutes=12, models=None, image=None, read_timeout=150, a
                 print(f"Gemini: round={round_no} model={model}", flush=True)
                 CALLS["gemini"] += 1
                 CALLS_BY_MODEL[model] = CALLS_BY_MODEL.get(model, 0) + 1
+                _k = f"{sys._getframe(1).f_code.co_name}: {model}"
+                CALLS_BY_STEP[_k] = CALLS_BY_STEP.get(_k, 0) + 1
                 r = requests.post(url, headers=headers, json=body, timeout=(30, read_timeout))
                 if r.status_code == 200:
                     j = r.json()
@@ -1411,7 +1416,7 @@ SOURCE TEXT:
 Return JSON with exactly this key:
 {PLACES_SPEC}"""
     try:
-        return clean_locations(gemini_json(prompt, minutes=5, models=WRITE_MODELS).get("locations"))
+        return clean_locations(gemini_json(prompt, minutes=5, models=CHEAP_MODELS).get("locations"))
     except (GeminiBlocked, GeminiQuotaExhausted):
         raise
     except Exception as e:  # noqa: BLE001
@@ -2622,6 +2627,11 @@ def write_run_summary():
         icon = RUN_STATUS["icon"] or "ℹ️"
         text = RUN_STATUS["text"] or "اجرا تمام شد و ویدئویی ساخته نشد (دلیل در لاگ)."
         body = [f"## {icon} {text}", ""] + [f"- {x}" for x in RUN_STATUS["lines"]]
+        if CALLS_BY_MODEL:
+            body += ["", "### مصرف Gemini در این اجرا", "", "| مدل | تعداد تماس |", "|---|---|"]
+            body += [f"| {m} | {n} |" for m, n in sorted(CALLS_BY_MODEL.items())]
+            body += ["", "| مرحله: مدل | تعداد |", "|---|---|"]
+            body += [f"| {k} | {n} |" for k, n in sorted(CALLS_BY_STEP.items())]
         with open(path, "a", encoding="utf-8") as f:
             f.write("\n".join(body) + "\n")
     except Exception:  # noqa: BLE001
@@ -4880,7 +4890,7 @@ Keep the same characters, the SAME PLACE (its concrete details stay, only the vi
 Return JSON {{"visuals": [{{"i": 0, "shot": "...", "visual_en": "..."}}]}}
 Pictures: {json.dumps(jobs, ensure_ascii=False)}"""
     try:
-        out = gemini_json(prompt, minutes=5, models=WRITE_MODELS)["visuals"]
+        out = gemini_json(prompt, minutes=5, models=CHEAP_MODELS)["visuals"]
         n = 0
         for v in out:
             k = int(v["i"])
@@ -5165,7 +5175,7 @@ def plan_in_parts(prompt, items, scenes):
         for attempt in range(2):
             p = head.replace(f"with exactly {n_all} items", f"with exactly {len(pending)} items") + sep + json.dumps(pending, ensure_ascii=False)
             try:
-                out = gemini_json(p, minutes=10, models=WRITE_MODELS)["visuals"]
+                out = gemini_json(p, minutes=10, models=CHEAP_MODELS)["visuals"]
             except (GeminiBlocked, GeminiQuotaExhausted):
                 raise
             except Exception as e:  # noqa: BLE001
@@ -7912,7 +7922,7 @@ def design_author(book, src):
   a library reading table with stacks of books; an armchair with a manuscript...). Each starts with "the writer sits" and
   names 4 concrete objects. Everything stands in the LOWER part of the picture; nothing is outdoors."""
     try:
-        d = gemini_json(prompt, minutes=4, models=WRITE_MODELS)
+        d = gemini_json(prompt, minutes=4, models=CHEAP_MODELS)
         sc = [" ".join(str(x).split()) for x in (d.get("scenes_en") or []) if str(x).strip()][:4]
         look = " ".join(str(d.get("look_en") or "").split())
         gender = "woman" if str(d.get("gender") or "").lower().startswith("w") else "man"
@@ -9734,6 +9744,7 @@ KNOWN_ERRORS = (
     ("E83", "فونت وزیرمتن (زیرنویس) دانلود می‌شد ولی به‌خاطر خطای «همان فایل» کنار گذاشته می‌شد و زیرنویس با DejaVu ساخته می‌شد", "کپی فونت وقتی مبدأ و مقصد یکی است انجام نمی‌شود؛ لاگ باید «Subtitle font: Vazirmatn» بنویسد", "فونت زیرنویس"),
     ("E84", "کتاب مشهور (پینوکیو) به‌خاطر یک بار کوتاه‌شدن صدا برای همیشه رد شد", "رد «خیلی کوتاه» فقط بعد از دو بار شکست دائمی است؛ بار اول دوباره امتحان می‌شود", "رد نرم کتاب"),
     ("E85", "اجرای زمان‌بندی‌شدهٔ گیت‌هاب روزی یک بار و دیر می‌آید و ویدئو ساعت ۸ و ۱۵ منتشر نمی‌شود", "ساعت‌های پشتیبان در workflow + نگهبان: حداکثر ۲ ویدئو در روز و فاصلهٔ ۴ ساعت (اجرای دستی هیچ‌وقت مسدود نمی‌شود)", "نگهبان زمان‌بندی"),
+    ("E86", "سهمیهٔ روزانهٔ مدل‌های قوی Gemini در ویدیوی اول (حتی با کارهای طراحی انگلیسی) تمام می‌شد و ویدیوی دوم متن فارسی را با مدل سبک می‌نوشت", "طراحی مکان‌ها/نویسنده/تنوع و برنامهٔ تصاویر اول به مدل سبک می‌رود؛ مدل قوی برای متن فارسی، ستون فقرات و درگاه داستان می‌ماند؛ مصرف هر مرحله در خلاصهٔ اجرا ثبت می‌شود", "سهمیهٔ مدل قوی"),
 )
 
 
@@ -9907,6 +9918,9 @@ def run_self_tests():
         check("رد نرم کتاب", "Pinocchio" not in rejected_titles(_rj) and "Pinocchio" in rejected_titles(_r2) and "Old Book" in rejected_titles(_r3))
         _n = datetime(2026, 12, 15, 10, 0, tzinfo=IRAN_TZ)
         _ps = lambda *hh: [{"posted_at": datetime(2026, 12, 15, h, 0, tzinfo=IRAN_TZ).isoformat()} for h in hh]
+        check("سهمیهٔ مدل قوی", all("CHEAP_MODELS" in inspect.getsource(f_) for f_ in (design_places, diversify_visuals, plan_in_parts, design_author))
+              and all("WRITE_MODELS" in inspect.getsource(f_) for f_ in (write_scenes, story_gate, review_script, build_spine, design_cast))
+              and "sys._getframe(1)" in inspect.getsource(gemini_json))
         check("نگهبان زمان‌بندی", too_many_posts(_ps(8), _n) is not None and too_many_posts(_ps(), _n) is None
               and too_many_posts([{"title_en": "old"}], _n) is None
               and too_many_posts(_ps(1, 5), datetime(2026, 12, 15, 23, 0, tzinfo=IRAN_TZ)) is not None
@@ -9952,7 +9966,7 @@ def main():
     posted = load_json(POSTED_FILE, [])
     rejected = load_json(REJECTED_FILE, [])
     _VARIETY["n"] = len(posted)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":          # a manual run (workflow_dispatch) is never blocked
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AZIM_FROM_CLOCK") == "1":     # a manual run is never blocked
         why_ = too_many_posts(posted)
         if why_:
             print(f"Backup schedule: no new video is needed now ({why_}). Nothing is started, so no Gemini quota is spent.", flush=True)
