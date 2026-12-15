@@ -833,5 +833,16 @@
   "date_pt": "2026-12-14",
   "wiki": "The Wind in the Willows",
   "date": "2026-12-14"
+ },
+ {
+  "title_en": "The Adventures of Pinocchio",
+  "title_fa": "ماجراهای پینوکیو",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-15",
+  "wiki": "The Adventures of Pinocchio",
+  "date": "2026-12-15",
+  "posted_at": "2026-12-15T18:01+03:30"
  }
 ]
