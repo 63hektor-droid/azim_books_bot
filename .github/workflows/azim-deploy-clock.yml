@@ -1,0 +1,41 @@
+name: azim-deploy-clock
+# Deploys (or updates) the Cloudflare Worker "azim-clock" that starts the book-video workflow at exact times.
+# Run it by hand (Actions tab -> azim-deploy-clock -> Run workflow) after adding the repo secret AZIM_DISPATCH_TOKEN.
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      DISPATCH_TOKEN: ${{ secrets.AZIM_DISPATCH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Write the Worker settings
+        run: |
+          mkdir -p clock && cp azim_cron_worker.js clock/azim_cron_worker.js
+          cat > clock/wrangler.toml <<'TOML'
+          name = "azim-clock"
+          main = "azim_cron_worker.js"
+          compatibility_date = "2026-12-01"
+          workers_dev = false
+          [triggers]
+          crons = ["30 3 * * *", "10 5 * * *", "30 10 * * *", "10 12 * * *"]
+          TOML
+          sed -i 's/^          //' clock/wrangler.toml
+          cat clock/wrangler.toml
+      - name: Deploy the Worker
+        working-directory: clock
+        run: npx --yes wrangler@4 deploy 2>&1 | tail -25
+      - name: Store the GitHub token inside the Worker
+        working-directory: clock
+        run: |
+          if [ -n "$DISPATCH_TOKEN" ]; then
+            printf '%s' "$DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GITHUB_TOKEN 2>&1 | tail -5
+          else
+            echo "AZIM_DISPATCH_TOKEN is not set yet, so the Worker cannot start the workflow until it is added and this workflow is run again."
+          fi
