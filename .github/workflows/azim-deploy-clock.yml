@@ -28,6 +28,14 @@ jobs:
           TOML
           sed -i 's/^          //' clock/wrangler.toml
           cat clock/wrangler.toml
+      - name: Make sure the account has a workers.dev name
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          sub=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" | python3 -c "import sys,json; d=json.load(sys.stdin); print((d.get('result') or {}).get('subdomain') or '')")
+          echo "existing workers.dev name = [$sub]"
+          if [ -z "$sub" ]; then
+            curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d "{\"subdomain\":\"azim-clock-$RANDOM\"}" "$API" | python3 -c "import sys,json; d=json.load(sys.stdin); print('create name success =', d.get('success'), [e.get('message') for e in d.get('errors',[])])"
+          fi
       - name: Deploy the Worker
         working-directory: clock
         run: |
