@@ -30,7 +30,9 @@ jobs:
           cat clock/wrangler.toml
       - name: Deploy the Worker
         working-directory: clock
-        run: npx --yes wrangler@4 deploy 2>&1 | tail -25
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy 2>&1 | tail -25
       - name: Store the GitHub token inside the Worker
         working-directory: clock
         run: |
