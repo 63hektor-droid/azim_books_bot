@@ -1,0 +1,16 @@
+name: azim-worker-probe
+# One-time check (run by hand): can the Cloudflare token already in the secrets deploy a Worker with Cron Triggers?
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare what this token may do
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | python3 -c "import sys,json; d=json.load(sys.stdin); print('token verify success =', d.get('success'), [e.get('message') for e in d.get('errors',[])])"
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/scripts" | python3 -c "import sys,json; d=json.load(sys.stdin); print('list Workers success =', d.get('success'), [e.get('message') for e in d.get('errors',[])], 'existing =', [x.get('id') for x in (d.get('result') or [])])"
+          curl -s -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/subdomain" | python3 -c "import sys,json; d=json.load(sys.stdin); print('workers.dev subdomain success =', d.get('success'), [e.get('message') for e in d.get('errors',[])], (d.get('result') or {}).get('subdomain'))"
