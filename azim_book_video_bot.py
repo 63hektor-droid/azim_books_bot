@@ -8321,6 +8321,8 @@ def stamp_painting(jobs):
 def make_title_cards(jobs, book):
     """Parts about the author, the book or its message: the picture (a writer at a desk) is drawn and checked like every
     other picture; here a BIG book with the ENGLISH title and author name is laid over its empty upper wall."""
+    if os.environ.get("AZIM_BOOK_ON_PICTURES") != "1":       # user decision (Dec 18, 2026): no big book with the names on the pictures
+        return
     cards = [k for k, j in enumerate(jobs) if j.get("card")]
     if not cards:
         return
