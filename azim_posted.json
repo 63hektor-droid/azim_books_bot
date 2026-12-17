@@ -866,5 +866,16 @@
   "wiki": "The Lion, the Witch and the Wardrobe",
   "date": "2026-12-17",
   "posted_at": "2026-12-17T08:00+03:30"
+ },
+ {
+  "title_en": "Charlie and the Chocolate Factory",
+  "title_fa": "چارلی و کارخانه شکلات‌سازی",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-12-17",
+  "wiki": "Charlie and the Chocolate Factory",
+  "date": "2026-12-17",
+  "posted_at": "2026-12-17T15:09+03:30"
  }
 ]
