@@ -47,6 +47,7 @@ JOB_BUDGET = 340 * 60     # seconds; GitHub Actions default job limit is 360 min
 
 W, H = 1920, 1080         # horizontal 16:9 full HD: the video is made for YouTube
 FPS = 25
+STAGE = {"v": "final"}   # "prep" (script + pictures, a day or two before) or "final" (checks, voice, video, publish): set in main()
 PAD = 0.25                # pause after each scene (seconds)
 TOTAL_BOOKS = 2000              # only novels
 MAX_SECONDS = 720         # every video is at most 12 minutes
@@ -299,6 +300,10 @@ WRITE_MODELS = list(FREE_TEXT_MODELS)
 # cheap jobs (picture check, simple rewrites) go to the lite model first: every model has its own quota
 CHEAP_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", GEMINI_MODEL,
                 "gemini-3.6-flash", "gemini-flash-latest"]
+# QUALITY MODE (user's plan, Dec 18, 2026): a video now spreads over 2-3 days of free quota, so the planning and checking steps use the STRONG
+# models first too (the lite ones stay as fallback when a strong model's daily quota is finished). AZIM_QUALITY=0 = the old cheap-first order.
+if os.environ.get("AZIM_QUALITY", "1") != "0":
+    CHEAP_MODELS = list(WRITE_MODELS)
 
 
 # ---------------------------------------------------------------- the book and its reliable source
@@ -8353,7 +8358,13 @@ def make_title_cards(jobs, book):
 
 # 2 videos a day use about 2 x 2,000 of the 10,000 free neurons, so there is room to draw weak pictures again more often.
 # (A NEW variable name on purpose: the workflow still sets the old AZIM_REDRAW_FRAC=0.4, which is no longer read.)
-REDRAW_FRAC = float(os.environ.get("AZIM_REDRAW_SHARE") or 0.5)   # at most this share of the pictures is drawn again
+REDRAW_SHARE_ENV = os.environ.get("AZIM_REDRAW_SHARE")
+
+
+def redraw_frac():
+    return float(REDRAW_SHARE_ENV or (0.9 if STAGE["v"] == "prep" else 0.6))
+
+
 REDRAW_MIN_LEFT = float(os.environ.get("AZIM_REDRAW_MIN_LEFT") or 1500)   # fewer free neurons left today: no more redraws, finish the video
 STYLE_REF_GEN = os.environ.get("AZIM_STYLE_REF_GEN") == "1"   # a picture as style reference copies its CONTENT too: off by default
 DUP_SSIM = float(os.environ.get("AZIM_DUP_SSIM") or 0.55)
@@ -8629,7 +8640,7 @@ def check_and_fix_images(jobs):
         todo = []
         # free quota is precious: the total number of redraws of one video is limited and the WORST pictures go first
         low.sort(key=lambda kv: best[kv[0]][0] if kv[0] in best else 0)
-        budget = max(2, int(len(jobs) * REDRAW_FRAC) - PLACE_CALLS["n"]) - redrawn     # the place references come out of this budget
+        budget = max(2, int(len(jobs) * redraw_frac()) - PLACE_CALLS["n"]) - redrawn     # the place references come out of this budget
         low = low[:max(budget, 0)]
         if not low:
             print("Redraw budget of this video is used: the best pictures so far are kept.", flush=True)
@@ -9123,7 +9134,24 @@ PUBLISH_MAX_WAIT = int(os.environ.get("AZIM_PUBLISH_MAX_WAIT") or 75) * 60   # n
 POST_MIN_GAP_H = float(os.environ.get("AZIM_MIN_GAP_H") or 4)      # two videos are at least this many hours apart
 POSTS_PER_DAY = int(os.environ.get("AZIM_POSTS_PER_DAY") or 1)     # at most this many videos per Iran calendar day
 # 3 videos a week: Saturday, Monday, Wednesday (Python weekday: Monday = 0). Manual runs are never blocked.
-PUBLISH_DAYS = tuple(int(x) for x in (os.environ.get("AZIM_PUBLISH_DAYS") or "5,0,2").split(",") if x.strip())
+PUBLISH_DAYS = (5, 0, 2)                 # = FINAL_DAYS: Saturday, Monday, Wednesday (kept for the self-test)
+
+
+# Every video uses the free quotas of SEVERAL days (user's plan, Dec 18, 2026): Monday's video = Sunday (prep) + Monday (final),
+# Wednesday's = Tuesday + Wednesday, Saturday's = Thursday + Friday + Saturday. A "prep" run writes the script (strong Gemini models) and
+# draws the pictures (Cloudflare) and stops; the "final" run finishes the pictures, checks them, makes the voice, renders and publishes.
+FINAL_DAYS = (0, 2, 5)          # Python weekday: Monday, Wednesday, Saturday
+
+
+def stage_for(now=None, manual=False):
+    """"final" on video days and for every manual run (a manual run makes the whole video at once, as before), else "prep"."""
+    forced = (os.environ.get("AZIM_STAGE") or "").strip().lower()
+    if forced in ("prep", "final"):
+        return forced
+    if manual:
+        return "final"
+    now = now or datetime.now(IRAN_TZ)
+    return "final" if now.weekday() in FINAL_DAYS else "prep"
 
 
 def too_many_posts(posted, now=None):
@@ -9137,8 +9165,8 @@ def too_many_posts(posted, now=None):
                 times.append(datetime.fromisoformat(p["posted_at"]).astimezone(IRAN_TZ))
         except Exception:  # noqa: BLE001
             continue
-    if now.weekday() not in PUBLISH_DAYS:
-        return "today is not a video day (videos are made 3 times a week: Saturday, Monday, Wednesday)"
+    if stage_for(now) != "final":
+        return None                                  # a preparation day: it posts nothing, so nothing can be "too many"
     if sum(1 for t in times if t.date() == now.date()) >= POSTS_PER_DAY:
         return f"{POSTS_PER_DAY} videos were already posted today (Iran date {now.date()})"
     for t in times:
@@ -10061,8 +10089,10 @@ def run_self_tests():
         _ps = lambda *hh: [{"posted_at": datetime(2026, 12, 16, h, 0, tzinfo=IRAN_TZ).isoformat()} for h in hh]
         check("نگهبان زمان‌بندی", too_many_posts(_ps(8), _n) is not None and too_many_posts(_ps(), _n) is None
               and too_many_posts([{"title_en": "old"}], _n) is None
-              and too_many_posts(_ps(), datetime(2026, 12, 17, 10, 0, tzinfo=IRAN_TZ)) is not None      # Thursday: no video
-              and too_many_posts(_ps(), datetime(2026, 12, 19, 10, 0, tzinfo=IRAN_TZ)) is None)         # Saturday: video day
+              and too_many_posts(_ps(8), datetime(2026, 12, 16, 15, 0, tzinfo=IRAN_TZ)) is not None)     # Wednesday: one video a day
+        check("مرحلهٔ هر روز", [stage_for(datetime(2026, 12, 13 + k, 10, 0, tzinfo=IRAN_TZ)) for k in range(7)]
+              == ["prep", "final", "prep", "final", "prep", "prep", "final"]          # Sun Mon Tue Wed Thu Fri Sat
+              and stage_for(datetime(2026, 12, 17, 10, 0, tzinfo=IRAN_TZ), manual=True) == "final")
         check("سهمیهٔ مدل قوی", all("CHEAP_MODELS" in inspect.getsource(f_) for f_ in (design_places, diversify_visuals, plan_in_parts, design_author))
               and all("WRITE_MODELS" in inspect.getsource(f_) for f_ in (write_scenes, story_gate, review_script, build_spine, design_cast))
               and "sys._getframe(1)" in inspect.getsource(gemini_json))
@@ -10107,7 +10137,16 @@ def main():
     posted = load_json(POSTED_FILE, [])
     rejected = load_json(REJECTED_FILE, [])
     _VARIETY["n"] = len(posted)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AZIM_FROM_CLOCK") == "1":     # a manual run is never blocked
+    _auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AZIM_FROM_CLOCK") == "1"
+    STAGE["v"] = stage_for(manual=not _auto)
+    print(f"Stage of this run: {STAGE['v']} ({'preparation: script + pictures only' if STAGE['v'] == 'prep' else 'final: pictures, check, voice, video, publish'}).", flush=True)
+    if STAGE["v"] == "prep":
+        _pp = load_json(PENDING_FILE, None)
+        if _pp and _pp.get("version") == SCRIPT_VERSION and _pp.get("prep_done_date") == datetime.now(IRAN_TZ).date().isoformat():
+            print("The preparation of today is already done: nothing is started (no quota is spent).", flush=True)
+            set_status("⏸️", "آماده‌سازی امروز قبلاً انجام شده است؛ این اجرا چیزی مصرف نکرد.")
+            return
+    if _auto:     # a manual run is never blocked
         why_ = too_many_posts(posted)
         if why_:
             print(f"Backup schedule: no new video is needed now ({why_}). Nothing is started, so no Gemini quota is spent.", flush=True)
@@ -10144,7 +10183,7 @@ def main():
             if norm(pending["book"]["title_en"]) in done:
                 pending = None
             else:
-                attempts = int(pending.get("attempts", 0)) + 1
+                attempts = int(pending.get("attempts", 0)) + (0 if STAGE["v"] == "prep" else 1)     # a preparation day is not a failed try
                 if attempts > 3:
                     reject_book(rejected, pending["book"], "failed 3 times after the script was written")
                     pending = None
@@ -10269,6 +10308,10 @@ def main():
     if script.get("visual_version") != VISUAL_VERSION:
         script = align_visuals(script, book, src)
     scenes = script["scenes"]
+    _pd = load_json(PENDING_FILE, None)
+    if _pd and _pd.get("script") is not None:        # the finished script (with its analysis and picture plan) is saved for the next days
+        _pd["script"] = script
+        save_json(PENDING_FILE, _pd)
     # the voice alternates: female, male, female, male...
     last_voice = posted[-1].get("voice") if posted else None
     if last_voice in ("female", "male"):
@@ -10287,7 +10330,10 @@ def main():
         if pending:
             pending["script"] = script
             save_json(PENDING_FILE, pending)
-    for _try in range(3):
+    durs = None
+    for _try in range(1 if STAGE["v"] == "prep" else 3):
+        if STAGE["v"] == "prep":
+            break                                    # the voice is made on the final day (Gemini voice quota of that day)
         try:
             durs = make_voice(scenes, kind, script.get("names") or {})
             break
@@ -10492,6 +10538,17 @@ def main():
                     dead.append(w_)
     if IMAGE_CHECK:
         check_and_fix_images(jobs)
+    if STAGE["v"] == "prep":
+        for j_ in jobs:                                # the checked / redrawn pictures are what the final day starts from
+            if Path(j_["img"]).exists():
+                keep_saved(j_["img"], Path(j_["img"]).name)
+        _pd = load_json(PENDING_FILE, None)
+        if _pd:
+            _pd["prep_done_date"] = datetime.now(IRAN_TZ).date().isoformat()
+            save_json(PENDING_FILE, _pd)
+        print(f"Preparation done: script, analysis and {len(jobs)} checked pictures are saved for the next day.", flush=True)
+        set_status("🧩", f"آماده‌سازی «{book['title_en']}» انجام شد (متن + تصاویر). ویدیو در نوبت بعدی کامل و منتشر می‌شود.")
+        return
     make_title_cards(jobs, book)          # after the check: the cards use the best version of the story pictures
     stamp_painting(jobs)                  # "Samurai Reader" in red on the painting of the writer picture
 
