@@ -6016,7 +6016,7 @@ def gemini_tts(text, kind, out_wav, style=""):
     raise GeminiTTSUnavailable(f"Gemini TTS failed: {last[:120]}")
 
 
-GEMINI_GROUP_WORDS = int(os.environ.get("AZIM_GEMINI_GROUP_WORDS") or 360)   # words per Gemini TTS request (about 5 requests per long video)
+GEMINI_GROUP_WORDS = int(os.environ.get("AZIM_GEMINI_GROUP_WORDS") or 300)   # words per Gemini TTS request (about 6 requests per long video; shorter requests keep the voice steadier)
 
 
 def split_by_silence(path, weights, extras=None, min_gap=1.0, min_sil=0.3, window_min=4.0, win_frac=0.15):
@@ -7040,7 +7040,7 @@ SAFE_PREFIX = ("Hand-drawn pencil sketchbook illustration with thin contour line
 # really 9:16 and nothing has to be cut off) and up to 4 reference pictures (the same face in every picture).
 CF_MODEL = os.environ.get("AZIM_IMG_MODEL") or "@cf/black-forest-labs/flux-2-klein-4b"
 CF_FALLBACK_MODEL = "@cf/black-forest-labs/flux-1-schnell"       # square only: the video builder fits it without cutting
-IMG_W = int(os.environ.get("AZIM_IMG_W") or 1024)     # 1024x576 costs the SAME free neurons as 576x1024 (4 tiles of 512x512)
+IMG_W = int(os.environ.get("AZIM_IMG_W") or 1024)     # 1024x576 = 4 tiles of 512x512 = about 104 free neurons (the old 512x912 was 2 tiles = 52): twice as sharp, affordable with 2-3 days of quota per video
 IMG_H = int(os.environ.get("AZIM_IMG_H") or 576)
 SAFE_SIZE = (768, 432)    # used if 1024x576 is refused
 REF_SIDE = 512            # reference pictures must be at most 512 px (one tile = the same price as 384 px)
@@ -7725,7 +7725,7 @@ For EACH picture return:
   * with 3 or more people, any two with the same hair color or the same color of shirt or trousers: at most 4;
   * when "cover" is true: ONE writer (the gender and age in "exact_people"; a wrong gender: at most 3) INDOORS in the LOWER
     half, doing something with writing (desk, typewriter, library table, reading), seen from the side or behind (no
-    portrait); outdoors: at most 3; the UPPER 40 percent must be an EMPTY plain wall (a big book is placed there later): any
+    portrait); outdoors: at most 3; the UPPER 40 percent must be an EMPTY plain wall: any
     object, window, shelf full of books, text or person in that upper wall, a second person, or no writer: at most 4;
   * any insect, beetle or other animal on the table or anywhere (kind "author"), or a ceiling, ceiling beam or ceiling lamp visible in the picture: at most 4;
   * kind "author": the writer must be ACTIVELY WRITING (a pen touching paper, or hands on the keys of a typewriter), not reading or idle: at most 4;
@@ -9436,7 +9436,7 @@ def post_instagram(path, caption):
 SITE_NAME = os.environ.get("AZIM_SITE_NAME") or "Samurai Reader"
 SITE_DIR = ROOT / "docs"
 SITE_META = SITE_DIR / "azim_site_pages.json"
-_SITE_PARTS = (("open", "معرفی کتاب"), ("heroes", "شخصیت‌های اصلی"), ("story", "خلاصهٔ داستان"), ("wrap", "جمع‌بندی"))
+_SITE_PARTS = (("open", "معرفی کتاب"), ("heroes", "شخصیت‌های اصلی"), ("story", "خلاصهٔ داستان"), ("analysis", "تحلیل"), ("wrap", "جمع‌بندی"))
 _PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 _SITE_CSS = """
@@ -10566,11 +10566,11 @@ def main():
     wait_for_publish_time()
     msg_id = send_video(telegram_copy(final, total), caption)
     try:                                   # Instagram: any problem here is only printed, the video is already in the channel
-        if IG_USER_ID and IG_TOKEN:
+        if IG_USER_ID and IG_TOKEN and os.environ.get("AZIM_IG") == "1":      # off: the video is now horizontal (YouTube); Reels need vertical
             post_instagram(instagram_cut(final, kind), caption_full)
             status_line("اینستاگرام: ریلز منتشر شد.")
         else:
-            status_line("اینستاگرام: غیرفعال است (Secretهای IG_USER_ID و IG_ACCESS_TOKEN تنظیم نشده‌اند).")
+            status_line("اینستاگرام: غیرفعال است (ویدیو افقی و برای یوتیوب است).")
     except Exception as e:  # noqa: BLE001
         print(f"Instagram skipped: {e}", flush=True)
         status_line(f"اینستاگرام: منتشر نشد ({str(e)[:140]}).")
