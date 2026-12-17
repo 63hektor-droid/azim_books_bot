@@ -2404,6 +2404,8 @@ def write_scenes_chunked(book, src, spine, cast, words, author_src, author_g, so
 - PLAIN WORDS: say plainly WHAT people or animals DO. No poetic, figurative or vague phrases, no idioms translated word by word (never
   «در میان هیاهو», «پایکوبی مستانه»); when a phrase could be understood in two ways, use simple concrete words.
 - No English loanwords. Everyday words. No emojis, no brackets. At most two ezafe links in a row.
+- SIGNPOSTS: when an event happens long after the one before it, or tells something that happened EARLIER (a flashback), or the place changes, its first sentence says so plainly
+  («بیست سال بعد»، «چند روز بعد»، «در همان شب»، «سال‌ها پیش»، «در شهر دیگری») - only when the facts give that time or place; never invent one; never go back and forth in time without saying so.
 {MEANING_RULE}
 {TONE_RULES}
 {NAMES_RULE}"""
@@ -3367,6 +3369,9 @@ Return JSON with exactly these keys, in this order:
   rest (a later event or the ending told too early, a jump ahead and then back again, an earlier event told after a later
   one). Empty list if the story runs in one straight line.
 - "spoilers": ids of sentences of the OPENING and HEROES parts (the first scenes) that tell or hint at something that happens LATER in the story (the ending, a death, a result, who wins or loses, how it ends); each {{"id": "0.1"}}. Empty list if none. The opening may only describe the situation at the START.
+- "relations_unclear": pairs of important characters (hero, partner, rival, family, helper) whose RELATION the narration never says (who is whose
+  wife, son, enemy, servant, teacher...), so the viewer cannot follow why they act as they do; each {{"id": "3.1" (the first sentence where they
+  act together), "pair": "A and B"}}. Empty list if every relation is clear.
 - "unexplained": every character, being or group (also one that is only TALKED about, for example a wizard or a ruler the hero wants to meet)
   for which the narration never tells WHO or WHAT it is, why it is part of the story or how it is related to the hero; each
   {{"id": "3.1" (the id of the FIRST sentence that mentions it), "name": "its name"}}. Empty list if every one is clear.
@@ -3395,6 +3400,11 @@ Return JSON with exactly these keys, in this order:
                 confusing.append({"id": str(g.get("id")),
                                   "problem": f"{str(g.get('name') or 'a character')[:40]} is not explained: add ONE short sentence (or a clause) that says who or what it is, "
                                              "what it can do or why it matters, why it is in the story and how it is related to the hero"})
+        for g in (t.get("relations_unclear") or []):
+            if isinstance(g, dict) and str(g.get("id")) in valid and str(g.get("id")) not in [c["id"] for c in confusing]:
+                confusing.append({"id": str(g.get("id")),
+                                  "problem": f"the relation of {str(g.get('pair') or 'two characters')[:60]} is never said: add ONE short clause that says how they are related "
+                                             "(only from the facts), so the viewer knows why they act toward each other as they do"})
         for g in (t.get("illogical") or []):
             if isinstance(g, dict) and str(g.get("id")) in valid and str(g.get("id")) not in [c["id"] for c in confusing]:
                 confusing.append({"id": str(g.get("id")),
@@ -7221,6 +7231,24 @@ def soften_violence(text):
     return " ".join(t.split())
 
 
+def pick_better_picture(sc, a, b):
+    """ONE Gemini call: of two pictures of the same key event, which one is better (right people and action, correct bodies and hands, rich
+    details, clean pencil style). Returns "A" or "B"; "A" on any problem."""
+    prompt = f"""Two hand-drawn pictures (IMAGE 1 = A, IMAGE 2 = B) of the SAME key moment of a story. Narration (Persian): {sc.get('narration_fa', '')}
+Intended picture: {sc.get('visual_en', sc.get('action_en', ''))}
+Exact people: {sc.get('people_en') or ''}. Must show: {json.dumps(sc.get('must_show') or [], ensure_ascii=False)}
+Choose the BETTER picture: the people and the action of the narration are clearly shown, every body complete with correct hands and legs (no merged or
+doubled bodies, no huge heads), faces natural and attractive, rich details of the place in the foreground and background, clean light pencil style on white paper.
+Return JSON {{"better": "A" or "B", "reason": "short English"}}"""
+    try:
+        out = gemini_json(prompt, minutes=3, models=CHEAP_MODELS, images=[Path(a).read_bytes(), Path(b).read_bytes()])
+        time.sleep(2)
+        return "B" if str(out.get("better")).upper().startswith("B") else "A"
+    except Exception as e:  # noqa: BLE001
+        print("Picture choice skipped:", str(e)[:80], flush=True)
+        return "A"
+
+
 def make_image(build, path, seed, scenes_left, fix="", safe_build=None):
     """build(fix, use_refs) -> (prompt, [reference files]). First FLUX.2 klein with the references, then klein without
     them, then the old square model. If Cloudflare has a short problem, wait (2 and 5 minutes) and try again.
@@ -7477,8 +7505,8 @@ def _ref_prompt(c, era_short, extra=""):
             f"Clean visible pencil strokes on light paper, bright paper tone.")
 
 
-def _draw_ref(c, k, prompt, cseed):
-    raw, small = WORK / f"refraw_{k}.jpg", WORK / f"ref_{k}.jpg"
+def _draw_ref(c, k, prompt, cseed, tag=""):
+    raw, small = WORK / f"refraw_{k}{tag}.jpg", WORK / f"ref_{k}{tag}.jpg"
     if cf_image(CF_MODEL, prompt, raw, cseed, None, size=(512, 512)) != "ok":
         return None
     if photo_like(raw):          # a coloured or photo-like portrait would pull every later picture away from the pencil style
@@ -7486,8 +7514,51 @@ def _draw_ref(c, k, prompt, cseed):
         if cf_image(CF_MODEL, "a LIGHT hand-drawn gray pencil sketch on bright white paper, thin pencil lines, no color. " + prompt, raw, cseed + 7, None, size=(512, 512)) != "ok":
             return None
     sh(["ffmpeg", "-y", "-loglevel", "error", "-i", raw.name, "-vf", f"scale=-2:{REF_SIDE},hue=s=0", small.name], cwd=WORK)
-    keep_saved(small, f"ref_{k}.jpg")
+    if not tag:
+        keep_saved(small, f"ref_{k}.jpg")
     return small
+
+
+REF_PAIRS = int(os.environ.get("AZIM_REF_PAIRS") or 4)       # the first characters get TWO portraits; the more attractive one is kept
+PAIR_MIN_LEFT = float(os.environ.get("AZIM_PAIR_MIN_LEFT") or 3000)
+
+
+def pick_attractive_refs(chars, refs, alts, index):
+    """ONE Gemini call per set of pairs: for every character it sees portrait A (the first) and B (a second one drawn from the same look sheet)
+    and keeps the more attractive and cleaner one (symmetrical face, natural expressive eyes, clean lines, exactly the look sheet). Every picture
+    of the video copies this face, so the better face is worth the few extra neurons. Any problem keeps the first portrait."""
+    names = [n for n in alts if n in refs and Path(alts[n]).exists()]
+    if not (IMAGE_CHECK and names):
+        return
+    by_name = {c["name"]: c for c in chars if isinstance(c, dict) and c.get("name")}
+    imgs, blocks = [], []
+    for k, n in enumerate(names):
+        imgs += [refs[n].read_bytes(), Path(alts[n]).read_bytes()]
+        blocks.append({"pair": k + 1, "name": n, "A": 2 * k + 1, "B": 2 * k + 2, "look_sheet": by_name.get(n, {}).get("look_en", "")})
+    prompt = f"""You choose the better character portrait for an illustrated video. The images above are labeled IMAGE 1 to IMAGE {len(imgs)}, in pairs:
+{json.dumps(blocks, ensure_ascii=False)}
+For EACH pair choose the portrait that is MORE ATTRACTIVE and cleaner: a symmetrical, harmonious face with natural, expressive eyes, a natural-size head
+on a real neck and shoulders, clean fine pencil lines, nothing melted, doubled or cut off, and gender, age, hair and clothes exactly as in the look sheet.
+A distorted, caricature-like or photo-like portrait always loses. Return JSON {{"picks": [{{"pair": 1, "better": "A"}}]}} with one pick per pair."""
+    try:
+        out = gemini_json(prompt, minutes=4, models=CHEAP_MODELS, images=imgs)
+        time.sleep(3)
+    except Exception as e:  # noqa: BLE001
+        print("Portrait choice skipped:", e, flush=True)
+        return
+    kept_b = 0
+    for pk in out.get("picks") or []:
+        try:
+            n = names[int(pk.get("pair")) - 1]
+        except (TypeError, ValueError, IndexError):
+            continue
+        if str(pk.get("better")).upper().startswith("B"):
+            k = index.get(n)
+            refs[n] = Path(alts[n])
+            if k is not None:
+                keep_saved(alts[n], f"ref_{k}.jpg")
+            kept_b += 1
+    print(f"Portrait choice: {len(names)} pairs compared, the second portrait was better in {kept_b}.", flush=True)
 
 
 def check_cast_refs(chars, refs, index, era_short, _round=1):
@@ -7565,6 +7636,7 @@ def make_cast_refs(chars, era, book, seed):
         return refs
     era_short = str(era or "").split(". Clothing of that time")[0]
     index = {}
+    alts = {}
     for k, c in enumerate([x for x in chars if isinstance(x, dict) and x.get("name") and x.get("look_en")][:6]):
         cseed = zlib.crc32((book["title_en"] + c["name"]).encode("utf-8")) % 1000000
         saved = SAVE_DIR / f"ref_{k}.jpg"
@@ -7581,10 +7653,16 @@ def make_cast_refs(chars, era, book, seed):
                 got = _draw_ref(c, k, _ref_prompt(c, era_short), cseed + 13)
             if got:
                 refs[c["name"]] = got
+                if k < REF_PAIRS and cf_ledger_remaining() > PAIR_MIN_LEFT and not c.get("nonhuman"):
+                    alt = _draw_ref(c, k, _ref_prompt(c, era_short), cseed + 101, tag="b")      # a second portrait of the same look sheet
+                    if alt:
+                        alts[c["name"]] = alt
         except ImageServiceUnavailable:
             raise
         except Exception as e:  # noqa: BLE001
             print(f"Reference picture of {c['name']} skipped: {e}", flush=True)
+    if alts and not (SAVE_DIR / "azim_refs_checked.txt").exists():
+        pick_attractive_refs(chars, refs, alts, index)
     if not (SAVE_DIR / "azim_refs_checked.txt").exists():       # a reference set that was already checked is not checked again
         check_cast_refs(chars, refs, index, era_short)
         try:
@@ -10122,6 +10200,8 @@ def run_self_tests():
               and first_publication_year({"text": "A famous novel."}) is None)
         check("آزمون دوم بیننده و تصویر بزرگ", "GATE_MODELS" in inspect.getsource(story_gate) and "second_opinion(script" in inspect.getsource(main)
               and HI_SIZE == (1280, 720) and HI_MAX <= 8 and "HIRES" in inspect.getsource(cf_image) and "HIRES[\"bad\"] = True" in inspect.getsource(make_image))
+        check("دو چهره و دو تصویر", "pick_attractive_refs(" in inspect.getsource(make_cast_refs) and "pick_better_picture(" in inspect.getsource(main)
+              and REF_PAIRS <= 4 and "relations_unclear" in inspect.getsource(story_gate) and "SIGNPOSTS" in inspect.getsource(write_scenes_chunked))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
         _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
@@ -10550,6 +10630,17 @@ def main():
                         HIRES["n"] += 1
                     try:
                         make_image(build, img, seed + i * 10 + j, n_pics - done_pics - 1, safe_build=safe_build)
+                        if HIRES["on"] and cf_ledger_remaining() > HI_MIN_LEFT:       # a key picture is drawn twice; the better one is kept
+                            alt_ = WORK / ("alt_" + img.name)
+                            try:
+                                make_image(build, alt_, seed + i * 10 + j + 5000, 0)
+                                if alt_.exists() and pick_better_picture(sc, img, alt_) == "B":
+                                    shutil.copy(alt_, img)
+                                    print(f"Picture {i}.{j}: the second version was better.", flush=True)
+                            except ImageServiceUnavailable:
+                                pass
+                            except Exception as e_:  # noqa: BLE001
+                                print(f"Second version of picture {i}.{j} skipped: {str(e_)[:80]}", flush=True)
                     finally:
                         HIRES["on"] = False
                     keep_saved(img, img.name)
