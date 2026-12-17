@@ -45,36 +45,36 @@ WORK = ROOT / "azim_work"
 START_TIME = time.time()
 JOB_BUDGET = 340 * 60     # seconds; GitHub Actions default job limit is 360 minutes
 
-W, H = 720, 1280          # vertical 9:16 like the reference video (reels / phone screen)
+W, H = 1920, 1080         # horizontal 16:9 full HD: the video is made for YouTube
 FPS = 25
 PAD = 0.25                # pause after each scene (seconds)
 TOTAL_BOOKS = 2000              # only novels
-MAX_SECONDS = 405         # every video is shorter than 7 minutes (hard limit 420 s)
-MIN_SECONDS = 186         # every video is longer than 3 minutes (the voice is slowed a little if needed)
-MIN_SLOW = 0.88           # slowest allowed voice speed (below this the narration is too short for 3 minutes)
+MAX_SECONDS = 720         # every video is at most 12 minutes
+MIN_SECONDS = 485         # every video is longer than 8 minutes (YouTube mid-roll ads need 8 minutes)
+MIN_SLOW = 0.90           # slowest allowed voice speed (below this the narration is too short for 8 minutes)
 MAX_SPEED = 1.2           # maximum voice speed-up (higher sounds unnatural)
-ZOOM_MAX = 1 + float(os.environ.get("AZIM_ZOOM") or 0.04)    # slow zoom of at most 4 % (0 = no zoom at all)
+ZOOM_MAX = 1 + float(os.environ.get("AZIM_ZOOM") or 0.09)    # camera movement: zoom / sideways pan of 9 % (0 = none)
 WATERMARK = os.environ.get("AZIM_WATERMARK", "Samurai Reader").strip()   # Telegram channel name, bottom-left of EVERY picture ("" = none)
 TITLE_CARDS = os.environ.get("AZIM_TITLE_CARDS", "1") != "0"   # author / book / theme parts: a title card instead of an AI picture
-SUB_FONT_SIZE = 10        # subtitle size in 288-line units = about 44 px on the 1280 px tall vertical video
+SUB_FONT_SIZE = 13        # subtitle size in 288-line units = about 49 px on the 1080 px tall video
 SUB_FONT = "Vazirmatn"        # bold Persian font like the user's reference subtitle (free); DejaVu Sans is the safe fallback
 SUB_FONT_URLS = (             # free download, tried in order (the first that works is used)
     "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Bold.ttf",
     "https://github.com/rastikerdar/vazirmatn/raw/v33.003/fonts/ttf/Vazirmatn-Bold.ttf",
     "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf",
 )
-BEAT_WORDS = int(os.environ.get("AZIM_BEAT_WORDS") or 44)   # a new picture about every 44 spoken words (3-4 sentences): fewer, richer pictures
-MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 860)   # about 5 minutes 55 seconds of narration
-MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 560)   # about 3 minutes 50 seconds of narration (never below 3 minutes)
-MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 470)   # the finished script (after cleaning) must still have this many words
-VISUAL_VERSION = 31       # pictures of a saved script written by an older version are planned again (1 Gemini call)
-SCRIPT_VERSION = 25       # a saved script of another version is not resumed
+BEAT_WORDS = int(os.environ.get("AZIM_BEAT_WORDS") or 48)   # a new picture about every 48 spoken words (3-4 sentences)
+MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 1300)   # story narration (the analysis part is added to it)
+MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 850)    # story narration floor
+MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 750)   # the finished story (after cleaning) must still have this many words
+VISUAL_VERSION = 32       # pictures of a saved script written by an older version are planned again (1 Gemini call)
+SCRIPT_VERSION = 26       # a saved script of another version is not resumed
 
 # ----- the ONLY source of the story: the "Plot" section of the novel's English Wikipedia article.
 # It is an editor-reviewed, concise summary (the Wikipedia guideline asks for about 400-700 words), free to reuse
 # (CC BY-SA). The bot retells it in Persian; it never summarizes the book on its own.
 # The list builder already keeps only novels with a Plot of 350-900 words; these limits are a wider safety net.
-PLOT_MIN_WORDS = int(os.environ.get("AZIM_PLOT_MIN") or 370)
+PLOT_MIN_WORDS = int(os.environ.get("AZIM_PLOT_MIN") or 600)   # a long video needs a rich source (no padding)
 PLOT_MAX_WORDS = int(os.environ.get("AZIM_PLOT_MAX") or 2600)
 
 # ----- narrator engine: "gemini" (Gemini TTS, default; any failure or finished quota -> Pocket TTS for that scene)
@@ -805,10 +805,10 @@ def fetch_source(book):
 
 def plan_length(src):
     """The narration is about as long as the Plot summary itself: short, dense, nothing added."""
-    # every video must last more than 3 and less than 7 minutes: never fewer than MIN_WORDS, never more than MAX_WORDS
+    # every video must last more than 8 and less than 12 minutes: never fewer than MIN_WORDS, never more than MAX_WORDS
     w_ = src["en_words"]
-    floor_ = MIN_WORDS if w_ >= 450 else min(MIN_WORDS, max(470, int(w_ * 1.3)))   # a SHORT Plot is not stretched far beyond its source (but stays above 3 minutes)
-    target = int(max(floor_, min(MAX_WORDS, w_ * 0.95)))
+    floor_ = MIN_WORDS if w_ >= 700 else min(MIN_WORDS, max(MIN_FINAL_WORDS, int(w_ * 1.3)))   # a SHORT Plot is not stretched far beyond its source (but stays above 3 minutes)
+    target = int(max(floor_, min(MAX_WORDS, w_ * 1.2)))   # a Persian retelling is a little longer than the English Plot
     n = max(8, round(target / 58))
     lo, hi = max(5, n - 1), n + 1
     return lo, hi, f"{int(target * 0.9)} to {int(target * 1.1)}"
@@ -1868,7 +1868,7 @@ def cast_prompt(cast):
 # ---------------------------------------------------------------- story spine
 def plan_events(src):
     """How many key events the story spine may have: about one per 60 words of the Plot, 8 to 14 (a longer video tells more)."""
-    return max(8, min(14, round(src["en_words"] / 60)))
+    return max(10, min(18, round(src["en_words"] / 55)))
 
 
 def repair_with_timeline(events, timeline, lo):
@@ -2382,7 +2382,7 @@ def write_scenes_chunked(book, src, spine, cast, words, author_src, author_g, so
     nums = [int(x) for x in re.findall(r"\d+", str(words))] or [560, 860]
     lo_w, hi_w = nums[0], nums[-1]
     n_ev = len(spine["events"])
-    per_ev = int(max(38, min(75, ((lo_w + hi_w) / 2 - 150) / max(n_ev, 1))))
+    per_ev = int(max(38, min(90, ((lo_w + hi_w) / 2 - 150) / max(n_ev, 1))))
     names = [c["name"] for c in (cast or {}).get("characters", [])] if cast else [h["name"] for h in spine["heroes"]]
     rules = f"""RULES FOR THE PERSIAN NARRATION:
 - A gifted Iranian storyteller telling a story to ONE listener who never read the book. Correct, natural, flowing Persian: complete
@@ -2652,7 +2652,7 @@ def recheck_story(data, book, src):
             s_["spoken_fa"] = s_["narration_fa"]
     return data
 
-MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 520)   # below this the voice is shorter than 3 minutes (about 2.9 words per second)
+MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 1300)   # story + analysis; below this the video is shorter than 8 minutes
 
 
 def expand_short_script(script, book, src, target_words):
@@ -2926,7 +2926,7 @@ Rules for the narration:
 - EVENT WEIGHT (the spine gives every event a "weight" from 1 to 5 and a "role_en"): the events with weight 5 and every inciting
   incident, turning point, crisis, climax and the ending are the HEART of the story: tell them fully (3 to 5 sentences with the
   action, its cause and its result), never shorter than the other events. An event with weight 3 or less is told in TWO short
-  sentences (never fewer than two, the video must last more than 3 minutes). When the video must stay short, the program cuts the light events first and NEVER touches the heart of the story.
+  sentences (never fewer than two, the video must last more than 8 minutes). When the video must stay short, the program cuts the light events first and NEVER touches the heart of the story.
 - ONLY WHAT MATTERS: tell the important events of the spine completely and clearly (who, what, why, what follows) and leave
   out everything else, even if the source mentions it: minor characters, side episodes, small details, names that no later
   event needs. A listener must never be confused by a person or a place that does not matter to the story.
@@ -3033,7 +3033,7 @@ Rules for the visuals:
             s["action_en"] = s["action_en"] or (first["what_en"] if first else "") or "the main hero in the key situation"
         n_w = sum(len(str(s_.get("narration_fa") or "").split()) for s_ in scenes)
         if n_w < int(MIN_FINAL_WORDS * 0.9) and not problems:
-            problems = [f"the narration has only {n_w} words: a video must last more than 3 minutes"]
+            problems = [f"the narration has only {n_w} words: a video must last more than 8 minutes"]
         ok = (len(scenes) >= 6 and not problems and len(scenes) <= max_sc + 4 and has_wrapup(scenes)
               and data.get("art_style_en"))
         if ok:
@@ -3114,6 +3114,60 @@ def scrub_wrap(data, spine):
             data["scenes"] = scenes
             print(f"Wrap-up check: {removed} sentence(s) that retold the story or named a hero were deleted.", flush=True)
     return cap_wrap(data)
+
+
+ANALYSIS_WORDS = int(os.environ.get("AZIM_ANALYSIS_WORDS") or 430)
+
+
+def add_analysis(script, book, src):
+    """YouTube value: after the story comes ONE analysis part (author background, what the book means, what it teaches), written from the
+    Wikipedia text only (themes, reception, author), plus a curiosity question after the title line (never a hint of the plot).
+    ONE Gemini call. Any failure leaves the script as it is (the video is just a little shorter)."""
+    if script.get("analysis_done"):
+        return script
+    spine = script.get("spine") or {}
+    prompt = f"""You are a gifted Iranian storyteller making a long YouTube video about the novel "{book['title_en']}" by {book['author_en']}.
+The story itself is already told. Write the ANALYSIS part that follows it, in natural flowing Persian, only with facts of the SOURCE TEXT
+(never add a fact, name, date, quote or number that is not there; when the source does not say something, leave it out):
+1. who the author was and what in his or her life or time shaped this book (only if the source says it),
+2. what the book is really about (its themes and meaning), what it meant when it appeared and why people still read it,
+3. what a viewer can take from it for his or her own life (one honest lesson, not a lecture).
+About {ANALYSIS_WORDS} Persian words in 10 to 14 sentences, plain concrete words, simple past or present, numbers as Persian words, no English letters, no digits, no filler,
+no repetition of the story events. Also write "hook": ONE short Persian curiosity question (8 to 16 words) about the idea of the book that makes people
+want to watch, WITHOUT telling any event, name of a hero or the ending.
+Return JSON: {{"analysis": ["sentence", ...], "hook": "..."}}
+
+AUTHOR NOTES: {spine.get('author_en') or ''}
+SOURCE TEXT:
+{str(src.get('text') or '')[:12000]}"""
+    try:
+        d = gemini_json(prompt, minutes=8, models=WRITE_MODELS)
+    except GeminiQuotaExhausted:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"Analysis part skipped: {str(e)[:100]}", flush=True)
+        return script
+    sents = [" ".join(str(x).split()) for x in (d.get("analysis") or []) if str(x).strip()] if isinstance(d, dict) else []
+    sents = [fix_numbers(x) for x in sents if not re.search(r"[A-Za-z0-9]", x)]
+    if len(sents) < 6:
+        print(f"Analysis part skipped: only {len(sents)} usable sentences.", flush=True)
+        return script
+    scenes = script["scenes"]
+    at = next((i for i, x in enumerate(scenes) if x.get("part") == "wrap"), len(scenes))
+    new = []
+    for k in range(0, len(sents), 4):
+        t = " ".join(sents[k:k + 4])
+        new.append({"part": "analysis", "narration_fa": t, "spoken_fa": t, "source_en": "", "characters_present": []})
+    scenes[at:at] = new
+    hook = " ".join(str((d or {}).get("hook") or "").split())
+    op = next((x for x in scenes if x.get("part") == "open"), None)
+    if op is not None and hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
+        op["narration_fa"] = op["narration_fa"].rstrip() + " " + hook
+        op["spoken_fa"] = op["narration_fa"]
+    script["analysis_done"] = True
+    script["visual_version"] = 0              # the new paragraphs get their pictures planned
+    print(f"Analysis part added: {len(sents)} sentences in {len(new)} paragraphs; hook: {hook[:60]}", flush=True)
+    return script
 
 
 def cap_wrap(data, max_words=60):
@@ -5357,14 +5411,14 @@ def align_visuals(data, book, src=None):
     if wrap_ev_:
         w_k = 0
         for it in items:                               # the closing wrap-up: every picture is a REAL event of the story
-            if it.get("part") == "wrap":
+            if it.get("part") in ("wrap", "analysis"):
                 it["wrap_must_draw_event_en"] = wrap_ev_[w_k % len(wrap_ev_)]
                 w_k += 1
     place_ids = [x["id"] for x in places]
     source_block = f"\nSOURCE TEXT (the truth about who is where and when):\n{src['text']}\n" if src else ""
     prompt = f"""You are a film storyboard artist and a production designer. Below are the FINAL Persian narration parts, in
 order, of a video that summarizes the book "{book['title_en']}" by {book['author_en']} (era and place: {data.get('era_en', '')}).
-While each part is read aloud (about 15 to 20 seconds, 3 to 4 sentences), ONE vertical picture is shown. For EACH part write the
+While each part is read aloud (about 15 to 20 seconds, 3 to 4 sentences), ONE wide horizontal picture is shown. For EACH part write the
 picture so that it illustrates the exact content of THAT part: a viewer who sees only the picture understands what is being said and
 where it happens. Every named person is DOING the action of the sentences with the whole body (hands, posture, eyes), never just standing. NEVER invent a monster, ghost,
 demon, creature or person that the story does not have: words like uproar, commotion, noise, fear or chaos are NOT creatures; draw the characters of the story
@@ -5957,7 +6011,7 @@ def gemini_tts(text, kind, out_wav, style=""):
     raise GeminiTTSUnavailable(f"Gemini TTS failed: {last[:120]}")
 
 
-GEMINI_GROUP_WORDS = int(os.environ.get("AZIM_GEMINI_GROUP_WORDS") or 260)   # words per Gemini TTS request
+GEMINI_GROUP_WORDS = int(os.environ.get("AZIM_GEMINI_GROUP_WORDS") or 360)   # words per Gemini TTS request (about 5 requests per long video)
 
 
 def split_by_silence(path, weights, extras=None, min_gap=1.0, min_sil=0.3, window_min=4.0, win_frac=0.15):
@@ -6557,7 +6611,7 @@ def _make_voice(scenes, kind, names, use_gemini):
     elif total < MIN_SECONDS:
         factor = total / (MIN_SECONDS * 1.03)            # below 1.0 = slower voice, so the video lasts more than 3 minutes
         if factor < MIN_SLOW:
-            raise ScriptTooShort(f"Narration too short ({total:.0f}s): the video would be shorter than 3 minutes")
+            raise ScriptTooShort(f"Narration too short ({total:.0f}s): the video would be shorter than 8 minutes")
     print(f"voice total = {total:.1f}s, speed factor = {factor:.2f}", flush=True)
     durs = []
     for i, p in enumerate(trimmed):
@@ -6570,9 +6624,9 @@ def _make_voice(scenes, kind, names, use_gemini):
         durs.append(probe_duration(mp3))
     tot_ = sum(d + PAD for d in durs)
     if tot_ > MAX_SECONDS + 10:
-        raise RuntimeError("Narration is longer than 7 minutes")
+        raise RuntimeError("Narration is longer than 12 minutes")
     if tot_ < MIN_SECONDS - 4:
-        raise ScriptTooShort(f"Narration is shorter than 3 minutes ({tot_:.0f}s)")
+        raise ScriptTooShort(f"Narration is shorter than 8 minutes ({tot_:.0f}s)")
     return durs
 
 
@@ -6877,28 +6931,28 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     def compose(main_t, full, era, tail):
         era_part = f"Setting: {era}. " if era else ""
         if scene.get("cover"):      # writer at the desk below, empty wall above (the big book is laid there later)
-            return (f"{head}{art_s}. {subject}{count}{main_t} {era_part}Vertical 9:16 composition: the writer and the desk large in the "
+            return (f"{head}{art_s}. {subject}{count}{main_t} {era_part}Horizontal 16:9 composition: the writer and the desk large in the "
                     f"lower half, fully inside the picture, the whole upper part an empty plain wall; {tail}")
         if non_event:       # the writer's desk, a book and its readers, a symbolic scene: objects and place first
             return (f"{head}{art_s}. {subject}{count}{main_t} {people(full)}{era_part}"
-                    f"Vertical 9:16 medium-wide shot: the main subject large and fully inside the picture, nothing cut by "
+                    f"Horizontal 16:9 medium-wide shot: the main subject large and fully inside the picture, nothing cut by "
                     f"the border, rich detailed foreground, middle ground and background, no writing on any object; "
                     f"the lower fifth only floor or ground; {tail}")
         if creatures:
             return (f"{head}{art_s}. {subject}{count}{main_t} {people(full)}{era_part}"
-                    f"Vertical 9:16 medium-wide shot: the creature and the people large, whole bodies inside the picture, the EVENT "
+                    f"Horizontal 16:9 medium-wide shot: the creature and the people large, whole bodies inside the picture, the EVENT "
                     f"happening right now, clear attractive faces, not looking at the camera; detailed environment; "
                     f"lower fifth only floor or ground; {tail}")
         if nh_all:
             return (f"{head}{art_s}. {subject}{count}{main_t} {people(full)}{era_part}"
-                    f"Vertical 9:16 medium-wide shot: the characters large (half of the picture height), their whole bodies "
+                    f"Horizontal 16:9 medium-wide shot: the characters large (half of the picture height), their whole bodies "
                     f"inside the picture, clear shapes and expressive eyes, busy with the action, not looking at the camera; "
                     f"detailed environment; the lower fifth only floor or ground; {tail}")
         return (f"{head}{art_s}. {subject}{count}{main_t} {people(full)}{era_part}" +
-                ((f"Vertical 9:16 medium shot from the waist up: all people at the same scale, large (head and chest fill about half of the picture height), "
+                ((f"Horizontal 16:9 medium shot from the waist up: all people at the same scale, large (head and chest fill about half of the picture height), "
                  f"clear attractive faces, both arms and hands whole, no legs and no feet in the picture, busy with the action, not looking at the camera; "
                  f"detailed environment behind them; {tail}") if waist else
-                (f"Vertical 9:16 medium-wide shot: all people at the same scale (about half of the picture height), clear attractive "
+                (f"Horizontal 16:9 medium-wide shot: all people at the same scale (about half of the picture height), clear attractive "
                  f"faces, whole bodies inside the picture, busy with the action, not looking at the camera; detailed environment; "
                  f"lower fifth only floor or ground; {tail}")))
 
@@ -6981,9 +7035,9 @@ SAFE_PREFIX = ("Hand-drawn pencil sketchbook illustration with thin contour line
 # really 9:16 and nothing has to be cut off) and up to 4 reference pictures (the same face in every picture).
 CF_MODEL = os.environ.get("AZIM_IMG_MODEL") or "@cf/black-forest-labs/flux-2-klein-4b"
 CF_FALLBACK_MODEL = "@cf/black-forest-labs/flux-1-schnell"       # square only: the video builder fits it without cutting
-IMG_W = int(os.environ.get("AZIM_IMG_W") or 512)      # 512x912 costs the SAME free neurons as 432x768 (2 tiles of 512x512) but has 40% more pixels
-IMG_H = int(os.environ.get("AZIM_IMG_H") or 912)
-SAFE_SIZE = (432, 768)    # the size that already worked on Cloudflare: used if 512x912 is refused
+IMG_W = int(os.environ.get("AZIM_IMG_W") or 1024)     # 1024x576 costs the SAME free neurons as 576x1024 (4 tiles of 512x512)
+IMG_H = int(os.environ.get("AZIM_IMG_H") or 576)
+SAFE_SIZE = (768, 432)    # used if 1024x576 is refused
 REF_SIDE = 512            # reference pictures must be at most 512 px (one tile = the same price as 384 px)
 MAX_REFS = int(os.environ.get("AZIM_MAX_REFS") or 3)   # reference pictures sent with ONE picture (each one costs like a picture)
 _STATE = {"refs_ok": True, "klein_ok": True, "refs_fail": 0, "klein_fail": 0, "size_ok": True, "scene_ok": False}
@@ -7320,7 +7374,7 @@ def safe_place_prompt(sc):
     subject = "; ".join(x for x in [place] + objs if x) or "a quiet atmospheric place of the story with its typical objects"
     art_s = ", ".join(FIXED_STYLE.split(", ")[:4])
     return (f"Hand-drawn pencil sketchbook illustration of an empty place without any person or animal: {subject}. Setting: {_trim_words(era, 40)}. "
-            f"Style: {art_s}. Vertical 9:16 composition, wide framing, richly detailed environment, {CLEAN_SHORT}")
+            f"Style: {art_s}. Horizontal 16:9 composition, wide framing, richly detailed environment, {CLEAN_SHORT}")
 
 
 def _simple_event_scene(sc):
@@ -7946,7 +8000,7 @@ def writer_desk_plan(era, author=None, n=0):
         or list(WRITER_SCENES)
     who = writer_look(a)
     gender = a.get("gender") or "person"
-    visual = (f"Vertical hand-drawn pencil sketchbook scene in two parts, INDOORS in a room, never outdoors. LOWER half: {scenes[n % len(scenes)]}. "
+    visual = (f"Horizontal hand-drawn pencil sketchbook scene in two parts, INDOORS in a room, never outdoors. LOWER half: {scenes[n % len(scenes)]}. "
               f"The writer is {who}; seen from behind (back view), the head and the body facing the SAME direction, never a head turned around; exactly "
               f"one head, two arms and two hands. On the desk only paper, a pen and a lamp (no insects, no animals, no creatures anywhere). UPPER 45 percent of the picture: a completely empty plain warm-toned wall with "
               f"a faint soft shadow, no objects, no window, no shelves, no people, no text.")
@@ -8012,7 +8066,7 @@ def author_library_plan(author=None):
     a = author or {}
     who = writer_look(a)
     gender = a.get("gender") or "person"
-    visual = (f"Vertical pencil sketchbook scene INDOORS in {library_room(a)}. The back wall rises to the very top edge of the picture "
+    visual = (f"Horizontal pencil sketchbook scene INDOORS in {library_room(a)}. The back wall rises to the very top edge of the picture "
               f"(NO ceiling, NO beams visible) and its upper middle is a large completely EMPTY plain smooth wall area, about 36 percent of the "
               f"picture width and height (nothing hangs on it: no frame, picture, shelf, lamp, window, plant or text). "
               f"A {gender} writer, {_no_uniform(who)}, in plain ordinary clothes of his or her era, {WRITER_POSES[writer_slot(a) % len(WRITER_POSES)]}. "
@@ -8038,7 +8092,7 @@ def _wrap_latin(text, size, width_px):
 def cover_ass(title, author, font, bold, title_fa=""):
     """An ASS file (drawn by ffmpeg/libass, no extra library) with a BIG book standing in the background: leather cover,
     spine, page edges, gold frame, and the English title and author name on its cover."""
-    X1, Y1, X2, Y2 = 80, 70, 640, 590                  # the cover (the upper part of the 720x1280 picture)
+    X1, Y1, X2, Y2 = 360, 70, 920, 590                 # the cover (upper middle of a 1280x720 canvas, scaled to the video)
     fx1, fy1, fx2, fy2 = X1 + 70, Y1 + 30, X2 - 30, Y2 - 30
     cx = (fx1 + fx2) // 2
     width = fx2 - fx1 - 36
@@ -8089,7 +8143,7 @@ def cover_ass(title, author, font, bold, title_fa=""):
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
             "Style: Card,%s,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,%d,0,0,0,100,100,0,0,1,2,0,5,10,10,0,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n") % (
-        W, H, font, 1 if bold else 0) + "\n".join(ev) + "\n"
+        1280, 720, font, 1 if bold else 0) + "\n".join(ev) + "\n"
 
 
 CALM_MAX = float(os.environ.get("AZIM_CALM_MAX") or 26)    # brightness spread (0-255) of a calm plain area of the canvas
@@ -8113,7 +8167,7 @@ def region_spread(img, x, y, rw, rh, w, h):
 
 
 PAINT_ASPECT = 733 / 418           # height / width of the painting file
-PAINT_W_FRAC = float(os.environ.get("AZIM_PAINT_W") or 0.36)       # the painting is this part of the picture width wide
+PAINT_W_FRAC = float(os.environ.get("AZIM_PAINT_W") or 0.17)       # the painting is this part of the picture width wide
 
 
 def painting_file():
@@ -8218,22 +8272,22 @@ def stamp_painting(jobs):
                                             "stream=width,height", "-of", "csv=p=0:s=x", str(img)], text=True).strip()
             w, h = (int(x) for x in dims.split("x"))
             best = None
-            for frac in (PAINT_W_FRAC, 0.30, 0.25, 0.21):
+            for frac in (PAINT_W_FRAC, 0.15, 0.13, 0.11):
                 pw = int(w * frac) // 2 * 2
                 ph = _framed_h(pw)
                 for cxf in (0.5, 0.40, 0.60, 0.33, 0.67):
-                    for tyf in (0.17, 0.13, 0.21, 0.10):
+                    for tyf in (0.08, 0.05, 0.12, 0.03):
                         x, y = int(w * cxf - pw / 2), int(h * tyf)
                         if x < 4 or x + pw > w - 4 or y + ph > h * 0.62:
                             continue
                         sd = region_spread(img, x, y, pw, ph, w, h)
-                        score = (sd if sd is not None else 255.0) + 6 * abs(cxf - 0.5) + 14 * abs(tyf - 0.17)
+                        score = (sd if sd is not None else 255.0) + 6 * abs(cxf - 0.5) + 14 * abs(tyf - 0.08)
                         if best is None or score < best[0]:
                             best = (score, x, y, pw, ph, sd)
                 if best and best[5] is not None and best[5] <= CALM_MAX:
                     break                                   # a calm wall place was found at this size
             if best is None:
-                pw = int(w * 0.25) // 2 * 2
+                pw = int(w * 0.12) // 2 * 2
                 ph = _framed_h(pw)
                 best = (0, max((w - pw) // 2, 0), int(h * 0.06), pw, ph, None)
             _, x, y, pw, ph, sd = best
@@ -8297,7 +8351,7 @@ def make_title_cards(jobs, book):
 
 # 2 videos a day use about 2 x 2,000 of the 10,000 free neurons, so there is room to draw weak pictures again more often.
 # (A NEW variable name on purpose: the workflow still sets the old AZIM_REDRAW_FRAC=0.4, which is no longer read.)
-REDRAW_FRAC = float(os.environ.get("AZIM_REDRAW_SHARE") or 0.8)   # at most this share of the pictures is drawn again
+REDRAW_FRAC = float(os.environ.get("AZIM_REDRAW_SHARE") or 0.5)   # at most this share of the pictures is drawn again
 REDRAW_MIN_LEFT = float(os.environ.get("AZIM_REDRAW_MIN_LEFT") or 1500)   # fewer free neurons left today: no more redraws, finish the video
 STYLE_REF_GEN = os.environ.get("AZIM_STYLE_REF_GEN") == "1"   # a picture as style reference copies its CONTENT too: off by default
 DUP_SSIM = float(os.environ.get("AZIM_DUP_SSIM") or 0.55)
@@ -8307,7 +8361,7 @@ def _ssim_pair(a, b):
     """Structural similarity of two pictures (0..1) on small gray copies; None when it cannot be measured."""
     try:
         out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(a), "-i", str(b), "-lavfi",
-                              "[0:v]scale=90:160,format=gray[x];[1:v]scale=90:160,format=gray[y];[x][y]ssim", "-f", "null", "-"],
+                              "[0:v]scale=160:90,format=gray[x];[1:v]scale=160:90,format=gray[y];[x][y]ssim", "-f", "null", "-"],
                              capture_output=True, text=True, timeout=60).stderr
         m = re.search(r"All:([\d.]+)", out)
         return float(m.group(1)) if m else None
@@ -8323,7 +8377,7 @@ def _chroma(path):
     """Mean colour strength (max channel - min channel, 0..255) of a picture. A gray pencil sketch on paper is below 10;
     a coloured picture or a photo is far above."""
     try:
-        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=54:96,format=rgb24", "-f", "rawvideo", "-"],
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=96:54,format=rgb24", "-f", "rawvideo", "-"],
                                       timeout=60)
         n = len(raw) // 3
         if n < 200:
@@ -8415,7 +8469,7 @@ def make_place_refs(scenes, era, seed):
                 setting = str(scenes[c["idx"][0]].get("setting_en") or "")
                 prompt = (f"{art}. A hand-drawn wide view of this place with NO people and no animals: {_trim_words(setting, 40)}. "
                           f"World and time: {_trim_words(era, 25)}. Many small characteristic objects and textures drawn in pencil lines, "
-                          f"vertical 9:16 composition, {CLEAN_SHORT}")
+                          f"horizontal 16:9 composition, {CLEAN_SHORT}")
                 raw = WORK / f"placeraw_{g}.jpg"
                 PLACE_CALLS["n"] += 1
                 if cf_image(CF_MODEL, prompt, raw, seed + 500 + g, None, size=(448, 768)) != "ok":
@@ -8624,7 +8678,7 @@ def srt_time(t):
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 
 
-SUB_PHRASE_WORDS = int(os.environ.get("AZIM_SUB_WORDS") or 4)    # words per subtitle line (0 = whole sentences)
+SUB_PHRASE_WORDS = int(os.environ.get("AZIM_SUB_WORDS") or 8)    # words per subtitle line (0 = whole sentences)
 
 
 def chunk_phrases(sent, maxw=None):
@@ -8648,9 +8702,9 @@ def chunk_phrases(sent, maxw=None):
         size = -(-len(toks) // n)
         out += [" ".join(toks[k:k + size]) for k in range(0, len(toks), size)]
     final = []
-    for c in out:                                  # a line must fit the narrow vertical screen: cut long ones in two
+    for c in out:                                  # a line must fit the screen: cut long ones in two
         w = c.split()
-        if len(c) > 26 and len(w) > 1:
+        if len(c) > 50 and len(w) > 1:
             h = len(w) // 2
             final += [" ".join(w[:h]), " ".join(w[h:])]
         else:
@@ -8803,6 +8857,27 @@ def fa_typo(t):
     return " ".join(t.split())
 
 
+JOBS_FOR_THUMB = []         # the finished pictures of the last video (thumbnail)
+SCENE_STARTS = []           # start time (s) of every paragraph of the last video (YouTube chapters)
+
+
+def camera_motion(k, frames):
+    """Camera movement of picture number k, four kinds in turn: zoom in, pan to the left, zoom out, pan to the right."""
+    mid = "y='ih/2-(ih/zoom/2)'"
+    if ZOOM_MAX <= 1.0001:
+        return f"z='1':x='iw/2-(iw/zoom/2)':{mid}"
+    n = max(frames - 1, 1)
+    inc = (ZOOM_MAX - 1) / max(frames, 1)
+    centre = "x='iw/2-(iw/zoom/2)'"
+    kind = k % 4
+    if kind == 0:
+        return f"z='min(zoom+{inc:.6f},{ZOOM_MAX:.4f})':{centre}:{mid}"
+    if kind == 2:
+        return f"z='if(eq(on,1),{ZOOM_MAX:.4f},max(zoom-{inc:.6f},1.0))':{centre}:{mid}"
+    travel = f"(on/{n})" if kind == 3 else f"(1-on/{n})"
+    return f"z='{ZOOM_MAX:.4f}':x='(iw-iw/zoom)*min(max({travel},0),1)':{mid}"
+
+
 def image_aspect(path):
     """width / height of a picture (0 when it cannot be read)."""
     try:
@@ -8906,12 +8981,14 @@ SENT_ENDS = []        # the time (seconds in the finished video) at which every 
 
 
 def build_video(scenes, durs, out_path, names=None):
+    scene_starts = []
     SENT_ENDS.clear()
     clips = []
     srt = []
     n = 0
     t = 0.0
     for i, (s, d) in enumerate(zip(scenes, durs)):
+        scene_starts.append(t)
         length = d + PAD
         total_frames = math.ceil(length * FPS)
         beats = s.get("beats") or [s["narration_fa"]]
@@ -8920,28 +8997,20 @@ def build_video(scenes, durs, out_path, names=None):
         for j in range(len(beats)):
             frames = max(total_frames - used, 1) if j == len(beats) - 1 else max(round(total_frames * bw[j] / sum(bw)), 1)
             used += frames
-            if ZOOM_MAX <= 1.0001:
-                zoom = "z='1'"
-            else:
-                inc = (ZOOM_MAX - 1) / max(frames, 1)    # zoom speed spread over the whole picture (no early stop)
-                zoom = (f"z='min(zoom+{inc:.6f},{ZOOM_MAX:.4f})'" if (i + j) % 2 == 0
-                        else f"z='if(eq(on,1),{ZOOM_MAX:.4f},max(zoom-{inc:.6f},1.0))'")
-            # The WHOLE picture is fitted inside the 9:16 frame (nothing is cut off). A picture that is not 9:16 gets a
-            # blurred copy of itself behind it. Big lanczos upscale BEFORE zoompan (no shimmer) + light sharpening.
+            motion = camera_motion(i + j, frames)
+            # The picture fills the 16:9 frame; a picture of a very different shape is fitted on a dark blurred copy of itself.
+            # A lanczos upscale BEFORE zoompan (no shimmer) + light sharpening.
+            bw_, bh_ = W * 3 // 2, H * 3 // 2
             asp = image_aspect(WORK / f"img_{i:02d}_{j}.jpg")
             if asp and abs(asp - W / H) / (W / H) <= 0.30:
-                # a picture that is (nearly) 9:16, even a shorter one: it FILLS the frame (a little is cropped); no bar at all
-                vf = (f"scale=1472:2616:flags=lanczos:force_original_aspect_ratio=increase,crop=1440:2560,"
-                      f"unsharp=5:5:0.6:5:5:0.0,"
-                      f"zoompan={zoom}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
-                      "format=yuv420p")
-            else:                                  # a very different shape (square...): fitted, on a DARK blurred copy
-                vf = (f"split[a][b];[a]scale=360:640:force_original_aspect_ratio=increase,crop=360:640,boxblur=12:4,"
-                      f"eq=brightness=-0.45:saturation=0.8,scale=1440:2560[bg];"
-                      f"[b]scale=1440:2560:flags=lanczos:force_original_aspect_ratio=decrease[fg];"
+                vf = (f"scale={bw_}:{bh_}:flags=lanczos:force_original_aspect_ratio=increase,crop={bw_}:{bh_},"
+                      f"unsharp=5:5:0.6:5:5:0.0,zoompan={motion}:d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
+            else:
+                vf = (f"split[a][b];[a]scale=640:360:force_original_aspect_ratio=increase,crop=640:360,boxblur=12:4,"
+                      f"eq=brightness=-0.45:saturation=0.8,scale={bw_}:{bh_}[bg];"
+                      f"[b]scale={bw_}:{bh_}:flags=lanczos:force_original_aspect_ratio=decrease[fg];"
                       f"[bg][fg]overlay=(W-w)/2:(H-h)/2,unsharp=5:5:0.6:5:5:0.0,"
-                      f"zoompan={zoom}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
-                      "format=yuv420p")
+                      f"zoompan={motion}:d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
             vname = f"vclip_{i:02d}_{j}.mp4"
             sh(["ffmpeg", "-y", "-loglevel", "error", "-i", f"img_{i:02d}_{j}.jpg", "-vf", vf,
                 "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", vname], cwd=WORK)
@@ -8996,6 +9065,7 @@ def build_video(scenes, durs, out_path, names=None):
     if _dropped_chars:
         note("Subtitle characters removed (would be rectangles): "
              + ", ".join(f"U+{c:04X} x{n}" for c, n in sorted(_dropped_chars.items())))
+    SCENE_STARTS[:] = scene_starts
     (WORK / "list.txt").write_text("".join(f"file '{c}'\n" for c in clips), encoding="utf-8")
     (WORK / "subs.srt").write_text("\n".join(srt), encoding="utf-8")
     sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
@@ -9006,7 +9076,7 @@ def build_video(scenes, durs, out_path, names=None):
     # drawn with OutlineColour; &H80 = about half see-through), no outline/shadow, placed in the lower part of the picture
     style = (f"FontName={font_family},FontSize={SUB_FONT_SIZE},Bold={1 if _sub_bold else 0},"
              "PrimaryColour=&H00FFFFFF,OutlineColour=&H8C141414,BackColour=&H8C141414,"
-             "BorderStyle=3,Outline=2,Shadow=0,Alignment=2,MarginV=62,MarginL=12,MarginR=12")
+             "BorderStyle=3,Outline=2,Shadow=0,Alignment=2,MarginV=18,MarginL=12,MarginR=12")
     vf_final = f"subtitles=subs.srt:fontsdir=azim_fonts:force_style='{style}'"
     if WATERMARK:     # channel name in the bottom-left corner of every picture: same font, one size smaller than the subtitle
         wm = re.sub(r"[{}\\]", "", WATERMARK)
@@ -9015,36 +9085,43 @@ def build_video(scenes, durs, out_path, names=None):
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: WM,{font_family},{max(SUB_FONT_SIZE - 1, 1)},&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
+            f"Style: WM,{font_family},9,&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
             f"{1 if _sub_bold else 0},0,0,0,100,100,0,0,3,2,0,1,10,10,10,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
             f"Dialogue: 0,0:00:00.00,9:59:59.00,WM,,0,0,0,,{wm}\n", encoding="utf-8")
         vf_final += ",subtitles=wm.ass:fontsdir=azim_fonts"
-    # the only lossy pass: best quality that still fits under Telegram's 50 MB limit
-    fits = False
-    for crf, maxrate in (("23", "720k"), ("27", "520k"), ("31", "380k")):
-        sh(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4",
-            "-vf", vf_final,
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", crf,
-            "-maxrate", maxrate, "-bufsize", "1440k", "-c:a", "copy",
-            "-movflags", "+faststart", out_path.name], cwd=WORK)
-        if out_path.stat().st_size < 48 * 1024 * 1024:
-            fits = True
-            break
-    if not fits:
-        raise RuntimeError(
-            f"Video is still {out_path.stat().st_size / 1e6:.1f} MB after the last attempt: too big for Telegram")
+    # the YouTube master: full HD, high quality (saved as a GitHub artifact; Telegram gets a smaller copy)
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4",
+        "-vf", vf_final,
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "2500k", "-bufsize", "5000k", "-c:a", "copy",
+        "-movflags", "+faststart", out_path.name], cwd=WORK)
     return t
+
+
+def telegram_copy(master, seconds):
+    """A 960x540 copy of the video that fits under Telegram's 50 MB limit (the bitrate follows from the length)."""
+    out = WORK / "azim_telegram.mp4"
+    total_k = int(46 * 8192 / max(seconds, 1))                       # kbit/s of the whole file
+    for share in (1.0, 0.8, 0.6):
+        v = max(int(min(total_k - 80, 900) * share), 150)
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-i", Path(master).name, "-vf", "scale=960:540",
+            "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{v}k", "-maxrate", f"{v}k", "-bufsize", f"{v * 2}k",
+            "-c:a", "copy", "-movflags", "+faststart", out.name], cwd=WORK)
+        if out.stat().st_size < 48 * 1024 * 1024:
+            return out
+    raise RuntimeError(f"Video is still {out.stat().st_size / 1e6:.1f} MB: too big for Telegram")
 
 
 # ---------------------------------------------------------------- telegram
 IRAN_TZ = timezone(timedelta(hours=3, minutes=30))        # Iran has no daylight saving time any more
-PUBLISH_HOURS = (os.environ.get("AZIM_PUBLISH_HOURS") or "8,15").strip()     # Iran hours; "off" = post at once
+PUBLISH_HOURS = (os.environ.get("AZIM_PUBLISH_HOURS") or "off").strip()     # Iran hours; "off" = post at once
 PUBLISH_MAX_WAIT = int(os.environ.get("AZIM_PUBLISH_MAX_WAIT") or 75) * 60   # never wait longer than this
 
 
 POST_MIN_GAP_H = float(os.environ.get("AZIM_MIN_GAP_H") or 4)      # two videos are at least this many hours apart
-POSTS_PER_DAY = int(os.environ.get("AZIM_POSTS_PER_DAY") or 2)     # at most this many videos per Iran calendar day
+POSTS_PER_DAY = int(os.environ.get("AZIM_POSTS_PER_DAY") or 1)     # at most this many videos per Iran calendar day
+# 3 videos a week: Saturday, Monday, Wednesday (Python weekday: Monday = 0). Manual runs are never blocked.
+PUBLISH_DAYS = tuple(int(x) for x in (os.environ.get("AZIM_PUBLISH_DAYS") or "5,0,2").split(",") if x.strip())
 
 
 def too_many_posts(posted, now=None):
@@ -9058,6 +9135,8 @@ def too_many_posts(posted, now=None):
                 times.append(datetime.fromisoformat(p["posted_at"]).astimezone(IRAN_TZ))
         except Exception:  # noqa: BLE001
             continue
+    if now.weekday() not in PUBLISH_DAYS:
+        return "today is not a video day (videos are made 3 times a week: Saturday, Monday, Wednesday)"
     if sum(1 for t in times if t.date() == now.date()) >= POSTS_PER_DAY:
         return f"{POSTS_PER_DAY} videos were already posted today (Iran date {now.date()})"
     for t in times:
@@ -9096,13 +9175,50 @@ def wait_for_publish_time():
         time.sleep(min(60, max(end - time.time(), 0)))
 
 
+def _hms(t):
+    return f"{int(t // 60)}:{int(t % 60):02d}"
+
+
+def write_youtube_files(book, src, script, final, total):
+    """Everything for uploading by hand to YouTube (private first, then publish after checking): the full-HD master (a GitHub artifact),
+    a 1280x720 thumbnail, and one text file with the title, description (with chapters and the source credit) and tags."""
+    out = ROOT / "azim_youtube"
+    try:
+        out.mkdir(exist_ok=True)
+        for old in out.glob("*"):
+            old.unlink()
+        shutil.copy(final, out / "azim_youtube_video.mp4")
+        cover = next((j for j in JOBS_FOR_THUMB if Path(j["img"]).exists()), None)
+        if cover:
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cover["img"]), "-vf",
+                "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-frames:v", "1", "-q:v", "2",
+                str(out / "azim_youtube_thumbnail.jpg")])
+        tfa = str(book.get("title_fa") or book["title_en"]).strip()
+        afa = str(book.get("author_fa") or book["author_en"]).strip()
+        title = f"خلاصه و تحلیل رمان «{tfa}» | {afa}"[:100]
+        names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی"}
+        chap, seen = [], set()
+        for sc, st in zip(script["scenes"], SCENE_STARTS):
+            part = sc.get("part")
+            if part in names and part not in seen:
+                seen.add(part)
+                chap.append(f"{_hms(0 if part == 'open' else st)} {names[part]}")
+        desc = (f"خلاصهٔ کامل داستان و تحلیل رمان «{tfa}» نوشتهٔ {afa} ({book['title_en']}) در حدود {int(total // 60)} دقیقه.\n\n"
+                + "\n".join(chap) + f"\n\n{attribution_text(src)}\n\nتصاویر با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقع‌گرا).")
+        tags = ["خلاصه کتاب", "خلاصه رمان", tfa, afa, book["title_en"], book["author_en"], "تحلیل کتاب", "کتاب صوتی", "رمان کلاسیک"]
+        (out / "azim_youtube_info.txt").write_text(f"TITLE:\n{title}\n\nDESCRIPTION:\n{desc}\n\nTAGS:\n{', '.join(tags)}\n", encoding="utf-8")
+        print(f"YouTube files written to {out.name}/", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"YouTube files skipped: {e}", flush=True)
+
+
 def send_video(path, caption):
     """Posts the video; returns the message id (the full credit is sent as a reply under it)."""
     with open(path, "rb") as f:
         r = requests.post(
             f"https://api.telegram.org/bot{BOT_TOKEN}/sendVideo",
             data={"chat_id": CHANNEL_ID, "caption": caption,
-                  "supports_streaming": "true", "width": W, "height": H},
+                  "supports_streaming": "true", "width": 960, "height": 540},
             files={"video": f}, timeout=1200)
     if r.status_code != 200:
         raise RuntimeError(f"Telegram error: {r.status_code} {r.text[:300]}")
@@ -9500,7 +9616,7 @@ def publish_site_page(book, src, scenes, cover_img=None, site_dir=None):
             ld["image"] = f"{base}/{slug}/cover.jpg"
     page_title = f"خلاصهٔ رمان {title_fa} | {SITE_NAME}"
     img_abs = f"{base}/{slug}/cover.jpg" if (base and cover) else None
-    hero_img = (f'<img src="cover.jpg" alt="{_attr("طراحی مدادی برای رمان " + title_fa)}" width="576" height="1024">' if cover else "")
+    hero_img = (f'<img src="cover.jpg" alt="{_attr("طراحی مدادی برای رمان " + title_fa)}" width="1024" height="576">' if cover else "")
     body = []
     for part, head, paras in sections:
         body.append(f"<h2>{_fa_html(head)}</h2>")
@@ -9544,6 +9660,18 @@ def publish_site_page(book, src, scenes, cover_img=None, site_dir=None):
 
 
 # ---------------------------------------------------------------- main
+PUBLIC_DOMAIN_ONLY = os.environ.get("AZIM_PD_ONLY", "1") != "0"      # YouTube: only books whose copyright has expired
+PD_LAST_YEAR = int(os.environ.get("AZIM_PD_YEAR") or 1930)           # published in this year or earlier = public domain in the USA (2026)
+
+
+def first_publication_year(src):
+    """The year the book first appeared, read from the Wikipedia text (free, no Gemini call): the first year near the words published /
+    serialized / written in the first lines. None when the text does not say."""
+    head = str(src.get("text") or "")[:2500]
+    m = re.search(r"(?:published|serialized|serialised|released|first appeared|written)[^.]{0,80}?\b(1[0-9]{3}|20[0-2][0-9])\b", head, re.I)
+    return int(m.group(1)) if m else None
+
+
 def get_book_and_source(posted, rejected):
     """Next novel that has a usable Plot section on Wikipedia. A novel without one is rejected (never summarized from memory) and
     NEVER offered again in this run. When Wikipedia itself does not answer (rate limit, network) the book is NOT rejected: the
@@ -9555,6 +9683,12 @@ def get_book_and_source(posted, rejected):
         print("Book candidate:", book["title_en"], "|", book["book_type"], flush=True)
         errors_before = WIKI_ERRORS["n"]
         src = fetch_source(book)
+        if src and PUBLIC_DOMAIN_ONLY:
+            yr = first_publication_year(src)
+            if yr and yr > PD_LAST_YEAR:
+                skip.add(book["title_en"])
+                reject_book(rejected, book, f"not public domain (published {yr}): the channel uses only books whose copyright has expired")
+                continue
         if src:
             return book, src
         if WIKI_ERRORS["n"] > errors_before:
@@ -9743,7 +9877,7 @@ KNOWN_ERRORS = (
     ("E82", "خلاصهٔ داستان کیفیت پایین دارد (دوباره)", "همان E69 + بررسی شخصیت‌های توضیح‌داده‌نشده در آزمون بیننده", "زنجیرهٔ خلاصه"),
     ("E83", "فونت وزیرمتن (زیرنویس) دانلود می‌شد ولی به‌خاطر خطای «همان فایل» کنار گذاشته می‌شد و زیرنویس با DejaVu ساخته می‌شد", "کپی فونت وقتی مبدأ و مقصد یکی است انجام نمی‌شود؛ لاگ باید «Subtitle font: Vazirmatn» بنویسد", "فونت زیرنویس"),
     ("E84", "کتاب مشهور (پینوکیو) به‌خاطر یک بار کوتاه‌شدن صدا برای همیشه رد شد", "رد «خیلی کوتاه» فقط بعد از دو بار شکست دائمی است؛ بار اول دوباره امتحان می‌شود", "رد نرم کتاب"),
-    ("E85", "اجرای زمان‌بندی‌شدهٔ گیت‌هاب روزی یک بار و دیر می‌آید و ویدئو ساعت ۸ و ۱۵ منتشر نمی‌شود", "ساعت‌های پشتیبان در workflow + نگهبان: حداکثر ۲ ویدئو در روز و فاصلهٔ ۴ ساعت (اجرای دستی هیچ‌وقت مسدود نمی‌شود)", "نگهبان زمان‌بندی"),
+    ("E85", "اجرای زمان‌بندی‌شدهٔ گیت‌هاب روزی یک بار و دیر می‌آید و ویدئو ساعت ۸ و ۱۵ منتشر نمی‌شود", "ساعت‌های پشتیبان در workflow + نگهبان: هفته‌ای ۳ ویدئو (شنبه، دوشنبه، چهارشنبه)، روزی حداکثر یکی (اجرای دستی هیچ‌وقت مسدود نمی‌شود)", "نگهبان زمان‌بندی"),
     ("E86", "سهمیهٔ روزانهٔ مدل‌های قوی Gemini در ویدیوی اول (حتی با کارهای طراحی انگلیسی) تمام می‌شد و ویدیوی دوم متن فارسی را با مدل سبک می‌نوشت", "طراحی مکان‌ها/نویسنده/تنوع و برنامهٔ تصاویر اول به مدل سبک می‌رود؛ مدل قوی برای متن فارسی، ستون فقرات و درگاه داستان می‌ماند؛ مصرف هر مرحله در خلاصهٔ اجرا ثبت می‌شود", "سهمیهٔ مدل قوی"),
 )
 
@@ -9916,15 +10050,20 @@ def run_self_tests():
         _r2 = _rj + [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: y"}]
         _r3 = [{"title_en": "Old Book", "reason": "Gemini blocked the prompt: z"}]
         check("رد نرم کتاب", "Pinocchio" not in rejected_titles(_rj) and "Pinocchio" in rejected_titles(_r2) and "Old Book" in rejected_titles(_r3))
-        _n = datetime(2026, 12, 15, 10, 0, tzinfo=IRAN_TZ)
-        _ps = lambda *hh: [{"posted_at": datetime(2026, 12, 15, h, 0, tzinfo=IRAN_TZ).isoformat()} for h in hh]
+        check("فقط کتاب بدون حق نشر", first_publication_year({"text": "It was first published in 1950 by Geoffrey Bles."}) == 1950
+              and first_publication_year({"text": "A novel published in 1847 under a pen name."}) == 1847
+              and first_publication_year({"text": "A famous novel."}) is None)
+        check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
+              and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
+        _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
+        _ps = lambda *hh: [{"posted_at": datetime(2026, 12, 16, h, 0, tzinfo=IRAN_TZ).isoformat()} for h in hh]
+        check("نگهبان زمان‌بندی", too_many_posts(_ps(8), _n) is not None and too_many_posts(_ps(), _n) is None
+              and too_many_posts([{"title_en": "old"}], _n) is None
+              and too_many_posts(_ps(), datetime(2026, 12, 17, 10, 0, tzinfo=IRAN_TZ)) is not None      # Thursday: no video
+              and too_many_posts(_ps(), datetime(2026, 12, 19, 10, 0, tzinfo=IRAN_TZ)) is None)         # Saturday: video day
         check("سهمیهٔ مدل قوی", all("CHEAP_MODELS" in inspect.getsource(f_) for f_ in (design_places, diversify_visuals, plan_in_parts, design_author))
               and all("WRITE_MODELS" in inspect.getsource(f_) for f_ in (write_scenes, story_gate, review_script, build_spine, design_cast))
               and "sys._getframe(1)" in inspect.getsource(gemini_json))
-        check("نگهبان زمان‌بندی", too_many_posts(_ps(8), _n) is not None and too_many_posts(_ps(), _n) is None
-              and too_many_posts([{"title_en": "old"}], _n) is None
-              and too_many_posts(_ps(1, 5), datetime(2026, 12, 15, 23, 0, tzinfo=IRAN_TZ)) is not None
-              and too_many_posts(_ps(8), datetime(2026, 12, 15, 15, 0, tzinfo=IRAN_TZ)) is None)
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -10124,6 +10263,10 @@ def main():
         print(f"The story check is still not clean ({why_}), but it waited {defers} runs: the video is made now.", flush=True)
     status_line("بررسی داستان: " + ("تمیز." if clean_ else f"هنوز ناتمیز ({why_}) ولی بعد از {defers} بار انتظار ساخته شد."))
 
+    script = add_analysis(script, book, src)
+    if script.get("visual_version") != VISUAL_VERSION:
+        script = align_visuals(script, book, src)
+    scenes = script["scenes"]
     # the voice alternates: female, male, female, male...
     last_voice = posted[-1].get("voice") if posted else None
     if last_voice in ("female", "male"):
@@ -10150,7 +10293,7 @@ def main():
             if _try >= 2:
                 # three length repairs did not help: only now the book is rejected (the rule: every video is longer than 3 minutes)
                 print(f"STOP: {e}. The book is rejected and the next run takes another book.", flush=True)
-                reject_book(rejected, book, f"too short for a 3-minute video: {e}")
+                reject_book(rejected, book, f"too short for an 8-minute video: {e}")
                 save_json(REJECTED_FILE, rejected)
                 PENDING_FILE.unlink(missing_ok=True)
                 sys.exit(1)
@@ -10292,19 +10435,19 @@ def main():
                 if level == 2 and gentle:    # the same event, wide: the creature stays large, the people are small
                     return (f"Wide hand-drawn pencil sketchbook illustration, the creature large and the people small, natural head size: {_trim_words(gentle, 45)}. "
                             f"Setting: {_trim_words(str(sc.get('era_en') or ''), 25)}. Style: "
-                            f"{', '.join(FIXED_STYLE.split(', ')[:4])}. Vertical 9:16 composition, {CLEAN_SHORT}")
+                            f"{', '.join(FIXED_STYLE.split(', ')[:4])}. Horizontal 16:9 composition, {CLEAN_SHORT}")
                 art_s = ", ".join(FIXED_STYLE.split(", ")[:4])
                 cr = [soften_violence(x) for x in (sc.get("creatures_en") or []) if str(x).strip()][:2]
                 if cr:           # the creature and the place of the story, no people: a safe picture that still shows the subject
                     return (f"Hand-drawn pencil sketchbook illustration, no people: {'; '.join(_trim_words(x, 30) for x in cr)}. "
-                            f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, wide framing, "
+                            f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Horizontal 16:9 composition, wide framing, "
                             f"the creature large in the middle, atmospheric detailed environment, {CLEAN_SHORT}")
                 if sc.get("characters_present") or sc.get("others"):          # the event is NEVER replaced by an empty quiet place
                     return (f"Hand-drawn pencil sketchbook illustration, wide shot, at most two people with whole bodies, two arms and two legs each, "
                             f"a gentle storybook moment of this event: {_trim_words(gentle or str(sc.get('event_en') or ''), 40)}. "
-                            f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, {CLEAN_SHORT}")
+                            f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Horizontal 16:9 composition, {CLEAN_SHORT}")
                 return (f"Hand-drawn pencil sketchbook illustration of a calm, quiet place in a peaceful moment. "
-                        f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Vertical 9:16 composition, wide framing, "
+                        f"Setting: {_trim_words(era, 40)}. Style: {art_s}. Horizontal 16:9 composition, wide framing, "
                         f"soft warm light, {CLEAN_SHORT}")
 
             saved_img = SAVE_DIR / img.name
@@ -10329,7 +10472,7 @@ def main():
             last_img = img
             if STYLE_REF["path"] is None and not reused and sc.get("characters_present"):
                 try:
-                    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", img.name, "-vf", f"scale=-2:{REF_SIDE}", "azim_style_ref.jpg"], cwd=WORK)
+                    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", img.name, "-vf", f"scale={REF_SIDE}:{REF_SIDE}:force_original_aspect_ratio=decrease", "azim_style_ref.jpg"], cwd=WORK)
                     STYLE_REF["path"] = WORK / "azim_style_ref.jpg"
                 except Exception as e:  # noqa: BLE001
                     print(f"Style reference not made ({e}).", flush=True)
@@ -10350,6 +10493,7 @@ def main():
     make_title_cards(jobs, book)          # after the check: the cards use the best version of the story pictures
     stamp_painting(jobs)                  # "Samurai Reader" in red on the painting of the writer picture
 
+    JOBS_FOR_THUMB[:] = [j for j in jobs if not j.get("card")]
     final = WORK / "azim_final.mp4"
     total = build_video(scenes, durs, final, script.get("names") or {})
     print(f"video length = {total:.1f}s, size = {final.stat().st_size / 1e6:.1f} MB", flush=True)
@@ -10359,8 +10503,9 @@ def main():
     head_ = f"{_title}\n{book.get('author_fa') or book['author_en']}"
     caption = f"{head_}\n\n{attribution_text(src)}"[:1000]     # short and complete: everything is in the caption, no reply under the video
     caption_full = caption                                       # Instagram gets the same short caption
+    write_youtube_files(book, src, script, final, total)
     wait_for_publish_time()
-    msg_id = send_video(final, caption)
+    msg_id = send_video(telegram_copy(final, total), caption)
     try:                                   # Instagram: any problem here is only printed, the video is already in the channel
         if IG_USER_ID and IG_TOKEN:
             post_instagram(instagram_cut(final, kind), caption_full)
