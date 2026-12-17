@@ -3304,6 +3304,33 @@ def uncovered_events(data):
     return [e for e in evs if e not in covered][:3]
 
 
+GATE_MODELS = {"m": None}      # set for the SECOND viewer test: another model first, so it does not repeat the blind spots of the first
+
+
+def second_opinion(script, book, src):
+    """A second, independent viewer test (user's plan, Dec 18, 2026) with the other strong model first, BEFORE any picture is drawn:
+    what it finds confusing is repaired in the text while it costs nothing but a few Gemini calls. The analysis part is added after it."""
+    if script.get("second_opinion"):
+        return script
+    order = list(WRITE_MODELS)
+    GATE_MODELS["m"] = order[1:2] + order[:1] + order[2:]
+    before = " ".join(x.get("narration_fa", "") for x in script["scenes"])
+    try:
+        script = recheck_story(script, book, src)
+    except GeminiQuotaExhausted:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"Second viewer test skipped: {str(e)[:100]}", flush=True)
+        return script
+    finally:
+        GATE_MODELS["m"] = None
+    script["second_opinion"] = True
+    if " ".join(x.get("narration_fa", "") for x in script["scenes"]) != before:
+        script["visual_version"] = 0                # the pictures are planned (once) after the analysis part is added
+        print("Second viewer test: the text was repaired.", flush=True)
+    return script
+
+
 def story_gate(data, book, src, round_=1):
     """Step C (1 to 4 Gemini calls): a viewer who NEVER read the book hears ONLY the narration, retells the story and says
     after which sentence he got lost, which sentences do not belong to the story and which key event he did not hear.
@@ -3346,7 +3373,7 @@ Return JSON with exactly these keys, in this order:
 - "missing_events": ids (numbers) of those key events of this list that you did NOT clearly hear in the narration:
   {json.dumps(ev_list, ensure_ascii=False)}. Empty list if you heard all of them."""
     try:
-        t = gemini_json(prompt, minutes=6, models=WRITE_MODELS)
+        t = gemini_json(prompt, minutes=6, models=GATE_MODELS["m"] or WRITE_MODELS)
         rt_ = t.get("retelling") or []
         retell = [str(x) for x in ([rt_] if isinstance(rt_, str) else rt_)][:14]
         valid = {r["id"]: r for r in rows}
@@ -7091,6 +7118,12 @@ def to_gray(path):
         print(f"Gray conversion skipped ({str(e)[:80]}).", flush=True)
 
 
+HI_SIZE = (1280, 720)      # the backbone events of the story: 6 tiles = about 156 neurons instead of 104
+HI_MAX = int(os.environ.get("AZIM_HIRES_MAX") or 8)           # at most this many big pictures per video
+HI_MIN_LEFT = float(os.environ.get("AZIM_HIRES_MIN_LEFT") or 2500)   # only while this many free neurons are left today
+HIRES = {"on": False, "bad": False, "n": 0}
+
+
 def cf_image(model, prompt, path, seed=None, refs=None, size=None):
     """One Cloudflare Workers AI picture. Returns "ok", "hard" (this way of asking is refused: do not repeat it),
     "flagged" (the safety filter refused this wording: waiting does not help, a gentler wording may) or
@@ -7098,7 +7131,7 @@ def cf_image(model, prompt, path, seed=None, refs=None, size=None):
     url = f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/run/{model}"
     headers = {"Authorization": f"Bearer {CF_API_TOKEN}"}
     klein = "flux-2" in model
-    w, h = size or img_size()
+    w, h = size or (HI_SIZE if (HIRES["on"] and not HIRES["bad"]) else img_size())
     base_prompt = prompt
     last_flagged = False
     for attempt in range(1, 4):
@@ -7213,6 +7246,10 @@ def make_image(build, path, seed, scenes_left, fix="", safe_build=None):
             if use_refs and not refs:
                 continue                                  # nobody in this picture has a reference: same as no refs
             res = cf_image(model, prompt, path, seed, refs if use_refs else None)
+            if res == "hard" and HIRES["on"] and not HIRES["bad"]:
+                HIRES["bad"] = True                          # the big size is refused: normal size from now on, nothing else is blamed
+                print(f"WARNING: the size {HI_SIZE[0]}x{HI_SIZE[1]} was refused: key pictures keep the normal size.", flush=True)
+                res = cf_image(model, prompt, path, seed, refs if use_refs else None)
             if (res == "hard" and model == CF_MODEL and _STATE["size_ok"] and not _STATE["scene_ok"]
                     and img_size() != SAFE_SIZE):
                 _STATE["size_ok"] = False
@@ -10083,6 +10120,8 @@ def run_self_tests():
         check("فقط کتاب بدون حق نشر", first_publication_year({"text": "It was first published in 1950 by Geoffrey Bles."}) == 1950
               and first_publication_year({"text": "A novel published in 1847 under a pen name."}) == 1847
               and first_publication_year({"text": "A famous novel."}) is None)
+        check("آزمون دوم بیننده و تصویر بزرگ", "GATE_MODELS" in inspect.getsource(story_gate) and "second_opinion(script" in inspect.getsource(main)
+              and HI_SIZE == (1280, 720) and HI_MAX <= 8 and "HIRES" in inspect.getsource(cf_image) and "HIRES[\"bad\"] = True" in inspect.getsource(make_image))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
         _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
@@ -10304,6 +10343,7 @@ def main():
         print(f"The story check is still not clean ({why_}), but it waited {defers} runs: the video is made now.", flush=True)
     status_line("بررسی داستان: " + ("تمیز." if clean_ else f"هنوز ناتمیز ({why_}) ولی بعد از {defers} بار انتظار ساخته شد."))
 
+    script = second_opinion(script, book, src)
     script = add_analysis(script, book, src)
     if script.get("visual_version") != VISUAL_VERSION:
         script = align_visuals(script, book, src)
@@ -10504,7 +10544,14 @@ def main():
                     shutil.copy(saved_img, img)          # drawn in an earlier run: not drawn (and paid for) again
                     print(f"Picture {i}.{j}: taken from the earlier run.", flush=True)
                 else:
-                    make_image(build, img, seed + i * 10 + j, n_pics - done_pics - 1, safe_build=safe_build)
+                    HIRES["on"] = bool(key_events_of(s, script.get("spine")) and HIRES["n"] < HI_MAX and not HIRES["bad"]
+                                       and cf_ledger_remaining() > HI_MIN_LEFT and _STATE["klein_ok"] and not sc.get("kind") == "author")
+                    if HIRES["on"]:
+                        HIRES["n"] += 1
+                    try:
+                        make_image(build, img, seed + i * 10 + j, n_pics - done_pics - 1, safe_build=safe_build)
+                    finally:
+                        HIRES["on"] = False
                     keep_saved(img, img.name)
             except ImageServiceUnavailable:
                 raise
