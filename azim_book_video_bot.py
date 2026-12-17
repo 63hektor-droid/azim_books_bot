@@ -8092,7 +8092,7 @@ def _wrap_latin(text, size, width_px):
 def cover_ass(title, author, font, bold, title_fa=""):
     """An ASS file (drawn by ffmpeg/libass, no extra library) with a BIG book standing in the background: leather cover,
     spine, page edges, gold frame, and the English title and author name on its cover."""
-    X1, Y1, X2, Y2 = 360, 70, 920, 590                 # the cover (upper middle of a 1280x720 canvas, scaled to the video)
+    X1, Y1, X2, Y2 = 752, 70, 1312, 590                # the cover: top middle of a 2064x1161 canvas (62 % size), so the writer stays visible below
     fx1, fy1, fx2, fy2 = X1 + 70, Y1 + 30, X2 - 30, Y2 - 30
     cx = (fx1 + fx2) // 2
     width = fx2 - fx1 - 36
@@ -8143,7 +8143,7 @@ def cover_ass(title, author, font, bold, title_fa=""):
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
             "Style: Card,%s,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,%d,0,0,0,100,100,0,0,1,2,0,5,10,10,0,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n") % (
-        1280, 720, font, 1 if bold else 0) + "\n".join(ev) + "\n"
+        2064, 1161, font, 1 if bold else 0) + "\n".join(ev) + "\n"
 
 
 CALM_MAX = float(os.environ.get("AZIM_CALM_MAX") or 26)    # brightness spread (0-255) of a calm plain area of the canvas
