@@ -855,5 +855,16 @@
   "wiki": "Through the Looking-Glass",
   "date": "2026-12-16",
   "posted_at": "2026-12-16T04:37+03:30"
+ },
+ {
+  "title_en": "The Lion, the Witch and the Wardrobe",
+  "title_fa": "شیر، کمد و جادوگر",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-16",
+  "wiki": "The Lion, the Witch and the Wardrobe",
+  "date": "2026-12-17",
+  "posted_at": "2026-12-17T08:00+03:30"
  }
 ]
