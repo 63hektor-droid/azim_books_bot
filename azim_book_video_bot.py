@@ -10105,7 +10105,10 @@ def ask_personal_note(book, script=None):
         st["notes"] = [n for n in st.get("notes", []) if n.get("used")]
         save_json(PERSONAL_FILE, st)
         digest = summary_for_owner(script, book) if script else []
-        for cid in {str(CHANNEL_ID), str(st.get("private_chat") or "")} - {""}:
+        priv = str(st.get("private_chat") or "")
+        if not priv:       # the private chat is not known yet: the channel gets it, with the way to make it private
+            text += "\n\n(برای اینکه دفعهٔ بعد این پیام‌ها فقط به خودت برسد: در تلگرام به همین بات پیام /start بفرست.)"
+        for cid in ({priv} if priv else {str(CHANNEL_ID)}):
             try:
                 for part_ in digest:              # first the summary, then the question
                     tg_call("sendMessage", chat_id=cid, text=part_)
