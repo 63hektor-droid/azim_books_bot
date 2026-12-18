@@ -697,6 +697,8 @@ def attribution_text(src):
     # VERY SHORT (user's decision, Nov 24, 2026): two lines, all inside the caption (no reply under the video any more).
     # CC BY-SA 4.0 still gets what it needs: the source (with its link), that the text was summarised, and the licence name.
     lines = ["منبع: ویکی‌پدیا (خلاصه‌شده) · مجوز CC BY-SA 4.0"]
+    if src.get("gutenberg"):
+        lines.append("متن کامل کتاب (دامنهٔ عمومی): Project Gutenberg")
     if url:
         lines.append(url)
     return "\n".join(lines)
@@ -705,9 +707,29 @@ def attribution_text(src):
 GUTENBERG_ON = os.environ.get("AZIM_GUTENBERG", "1") != "0"
 
 
+GUT_EXTRA = {"quotes": [], "angle": "", "used": False}
+
+
+def _flat(t):
+    return re.sub(r"[^a-z0-9]+", " ", str(t).lower()).strip()
+
+
+def verified_quotes(quotes, full_text):
+    """Only quotes that really stand in the book's own text (checked by code, not trusted): 4 to 30 words each, at most 4."""
+    flat_full = " " + _flat(full_text) + " "
+    out = []
+    for q in quotes or []:
+        q = " ".join(str(q).split()).strip(" \"“”")
+        n = len(q.split())
+        if 4 <= n <= 30 and (" " + _flat(q) + " ") in flat_full and q not in out:
+            out.append(q)
+    return out[:4]
+
+
 def gutenberg_digest(book):
     """Public-domain novels only: the full text from Project Gutenberg (free, 2 s pause) is read by ONE Gemini call and turned into a
     chapter-by-chapter plot digest (order of events, who is who). Any problem returns "" and the Wikipedia source is used alone."""
+    GUT_EXTRA.update({"quotes": [], "angle": "", "used": False})
     if not GUTENBERG_ON:
         return ""
     try:
@@ -738,6 +760,7 @@ def gutenberg_digest(book):
         b = re.search(r"\*\*\* ?END OF", txt)
         txt = txt[a.end():b.start()] if a and b and b.start() > a.end() else txt
         txt = re.sub(r"\r", "", txt)
+        full_txt = txt
         if len(txt) > 330000:                       # a very long novel: 14 even slices across the whole book
             n_, sl = 14, 330000 // 14
             step = (len(txt) - sl) // (n_ - 1)
@@ -746,14 +769,20 @@ def gutenberg_digest(book):
 Write a PLOT DIGEST in English of 700 to 1000 words: who the main people are (age or job, relation to the hero, what each wants),
 then every important event in the exact order of the book, each with its cause and its result, and the ending. Only what the text
 says; nothing from memory; write every name as in the text.
-Return JSON {{"digest": "..."}}
+Also give "quotes": 3 to 5 SHORT exact quotations (5 to 25 words each, copied letter for letter from the text) of the most meaningful or beautiful
+sentences, and "angle": ONE specific concrete observation about THIS book (a motif, a repeated image, a contrast, a detail of how the author
+tells it) that a general summary would not mention, in one English sentence.
+Return JSON {{"digest": "...", "quotes": ["..."], "angle": "..."}}
 TEXT:
 {txt}"""
         d = gemini_json(prompt, minutes=10, models=CHEAP_MODELS)
         dg = " ".join(str(d.get("digest") or "").split())
         if len(dg.split()) < 300:
             return ""
-        print(f"Gutenberg: plot digest from the full text, {len(dg.split())} words.", flush=True)
+        GUT_EXTRA["quotes"] = verified_quotes(d.get("quotes"), full_txt)
+        GUT_EXTRA["angle"] = " ".join(str(d.get("angle") or "").split())[:300]
+        GUT_EXTRA["used"] = True
+        print(f"Gutenberg: plot digest from the full text, {len(dg.split())} words, {len(GUT_EXTRA['quotes'])} verified quote(s).", flush=True)
         return dg
     except (GeminiBlocked, GeminiQuotaExhausted):
         raise
@@ -805,7 +834,8 @@ def fetch_source(book):
     url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(en["title"].replace(" ", "_"))
     print(f"Source: Wikipedia Plot section, {pw} words (+ {len(parts) - 2 - bool(en['sig'])} extra part(s)).", flush=True)
     return {"text": "\n\n".join(parts), "text_write": "\n\n".join(core), "en_words": pw, "url": url, "title": en["title"],
-            "credit": "منبع خلاصه: ویکی‌پدیا (CC BY-SA)", "extra_urls": extra_urls}
+            "credit": "منبع خلاصه: ویکی‌پدیا (CC BY-SA)", "extra_urls": extra_urls,
+            "gutenberg": bool(GUT_EXTRA["used"]), "quotes": list(GUT_EXTRA["quotes"]), "angle": GUT_EXTRA["angle"]}
 
 
 def plan_length(src):
@@ -3126,6 +3156,25 @@ def scrub_wrap(data, spine):
 ANALYSIS_WORDS = int(os.environ.get("AZIM_ANALYSIS_WORDS") or 430)
 
 
+CHANNEL_THEME = "کلاسیک‌های جهان و درس‌هایشان برای امروز"
+# Four different shapes for the hook question and the order of the analysis (YouTube: no two videos from one template).
+# The shape follows from the title, so it is the same when a run is repeated.
+ANALYSIS_SHAPES = [
+    ("a question about the central idea of the book",
+     "the author and his or her time, then the meaning of the book, then the lesson for today"),
+    ("a question that begins with what the hero (or a person like the hero) would do, WITHOUT naming the hero",
+     "the meaning of the book first, then the author and his or her time, then the lesson for today"),
+    ("a question about a contrast or a surprise inside the book's idea",
+     "the lesson for today first, then the meaning of the book, then the author and his or her time"),
+    ("a question that speaks to the viewer's own life and the theme of the book",
+     "why people still read it first, then the meaning of the book, then the author, then the lesson for today"),
+]
+
+
+def analysis_shape(title):
+    return ANALYSIS_SHAPES[sum(ord(c) for c in str(title)) % len(ANALYSIS_SHAPES)]
+
+
 def add_analysis(script, book, src):
     """YouTube value: after the story comes ONE analysis part (author background, what the book means, what it teaches), written from the
     Wikipedia text only (themes, reception, author), plus a curiosity question after the title line (never a hint of the plot).
@@ -3133,18 +3182,30 @@ def add_analysis(script, book, src):
     if script.get("analysis_done"):
         return script
     spine = script.get("spine") or {}
+    hook_kind, order_ = analysis_shape(book["title_en"])
+    quotes_ = [q for q in (src.get("quotes") or []) if q]
+    angle_ = str(src.get("angle") or "").strip()
+    extra_ = ""
+    if quotes_:
+        extra_ += ("\nBOOK QUOTES (exact words from the book's own public-domain text; you may use AT MOST TWO of them, each translated "
+                   "freely into Persian and introduced with «در کتاب می‌خوانیم»; no other quote at all):\n- " + "\n- ".join(quotes_))
+    if angle_:
+        extra_ += ("\nSPECIAL ANGLE of this book (build the analysis around it, in your own words; it is what makes this video different "
+                   "from every other summary): " + angle_)
     prompt = f"""You are a gifted Iranian storyteller making a long YouTube video about the novel "{book['title_en']}" by {book['author_en']}.
+The channel is about "{CHANNEL_THEME}".
 The story itself is already told. Write the ANALYSIS part that follows it, in natural flowing Persian, only with facts of the SOURCE TEXT
-(never add a fact, name, date, quote or number that is not there; when the source does not say something, leave it out):
-1. who the author was and what in his or her life or time shaped this book (only if the source says it),
-2. what the book is really about (its themes and meaning), what it meant when it appeared and why people still read it,
-3. what a viewer can take from it for his or her own life (one honest lesson, not a lecture).
+(never add a fact, name, date, quote or number that is not there; when the source does not say something, leave it out).
+Cover these points in THIS order: {order_}:
+- who the author was and what in his or her life or time shaped this book (only if the source says it),
+- what the book is really about (its themes and meaning), what it meant when it appeared and why people still read it,
+- what a viewer can take from it for his or her own life today (one honest lesson, not a lecture).
 About {ANALYSIS_WORDS} Persian words in 10 to 14 sentences, plain concrete words, simple past or present, numbers as Persian words, no English letters, no digits, no filler,
 no repetition of the story events. Also write "hook": ONE short Persian curiosity question (8 to 16 words) about the idea of the book that makes people
-want to watch, WITHOUT telling any event, name of a hero or the ending.
+want to watch, WITHOUT telling any event, name of a hero or the ending. The hook is {hook_kind}.
 Return JSON: {{"analysis": ["sentence", ...], "hook": "..."}}
 
-AUTHOR NOTES: {spine.get('author_en') or ''}
+AUTHOR NOTES: {spine.get('author_en') or ''}{extra_}
 SOURCE TEXT:
 {str(src.get('text') or '')[:12000]}"""
     try:
@@ -9422,7 +9483,7 @@ def write_youtube_files(book, src, script, final, total):
                   f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل",
                   (f"{hook} | رمان «{tfa}»" if hook else f"داستان کامل «{tfa}» در {int(total // 60)} دقیقه | {afa}")]
         titles = [t[:100] for t in titles]
-        names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی"}
+        names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی", "personal": "نظر من"}
         chap, seen = [], set()
         for sc, st in zip(script["scenes"], SCENE_STARTS):
             part = sc.get("part")
@@ -9432,8 +9493,11 @@ def write_youtube_files(book, src, script, final, total):
         first = hook or f"داستان کامل رمان «{tfa}» نوشتهٔ {afa} و تحلیل آن در {int(total // 60)} دقیقه."
         tag_ = lambda t: "#" + re.sub(r"[^\w]+", "_", t).strip("_")
         hashtags = " ".join(["#خلاصه_کتاب", "#رمان", tag_(tfa)])
-        desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل رمان «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n\n"
-                + "\n".join(chap) + f"\n\n{attribution_text(src)}\n\nتصاویر و صدا با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقعی).\n\n{hashtags}")
+        mine = str(script.get("personal_text") or "").strip()
+        mine_block = f"\n\nنظر من دربارهٔ این کتاب:\n{mine}" if mine else ""
+        desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل رمان «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n"
+                f"کانال «{CHANNEL_THEME}».\n\n"
+                + "\n".join(chap) + mine_block + f"\n\n{attribution_text(src)}\n\nتصاویر و صدا با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقعی).\n\n{hashtags}")
         tags = [t for t in ["خلاصه کتاب", "خلاصه رمان", tfa, afa, book["title_en"], book["author_en"], "تحلیل کتاب", "کتاب صوتی", "رمان کلاسیک",
                             f"{book['title_en']} summary"] if t]
         tags_s = ", ".join(tags)[:480]
@@ -9445,7 +9509,9 @@ def write_youtube_files(book, src, script, final, total):
                  "۵. تصویر بندانگشتی: اولی را بگذار؛ در «Test and Compare» (فقط دسکتاپ) هر سه تصویر و هر سه عنوان را آزمایش کن (حداکثر ۳ مورد).\n"
                  "۶. ویدیو را در فهرست پخش «خلاصه رمان‌ها» بگذار و در ۲۰ ثانیهٔ آخر «صفحهٔ پایانی» اضافه کن (ویدیوی بعدی + دکمهٔ اشتراک).\n"
                  "۷. یک نظر سنجاق‌شده بنویس: «کدام کتاب را بعد مرور کنیم؟»\n"
-                 "۸. فایل azim_youtube_short.mp4 را هم آپلود کن (Shorts) و با «Related video» به ویدیوی کامل وصل کن.\n")
+                 "۸. فایل azim_youtube_short.mp4 را هم آپلود کن (Shorts) و با «Related video» به ویدیوی کامل وصل کن.\n"
+                 "۹. هویت ثابت کانال: همیشه یک نام، یک عکس پروفایل و یک بنر؛ توضیح کانال: «" + CHANNEL_THEME + "». ویدیوها را در ساعت‌های متفاوت منتشر کن، نه همه را پشت‌سر هم.\n"
+                 "۱۰. اگر پیام صوتی یا متن خودت را فرستاده باشی، در انتهای ویدیو آمده و در توضیحات هم هست؛ این مهم‌ترین نشانهٔ «محتوای اصیل» است.\n")
         (out / "azim_youtube_info.txt").write_text(
             "عنوان ۱ (پیش‌فرض):\n" + titles[0] + "\n\nعنوان ۲ (آزمایشی):\n" + titles[1] + "\n\nعنوان ۳ (آزمایشی):\n" + titles[2]
             + "\n\nتوضیحات:\n" + desc + "\n\nبرچسب‌ها:\n" + tags_s + short_note + "\n\n" + check, encoding="utf-8")
@@ -9901,6 +9967,193 @@ def publish_site_page(book, src, scenes, cover_img=None, site_dir=None):
     return slug
 
 
+
+# ---------------------------------------------------------------- the owner's own note (YouTube: a real person behind the channel)
+PERSONAL_FILE = ROOT / "azim_personal.json"
+PERSONAL_ON = os.environ.get("AZIM_PERSONAL", "1") != "0"
+PERSONAL_MAX_SECONDS = 35
+
+
+def tg_call(method, **data):
+    r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", data=data, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Telegram {method}: HTTP {r.status_code} {r.text[:120]}")
+    return r.json().get("result")
+
+
+def personal_state():
+    st = load_json(PERSONAL_FILE, None)
+    if not isinstance(st, dict):
+        st = {}
+    st.setdefault("offset", 0)
+    st.setdefault("asked_book", "")
+    st.setdefault("private_chat", None)
+    st.setdefault("notes", [])
+    return st
+
+
+def parse_personal_updates(updates, state, channel_id):
+    """Pure function (tested): which updates are the owner's note. Accepted: a voice message / audio (up to 2 minutes) or a text of at least
+    12 characters, sent in the PRIVATE chat with the bot or in the channel itself (an admin post). /start only remembers the private chat.
+    Returns (new_notes, replies) where replies = [(chat_id, text)]."""
+    notes, replies = [], []
+    cid = str(channel_id).strip()
+    for u in updates or []:
+        state["offset"] = max(int(state.get("offset", 0)), int(u.get("update_id", 0)) + 1)
+        m = u.get("message") or u.get("channel_post")
+        if not m:
+            continue
+        chat = m.get("chat") or {}
+        ctype, chat_id = chat.get("type"), chat.get("id")
+        is_private = ctype == "private"
+        is_channel = ctype == "channel" and (str(chat_id) == cid or ("@" + str(chat.get("username") or "")).lower() == cid.lower())
+        if not (is_private or is_channel):
+            continue
+        txt = str(m.get("text") or "").strip()
+        if is_private and txt.startswith("/start"):
+            state["private_chat"] = chat_id
+            replies.append((chat_id, "سلام! هر وقت بات از تو نظر شخصی دربارهٔ کتاب خواست، همین‌جا یک پیام صوتی کوتاه (۲۰ تا ۳۰ ثانیه) یا چند جمله متن بفرست."))
+            continue
+        if txt.startswith("/"):
+            continue
+        if is_private:
+            state["private_chat"] = chat_id
+        voice = m.get("voice") or m.get("audio")
+        note = None
+        if voice and voice.get("file_id") and int(voice.get("duration") or 0) <= 120:
+            note = {"kind": "voice", "file_id": voice["file_id"], "text": "", "duration": int(voice.get("duration") or 0)}
+        elif len(txt) >= 12 and not txt.startswith("http"):
+            note = {"kind": "text", "file_id": "", "text": txt[:700], "duration": 0}
+        if not note:
+            continue
+        note.update({"book": state.get("asked_book") or "", "date": datetime.now(IRAN_TZ).isoformat(timespec="minutes"), "used": False, "chat": chat_id})
+        if not note["book"]:
+            replies.append((chat_id, "پیامت را گرفتم، ولی الان برای هیچ کتابی نظر نخواسته بودم؛ هر وقت سؤال بعدی آمد، دوباره بفرست."))
+            continue
+        # one note per book: the newest replaces the older unused one
+        state["notes"] = [n for n in state.get("notes", []) if not (n.get("book") == note["book"] and not n.get("used"))]
+        state["notes"].append(note)
+        notes.append(note)
+        replies.append((chat_id, f"✅ نظرت برای کتاب «{note['book']}» گرفته شد و در انتهای ویدئو می‌آید."))
+    return notes, replies
+
+
+def collect_personal_notes():
+    """Reads the new messages of the bot (free, no quota): called at the start of every run. Any problem only prints a line."""
+    if not PERSONAL_ON:
+        return
+    try:
+        st = personal_state()
+        r = requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates",
+                         params={"offset": st["offset"], "timeout": 0, "limit": 100, "allowed_updates": json.dumps(["message", "channel_post"])}, timeout=40)
+        if r.status_code != 200:
+            print(f"Personal notes: getUpdates HTTP {r.status_code} (a webhook may be set): skipped.", flush=True)
+            return
+        ups = r.json().get("result") or []
+        notes, replies = parse_personal_updates(ups, st, CHANNEL_ID)
+        save_json(PERSONAL_FILE, st)
+        for chat_id, text in replies:
+            try:
+                tg_call("sendMessage", chat_id=chat_id, text=text)
+            except Exception as e:  # noqa: BLE001
+                print(f"Personal notes: reply failed ({str(e)[:80]}).", flush=True)
+        if ups:
+            print(f"Personal notes: {len(ups)} new message(s), {len(notes)} note(s) accepted.", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Personal notes skipped: {str(e)[:120]}", flush=True)
+
+
+def ask_personal_note(book):
+    """On the preparation day, once per book: ONE Persian question to the owner (channel + private chat when known)."""
+    if not PERSONAL_ON:
+        return
+    try:
+        st = personal_state()
+        if st.get("asked_book") == book["title_en"]:
+            return
+        tfa = str(book.get("title_fa") or book["title_en"]).strip()
+        text = (f"✍️ سؤال برای ویدئوی بعدی: «{tfa}»\n\n"
+                "نظر شخصی خودت دربارهٔ این کتاب چیست؟ (مثلاً: کدام بخش بیشتر به دلت نشست و چرا؟)\n\n"
+                "یک پیام صوتی ۲۰ تا ۳۰ ثانیه‌ای یا چند جمله متن بفرست؛ همین‌جا در کانال یا در چت خصوصی با بات. "
+                "همان در انتهای ویدئو می‌آید و نشان می‌دهد پشت این کانال یک آدم واقعی است.\n"
+                "اگر چیزی نفرستی، ویدئو بدون آن ساخته می‌شود.")
+        st["asked_book"] = book["title_en"]
+        st["notes"] = [n for n in st.get("notes", []) if n.get("used")]
+        save_json(PERSONAL_FILE, st)
+        for cid in {str(CHANNEL_ID), str(st.get("private_chat") or "")} - {""}:
+            try:
+                tg_call("sendMessage", chat_id=cid, text=text)
+            except Exception as e:  # noqa: BLE001
+                print(f"Personal question not sent to {cid}: {str(e)[:80]}", flush=True)
+        print(f"Personal note asked for '{book['title_en']}'.", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Personal question skipped: {str(e)[:120]}", flush=True)
+
+
+def add_personal_scene(scenes, durs, book, kind, script):
+    """The owner's note becomes the LAST scene of the video (same picture as the last scene): his own voice (cleaned a little), subtitles from a
+    Gemini transcription; a text note is read by the free local voice. Any problem leaves the video as it is."""
+    if not PERSONAL_ON or durs is None:
+        return False
+    collect_personal_notes()
+    try:
+        st = personal_state()
+        note = next((n for n in st["notes"] if n.get("book") == book["title_en"] and not n.get("used")), None)
+        if not note or not scenes:
+            print("Personal note: none for this book; the video is made without it.", flush=True)
+            return False
+        i = len(scenes)
+        raw = WORK / "personal_raw.wav"
+        mp3 = WORK / f"voice_{i:02d}.mp3"
+        text = ""
+        if note["kind"] == "voice":
+            info = tg_call("getFile", file_id=note["file_id"])
+            fp = (info or {}).get("file_path")
+            dl = requests.get(f"https://api.telegram.org/file/bot{BOT_TOKEN}/{fp}", timeout=90)
+            if dl.status_code != 200 or len(dl.content) < 2000:
+                raise RuntimeError("the voice file could not be downloaded")
+            (WORK / "personal_in.bin").write_bytes(dl.content)
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(WORK / "personal_in.bin"), "-t", str(PERSONAL_MAX_SECONDS),
+                "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "4", str(mp3)])
+            d = gemini_json("Transcribe this Persian (Farsi) speech word for word in Persian script. No translation, no comments, no added words. "
+                            "Write numbers as words. Return JSON {\"text\": \"...\"}", minutes=4, models=CHEAP_MODELS, audio=mp3.read_bytes())
+            text = " ".join(str((d or {}).get("text") or "").split())
+        else:
+            text = " ".join(str(note["text"]).split())
+            tts_text(text, kind, raw)
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-t", str(PERSONAL_MAX_SECONDS), "-af", CLEAN_AF, "-ac", "1",
+                "-c:a", "libmp3lame", "-q:a", "4", str(mp3)])
+        if len(text.split()) < 4 or not mp3.exists():
+            raise RuntimeError("the note has no usable words")
+        dur = probe_duration(mp3)
+        if dur < 2.0:
+            raise RuntimeError("the note is too short")
+        last_imgs = sorted(WORK.glob(f"img_{i - 1:02d}_*.jpg"))
+        if not last_imgs:
+            raise RuntimeError("no picture to show with the note")
+        shutil.copy(last_imgs[-1], WORK / f"img_{i:02d}_0.jpg")
+        scenes.append({"part": "personal", "narration_fa": text, "spoken_fa": text, "source_en": "", "characters_present": [],
+                       "beats": [text]})
+        durs.append(dur)
+        script["personal_text"] = text
+        print(f"Personal note added as the last scene: {note['kind']}, {dur:.0f} s, {len(text.split())} words.", flush=True)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"Personal note skipped: {str(e)[:140]}", flush=True)
+        return False
+
+
+def mark_personal_used(book):
+    try:
+        st = personal_state()
+        for n in st["notes"]:
+            if n.get("book") == book["title_en"]:
+                n["used"] = True
+        save_json(PERSONAL_FILE, st)
+    except Exception as e:  # noqa: BLE001
+        print(f"Personal note not marked: {str(e)[:80]}", flush=True)
+
+
 # ---------------------------------------------------------------- main
 PUBLIC_DOMAIN_ONLY = os.environ.get("AZIM_PD_ONLY", "1") != "0"      # YouTube: only books whose copyright has expired
 PD_LAST_YEAR = int(os.environ.get("AZIM_PD_YEAR") or 1930)           # published in this year or earlier = public domain in the USA (2026)
@@ -9914,6 +10167,24 @@ def first_publication_year(src):
     return int(m.group(1)) if m else None
 
 
+KIDS_TITLES = ("pinocchio", "peter pan", "peter and wendy", "alice's adventures", "through the looking", "wizard of oz", "winnie", "little prince",
+               "jungle book", "heidi", "chronicles of narnia", "lion, the witch", "charlotte's web", "black beauty", "secret garden",
+               "little princess", "wind in the willows", "the borrowers", "swiss family", "pippi", "little house", "just so stories", "five children", "railway children",
+               "water-babies", "water babies", "tale of peter rabbit", "struwwelpeter", "andersen", "grimm", "aesop")
+KIDS_FILTER = os.environ.get("AZIM_KIDS_FILTER", "1") != "0"
+
+
+def is_for_children(book, src=None):
+    """YouTube made-for-kids: a book written for children can be treated as 'for kids' (comments off, no personalised ads).
+    By title list, and by the first lines of the Wikipedia article (children's novel / children's book / for children)."""
+    t = str(book.get("title_en") or "").lower()
+    if any(k in t for k in KIDS_TITLES):
+        return True
+    head = str((src or {}).get("text") or "")[:900].lower()
+    return bool(re.search(r"children'?s (novel|book|literature|story|classic|fantasy|fairy)|novel for children|book for children|for young readers|"
+                          r"written for children", head))
+
+
 def get_book_and_source(posted, rejected):
     """Next novel that has a usable Plot section on Wikipedia. A novel without one is rejected (never summarized from memory) and
     NEVER offered again in this run. When Wikipedia itself does not answer (rate limit, network) the book is NOT rejected: the
@@ -9923,8 +10194,16 @@ def get_book_and_source(posted, rejected):
     for _ in range(tries):
         book = fix_author_fa(fix_title_fa(pick_book(posted, rejected, skip)))
         print("Book candidate:", book["title_en"], "|", book["book_type"], flush=True)
+        if KIDS_FILTER and is_for_children(book):
+            skip.add(book["title_en"])
+            reject_book(rejected, book, "a children's book: YouTube may treat the video as made for kids (no comments, no personalised ads)")
+            continue
         errors_before = WIKI_ERRORS["n"]
         src = fetch_source(book)
+        if src and KIDS_FILTER and is_for_children(book, src):
+            skip.add(book["title_en"])
+            reject_book(rejected, book, "a children's book (by its Wikipedia introduction): YouTube may treat the video as made for kids")
+            continue
         if src and PUBLIC_DOMAIN_ONLY:
             yr = first_publication_year(src)
             if yr and yr > PD_LAST_YEAR:
@@ -10303,6 +10582,21 @@ def run_self_tests():
               and "hashtags" in inspect.getsource(write_youtube_files) and "Test and Compare" in inspect.getsource(write_youtube_files))
         check("ویدیوی کوتاه", "make_short(" in inspect.getsource(write_youtube_files) and "1080:1920" in inspect.getsource(make_short)
               and "azim_youtube_short.mp4" in inspect.getsource(write_youtube_files))
+        check("کتاب کودکان و منبع اصیل", is_for_children({"title_en": "The Adventures of Pinocchio"}) and not is_for_children({"title_en": "Crime and Punishment"})
+              and is_for_children({"title_en": "X"}, {"text": "X is a children's novel by Y."})
+              and verified_quotes(["It was the best of times, it was the worst of times", "Totally invented sentence about nothing at all"],
+                                  "It was the best of times,\nit was the worst of times, it was the age of wisdom") == ["It was the best of times, it was the worst of times"]
+              and analysis_shape("A") != analysis_shape("B") and len({analysis_shape(t)[0] for t in "ABCDEFGH"}) == 4)
+        _st = {"offset": 0, "asked_book": "Dracula", "private_chat": None, "notes": []}
+        _ups = [{"update_id": 5, "message": {"chat": {"type": "private", "id": 77}, "voice": {"file_id": "F1", "duration": 25}}},
+                {"update_id": 6, "channel_post": {"chat": {"type": "channel", "id": -100123}, "text": "نظر من این است که این کتاب خیلی تاریک است"}},
+                {"update_id": 7, "message": {"chat": {"type": "group", "id": 9}, "text": "یک پیام گروهی که نباید پذیرفته شود"}},
+                {"update_id": 8, "message": {"chat": {"type": "private", "id": 77}, "text": "/start"}}]
+        _nn, _rr = parse_personal_updates(_ups, _st, "-100123")
+        check("پیام شخصی صاحب کانال", len(_nn) == 2 and _st["offset"] == 9 and len([n for n in _st["notes"] if n["book"] == "Dracula"]) == 1
+              and _st["notes"][0]["kind"] == "text" and _st["private_chat"] == 77 and "add_personal_scene(" in inspect.getsource(main)
+              and "ask_personal_note(" in inspect.getsource(main) and "mark_personal_used(" in inspect.getsource(main)
+              and "نظر من" in inspect.getsource(write_youtube_files))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
         _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
@@ -10354,6 +10648,7 @@ def main():
         set_status("⏸️", "سهمیهٔ رایگان تصویر Cloudflare امروز (طبق دفتر مصرف) تقریباً تمام شده است؛ این اجرا چیزی شروع نکرد و بعد از ساعت ۰۳:۳۰ بامداد ایران ادامه می‌دهد.")
         return
     print(f"Neuron ledger: {cf_ledger_used():.0f} of {CF_DAILY_NEURONS:.0f} free Cloudflare neurons used today (UTC).", flush=True)
+    collect_personal_notes()                      # the owner's voice/text notes (free): read at the start of every run
     posted = load_json(POSTED_FILE, [])
     rejected = load_json(REJECTED_FILE, [])
     _VARIETY["n"] = len(posted)
@@ -10785,6 +11080,7 @@ def main():
         if _pd:
             _pd["prep_done_date"] = datetime.now(IRAN_TZ).date().isoformat()
             save_json(PENDING_FILE, _pd)
+        ask_personal_note(book)                          # one Persian question to the owner: his own opinion goes into the video
         print(f"Preparation done: script, analysis and {len(jobs)} checked pictures are saved for the next day.", flush=True)
         set_status("🧩", f"آماده‌سازی «{book['title_en']}» انجام شد (متن + تصاویر). ویدیو در نوبت بعدی کامل و منتشر می‌شود.")
         return
@@ -10793,6 +11089,7 @@ def main():
 
     JOBS_FOR_THUMB[:] = [j for j in jobs if not j.get("card")]
     final = WORK / "azim_final.mp4"
+    add_personal_scene(scenes, durs, book, kind, script)      # the owner's own note, last scene (only when he sent one)
     total = build_video(scenes, durs, final, script.get("names") or {})
     print(f"video length = {total:.1f}s, size = {final.stat().st_size / 1e6:.1f} MB", flush=True)
 
@@ -10818,6 +11115,7 @@ def main():
                    "type": "novel", "voice": kind, "engine": VOICE_USED["engine"], "date_pt": pacific_today(), "wiki": src["title"], "date": date.today().isoformat(),
                    "posted_at": datetime.now(IRAN_TZ).isoformat(timespec="minutes")})
     save_json(POSTED_FILE, posted)
+    mark_personal_used(book)
     try:                                   # the website page: any problem here is only printed, the video is already posted
         cover_ = next((j["img"] for j in jobs if not j.get("card") and Path(j["img"]).exists()),
                       next((j["img"] for j in jobs if Path(j["img"]).exists()), None))
