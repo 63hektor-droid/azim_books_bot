@@ -3172,6 +3172,8 @@ SOURCE TEXT:
         op["narration_fa"] = op["narration_fa"].rstrip() + " " + hook
         op["spoken_fa"] = op["narration_fa"]
     script["analysis_done"] = True
+    if hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
+        script["hook"] = hook
     script["visual_version"] = 0              # the new paragraphs get their pictures planned
     print(f"Analysis part added: {len(sents)} sentences in {len(new)} paragraphs; hook: {hook[:60]}", flush=True)
     return script
@@ -9324,23 +9326,58 @@ def _hms(t):
     return f"{int(t // 60)}:{int(t % 60):02d}"
 
 
+def make_thumbnail(img, out, main_text, small_text, font):
+    """A 1280x720 YouTube thumbnail (rules of the YouTube guides): ONE clear picture, a dark band at the bottom for contrast, 1 to 4 big bold words
+    (the Persian title of the book) and one small line above. Readable at 160 px wide."""
+    def esc(t):
+        return re.sub(r"[{}\\]", "", str(t or "")).replace("\n", " ").strip()
+    words = esc(main_text).split()
+    big = " ".join(words[:4])
+    ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1280\nPlayResY: 720\nWrapStyle: 2\n\n[V4+ Styles]\n"
+           "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+           "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+           f"Style: Big,{font},118,&H0000F0FF,&H0000F0FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,8,0,2,40,40,58,1\n"
+           f"Style: Small,{font},54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,5,0,2,40,40,205,1\n\n"
+           "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+           f"Dialogue: 0,0:00:00.00,0:00:10.00,Big,,0,0,0,,{big}\n"
+           f"Dialogue: 1,0:00:00.00,0:00:10.00,Small,,0,0,0,,{esc(small_text)}\n")
+    (WORK / "azim_thumb.ass").write_text(ass, encoding="utf-8")
+    tmp = "azim_thumb_src.jpg"
+    shutil.copy(img, WORK / tmp)
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-vf",
+        "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,eq=contrast=1.08:saturation=1.1,"
+        "drawbox=x=0:y=ih*0.52:w=iw:h=ih*0.48:color=black@0.6:t=fill,subtitles=azim_thumb.ass:fontsdir=azim_fonts",
+        "-frames:v", "1", "-q:v", "2", str(out)], cwd=WORK)
+
+
 def write_youtube_files(book, src, script, final, total):
-    """Everything for uploading by hand to YouTube (private first, then publish after checking): the full-HD master (a GitHub artifact),
-    a 1280x720 thumbnail, and one text file with the title, description (with chapters and the source credit) and tags."""
+    """Everything for uploading by hand to YouTube (private first, then publish after checking), made by the rules and guides of YouTube (Dec 2026):
+    the full-HD master, THREE thumbnails and THREE titles (for YouTube's own Test and Compare), the Persian captions made from our subtitles,
+    and one text file with the description (hook first, chapters, source credit, 3 hashtags), the tags and an upload checklist."""
     out = ROOT / "azim_youtube"
     try:
         out.mkdir(exist_ok=True)
         for old in out.glob("*"):
             old.unlink()
         shutil.copy(final, out / "azim_youtube_video.mp4")
-        cover = next((j for j in JOBS_FOR_THUMB if Path(j["img"]).exists()), None)
-        if cover:
-            sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cover["img"]), "-vf",
-                "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-frames:v", "1", "-q:v", "2",
-                str(out / "azim_youtube_thumbnail.jpg")])
+        if (WORK / "subs.srt").exists():
+            shutil.copy(WORK / "subs.srt", out / "azim_youtube_captions_fa.srt")
         tfa = str(book.get("title_fa") or book["title_en"]).strip()
         afa = str(book.get("author_fa") or book["author_en"]).strip()
-        title = f"خلاصه و تحلیل رمان «{tfa}» | {afa}"[:100]
+        hook = str(script.get("hook") or "").strip()
+        pics = [j for j in JOBS_FOR_THUMB if Path(j["img"]).exists()]
+        if pics:
+            font = setup_sub_font()
+            n = len(pics)
+            for k, frac in enumerate((0.25, 0.5, 0.75), 1):
+                try:
+                    make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, "خلاصه و تحلیل رمان", font)
+                except Exception as e:  # noqa: BLE001
+                    print(f"Thumbnail {k} failed: {str(e)[:100]}", flush=True)
+        titles = [f"خلاصه و تحلیل رمان «{tfa}» | {afa}",
+                  f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل",
+                  (f"{hook} | رمان «{tfa}»" if hook else f"داستان کامل «{tfa}» در {int(total // 60)} دقیقه | {afa}")]
+        titles = [t[:100] for t in titles]
         names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی"}
         chap, seen = [], set()
         for sc, st in zip(script["scenes"], SCENE_STARTS):
@@ -9348,10 +9385,25 @@ def write_youtube_files(book, src, script, final, total):
             if part in names and part not in seen:
                 seen.add(part)
                 chap.append(f"{_hms(0 if part == 'open' else st)} {names[part]}")
-        desc = (f"خلاصهٔ کامل داستان و تحلیل رمان «{tfa}» نوشتهٔ {afa} ({book['title_en']}) در حدود {int(total // 60)} دقیقه.\n\n"
-                + "\n".join(chap) + f"\n\n{attribution_text(src)}\n\nتصاویر با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقع‌گرا).")
-        tags = ["خلاصه کتاب", "خلاصه رمان", tfa, afa, book["title_en"], book["author_en"], "تحلیل کتاب", "کتاب صوتی", "رمان کلاسیک"]
-        (out / "azim_youtube_info.txt").write_text(f"TITLE:\n{title}\n\nDESCRIPTION:\n{desc}\n\nTAGS:\n{', '.join(tags)}\n", encoding="utf-8")
+        first = hook or f"داستان کامل رمان «{tfa}» نوشتهٔ {afa} و تحلیل آن در {int(total // 60)} دقیقه."
+        tag_ = lambda t: "#" + re.sub(r"[^\w]+", "_", t).strip("_")
+        hashtags = " ".join(["#خلاصه_کتاب", "#رمان", tag_(tfa)])
+        desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل رمان «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n\n"
+                + "\n".join(chap) + f"\n\n{attribution_text(src)}\n\nتصاویر و صدا با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقعی).\n\n{hashtags}")
+        tags = [t for t in ["خلاصه کتاب", "خلاصه رمان", tfa, afa, book["title_en"], book["author_en"], "تحلیل کتاب", "کتاب صوتی", "رمان کلاسیک",
+                            f"{book['title_en']} summary"] if t]
+        tags_s = ", ".join(tags)[:480]
+        check = ("فهرست آپلود (قوانین یوتیوب، آذر ۱۴۰۵):\n"
+                 "۱. ویدیو را اول «خصوصی» آپلود کن، ببین، بعد منتشر کن.\n"
+                 "۲. بخش «برای کودکان»: «نه، برای کودکان ساخته نشده» (مخاطب عمومی). اگر کتاب کودکانه است و یوتیوب آن را برای کودکان بداند، نظرها بسته می‌شود.\n"
+                 "۳. بخش «استفاده از هوش مصنوعی»: پاسخ «بله» بده. تصاویر غیرواقعی‌اند و برچسب اجباری نیست، ولی بله گفتن طبق گفتهٔ یوتیوب روی بازدید و درآمد اثر ندارد و ایمن‌تر است.\n"
+                 "۴. زبان ویدیو: فارسی. دسته‌بندی: آموزش. زیرنویس: فایل azim_youtube_captions_fa.srt را در بخش «زیرنویس» بارگذاری کن.\n"
+                 "۵. تصویر بندانگشتی: اولی را بگذار؛ در «Test and Compare» (فقط دسکتاپ) هر سه تصویر و هر سه عنوان را آزمایش کن (حداکثر ۳ مورد).\n"
+                 "۶. ویدیو را در فهرست پخش «خلاصه رمان‌ها» بگذار و در ۲۰ ثانیهٔ آخر «صفحهٔ پایانی» اضافه کن (ویدیوی بعدی + دکمهٔ اشتراک).\n"
+                 "۷. یک نظر سنجاق‌شده بنویس: «کدام کتاب را بعد مرور کنیم؟»\n")
+        (out / "azim_youtube_info.txt").write_text(
+            "عنوان ۱ (پیش‌فرض):\n" + titles[0] + "\n\nعنوان ۲ (آزمایشی):\n" + titles[1] + "\n\nعنوان ۳ (آزمایشی):\n" + titles[2]
+            + "\n\nتوضیحات:\n" + desc + "\n\nبرچسب‌ها:\n" + tags_s + "\n\n" + check, encoding="utf-8")
         print(f"YouTube files written to {out.name}/", flush=True)
     except Exception as e:  # noqa: BLE001
         print(f"YouTube files skipped: {e}", flush=True)
@@ -10202,6 +10254,8 @@ def run_self_tests():
               and HI_SIZE == (1280, 720) and HI_MAX <= 8 and "HIRES" in inspect.getsource(cf_image) and "HIRES[\"bad\"] = True" in inspect.getsource(make_image))
         check("دو چهره و دو تصویر", "pick_attractive_refs(" in inspect.getsource(make_cast_refs) and "pick_better_picture(" in inspect.getsource(main)
               and REF_PAIRS <= 4 and "relations_unclear" in inspect.getsource(story_gate) and "SIGNPOSTS" in inspect.getsource(write_scenes_chunked))
+        check("فایل‌های یوتیوب", "make_thumbnail(" in inspect.getsource(write_youtube_files) and "azim_youtube_captions_fa.srt" in inspect.getsource(write_youtube_files)
+              and "hashtags" in inspect.getsource(write_youtube_files) and "Test and Compare" in inspect.getsource(write_youtube_files))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
         _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
