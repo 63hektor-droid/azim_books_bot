@@ -10624,7 +10624,7 @@ def run_self_tests():
                 {"update_id": 7, "message": {"chat": {"type": "group", "id": 9}, "text": "یک پیام گروهی که نباید پذیرفته شود"}},
                 {"update_id": 8, "message": {"chat": {"type": "private", "id": 77}, "text": "/start"}}]
         _nn, _rr = parse_personal_updates(_ups, _st, "-100123")
-        check("پیام شخصی صاحب کانال", len(_nn) == 2 and _st["offset"] == 9 and len([n for n in _st["notes"] if n["book"] == "Dracula"]) == 1
+        check("پیام شخصی صاحب کانال", "is_for_children(pending" in inspect.getsource(main) and len(_nn) == 2 and _st["offset"] == 9 and len([n for n in _st["notes"] if n["book"] == "Dracula"]) == 1
               and _st["notes"][0]["kind"] == "text" and _st["private_chat"] == 77 and "add_personal_scene(" in inspect.getsource(main)
               and "ask_personal_note(book, script)" in inspect.getsource(main) and summary_for_owner({"scenes": [{"part": "open", "narration_fa": "الف ب"}, {"part": "analysis", "narration_fa": "ج د"}]}, {"title_en": "X"})[0].count("تحلیل") == 1 and "mark_personal_used(" in inspect.getsource(main)
               and "نظر من" in inspect.getsource(write_youtube_files))
@@ -10722,6 +10722,12 @@ def main():
     if pending and pending.get("version") != SCRIPT_VERSION:
         print("Saved script is from an older version of the bot: ignored.", flush=True)
         PENDING_FILE.unlink(missing_ok=True)
+        pending = None
+    if pending and KIDS_FILTER and is_for_children(pending.get("book") or {}, pending.get("src")):
+        print(f"The saved script is of a children's book ('{pending['book']['title_en']}'): dropped; another book is chosen.", flush=True)
+        reject_book(rejected, pending["book"], "a children's book: YouTube may treat the video as made for kids")
+        PENDING_FILE.unlink(missing_ok=True)
+        wipe_save_dir()
         pending = None
     if pending:
         done = {norm(p["title_en"]) for p in posted}
