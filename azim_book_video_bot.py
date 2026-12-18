@@ -10063,7 +10063,31 @@ def collect_personal_notes():
         print(f"Personal notes skipped: {str(e)[:120]}", flush=True)
 
 
-def ask_personal_note(book):
+def summary_for_owner(script, book):
+    """The Persian text of the video (story, analysis, wrap-up) as readable messages of at most 3800 characters: the owner reads it BEFORE he answers."""
+    heads = {"open": "", "story": "", "analysis": "\n— تحلیل —\n", "wrap": "\n— جمع‌بندی —\n"}
+    paras, last = [], None
+    for sc in (script or {}).get("scenes", []):
+        part = sc.get("part") or "story"
+        t = " ".join(str(sc.get("narration_fa") or "").split())
+        if not t:
+            continue
+        if part != last and heads.get(part):
+            paras.append(heads[part].strip())
+        last = part
+        paras.append(t)
+    msgs, cur = [], f"📖 چکیدهٔ کتاب «{book.get('title_fa') or book['title_en']}» (متن همین ویدئو):\n"
+    for para in paras:
+        if len(cur) + len(para) + 2 > 3800 and cur.strip():
+            msgs.append(cur.strip())
+            cur = ""
+        cur += para + "\n\n"
+    if cur.strip():
+        msgs.append(cur.strip())
+    return msgs
+
+
+def ask_personal_note(book, script=None):
     """On the preparation day, once per book: ONE Persian question to the owner (channel + private chat when known)."""
     if not PERSONAL_ON:
         return
@@ -10073,15 +10097,19 @@ def ask_personal_note(book):
             return
         tfa = str(book.get("title_fa") or book["title_en"]).strip()
         text = (f"✍️ سؤال برای ویدئوی بعدی: «{tfa}»\n\n"
-                "نظر شخصی خودت دربارهٔ این کتاب چیست؟ (مثلاً: کدام بخش بیشتر به دلت نشست و چرا؟)\n\n"
+                "بعد از خواندن چکیدهٔ بالا: نظر شخصی خودت دربارهٔ این کتاب چیست؟ (مثلاً: کدام بخش بیشتر به دلت نشست و چرا؟)\n\n"
                 "یک پیام صوتی ۲۰ تا ۳۰ ثانیه‌ای یا چند جمله متن بفرست؛ همین‌جا در کانال یا در چت خصوصی با بات. "
                 "همان در انتهای ویدئو می‌آید و نشان می‌دهد پشت این کانال یک آدم واقعی است.\n"
                 "اگر چیزی نفرستی، ویدئو بدون آن ساخته می‌شود.")
         st["asked_book"] = book["title_en"]
         st["notes"] = [n for n in st.get("notes", []) if n.get("used")]
         save_json(PERSONAL_FILE, st)
+        digest = summary_for_owner(script, book) if script else []
         for cid in {str(CHANNEL_ID), str(st.get("private_chat") or "")} - {""}:
             try:
+                for part_ in digest:              # first the summary, then the question
+                    tg_call("sendMessage", chat_id=cid, text=part_)
+                    time.sleep(1)
                 tg_call("sendMessage", chat_id=cid, text=text)
             except Exception as e:  # noqa: BLE001
                 print(f"Personal question not sent to {cid}: {str(e)[:80]}", flush=True)
@@ -10595,7 +10623,7 @@ def run_self_tests():
         _nn, _rr = parse_personal_updates(_ups, _st, "-100123")
         check("پیام شخصی صاحب کانال", len(_nn) == 2 and _st["offset"] == 9 and len([n for n in _st["notes"] if n["book"] == "Dracula"]) == 1
               and _st["notes"][0]["kind"] == "text" and _st["private_chat"] == 77 and "add_personal_scene(" in inspect.getsource(main)
-              and "ask_personal_note(" in inspect.getsource(main) and "mark_personal_used(" in inspect.getsource(main)
+              and "ask_personal_note(book, script)" in inspect.getsource(main) and summary_for_owner({"scenes": [{"part": "open", "narration_fa": "الف ب"}, {"part": "analysis", "narration_fa": "ج د"}]}, {"title_en": "X"})[0].count("تحلیل") == 1 and "mark_personal_used(" in inspect.getsource(main)
               and "نظر من" in inspect.getsource(write_youtube_files))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
@@ -11080,7 +11108,7 @@ def main():
         if _pd:
             _pd["prep_done_date"] = datetime.now(IRAN_TZ).date().isoformat()
             save_json(PENDING_FILE, _pd)
-        ask_personal_note(book)                          # one Persian question to the owner: his own opinion goes into the video
+        ask_personal_note(book, script)                  # one Persian question to the owner: his own opinion goes into the video
         print(f"Preparation done: script, analysis and {len(jobs)} checked pictures are saved for the next day.", flush=True)
         set_status("🧩", f"آماده‌سازی «{book['title_en']}» انجام شد (متن + تصاویر). ویدیو در نوبت بعدی کامل و منتشر می‌شود.")
         return
