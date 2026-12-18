@@ -9350,6 +9350,42 @@ def make_thumbnail(img, out, main_text, small_text, font):
         "-frames:v", "1", "-q:v", "2", str(out)], cwd=WORK)
 
 
+def _srt_seconds(t):
+    h, m, rest = t.strip().split(":")
+    sec, ms = rest.replace(".", ",").split(",")
+    return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
+
+
+def make_short(out_path, total):
+    """A vertical YouTube Short (1080x1920, about 40-55 s) made from the START of the finished video (the title, the curiosity question and the first scene;
+    no spoiler): the 16:9 picture in the middle of a blurred copy of itself, big subtitles under it, a closing line that points to the full video.
+    It costs no Gemini call and no Cloudflare neuron. The link 'Related video' is added by hand in YouTube Studio."""
+    ends = [t for t in SCENE_STARTS if 38 <= t <= 58]
+    cut = ends[0] if ends else min(48.0, max(total - 1, 10.0))
+    srt = (WORK / "subs.srt").read_text(encoding="utf-8").replace("\r", "").strip().split("\n\n")
+    keep, n = [], 0
+    for blk in srt:
+        lines = blk.split("\n")
+        if len(lines) < 3 or "-->" not in lines[1]:
+            continue
+        a_, b_ = (x.strip() for x in lines[1].split("-->"))
+        if _srt_seconds(b_) <= cut - 4:
+            n += 1
+            keep.append(f"{n}\n{lines[1]}\n" + "\n".join(lines[2:]))
+    n += 1
+    keep.append(f"{n}\n{srt_time(cut - 4)} --> {srt_time(cut)}\nادامهٔ داستان در ویدیوی کامل کانال")
+    (WORK / "short.srt").write_text("\n\n".join(keep) + "\n", encoding="utf-8")
+    font = setup_sub_font()
+    style = (f"FontName={font},FontSize=15,Bold={1 if _sub_bold else 0},PrimaryColour=&H00FFFFFF,OutlineColour=&H8C141414,BackColour=&H8C141414,"
+             "BorderStyle=3,Outline=2,Shadow=0,Alignment=2,MarginV=78,MarginL=14,MarginR=14")
+    vf = ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.35[bg];"
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
+          f"subtitles=short.srt:fontsdir=azim_fonts:force_style='{style}',fade=t=out:st={cut - 0.6:.2f}:d=0.6,format=yuv420p")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4", "-t", f"{cut:.2f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "23", "-maxrate", "6000k", "-bufsize", "12000k", "-c:a", "copy", "-movflags", "+faststart", str(out_path)], cwd=WORK)
+    return cut
+
+
 def write_youtube_files(book, src, script, final, total):
     """Everything for uploading by hand to YouTube (private first, then publish after checking), made by the rules and guides of YouTube (Dec 2026):
     the full-HD master, THREE thumbnails and THREE titles (for YouTube's own Test and Compare), the Persian captions made from our subtitles,
@@ -9374,6 +9410,14 @@ def write_youtube_files(book, src, script, final, total):
                     make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, "خلاصه و تحلیل رمان", font)
                 except Exception as e:  # noqa: BLE001
                     print(f"Thumbnail {k} failed: {str(e)[:100]}", flush=True)
+        short_note = ""
+        try:
+            cut_ = make_short(out / "azim_youtube_short.mp4", total)
+            short_note = (f"\n\nویدیوی کوتاه (Shorts، {int(cut_)} ثانیه، عمودی):\nعنوان: {(hook or 'داستان رمان «' + tfa + '»')[:90]} #Shorts\n"
+                          "توضیح: ادامهٔ داستان در ویدیوی کامل. بعد از آپلود، در Studio ← Content ← این Short ← «Related video» را روی ویدیوی کامل بگذار. "
+                          "زمان انتشار: یک تا دو روز بعد از ویدیوی بلند.")
+        except Exception as e:  # noqa: BLE001
+            print(f"Short skipped: {str(e)[:120]}", flush=True)
         titles = [f"خلاصه و تحلیل رمان «{tfa}» | {afa}",
                   f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل",
                   (f"{hook} | رمان «{tfa}»" if hook else f"داستان کامل «{tfa}» در {int(total // 60)} دقیقه | {afa}")]
@@ -9400,10 +9444,11 @@ def write_youtube_files(book, src, script, final, total):
                  "۴. زبان ویدیو: فارسی. دسته‌بندی: آموزش. زیرنویس: فایل azim_youtube_captions_fa.srt را در بخش «زیرنویس» بارگذاری کن.\n"
                  "۵. تصویر بندانگشتی: اولی را بگذار؛ در «Test and Compare» (فقط دسکتاپ) هر سه تصویر و هر سه عنوان را آزمایش کن (حداکثر ۳ مورد).\n"
                  "۶. ویدیو را در فهرست پخش «خلاصه رمان‌ها» بگذار و در ۲۰ ثانیهٔ آخر «صفحهٔ پایانی» اضافه کن (ویدیوی بعدی + دکمهٔ اشتراک).\n"
-                 "۷. یک نظر سنجاق‌شده بنویس: «کدام کتاب را بعد مرور کنیم؟»\n")
+                 "۷. یک نظر سنجاق‌شده بنویس: «کدام کتاب را بعد مرور کنیم؟»\n"
+                 "۸. فایل azim_youtube_short.mp4 را هم آپلود کن (Shorts) و با «Related video» به ویدیوی کامل وصل کن.\n")
         (out / "azim_youtube_info.txt").write_text(
             "عنوان ۱ (پیش‌فرض):\n" + titles[0] + "\n\nعنوان ۲ (آزمایشی):\n" + titles[1] + "\n\nعنوان ۳ (آزمایشی):\n" + titles[2]
-            + "\n\nتوضیحات:\n" + desc + "\n\nبرچسب‌ها:\n" + tags_s + "\n\n" + check, encoding="utf-8")
+            + "\n\nتوضیحات:\n" + desc + "\n\nبرچسب‌ها:\n" + tags_s + short_note + "\n\n" + check, encoding="utf-8")
         print(f"YouTube files written to {out.name}/", flush=True)
     except Exception as e:  # noqa: BLE001
         print(f"YouTube files skipped: {e}", flush=True)
@@ -10256,6 +10301,8 @@ def run_self_tests():
               and REF_PAIRS <= 4 and "relations_unclear" in inspect.getsource(story_gate) and "SIGNPOSTS" in inspect.getsource(write_scenes_chunked))
         check("فایل‌های یوتیوب", "make_thumbnail(" in inspect.getsource(write_youtube_files) and "azim_youtube_captions_fa.srt" in inspect.getsource(write_youtube_files)
               and "hashtags" in inspect.getsource(write_youtube_files) and "Test and Compare" in inspect.getsource(write_youtube_files))
+        check("ویدیوی کوتاه", "make_short(" in inspect.getsource(write_youtube_files) and "1080:1920" in inspect.getsource(make_short)
+              and "azim_youtube_short.mp4" in inspect.getsource(write_youtube_files))
         check("حالت یوتیوب", (W, H) == (1920, 1080) and MIN_SECONDS >= 480 and MAX_SECONDS <= 720 and POSTS_PER_DAY == 1
               and set(PUBLISH_DAYS) == {5, 0, 2} and (IMG_W, IMG_H) == (1024, 576))
         _n = datetime(2026, 12, 16, 10, 0, tzinfo=IRAN_TZ)       # a Wednesday = a video day
