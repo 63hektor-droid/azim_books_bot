@@ -5574,7 +5574,8 @@ background, without crowding: a clean, tidy, finished composition with rich deta
 {source_block}
 PLACES OF THE STORY (fixed, always drawn the same way): {json.dumps(places, ensure_ascii=False)}
 
-Return JSON: {{"visuals": [{{"i": 0, "text_en": "...", "kind": "event", "location": "...", "characters_present": ["..."], "shot": "...", "event_en": "...", "must_show": ["..."], "creatures_en": ["..."], "people_en": "...", "others": ["..."], "roles": {{"Name": "..."}}, "time_en": "", "emotion_en": "...", "visual_en": "...", "gentle_en": "..."}}, ...]}}
+Return JSON: {{"visuals": [{{"i": 0, "text_en": "...", "kind": "event", "location": "...", "characters_present": ["..."], "shot": "...", "event_en": "...", "must_show": ["..."], "creatures_en": ["..."], "people_en": "...", "others": ["..."], "roles": {{"Name": "..."}}, "time_en": "", "emotion_en": "...", "visual_en": "...", "gentle_en": "...", "event_card": {{"doers": "...", "action": "...", "receiver": "...", "object": "...", "place": "...", "result": "..."}}}}, ...]}}
+("event_card" ONLY for an item with "heart_event": true, otherwise leave it out)
 with exactly {len(items)} items, in the same order.
 
 Rules:
@@ -5640,7 +5641,7 @@ Rules:
 - "heart_event": when an item has "heart_event": true it shows an IMPORTANT event of the story (climax, turning point, death, fight, discovery,
   the ending): its "visual_en" is the most detailed of all, 140 to 170 words: the exact moment of the action in progress, the faces with
   the clear feeling of the moment, 6 to 8 foreground objects of THIS moment, the trace of its cause (what just happened), the light, the
-  weather and the mood, and every person fully busy with the event; never a calm or empty picture for it. EVERY person in it takes part in the event (the one who does it and the one it happens to), and its cause, action and visible result are drawn with their own objects: the main character is never drawn merely beside another person who has nothing to do with the event.
+  weather and the mood, and every person fully busy with the event; never a calm or empty picture for it. It also has "event_card": six SHORT English phrases (doers, action, receiver, object, place, result = what is visibly left after the action) that the drawing follows exactly; the picture shows the DECISIVE ACTION, and when the part tells a cause AND its result, the result is left to the next picture (never both crammed into one). EVERY person in it takes part in the event (the one who does it and the one it happens to), and its cause, action and visible result are drawn with their own objects: the main character is never drawn merely beside another person who has nothing to do with the event.
 - "visual_en": English, 105 to 130 words (140 to 170 for "heart_event"). It STARTS with the shot type, then the event of "event_en" with the people doing it,
   then the PLACE in three layers: (1) the foreground: 4 concrete objects of THIS moment, each with its color and state; (2) the
   middle ground: the architecture or landscape around the people with its materials, colors and 6 to 8 characteristic details
@@ -5858,6 +5859,9 @@ Parts: {json.dumps(items, ensure_ascii=False)}"""
                     "emotion_en": " ".join(str(v.get("emotion_en") or "").split()),
                     "gentle_en": " ".join(str(v.get("gentle_en") or "").split()),
                     "creatures_en": _str_list(v.get("creatures_en"), 3),
+                    "event_card": ({k_: " ".join(str(x_).split()) for k_, x_ in v["event_card"].items()
+                                    if k_ in ("doers", "action", "receiver", "object", "place", "result") and str(x_).strip()}
+                                   if isinstance(v.get("event_card"), dict) else {}),
                     "roles": v.get("roles") if isinstance(v.get("roles"), dict) else {}} for v in vis]
             for v, it in zip(vis, items):      # ONLY the author part is a writer picture: every other part is a story picture
                 v["kind"] = "event"
@@ -5884,6 +5888,7 @@ Parts: {json.dumps(items, ensure_ascii=False)}"""
                                       "gentle_en": v.get("gentle_en", ""),
                                       "creatures_en": v.get("creatures_en", []),
                                       "heart_event": bool(v.get("heart_event")),
+                                      "event_card": v.get("event_card") or {},
                                       "roles": v.get("roles", {})} for v in vis[k:k + n]]
                 k += n
             data["visual_version"] = VISUAL_VERSION
@@ -6815,6 +6820,24 @@ FIGHT_NOTE = ("Fight drawn simply and cleanly: only the two main fighters are la
 ANIMAL_APART_NOTE = ("The person and the animal are two separate figures with a clear gap between them, never overlapping; the animal has its own long animal head "
                      "and the person a human face, the two heads far apart. ")
 KEY_EVENT_NOTE = "Key moment: everyone drawn takes part in the event itself, and its action and visible result fill the picture. "
+def key_card_text(card):
+    """The event card of a key event as ONE drawing sentence (who does what to whom, with which object, where, and the visible result)."""
+    if not isinstance(card, dict) or not card:
+        return ""
+    g = lambda k: _trim_words(str(card.get(k) or ""), 14)
+    parts = [x for x in (g("doers"), g("action"), g("receiver")) if x]
+    if not parts:
+        return ""
+    t = "Key moment: " + " ".join(parts)
+    if g("object"):
+        t += ", with " + g("object")
+    if g("place"):
+        t += ", in " + g("place")
+    if g("result"):
+        t += "; visible result: " + g("result")
+    return t + ". "
+
+
 _GROUP_FEATS = ("one old with a long white beard and a blue hat", "one young and clean-shaven with short dark hair and a green cloak",
                 "one heavy middle-aged with a short gray beard and a red hat", "one bald with a black mustache and a brown coat",
                 "one with long red hair and a yellow cloak")
@@ -6973,7 +6996,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     if _gd:
         subject += _gd
     if scene.get("heart_event") and (present or others):
-        subject += KEY_EVENT_NOTE
+        subject += key_card_text(scene.get("event_card")) or KEY_EVENT_NOTE
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
@@ -7395,6 +7418,65 @@ Return JSON {{"better": "A" or "B", "reason": "short English"}}"""
     except Exception as e:  # noqa: BLE001
         print("Picture choice skipped:", str(e)[:80], flush=True)
         return "A"
+
+
+HI_TRIES = int(os.environ.get("AZIM_HIRES_TRIES") or 3)       # versions drawn of one key event (the ledger guard lowers it)
+HI_FIX_MAX = int(os.environ.get("AZIM_HIRES_FIX_MAX") or 3)   # targeted redraws per video (each may cost one cheap Gemini call)
+HIRES_FIX = {"n": 0}
+
+
+def pick_best_picture(sc, paths):
+    """ONE Gemini call (light model): the best of several pictures of the same key event, judged against its event card.
+    Returns (index, missing) where missing = the card element that is still missing in the best picture ("" = nothing missing)."""
+    n = len(paths)
+    prompt = f"""{n} hand-drawn pictures (IMAGE 1 to IMAGE {n}) of the SAME key moment of a story. Narration (Persian): {sc.get('narration_fa', '')}
+Event card (what the picture MUST show): {json.dumps(sc.get('event_card') or {}, ensure_ascii=False)}
+Intended picture: {sc.get('visual_en', sc.get('action_en', ''))}
+Exact people: {sc.get('people_en') or ''}. Must show: {json.dumps(sc.get('must_show') or [], ensure_ascii=False)}
+Choose the BEST picture: it shows every element of the card (who does it, the action, to whom or what, the object, the place, the visible result),
+every body complete with correct hands and legs (no merged or doubled bodies, no huge heads), natural attractive faces, rich details, clean light pencil style.
+Return JSON {{"best": a number from 1 to {n}, "missing": "the card element that is still missing or wrong in the BEST picture (short English), or an empty string"}}"""
+    try:
+        out = gemini_json(prompt, minutes=3, models=CHEAP_MODELS, images=[Path(p).read_bytes() for p in paths])
+        time.sleep(2)
+        b = int(re.findall(r"\d+", str(out.get("best")))[0]) - 1
+        b = b if 0 <= b < n else 0
+        return b, " ".join(str(out.get("missing") or "").split())[:160]
+    except GeminiQuotaExhausted:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print("Picture choice skipped:", str(e)[:80], flush=True)
+        return 0, ""
+
+
+def key_picture_rounds(sc, build, img, seed):
+    """A key event (heart of the story) is drawn up to HI_TRIES times (only while free Cloudflare neurons are left), ONE call picks the best
+    against the event card, and when an element of the card is still missing the picture is redrawn ONCE with that element first
+    (at most HI_FIX_MAX times per video); the redraw is kept only if it is judged better."""
+    cands = [Path(img)]
+    for k in range(1, max(HI_TRIES, 1)):
+        if cf_ledger_remaining() <= HI_MIN_LEFT:
+            break
+        alt = WORK / f"alt{k}_{Path(img).name}"
+        try:
+            make_image(build, alt, seed + 5000 * k, 0)
+        except ImageServiceUnavailable:
+            break
+        if alt.exists():
+            cands.append(alt)
+    best, missing = 0, ""
+    if len(cands) >= 2:
+        best, missing = pick_best_picture(sc, cands)
+        if best:
+            shutil.copy(cands[best], img)
+            print(f"Key picture {Path(img).name}: version {best + 1} of {len(cands)} was the best.", flush=True)
+    if missing and HIRES_FIX["n"] < HI_FIX_MAX and cf_ledger_remaining() > HI_MIN_LEFT:
+        HIRES_FIX["n"] += 1
+        fixed = WORK / f"fix_{Path(img).name}"
+        make_image(build, fixed, seed + 9000, 0, fix=missing)
+        if fixed.exists() and pick_better_picture(sc, img, fixed) == "B":
+            shutil.copy(fixed, img)
+            print(f"Key picture {Path(img).name}: the targeted redraw ({missing[:50]}) was better.", flush=True)
 
 
 def make_image(build, path, seed, scenes_left, fix="", safe_build=None):
@@ -10550,6 +10632,10 @@ KNOWN_ERRORS = (
     ("E93", "سه جادوگر در تصویر عیناً شبیه هم بودند", "هر عضو گروه هم‌نوع سن، چهره، مو و لباس جدا می‌گیرد + قانون ۲۶ + داور", "گروه متمایز"),
     ("E94", "متن زیرنویس از راوی عقب می‌ماند و ناگهان تند می‌رود تا برسد", "هر برش زیرنویس حداکثر حدود یک ثانیه از جای متناسب با حروف فاصله دارد + پنجرهٔ تنگ‌تر", "هم‌زمانی زیرنویس"),
     ("E95", "در صحنهٔ مبارزه و جنگ سلاح‌ها درهم و دفرمه‌اند", "دو جنگجوی بزرگ جدا از هم با یک سلاح سالم که هرگز هم را قطع نمی‌کنند، بقیه سایه‌های ریز + واژه‌های جنگ بیشتر", "نبرد بدون سلاح درهم"),
+    ("E96", "تصویر اتفاق مهم دقیقاً خودِ اتفاق را نشان نمی‌داد", "کارت اتفاق (چه کسی، چه کاری، با چه کسی/چیزی، شیء، مکان، نتیجهٔ دیدنی) در همان تماس طراحی ساخته و عیناً به دستور نقاشی می‌رود", "کارت اتفاق"),
+    ("E97", "اتفاق مهم فقط یک یا دو بار کشیده می‌شد و نسخهٔ بد می‌ماند", "تا سه نسخه (تا وقتی دفتر Cloudflare اجازه دهد) و یک تماس داور با کارت", "سه نسخهٔ اتفاق مهم"),
+    ("E98", "عنصری از اتفاق در بهترین تصویر کم بود", "بازکشی هدفمند با همان عنصر در ابتدای دستور (حداکثر ۳ بار در هر ویدیو، نگه‌داشتن فقط اگر بهتر باشد)", "بازکشی هدفمند"),
+    ("E99", "علت و نتیجهٔ اتفاق در یک تصویر چپانده می‌شد", "تصویر لحظهٔ تعیین‌کننده است و نتیجه به تصویر بعدی می‌رود (قانون در دستور طراحی)", "علت و نتیجه جدا"),
 )
 
 
@@ -10726,7 +10812,7 @@ def run_self_tests():
               and first_publication_year({"text": "A famous novel."}) is None)
         check("آزمون دوم بیننده و تصویر بزرگ", "GATE_MODELS" in inspect.getsource(story_gate) and "second_opinion(script" in inspect.getsource(main)
               and HI_SIZE == (1280, 720) and HI_MAX <= 8 and "HIRES" in inspect.getsource(cf_image) and "HIRES[\"bad\"] = True" in inspect.getsource(make_image))
-        check("دو چهره و دو تصویر", "pick_attractive_refs(" in inspect.getsource(make_cast_refs) and "pick_better_picture(" in inspect.getsource(main)
+        check("دو چهره و دو تصویر", "pick_attractive_refs(" in inspect.getsource(make_cast_refs) and "pick_better_picture(" in inspect.getsource(key_picture_rounds)
               and REF_PAIRS <= 4 and "relations_unclear" in inspect.getsource(story_gate) and "SIGNPOSTS" in inspect.getsource(write_scenes_chunked))
         check("فایل‌های یوتیوب", "make_thumbnail(" in inspect.getsource(write_youtube_files) and "azim_youtube_captions_fa.srt" in inspect.getsource(write_youtube_files)
               and "hashtags" in inspect.getsource(write_youtube_files) and "Test and Compare" in inspect.getsource(write_youtube_files))
@@ -10776,6 +10862,13 @@ def run_self_tests():
         _sp = stabilize_spans([(0, 1), (1, 9), (9, 10), (10, 12)], [10, 10, 10, 10], 12)
         check("هم‌زمانی زیرنویس", all(abs(_sp[k][1] - 3.0 * (k + 1)) <= 1.01 for k in range(3)) and all(_sp[k][1] <= _sp[k + 1][1] for k in range(3))
               and "stabilize_spans" in inspect.getsource(build_video))
+        _o3 = build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Two men struggle over a letter.", event_en="Paul takes the letter", heart_event=True,
+                                                     event_card={"doers": "Paul", "action": "snatches", "receiver": "Duncan", "object": "a sealed letter", "place": "a stone hall", "result": "the letter torn in two"}))
+        check("کارت اتفاق", "snatches" in _o3 and "visible result: the letter torn in two" in _o3 and key_card_text({}) == "" and '"event_card": v.get("event_card") or {}' in inspect.getsource(align_visuals))
+        check("سه نسخهٔ اتفاق مهم", HI_TRIES >= 3 and "pick_best_picture" in inspect.getsource(key_picture_rounds) and "key_picture_rounds" in inspect.getsource(main)
+              and "cf_ledger_remaining() <= HI_MIN_LEFT" in inspect.getsource(key_picture_rounds))
+        check("بازکشی هدفمند", "fix=missing" in inspect.getsource(key_picture_rounds) and "HI_FIX_MAX" in inspect.getsource(key_picture_rounds) and "pick_better_picture(sc, img, fixed)" in inspect.getsource(key_picture_rounds))
+        check("علت و نتیجه جدا", "DECISIVE ACTION" in inspect.getsource(align_visuals))
         check("نبرد بدون سلاح درهم", "never cross" in FIGHT_NOTE and "Fight drawn simply" in FIGHT_NOTE and bool(FIGHT_RX.search("a war between two armies")))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
@@ -11199,17 +11292,15 @@ def main():
                         HIRES["n"] += 1
                     try:
                         make_image(build, img, seed + i * 10 + j, n_pics - done_pics - 1, safe_build=safe_build)
-                        if HIRES["on"] and cf_ledger_remaining() > HI_MIN_LEFT:       # a key picture is drawn twice; the better one is kept
-                            alt_ = WORK / ("alt_" + img.name)
+                        if HIRES["on"] and cf_ledger_remaining() > HI_MIN_LEFT:       # a key picture is drawn several times; the best one is kept
                             try:
-                                make_image(build, alt_, seed + i * 10 + j + 5000, 0)
-                                if alt_.exists() and pick_better_picture(sc, img, alt_) == "B":
-                                    shutil.copy(alt_, img)
-                                    print(f"Picture {i}.{j}: the second version was better.", flush=True)
+                                key_picture_rounds(sc, build, img, seed + i * 10 + j)
                             except ImageServiceUnavailable:
                                 pass
+                            except GeminiQuotaExhausted:
+                                print(f"Key picture {i}.{j}: Gemini quota finished, the first version is kept.", flush=True)
                             except Exception as e_:  # noqa: BLE001
-                                print(f"Second version of picture {i}.{j} skipped: {str(e_)[:80]}", flush=True)
+                                print(f"More versions of picture {i}.{j} skipped: {str(e_)[:80]}", flush=True)
                     finally:
                         HIRES["on"] = False
                     keep_saved(img, img.name)
