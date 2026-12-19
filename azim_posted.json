@@ -877,5 +877,16 @@
   "wiki": "Charlie and the Chocolate Factory",
   "date": "2026-12-17",
   "posted_at": "2026-12-17T15:09+03:30"
+ },
+ {
+  "title_en": "Macbeth",
+  "title_fa": "مکبث",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-18",
+  "wiki": "Macbeth",
+  "date": "2026-12-19",
+  "posted_at": "2026-12-19T07:56+03:30"
  }
 ]

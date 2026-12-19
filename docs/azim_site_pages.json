@@ -385,5 +385,14 @@
   "author_en": "Roald Dahl",
   "date": "2026-12-17",
   "cover": true
+ },
+ {
+  "slug": "macbeth",
+  "title_fa": "مکبث",
+  "title_en": "Macbeth",
+  "author_fa": "ویلیام شکسپیر",
+  "author_en": "William Shakespeare",
+  "date": "2026-12-19",
+  "cover": true
  }
 ]
