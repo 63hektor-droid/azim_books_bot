@@ -6817,6 +6817,7 @@ FIGHT_RX = re.compile(r"\b(?:fight\w*|duel\w*|battle\w*|combat\w*|wrestl\w*|braw
 FIGHT_NOTE = ("Fight drawn simply and cleanly: only the two main fighters are large, in side view with a clear gap between them; each holds exactly ONE whole straight "
               "weapon in ONE hand, same kind and length, held upward in its own hand, and the two weapons never cross, touch or overlap; "
               "bodies complete and symmetrical; any other fighters are tiny far-away silhouettes without weapon details. ")
+KEY_WAIT = os.environ.get("AZIM_KEY_WAIT", "1") != "0"      # a key picture is never drawn in a poor single version: it waits for the next daily quota
 ANIMAL_APART_NOTE = ("The person and the animal are two separate figures with a clear gap between them, never overlapping; the animal has its own long animal head "
                      "and the person a human face, the two heads far apart. ")
 KEY_EVENT_NOTE = "Key moment: everyone drawn takes part in the event itself, and its action and visible result fill the picture. "
@@ -6997,6 +6998,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         subject += _gd
     if scene.get("heart_event") and (present or others):
         subject += key_card_text(scene.get("event_card")) or KEY_EVENT_NOTE
+        subject += KEY_HINT.get(key_kind(str(scene.get("event_en") or "") + " " + str(scene.get("visual_en") or "")), "")
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
@@ -7467,6 +7469,7 @@ def key_picture_rounds(sc, build, img, seed):
     best, missing = 0, ""
     if len(cands) >= 2:
         best, missing = pick_best_picture(sc, cands)
+        key_memory_add(key_kind(str(sc.get("event_en") or "") + " " + str(sc.get("visual_en") or "")), missing)
         if best:
             shutil.copy(cands[best], img)
             print(f"Key picture {Path(img).name}: version {best + 1} of {len(cands)} was the best.", flush=True)
@@ -7595,6 +7598,76 @@ ERR_RULES = (            # (key, words in the judge's text, a POSITIVE reminder 
     ("scale", r"scale|bigger than|taller than the (?:ship|house|door)|wheel|sofa|one leg|helmet", "every person smaller than the ship, with two legs and the right gear"),
 )
 ERR_HINT = {"t": ""}          # the most frequent recent mistakes as positive reminders (set at the start of the run)
+KEY_MEM_FILE = "azim_key_memory.json"       # in azim_saved_pics (committed by the workflow): what the key-event pictures of earlier videos were missing
+KEY_HINT = {}                               # event kind -> one positive reminder, set at the start of the run
+_KEY_KINDS = (("death", r"\b(?:kill\w*|murder\w*|death|dead|dies|died|dying|slain|hang\w*|drown\w*|funeral|grave)\b"),
+              ("fight", r"\b(?:fight\w*|duel\w*|battle\w*|attack\w*|clash\w*|struggl\w*|war|stab\w*|shoot\w*)\b"),
+              ("chase", r"\b(?:chase\w*|flee\w*|fled|escap\w*|pursu\w*|run\w*|hunt\w*)\b"),
+              ("discovery", r"\b(?:discover\w*|find\w*|found|opens?|opened|letter|secret|reveal\w*|recogni[sz]\w*)\b"),
+              ("disaster", r"\b(?:storm|flood\w*|fire|burn\w*|earthquake|shipwreck\w*|crash\w*|collaps\w*)\b"),
+              ("rescue", r"\b(?:rescu\w*|save[sd]?|saving|pull\w* out|carr(?:y|ies|ied))\b"))
+_KEY_ELEMS = (("result", r"result|aftermath|outcome|consequence"), ("object", r"object|weapon|letter|item|prop|tool"),
+              ("place", r"place|setting|background|location|room|landscape"), ("receiver", r"receiver|victim|whom|target"),
+              ("doers", r"who|person|people|character|doer|figure"), ("action", r"action|doing|gesture|pose|motion|moment"))
+_KEY_ELEM_HINT = {"result": "the visible result of the action drawn large and clear",
+                  "object": "the key object large and clear in the foreground",
+                  "place": "the exact place filled with its own details",
+                  "receiver": "the person or thing that the action happens to clearly shown",
+                  "doers": "every person who does the action fully visible",
+                  "action": "the exact action in progress, not a pose"}
+
+
+def key_kind(text):
+    for k_, rx_ in _KEY_KINDS:
+        if re.search(rx_, str(text or ""), re.I):
+            return k_
+    return "other"
+
+
+def key_missing_elem(text):
+    for k_, rx_ in _KEY_ELEMS:
+        if re.search(rx_, str(text or ""), re.I):
+            return k_
+    return "action"
+
+
+def key_memory_load():
+    d = load_json(SAVE_DIR / KEY_MEM_FILE, {})
+    return d if isinstance(d, dict) else {}
+
+
+def key_memory_add(kind, missing):
+    """Free (no call): after the judge picked the best key picture, remember the kind of event and which card element was still missing (or that
+    nothing was). Old counts fade a little with every record so that fixed problems stop appearing."""
+    try:
+        d = key_memory_load()
+        for e_ in d.values():
+            if isinstance(e_, dict):
+                e_["ok"] = round(float(e_.get("ok", 0)) * 0.95, 2)
+                e_["miss"] = {k_: round(float(v_) * 0.95, 2) for k_, v_ in (e_.get("miss") or {}).items()}
+        e_ = d.setdefault(kind, {"ok": 0, "miss": {}})
+        if missing:
+            el_ = key_missing_elem(missing)
+            e_["miss"][el_] = round(float(e_["miss"].get(el_, 0)) + 1, 2)
+        else:
+            e_["ok"] = round(float(e_.get("ok", 0)) + 1, 2)
+        SAVE_DIR.mkdir(parents=True, exist_ok=True)
+        save_json(SAVE_DIR / KEY_MEM_FILE, d)
+    except Exception as e:  # noqa: BLE001
+        print(f"Key-event memory not saved ({e}).", flush=True)
+
+
+def key_memory_hints(d=None):
+    """kind -> one positive reminder: the card element that the key pictures of this kind were most often missing (at least twice recently)."""
+    d = key_memory_load() if d is None else d
+    out = {}
+    for kind, e_ in d.items():
+        miss = (e_ or {}).get("miss") or {}
+        if miss:
+            el_, cnt = max(miss.items(), key=lambda kv: float(kv[1]))
+            if float(cnt) >= 2 and el_ in _KEY_ELEM_HINT:
+                out[kind] = "Take extra care: " + _KEY_ELEM_HINT[el_] + ". "
+    return out
 
 
 def classify_errors(text):
@@ -7634,6 +7707,7 @@ def error_hints_text(d=None):
 def wipe_save_dir():
     """Empties azim_saved_pics (a new book / a finished book) but keeps the error memory."""
     keep = error_memory_load()
+    keep_key = key_memory_load()
     keep_files = {}
     for fp in (CF_LEDGER_FILE, CF_STATE_FILE):      # today's quota accounting must survive a new book
         try:
@@ -7646,6 +7720,8 @@ def wipe_save_dir():
         SAVE_DIR.mkdir(parents=True, exist_ok=True)
         if keep:
             save_json(SAVE_DIR / ERR_FILE_NAME, keep)
+        if keep_key:
+            save_json(SAVE_DIR / KEY_MEM_FILE, keep_key)
         for fp, val in keep_files.items():
             if val is not None:
                 save_json(fp, val)
@@ -10636,6 +10712,8 @@ KNOWN_ERRORS = (
     ("E97", "اتفاق مهم فقط یک یا دو بار کشیده می‌شد و نسخهٔ بد می‌ماند", "تا سه نسخه (تا وقتی دفتر Cloudflare اجازه دهد) و یک تماس داور با کارت", "سه نسخهٔ اتفاق مهم"),
     ("E98", "عنصری از اتفاق در بهترین تصویر کم بود", "بازکشی هدفمند با همان عنصر در ابتدای دستور (حداکثر ۳ بار در هر ویدیو، نگه‌داشتن فقط اگر بهتر باشد)", "بازکشی هدفمند"),
     ("E99", "علت و نتیجهٔ اتفاق در یک تصویر چپانده می‌شد", "تصویر لحظهٔ تعیین‌کننده است و نتیجه به تصویر بعدی می‌رود (قانون در دستور طراحی)", "علت و نتیجه جدا"),
+    ("E100", "اتفاق مهم با سهمیهٔ کم همان روز فقط یک نسخهٔ ضعیف می‌گرفت", "اگر نورون رایگان امروز کم بود، ربات منتظر سهمیهٔ روز بعد می‌ماند (تصاویر ذخیره‌شده می‌مانند) تا اتفاق مهم نسخهٔ کامل بگیرد", "انتظار سهمیه برای اتفاق مهم"),
+    ("E101", "همان ضعف تصویر اتفاق مهم برای یک نوع اتفاق (مرگ، نبرد، کشف...) پشت‌سرهم تکرار می‌شد", "حافظهٔ موفقیت: نوع اتفاق و عنصر کم‌شده ثبت و یادآور مثبت به دستور بعدی همان نوع داده می‌شود (بدون تماس اضافه)", "حافظهٔ اتفاق مهم"),
 )
 
 
@@ -10868,6 +10946,12 @@ def run_self_tests():
         check("سه نسخهٔ اتفاق مهم", HI_TRIES >= 3 and "pick_best_picture" in inspect.getsource(key_picture_rounds) and "key_picture_rounds" in inspect.getsource(main)
               and "cf_ledger_remaining() <= HI_MIN_LEFT" in inspect.getsource(key_picture_rounds))
         check("بازکشی هدفمند", "fix=missing" in inspect.getsource(key_picture_rounds) and "HI_FIX_MAX" in inspect.getsource(key_picture_rounds) and "pick_better_picture(sc, img, fixed)" in inspect.getsource(key_picture_rounds))
+        check("انتظار سهمیه برای اتفاق مهم", KEY_WAIT and "ImageServiceUnavailable(\"the free neurons left today are kept" in inspect.getsource(main))
+        _km = {"death": {"ok": 0, "miss": {"result": 3.0}}, "fight": {"ok": 4, "miss": {"object": 1.0}}}
+        _kh = key_memory_hints(_km)
+        check("حافظهٔ اتفاق مهم", key_kind("he is killed in the hall") == "death" and key_kind("a calm walk") == "other" and key_missing_elem("the visible result is missing") == "result"
+              and "visible result" in _kh.get("death", "") and "fight" not in _kh and "key_memory_add(" in inspect.getsource(key_picture_rounds)
+              and "KEY_HINT.get(" in inspect.getsource(build_prompt))
         check("علت و نتیجه جدا", "DECISIVE ACTION" in inspect.getsource(align_visuals))
         check("نبرد بدون سلاح درهم", "never cross" in FIGHT_NOTE and "Fight drawn simply" in FIGHT_NOTE and bool(FIGHT_RX.search("a war between two armies")))
     except Exception as e:  # noqa: BLE001
@@ -10891,6 +10975,7 @@ def run_self_tests():
 def main():
     run_self_tests()
     try:
+        KEY_HINT.update(key_memory_hints())
         ERR_HINT["t"] = error_hints_text()
         if ERR_HINT["t"]:
             print("Error memory hints:", ERR_HINT["t"], flush=True)
@@ -11286,6 +11371,10 @@ def main():
                     shutil.copy(saved_img, img)          # drawn in an earlier run: not drawn (and paid for) again
                     print(f"Picture {i}.{j}: taken from the earlier run.", flush=True)
                 else:
+                    if (KEY_WAIT and key_events_of(s, script.get("spine")) and HIRES["n"] < HI_MAX and not HIRES["bad"] and _STATE["klein_ok"]
+                            and sc.get("kind") != "author" and cf_ledger_remaining() <= HI_MIN_LEFT):
+                        raise ImageServiceUnavailable("the free neurons left today are kept for the key pictures of the story: "
+                                                      "the run continues after the quota resets (00:00 UTC)")
                     HIRES["on"] = bool(key_events_of(s, script.get("spine")) and HIRES["n"] < HI_MAX and not HIRES["bad"]
                                        and cf_ledger_remaining() > HI_MIN_LEFT and _STATE["klein_ok"] and not sc.get("kind") == "author")
                     if HIRES["on"]:
