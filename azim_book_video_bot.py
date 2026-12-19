@@ -57,7 +57,7 @@ MAX_SPEED = 1.2           # maximum voice speed-up (higher sounds unnatural)
 ZOOM_MAX = 1 + float(os.environ.get("AZIM_ZOOM") or 0.09)    # camera movement: zoom / sideways pan of 9 % (0 = none)
 WATERMARK = os.environ.get("AZIM_WATERMARK", "Samurai Reader").strip()   # Telegram channel name, bottom-left of EVERY picture ("" = none)
 TITLE_CARDS = os.environ.get("AZIM_TITLE_CARDS", "1") != "0"   # author / book / theme parts: a title card instead of an AI picture
-SUB_FONT_SIZE = 13        # subtitle size in 288-line units = about 49 px on the 1080 px tall video
+SUB_FONT_SIZE = 14        # subtitle size in 288-line units = about 53 px on the 1080 px tall video (was 13: one size bigger, Dec 19, 2026)
 SUB_FONT = "Vazirmatn"        # bold Persian font like the user's reference subtitle (free); DejaVu Sans is the safe fallback
 SUB_FONT_URLS = (             # free download, tried in order (the first that works is used)
     "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Bold.ttf",
@@ -3171,6 +3171,40 @@ ANALYSIS_SHAPES = [
 ]
 
 
+HOOK_INTRO = "می‌خواهیم به چرایی این سوال برسیم که:"      # user rule (Dec 19, 2026): intro sentence + PAUSE + the question + PAUSE
+HOOK_PAUSE_MID = 0.8       # silence inserted between the intro sentence and the question (plus the natural pause of the voice)
+HOOK_PAUSE_END = 1.0       # silence after the question, before the story starts
+
+
+def hook_parts(text):
+    """(before, intro, question) of an opening paragraph that holds the first question of the story, else None."""
+    t = str(text or "")
+    if HOOK_INTRO not in t:
+        return None
+    b, _, q = t.partition(HOOK_INTRO)
+    b, q = b.strip(), q.strip()
+    return (b, HOOK_INTRO, q) if (b and q) else None
+
+
+def add_hook_pause(wav, text):
+    """The voice of the opening paragraph: title line + intro sentence, then a PAUSE, then the question. Returns the path of the voice to use."""
+    parts = hook_parts(text)
+    if not parts:
+        return wav
+    wav = Path(wav)
+    cuts = split_by_silence(wav, [len(parts[0]) + len(parts[1]), len(parts[2])], [0.4, 0.0],
+                            min_gap=0.5, min_sil=0.12, window_min=1.0, win_frac=0.15)
+    if len(cuts) != 2:
+        return wav
+    out = wav.with_name(wav.stem + "_hk.wav")
+    fc = (f"[0:a]atrim=0:{cuts[0][1]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[a];"
+          f"[0:a]atrim=start={cuts[1][0]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[b];"
+          "[1:a]aformat=channel_layouts=mono[s];[a][s][b]concat=n=3:v=0:a=1[out]")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-f", "lavfi", "-t", f"{HOOK_PAUSE_MID:.2f}",
+        "-i", "anullsrc=r=24000:cl=mono", "-filter_complex", fc, "-map", "[out]", str(out)])
+    return out if out.exists() and probe_duration(out) > 1.0 else wav
+
+
 def analysis_shape(title):
     return ANALYSIS_SHAPES[sum(ord(c) for c in str(title)) % len(ANALYSIS_SHAPES)]
 
@@ -3230,7 +3264,7 @@ SOURCE TEXT:
     hook = " ".join(str((d or {}).get("hook") or "").split())
     op = next((x for x in scenes if x.get("part") == "open"), None)
     if op is not None and hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
-        op["narration_fa"] = op["narration_fa"].rstrip() + " " + hook
+        op["narration_fa"] = op["narration_fa"].rstrip() + " " + HOOK_INTRO + " " + hook      # intro sentence + pause + question + pause (the voice adds the pauses)
         op["spoken_fa"] = op["narration_fa"]
     script["analysis_done"] = True
     if hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
@@ -5255,6 +5289,13 @@ Check EVERY plan:
    person alone: no other person or figure anywhere, no street, houses, village or town; "others" is empty.
 24. FEET AND HANDS: feet are hidden or both flat side by side, each in exactly one shoe (never doubled shoes, never crossed or overlapping
    legs), hands simple; rewrite a plan that asks for a walking stride, crossed legs or many hands.
+25. KEY EVENT: when an item has "heart_event": true, its "event_en" and "visual_en" show that event itself with everyone who takes part in it
+   and its visible result; a plan where the main character only stands beside another person who has no part in the event is rewritten.
+26. GROUP OF ONE KIND: three or more people of one kind (wizards, witches, soldiers, guards, brothers...) are listed one by one in "others",
+   each with its own age, face, hair, beard, hat and clothes colors; never one phrase such as "three wizards".
+27. PERSON WITH AN ANIMAL: the person and the animal are two separate figures with a gap between them; the animal has its own animal head; the person is
+   shown from the waist up and does not ride unless the sentence says so; never a person's face mixed with the animal's face.
+28. FIGHT: two large fighters in side view with a gap between them, each with ONE whole straight weapon in ONE hand; the weapons never cross or touch.
 For a plan WITHOUT a mistake return {{"i": n, "ok": true}}. For a plan WITH a mistake return {{"i": n, "ok": false,
 "problem": "short", "fix": {{...}}}} where "fix" holds ONLY the fields that change, among: "event_en", "visual_en"
 (English, 105 to 130 words, starts with the shot type, written again completely whenever the people or the event change),
@@ -5599,7 +5640,7 @@ Rules:
 - "heart_event": when an item has "heart_event": true it shows an IMPORTANT event of the story (climax, turning point, death, fight, discovery,
   the ending): its "visual_en" is the most detailed of all, 140 to 170 words: the exact moment of the action in progress, the faces with
   the clear feeling of the moment, 6 to 8 foreground objects of THIS moment, the trace of its cause (what just happened), the light, the
-  weather and the mood, and every person fully busy with the event; never a calm or empty picture for it.
+  weather and the mood, and every person fully busy with the event; never a calm or empty picture for it. EVERY person in it takes part in the event (the one who does it and the one it happens to), and its cause, action and visible result are drawn with their own objects: the main character is never drawn merely beside another person who has nothing to do with the event.
 - "visual_en": English, 105 to 130 words (140 to 170 for "heart_event"). It STARTS with the shot type, then the event of "event_en" with the people doing it,
   then the PLACE in three layers: (1) the foreground: 4 concrete objects of THIS moment, each with its color and state; (2) the
   middle ground: the architecture or landscape around the people with its materials, colors and 6 to 8 characteristic details
@@ -5731,7 +5772,7 @@ Rules:
   people are drawn without him), and he is never drawn alive after his death. The paragraph context lists them in "already_dead":
   nobody named there is in \"characters_present\", in \"people_en\", in \"others\" or anywhere in the picture text (a memory of him is
   drawn as an object of his: a hat, a chair, a grave, never as the living person).
-- KEY EVENTS (very important): when the paragraph context has \"key_events_en\", those events are the BACKBONE of the story. The FIRST picture of
+- KEY EVENTS (very important): when the paragraph context has \"key_events_en\", those events are the BACKBONE of the story. Everybody drawn takes part in the event; the main character is never drawn merely beside someone unrelated to it. The FIRST picture of
   that paragraph shows that event itself: its action and its visible result, with the people or the creature that do it, in the place where it
   happens (the way the part tells it), never a calm picture of a place or of people standing.
 - AT SEA (very important): when the sentence is at sea (a boat, rowing, fishing, the open water, a fish or a shark), the picture is
@@ -5826,6 +5867,7 @@ Parts: {json.dumps(items, ensure_ascii=False)}"""
             vis = review_visual_plan(vis, items, book, chars, src)        # text-only check BEFORE drawing
             for v, it in zip(vis, items):
                 v["characters_present"] = force_named_characters(v["characters_present"], it["narration_fa"], chars)
+                v["heart_event"] = bool(it.get("heart_event"))                # an important event keeps its flag down to the drawing prompt
             fix_others_in_code(vis, chars)                                # free check in code: unnamed people look different
             k = 0
             for s in scenes:
@@ -5841,6 +5883,7 @@ Parts: {json.dumps(items, ensure_ascii=False)}"""
                                       "emotion_en": v.get("emotion_en", ""),
                                       "gentle_en": v.get("gentle_en", ""),
                                       "creatures_en": v.get("creatures_en", []),
+                                      "heart_event": bool(v.get("heart_event")),
                                       "roles": v.get("roles", {})} for v in vis[k:k + n]]
                 k += n
             data["visual_version"] = VISUAL_VERSION
@@ -6695,6 +6738,12 @@ def _make_voice(scenes, kind, names, use_gemini):
             if key == "narration_fa":
                 s["spoken_fa"] = s["narration_fa"]
         wavs.append(p)
+    for i_, s_ in enumerate(scenes):               # the first question of the story: intro sentence, PAUSE, question
+        try:
+            if i_ < len(wavs) and hook_parts(s_.get("narration_fa")):
+                wavs[i_] = add_hook_pause(wavs[i_], s_["narration_fa"])
+        except Exception as e:  # noqa: BLE001
+            note(f"  Pause of the first question skipped ({str(e)[:80]}).")
     # trimmed copies (no long silences at start/end), then speed up a little only if too long
     trimmed = []
     for i, p in enumerate(wavs):
@@ -6723,6 +6772,8 @@ def _make_voice(scenes, kind, names, use_gemini):
         mp3 = WORK / f"voice_{i:02d}.mp3"
         f_ = factor * tempos[i]
         af = CLEAN_AF + (f",atempo={f_:.3f}" if abs(f_ - 1.0) > 0.001 else "")
+        if hook_parts(scenes[i].get("narration_fa")):
+            af += f",apad=pad_dur={HOOK_PAUSE_END}"          # the pause after the first question
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-af", af,
                "-ac", "1", "-c:a", "libmp3lame", "-q:a", "4", str(mp3)]
         sh(cmd)
@@ -6756,9 +6807,33 @@ ANATOMY_WAIST = ("Each person has their OWN separate body (two people never shar
                  "and two arms under it, never a huge head on a tiny body), two arms with two hands of five fingers each, the picture ends at the waist so no legs, no hips and no feet are drawn")
 ANATOMY_WAIST_SHORT = "Each person: own body, one head on a real neck, natural head size, two arms, two hands at the end of the arms, picture ends at the waist, no legs drawn"
 CHILD_WAIST = "A child's head is one third of the upper body with a real neck and chest, never a bobblehead. "
-FIGHT_RX = re.compile(r"\b(?:fight\w*|duel\w*|battle\w*|combat\w*|wrestl\w*|brawl\w*|clash\w*|sword\w*|struggl\w*|attack\w*|stab\w*|strike|strikes|struck)\b", re.I)
-FIGHT_NOTE = ("Fight drawn simply: two fighters in side view standing apart, each with ONE whole straight weapon in ONE hand, same kind and length, "
-              "bodies complete and symmetrical. ")
+FIGHT_RX = re.compile(r"\b(?:fight\w*|duel\w*|battle\w*|combat\w*|wrestl\w*|brawl\w*|clash\w*|sword\w*|struggl\w*|attack\w*|stab\w*|strike|strikes|struck|"
+                      r"war|wars|warriors?|weapons?|spears?|daggers?|knives|knife|axes?|sabres?|sabers?|arrows?|shoot\w*|slay\w*|slain|murder\w*|kill\w*)\b", re.I)
+FIGHT_NOTE = ("Fight drawn simply and cleanly: only the two main fighters are large, in side view with a clear gap between them; each holds exactly ONE whole straight "
+              "weapon in ONE hand, same kind and length, held upward in its own hand, and the two weapons never cross, touch or overlap; "
+              "bodies complete and symmetrical; any other fighters are tiny far-away silhouettes without weapon details. ")
+ANIMAL_APART_NOTE = ("The person and the animal are two separate figures with a clear gap between them, never overlapping; the animal has its own long animal head "
+                     "and the person a human face, the two heads far apart. ")
+KEY_EVENT_NOTE = "Key moment: everyone drawn takes part in the event itself, and its action and visible result fill the picture. "
+_GROUP_FEATS = ("one old with a long white beard and a blue hat", "one young and clean-shaven with short dark hair and a green cloak",
+                "one heavy middle-aged with a short gray beard and a red hat", "one bald with a black mustache and a brown coat",
+                "one with long red hair and a yellow cloak")
+_GROUP_RX = re.compile(r"\b(three|four|five|several|3|4|5|trio|a group of|two|both|2)\s+(?:[a-z-]+\s+){0,2}?"
+                       r"(wizards?|witches|sorcerers?|sorceresses|mages?|warlocks?|soldiers?|guards?|knights?|monks?|priests?|warriors?|brothers|sisters|men|women|"
+                       r"servants|maids|sailors|pirates|thieves|police|policemen|officers|judges|hunters|agents|elves|dwarfs|dwarves|gnomes|giants)\b", re.I)
+_GROUP_PAIR_OK = re.compile(r"wizards?|witches|sorcerers?|sorceresses|mages?|warlocks?|soldiers?|guards?|police|policemen|officers|agents|knights|monks|priests|warriors|brothers|sisters", re.I)
+
+
+def group_distinct_note(text):
+    """Three wizards (or soldiers, guards...) drawn exactly alike (user, Dec 19, 2026): every member of a group of one kind gets its own age, face, hair and clothes."""
+    m = _GROUP_RX.search(str(text or ""))
+    if not m:
+        return ""
+    n = {"three": 3, "3": 3, "trio": 3, "several": 3, "a group of": 3, "four": 4, "4": 4, "five": 5, "5": 5, "two": 2, "2": 2, "both": 2}.get(m.group(1).lower(), 3)
+    role = m.group(2).lower()
+    if n == 2 and not _GROUP_PAIR_OK.fullmatch(role):
+        return ""
+    return f"The {n} {role} look clearly different from each other (age, face, hair, clothes): " + ", ".join(_GROUP_FEATS[:n]) + ". "
 NO_EXTRA = "No eyeglasses, no other person anywhere, no crowd, no faces in windows, no second copy, twin, reflection or extra head"
 
 
@@ -6836,7 +6911,10 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     (ref_names, in the order in which the pictures are sent), the prompt points to it by number: the model copies the
     face from there."""
     byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
-    waist = scene.get("shot") == WAIST_SHOT and scene.get("kind") not in ("author", "book", "theme") and not scene.get("creatures_en")   # people shown from the waist up: no legs, no feet to get wrong
+    _cre_txt = " ".join(str(x) for x in (scene.get("creatures_en") or []))
+    _animal_only = bool(scene.get("creatures_en")) and bool(ANIMAL_EN_RX.search(_cre_txt)) and not VEHICLE_RX.search(_cre_txt + " " + str(scene.get("visual_en") or ""))
+    # people shown from the waist up: no legs, no feet to get wrong (also beside an animal: a person with a horse was drawn with 3 legs, user Dec 19, 2026)
+    waist = scene.get("shot") == WAIST_SHOT and scene.get("kind") not in ("author", "book", "theme") and (not scene.get("creatures_en") or _animal_only)
     anat_ = ANATOMY_WAIST if waist else ANATOMY
     cap_ = int(scene.get("people_cap") or MAX_PEOPLE)
     names = pick_present(chars, [n for n in (scene.get("characters_present") or []) if n in byname], cap_)
@@ -6889,6 +6967,13 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         if not mech_h:
             subject += ("ONLY the animal or machine creature is mechanical; every person has real human skin, flesh arms, hands and legs, "
                         "no metal or machine parts on any person. ")
+    if creatures and (present or others) and ANIMAL_EN_RX.search(" ".join(creatures)) and not VEHICLE_RX.search(_vt):
+        subject += ANIMAL_APART_NOTE         # a person's face mixed with the face of the horse beside him (user, Dec 19, 2026)
+    _gd = group_distinct_note(" ".join([people_en] + [str(o) for o in others] + [str(scene.get(k) or "") for k in ("visual_en", "event_en")]))
+    if _gd:
+        subject += _gd
+    if scene.get("heart_event") and (present or others):
+        subject += KEY_EVENT_NOTE
     sea_note = " ".join(str(scene.get("sea_en") or "").split())
     if sea_note:                     # a picture AT SEA: the rules of the sea stand before everything that may be cut
         subject += sea_note + " "
@@ -7854,6 +7939,9 @@ For EACH picture return:
   * UNRELATED STANDING PEOPLE: several people who only stand in a row or pose and take no part in the event of the narration, or a person, place or
     object that the narration does not mention: at most 3;
   * FIGHT WEAPONS: weapons that merge into each other or into the hands, bent, unequal or incomplete weapons, or two fighters melted into one shape: at most 3;
+  * IDENTICAL GROUP: three or more people of one kind (wizards, witches, soldiers, guards, brothers...) who look alike (same face, hair, beard, hat or robe): at most 3;
+  * KEY EVENT: an important event of the story (a death, a discovery, a fight, a turning point) where the main character only stands beside a person who has nothing to do
+    with the event, or where the event and its result are not drawn: at most 3;
   * INVENTED THINGS: a monster, ghost, needle, syringe or another striking object that its narration does not name (guards, forces, shadows or
     pain are people and shadows, not monsters; an experiment is not a needle): at most 2;
   * HIGH POINT: the narration tells a fight, a catch, a hunt or another high point but the picture does not show that action (the creature
@@ -9168,6 +9256,26 @@ Names: {json.dumps(missing, ensure_ascii=False)}"""
     return data
 
 
+def stabilize_spans(spans, weights, d, max_dev=None):
+    """Subtitle error (Dec 19, 2026): the text lagged behind the narrator and then rushed to catch up. Every cut between two phrases may differ from the
+    character-proportional place by at most max_dev seconds, whatever pause the silence search chose; the cuts stay in order."""
+    n = len(spans)
+    if n < 2 or len(weights) != n or d <= 0:
+        return spans
+    tot = float(sum(weights)) or 1.0
+    md = max_dev if max_dev is not None else max(1.0, 0.07 * d)
+    cuts, acc, last = [], 0.0, spans[0][0]
+    for k in range(n - 1):
+        acc += weights[k]
+        prop = d * acc / tot
+        c = min(max(spans[k][1], prop - md), prop + md)
+        c = max(c, last + 0.2)
+        cuts.append(c)
+        last = c
+    edges = [spans[0][0]] + cuts + [max(spans[-1][1], last + 0.2)]
+    return list(zip(edges[:-1], edges[1:]))
+
+
 SENT_ENDS = []        # the time (seconds in the finished video) at which every spoken sentence ends: used to cut the Instagram version
 
 
@@ -9230,7 +9338,7 @@ def build_video(scenes, durs, out_path, names=None):
                 real = probe_duration(vmp3)
                 extras = [0.3 if end_ else (0.12 if x.rstrip().endswith(("،", ",")) else 0.0) for x, end_ in phr_all]
                 cuts = split_by_silence(vmp3, [max(len(x), 1) for x, _ in phr_all], extras,
-                                        min_gap=0.25, min_sil=0.1, window_min=0.9, win_frac=0.2)
+                                        min_gap=0.25, min_sil=0.1, window_min=0.9, win_frac=0.12)
                 k_ = d / real if real > 0 else 1.0
                 pspans = [(a * k_, b * k_) for a, b in cuts]
             except Exception as e:  # noqa: BLE001
@@ -9242,6 +9350,8 @@ def build_video(scenes, durs, out_path, names=None):
             for w_ in wts:
                 pspans.append((d * acc / tot_w, d * (acc + w_) / tot_w))
                 acc += w_
+        if pspans and len(pspans) == len(phr_all) and not hook_parts(s.get("narration_fa")):
+            pspans = stabilize_spans(pspans, [max(len(x), 1) for x, _ in phr_all], d)        # no lagging text followed by a rush
         for idx_, ((x, end_), (sa, sb)) in enumerate(zip(phr_all, pspans)):
             if end_:
                 SENT_ENDS.append(t + sb)
@@ -9276,7 +9386,7 @@ def build_video(scenes, durs, out_path, names=None):
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: WM,{font_family},9,&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
+            f"Style: WM,{font_family},10,&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
             f"{1 if _sub_bold else 0},0,0,0,100,100,0,0,3,2,0,1,10,10,10,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
             f"Dialogue: 0,0:00:00.00,9:59:59.00,WM,,0,0,0,,{wm}\n", encoding="utf-8")
@@ -9437,7 +9547,7 @@ def make_short(out_path, total):
     keep.append(f"{n}\n{srt_time(cut - 4)} --> {srt_time(cut)}\nادامهٔ داستان در ویدیوی کامل کانال")
     (WORK / "short.srt").write_text("\n\n".join(keep) + "\n", encoding="utf-8")
     font = setup_sub_font()
-    style = (f"FontName={font},FontSize=15,Bold={1 if _sub_bold else 0},PrimaryColour=&H00FFFFFF,OutlineColour=&H8C141414,BackColour=&H8C141414,"
+    style = (f"FontName={font},FontSize=16,Bold={1 if _sub_bold else 0},PrimaryColour=&H00FFFFFF,OutlineColour=&H8C141414,BackColour=&H8C141414,"
              "BorderStyle=3,Outline=2,Shadow=0,Alignment=2,MarginV=78,MarginL=14,MarginR=14")
     vf = ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.35[bg];"
           "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
@@ -10431,6 +10541,15 @@ KNOWN_ERRORS = (
     ("E84", "کتاب مشهور (پینوکیو) به‌خاطر یک بار کوتاه‌شدن صدا برای همیشه رد شد", "رد «خیلی کوتاه» فقط بعد از دو بار شکست دائمی است؛ بار اول دوباره امتحان می‌شود", "رد نرم کتاب"),
     ("E85", "اجرای زمان‌بندی‌شدهٔ گیت‌هاب روزی یک بار و دیر می‌آید و ویدئو ساعت ۸ و ۱۵ منتشر نمی‌شود", "ساعت‌های پشتیبان در workflow + نگهبان: هفته‌ای ۳ ویدئو (شنبه، دوشنبه، چهارشنبه)، روزی حداکثر یکی (اجرای دستی هیچ‌وقت مسدود نمی‌شود)", "نگهبان زمان‌بندی"),
     ("E86", "سهمیهٔ روزانهٔ مدل‌های قوی Gemini در ویدیوی اول (حتی با کارهای طراحی انگلیسی) تمام می‌شد و ویدیوی دوم متن فارسی را با مدل سبک می‌نوشت", "طراحی مکان‌ها/نویسنده/تنوع و برنامهٔ تصاویر اول به مدل سبک می‌رود؛ مدل قوی برای متن فارسی، ستون فقرات و درگاه داستان می‌ماند؛ مصرف هر مرحله در خلاصهٔ اجرا ثبت می‌شود", "سهمیهٔ مدل قوی"),
+    ("E87", "شخصیت سه پا داشت (کنار اسب/حیوان)", "شخصیت کنار حیوان هم از کمر به بالا کشیده می‌شود + قانون دو پا + داور", "سه پا و حیوان"),
+    ("E88", "چهرهٔ شخصیت با چهرهٔ اسبِ کنارش درهم می‌رفت", "آدم و حیوان دو پیکر جدا با فاصله، هرکدام سر خودش + داور", "چهرهٔ اسب جدا"),
+    ("E89", "چهرهٔ شخصیت در طول داستان عوض می‌شود (دوباره)", "همان E11/E12: تصویر مرجع + داور چهره", None),
+    ("E90", "اتفاق‌های مهم و نقطه‌عطف‌ها تصویر درست ندارند (شخصیت اصلی کنار آدمی بی‌ربط به اتفاق)", "پرچم heart_event تا دستور نقاشی می‌رود + یادداشت «لحظهٔ کلیدی» + قانون ۲۵ بازبینی طرح + داور", "اتفاق مهم تا نقاشی"),
+    ("E91", "فونت زیرنویس و نوشتهٔ Samurai Reader گوشهٔ ویدئو یک شماره بزرگ‌تر شود", "زیرنویس ۱۳→۱۴ و نوشتهٔ گوشه ۹→۱۰", "اندازهٔ زیرنویس"),
+    ("E92", "سوال اول داستان: جملهٔ «می‌خواهیم به چرایی این سوال برسیم که:» + مکث + سوال + مکث", "جملهٔ ثابت HOOK_INTRO + مکث وسط و آخر در صدا", "سوال اول با مکث"),
+    ("E93", "سه جادوگر در تصویر عیناً شبیه هم بودند", "هر عضو گروه هم‌نوع سن، چهره، مو و لباس جدا می‌گیرد + قانون ۲۶ + داور", "گروه متمایز"),
+    ("E94", "متن زیرنویس از راوی عقب می‌ماند و ناگهان تند می‌رود تا برسد", "هر برش زیرنویس حداکثر حدود یک ثانیه از جای متناسب با حروف فاصله دارد + پنجرهٔ تنگ‌تر", "هم‌زمانی زیرنویس"),
+    ("E95", "در صحنهٔ مبارزه و جنگ سلاح‌ها درهم و دفرمه‌اند", "دو جنگجوی بزرگ جدا از هم با یک سلاح سالم که هرگز هم را قطع نمی‌کنند، بقیه سایه‌های ریز + واژه‌های جنگ بیشتر", "نبرد بدون سلاح درهم"),
 )
 
 
@@ -10641,6 +10760,23 @@ def run_self_tests():
         check("سهمیهٔ مدل قوی", all("CHEAP_MODELS" in inspect.getsource(f_) for f_ in (design_places, diversify_visuals, plan_in_parts, design_author))
               and all("WRITE_MODELS" in inspect.getsource(f_) for f_ in (write_scenes, story_gate, review_script, build_spine, design_cast))
               and "sys._getframe(1)" in inspect.getsource(gemini_json))
+        _cs = {"visual_en": "Medium shot from the waist up. A man strokes a horse beside a fence.", "event_en": "a man strokes his horse", "kind": "event",
+               "characters_present": ["Paul"], "creatures_en": ["a brown horse with a long face"], "era_en": "old farm", "must_show": [], "shot": WAIST_SHOT}
+        _o = build_prompt(FIXED_STYLE, chars, _cs)
+        check("سه پا و حیوان", "ends at the waist" in _o and "never overlapping" in _o)
+        check("چهرهٔ اسب جدا", "clear gap" in _o and "animal head" in _o)
+        _o2 = build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Two men argue at a table.", event_en="Paul argues", heart_event=True))
+        check("اتفاق مهم تا نقاشی", "Key moment" in _o2 and 'v["heart_event"]' in inspect.getsource(align_visuals) and '"heart_event": bool(v.get("heart_event"))' in inspect.getsource(align_visuals))
+        check("اندازهٔ زیرنویس", SUB_FONT_SIZE == 14 and "WM,{font_family},10," in inspect.getsource(build_video))
+        check("سوال اول با مکث", hook_parts("الف ب. " + HOOK_INTRO + " چرا؟") == ("الف ب.", HOOK_INTRO, "چرا؟") and hook_parts("بدون سوال") is None
+              and "HOOK_INTRO" in inspect.getsource(add_analysis) and "add_hook_pause" in inspect.getsource(_make_voice) and "apad=pad_dur" in inspect.getsource(_make_voice))
+        _gn = group_distinct_note("Three wizards stand in a hall")
+        check("گروه متمایز", "clearly different" in _gn and _gn.count("one ") == 3 and group_distinct_note("one man walks") == ""
+              and "clearly different" in build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Three wizards stand in a hall.")))
+        _sp = stabilize_spans([(0, 1), (1, 9), (9, 10), (10, 12)], [10, 10, 10, 10], 12)
+        check("هم‌زمانی زیرنویس", all(abs(_sp[k][1] - 3.0 * (k + 1)) <= 1.01 for k in range(3)) and all(_sp[k][1] <= _sp[k + 1][1] for k in range(3))
+              and "stabilize_spans" in inspect.getsource(build_video))
+        check("نبرد بدون سلاح درهم", "never cross" in FIGHT_NOTE and "Fight drawn simply" in FIGHT_NOTE and bool(FIGHT_RX.search("a war between two armies")))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
