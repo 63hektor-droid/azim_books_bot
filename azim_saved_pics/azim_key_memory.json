@@ -1,0 +1,27 @@
+{
+ "other": {
+  "ok": 0.81,
+  "miss": {
+   "action": 0.69
+  }
+ },
+ "discovery": {
+  "ok": 0.0,
+  "miss": {
+   "place": 0.73,
+   "action": 0.9
+  }
+ },
+ "death": {
+  "ok": 0.0,
+  "miss": {
+   "action": 2.72
+  }
+ },
+ "chase": {
+  "ok": 0.0,
+  "miss": {
+   "action": 0.85
+  }
+ }
+}
