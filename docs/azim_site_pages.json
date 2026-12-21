@@ -394,5 +394,14 @@
   "author_en": "William Shakespeare",
   "date": "2026-12-19",
   "cover": true
+ },
+ {
+  "slug": "othello",
+  "title_fa": "اتلو",
+  "title_en": "Othello",
+  "author_fa": "ویلیام شکسپیر",
+  "author_en": "William Shakespeare",
+  "date": "2026-12-21",
+  "cover": true
  }
 ]

@@ -888,5 +888,16 @@
   "wiki": "Macbeth",
   "date": "2026-12-19",
   "posted_at": "2026-12-19T07:56+03:30"
+ },
+ {
+  "title_en": "Othello",
+  "title_fa": "اتلو",
+  "type": "novel",
+  "voice": "male",
+  "engine": "gemini",
+  "date_pt": "2026-12-20",
+  "wiki": "Othello",
+  "date": "2026-12-21",
+  "posted_at": "2026-12-21T07:50+03:30"
  }
 ]
