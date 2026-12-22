@@ -57,7 +57,8 @@ MAX_SPEED = 1.2           # maximum voice speed-up (higher sounds unnatural)
 ZOOM_MAX = 1 + float(os.environ.get("AZIM_ZOOM") or 0.09)    # camera movement: zoom / sideways pan of 9 % (0 = none)
 WATERMARK = os.environ.get("AZIM_WATERMARK", "Samurai Reader").strip()   # Telegram channel name, bottom-left of EVERY picture ("" = none)
 TITLE_CARDS = os.environ.get("AZIM_TITLE_CARDS", "1") != "0"   # author / book / theme parts: a title card instead of an AI picture
-SUB_FONT_SIZE = 14        # subtitle size in 288-line units = about 53 px on the 1080 px tall video (was 13: one size bigger, Dec 19, 2026)
+SUB_FONT_SIZE = 17        # subtitle size in 288-line units = about 64 px on the 1080 px tall video (Dec 22, 2026: 14 was still too small)
+WM_FONT_SIZE = 12         # «Samurai Reader» in the corner (was 10)
 SUB_FONT = "Vazirmatn"        # bold Persian font like the user's reference subtitle (free); DejaVu Sans is the safe fallback
 SUB_FONT_URLS = (             # free download, tried in order (the first that works is used)
     "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Bold.ttf",
@@ -65,9 +66,9 @@ SUB_FONT_URLS = (             # free download, tried in order (the first that wo
     "https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf",
 )
 BEAT_WORDS = int(os.environ.get("AZIM_BEAT_WORDS") or 48)   # a new picture about every 48 spoken words (3-4 sentences)
-MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 1300)   # story narration (the analysis part is added to it)
-MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 850)    # story narration floor
-MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 750)   # the finished story (after cleaning) must still have this many words
+MAX_WORDS = int(os.environ.get("AZIM_MAX_WORDS") or 1150)   # story narration (the analysis part is added to it)
+MIN_WORDS = int(os.environ.get("AZIM_MIN_WORDS") or 950)    # story narration floor
+MIN_FINAL_WORDS = int(os.environ.get("AZIM_MIN_FINAL_WORDS") or 850)   # the finished story (after cleaning) must still have this many words
 VISUAL_VERSION = 32       # pictures of a saved script written by an older version are planned again (1 Gemini call)
 SCRIPT_VERSION = 26       # a saved script of another version is not resumed
 
@@ -89,6 +90,7 @@ GEMINI_TTS_VOICES = {"female": os.environ.get("AZIM_GEMINI_VOICE_FEMALE") or "Su
                      "male": os.environ.get("AZIM_GEMINI_VOICE_MALE") or "Charon"}      # Gacrux is a FEMALE voice of Google; Charon is a deep male voice
 GEMINI_TTS_TEXT = (os.environ.get("AZIM_GEMINI_TTS_TEXT") or "plain").strip().lower()   # plain | spoken
 GEMINI_TTS_STYLE = os.environ.get("AZIM_GEMINI_TTS_STYLE") or (
+    "keep exactly the same moderate speaking speed and the same voice from the first word to the last; "
     "a warm, calm storyteller telling a story to one close listener, with real feeling that follows the story: "
     "curious at the start, tense when things get hard, tender or sad where the story is, quietly hopeful at the "
     "end; natural pace and breathing, never a news-reader voice")
@@ -880,8 +882,11 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   paragraph, and the last sentence of a paragraph leads into the next paragraph.
   CAUSE-AND-EFFECT CHAIN: the story is told as one chain of links. Before the events, the hero and his or her goal are introduced; then
   every sentence is ONE link: what happens, why («چون…»), and what follows («پس…»، «در نتیجه…»); the next sentence starts from the
-  result of this one. Every important event of the source has exactly ONE sentence, in the order of the source; a sentence that is
+  result of this one. Every important event of the source is told, in the order of the source; a sentence that is
   not a link of the chain is not written.
+  IMPORTANT EVENTS IN DETAIL (user rule, Dec 22, 2026): a turning point, crime, death, discovery, confrontation and the ending get 3 to 6 sentences that say
+  exactly who, where, why, HOW it happened (step by step, with the object used) and what followed, only with facts of the source.
+  NATURAL PERSIAN: never put a connector phrase at the start of every sentence; never «در نتیجه» or «برای همین» twice in one paragraph.
   CLARITY RULE (the listener must never be confused): at the FIRST mention every person gets a few words that tell who he or she
   is (age or job, and the relation to the hero); every place and time change is announced; a pronoun always points to ONE
   clear person; every event is told with its cause («چون…») and its result; the hero's goal is said before the events that
@@ -1242,9 +1247,174 @@ def enforce_distinct_cast(chars):
     return chars
 
 
-_ACCESSORIES_M = ("a flat cap", "a bow tie", "a long scarf", "a brimmed hat", "a pocket watch chain")   # no walking cane: a made-up cane confuses (a boy with a cane like the old man)
+_ACCESSORIES_M = ("a flat cap", "a bow tie", "a long scarf", "a brimmed hat", "a leather belt with a buckle")   # no walking cane: a made-up cane confuses (a boy with a cane like the old man)
 _ACCESSORIES_F = ("a headscarf", "a shawl over the shoulders", "a hair ribbon", "a white apron", "a bonnet",
-                  "a necklace with a pendant")
+                  "an embroidered collar")
+
+
+_DARK_RX = r"(?:Moor|Moorish|[Bb]lack (?:man|woman|slave|general)|African)"
+_DARK_LOOK = "Black African with very dark brown skin, shaded with dense dark pencil hatching, clearly darker than everyone else"
+
+
+def apply_skin(chars, source_text=""):
+    """A character that the source calls a Moor / a Black person is never drawn white (Othello, Dec 22, 2026)."""
+    for c in chars:
+        first = re.escape(str(c.get("name") or "").split()[0]) if str(c.get("name") or "").strip() else ""
+        if not first or c.get("nonhuman"):
+            continue
+        rx = (rf"{_DARK_RX}(?: general| captain| prince)?,? {first}\b|\b{first}\b,? (?:(?:is|was) )?(?:a |an |the )?{_DARK_RX}")
+        if re.search(rx, str(source_text)):
+            for k in ("look_en", "tag_en", "key_en"):
+                if "very dark brown skin" not in str(c.get(k) or "") and (c.get(k) or k == "look_en"):
+                    c[k] = f"{_DARK_LOOK}; {c.get(k) or ''}"
+    return chars
+
+
+_JEWEL_WORDS = {r"necklace|pendant|locket|amulet": r"necklace|pendant|locket|amulet|گردنبند|گردن‌بند|طلسم",
+                r"pocket[- ]watch(?: chain)?|watch chain": r"\bwatch\b|ساعت جیبی|ساعت مچی"}
+
+
+def strip_jewelry_text(t, source_text=""):
+    """No necklace and no watch chain unless the story speaks of one (user rule, Dec 22, 2026)."""
+    t = str(t or "")
+    for item, said in _JEWEL_WORDS.items():
+        if re.search(said, str(source_text), re.I):
+            continue
+        t = re.sub(rf"(?:,\s*)?(?:\b(?:and|with|wearing)\s+)*(?:\b(?:a|an|the|his|her)\s+)?(?:[\w-]+\s+){{0,2}}?(?:{item})(?:\s+with\s+(?:a|an)\s+(?:[\w-]+\s+)?pendant)?", "", t, flags=re.I)
+    return t.strip(" ,")
+
+
+def strip_jewelry(chars, source_text=""):
+    for c in chars:
+        for k in ("look_en", "tag_en", "key_en", "signature_en"):
+            if c.get(k):
+                c[k] = strip_jewelry_text(c[k], source_text)
+    return chars
+
+
+_GRIM_RX = re.compile(r"kill|murder|stab|strangl|smother|chok|slain|slay|dies|dying|death|dead|sword|dagger|blade|hang|rage|furious|accus|betray|"
+                      r"jealous|hatred|threat|fight|attack|struggl|grief|weep|کشت|قتل|خفه|خنجر|خشم|خیانت|مرگ|حمله|زخمی|جان داد", re.I)
+
+
+def grim_guard(sc, beat_text):
+    """Nobody smiles while killing, fighting or grieving (Dec 22, 2026)."""
+    keys = ("visual_en", "event_en", "emotion_en")
+    if not _GRIM_RX.search(" ".join([str(beat_text)] + [str(sc.get(k) or "") for k in keys])):
+        return sc
+    for k in keys:
+        if sc.get(k):
+            sc[k] = re.sub(r"\b(?:smil(?:e|es|ed|ing|ingly)|grin(?:s|ned|ning)?|smirk\w*|laugh\w*)\b", "glaring", str(sc[k]), flags=re.I)
+    sc["emotion_en"] = (str(sc.get("emotion_en") or "") + ", grim hard face, mouth closed, brows drawn down, angry or anguished eyes").strip(" ,")
+    return sc
+
+
+def closing_words(scenes, part=None):
+    return sum(len(str(x.get("narration_fa") or "").split()) for x in scenes if x.get("part") in ((part,) if part else ("analysis", "wrap")))
+
+
+def trim_closing(script, share=0.10):
+    """The talk about the book after the story is at most one tenth of the video (user rule, Dec 22, 2026). Whole sentences only;
+    every paragraph keeps at least one."""
+    scenes = script["scenes"]
+    story = sum(len(x["narration_fa"].split()) for x in scenes) - closing_words(scenes)
+    budget = int(story * share / (1 - share))
+    for part in ("analysis", "wrap"):
+        while closing_words(scenes) > budget:
+            cand = [x for x in scenes if x.get("part") == part and len(split_sentences(x["narration_fa"])) > 1]
+            if not cand:
+                break
+            x = max(cand, key=lambda y: len(y["narration_fa"].split()))
+            x["narration_fa"] = x["spoken_fa"] = " ".join(split_sentences(x["narration_fa"])[:-1])
+    return script
+
+
+def hook_question(text):
+    q = str(text or "").partition(HOOK_INTRO)[2].strip()
+    return q, len(split_sentences(q)) if q else 0
+
+
+def ensure_hook(script, book):
+    """The first question has at least two sentences (user rule, Dec 22, 2026)."""
+    op = next((x for x in script["scenes"] if x.get("part") == "open"), None)
+    if op is None:
+        return script
+    q, n = hook_question(op["narration_fa"])
+    if not q or n >= 2:
+        return script
+    try:
+        d = gemini_json(f"""Rewrite this Persian curiosity question about the novel "{book['title_en']}" as 2 or 3 short natural Persian sentences
+(20 to 40 words): first one or two sentences that set up the dilemma, then the question ending with «؟». No plot event, no name, no English letters.
+QUESTION: {q}
+Return JSON {{"hook": "..."}}""", minutes=3, models=WRITE_MODELS)
+        new = " ".join(str((d or {}).get("hook") or "").split())
+        if len(split_sentences(new)) >= 2 and new.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", new):
+            op["narration_fa"] = op["spoken_fa"] = op["narration_fa"].partition(HOOK_INTRO)[0] + HOOK_INTRO + " " + new
+            script["hook"] = new
+    except GeminiQuotaExhausted:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"First question not lengthened: {str(e)[:80]}", flush=True)
+    return script
+
+
+def accept_edit(old, new):
+    """A proofread paragraph is used only when nothing is lost: same length, no digits, no new English name, fixed intro kept."""
+    lat = lambda t: set(re.findall(r"[A-Za-z]+", t))
+    return bool(new) and 0.85 <= len(new.split()) / max(len(old.split()), 1) <= 1.15 and lat(new) <= lat(old) \
+        and not re.search(r"[0-9۰-۹]", new) and (HOOK_INTRO in new) == (HOOK_INTRO in old)
+
+
+def persian_edit(script, book):
+    """ONE proofreading call for the finished text: correct natural Persian, places in Persian, English names in the right place."""
+    if script.get("proofread"):
+        return script
+    rows = [{"i": i, "fa": x["narration_fa"]} for i, x in enumerate(script["scenes"])]
+    prompt = f"""You are a strict Persian (Iranian) copy editor. Proofread the narration of a video about "{book['title_en']}".
+Fix ONLY the language: grammar, natural Persian word order (verb at the end), missing «را» or prepositions, broken or translated-sounding
+sentences, repeated connector phrases («در نتیجه», «برای همین», «پس از آن» must not open sentence after sentence), punctuation.
+Countries and cities are written in their usual Persian form (ونیز, قبرس, لندن). Names of PEOPLE stay in English letters and stand where a
+Persian name would stand in the sentence, with any title before them («سردار Othello»); never glue a suffix to them; a sentence does not
+begin with an English name when it can begin with a Persian word.
+Keep every fact, the order and the number of sentences; do not add or remove information. Keep «{HOOK_INTRO}» unchanged.
+TEXT: {json.dumps(rows, ensure_ascii=False)}
+Return JSON {{"scenes": [{{"i": 0, "fa": "..."}}]}}"""
+    try:
+        d = gemini_json(prompt, minutes=8, models=WRITE_MODELS)
+        n = 0
+        for r in (d.get("scenes") or []) if isinstance(d, dict) else []:
+            i, new = int(r.get("i", -1)), " ".join(str(r.get("fa") or "").split())
+            if 0 <= i < len(rows) and new != rows[i]["fa"] and accept_edit(rows[i]["fa"], new):
+                script["scenes"][i]["narration_fa"] = script["scenes"][i]["spoken_fa"] = new
+                n += 1
+        script["proofread"] = True
+        print(f"Persian proofreading: {n} of {len(rows)} paragraphs improved.", flush=True)
+    except GeminiQuotaExhausted:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"Persian proofreading skipped: {str(e)[:100]}", flush=True)
+    return script
+
+
+def rebeat(scenes):
+    """After a text edit: the subtitle/picture parts are cut again from the new text into the SAME number of parts, so the
+    pictures that already exist still fit."""
+    for s in scenes:
+        beats = s.get("beats")
+        if not beats or s.get("cast_names") or " ".join(" ".join(beats).split()) == " ".join(s["narration_fa"].split()):
+            continue
+        w, n = s["narration_fa"].split(), len(beats)
+        total, cuts = sum(map(len, beats)) or 1, [0]
+        acc = 0
+        ends = [k + 1 for k, x in enumerate(w) if x[-1:] in ".!؟؛،:"]
+        for k in range(n - 1):
+            acc += len(beats[k])
+            aim = round(len(w) * acc / total)
+            near = [e for e in ends if abs(e - aim) <= 5 and cuts[-1] < e < len(w)]
+            cut = min(near, key=lambda e: abs(e - aim)) if near else aim
+            cuts.append(max(cuts[-1] + 1, min(cut, len(w) - (n - 1 - k))))
+        cuts.append(len(w))
+        s["beats"] = [" ".join(w[cuts[k]:cuts[k + 1]]) or w[-1] for k in range(n)]
+    return scenes
 
 
 def add_signatures(chars):
@@ -1841,6 +2011,8 @@ Rules:
   night clothes for the whole story. A person who is in bed in one scene still has day clothes as the usual outfit. Give every
   outfit a clear cut (collar, belt, buttons, pockets, boots or shoes), a texture and a strong color, so that it can never be
   mistaken for sleepwear.
+- SKIN AND ORIGIN: when the source calls a character a Moor, Black, African, Asian..., "look_en" and "tag_en" BEGIN with that skin tone and origin.
+- NO necklace, pendant, locket or watch chain unless the source speaks of one.
 - Never contradict the source (gender, age, hair, body, job, family relations).
 """ + diversity_text() + "\n"
     try:
@@ -1874,6 +2046,7 @@ Rules:
         chars = fix_nightwear(chars, src["text"], era)
         chars = unique_scars(add_signatures(enforce_distinct_cast(enforce_distinct_faces(chars, picks))))
         chars = drop_unsupported_cane(chars, src["text"])
+        chars = apply_skin(strip_jewelry(chars, src["text"]), src["text"])
         chars = apply_glasses(chars, src["text"])
         chars = lock_identity(chars)
         if not era:
@@ -2689,7 +2862,7 @@ def recheck_story(data, book, src):
             s_["spoken_fa"] = s_["narration_fa"]
     return data
 
-MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 1300)   # story + analysis; below this the video is shorter than 8 minutes
+MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 900)   # story + analysis; below this the video is shorter than 8 minutes
 
 
 def expand_short_script(script, book, src, target_words):
@@ -3153,7 +3326,7 @@ def scrub_wrap(data, spine):
     return cap_wrap(data)
 
 
-ANALYSIS_WORDS = int(os.environ.get("AZIM_ANALYSIS_WORDS") or 430)
+ANALYSIS_WORDS = int(os.environ.get("AZIM_ANALYSIS_WORDS") or 80)
 
 
 CHANNEL_THEME = "کلاسیک‌های جهان و درس‌هایشان برای امروز"
@@ -3172,8 +3345,8 @@ ANALYSIS_SHAPES = [
 
 
 HOOK_INTRO = "می‌خواهیم به چرایی این سوال برسیم که:"      # user rule (Dec 19, 2026): intro sentence + PAUSE + the question + PAUSE
-HOOK_PAUSE_MID = 0.8       # silence inserted between the intro sentence and the question (plus the natural pause of the voice)
-HOOK_PAUSE_END = 1.0       # silence after the question, before the story starts
+HOOK_PAUSE_MID = 1.7       # silence inserted between the intro sentence and the question (plus the natural pause of the voice)
+HOOK_PAUSE_END = 1.8       # silence after the question, before the story starts
 
 
 def hook_parts(text):
@@ -3234,9 +3407,9 @@ Cover these points in THIS order: {order_}:
 - who the author was and what in his or her life or time shaped this book (only if the source says it),
 - what the book is really about (its themes and meaning), what it meant when it appeared and why people still read it,
 - what a viewer can take from it for his or her own life today (one honest lesson, not a lecture).
-About {ANALYSIS_WORDS} Persian words in 10 to 14 sentences, plain concrete words, simple past or present, numbers as Persian words, no English letters, no digits, no filler,
-no repetition of the story events. Also write "hook": ONE short Persian curiosity question (8 to 16 words) about the idea of the book that makes people
-want to watch, WITHOUT telling any event, name of a hero or the ending. The hook is {hook_kind}.
+At most {ANALYSIS_WORDS} Persian words in 4 to 5 short sentences (this part must stay very short), plain concrete words, simple past or present, numbers as Persian words, no English letters, no digits, no filler,
+no repetition of the story events. Also write "hook": a Persian curiosity question about the idea of the book made of 2 or 3 short sentences (20 to 40 words in all;
+the first sets up the dilemma, the last one ends with «؟») that makes people want to watch, WITHOUT telling any event, name of a hero or the ending. The hook is {hook_kind}.
 Return JSON: {{"analysis": ["sentence", ...], "hook": "..."}}
 
 AUTHOR NOTES: {spine.get('author_en') or ''}{extra_}
@@ -3251,7 +3424,7 @@ SOURCE TEXT:
         return script
     sents = [" ".join(str(x).split()) for x in (d.get("analysis") or []) if str(x).strip()] if isinstance(d, dict) else []
     sents = [fix_numbers(x) for x in sents if not re.search(r"[A-Za-z0-9]", x)]
-    if len(sents) < 6:
+    if len(sents) < 3:
         print(f"Analysis part skipped: only {len(sents)} usable sentences.", flush=True)
         return script
     scenes = script["scenes"]
@@ -6674,27 +6847,65 @@ def make_voice(scenes, kind, names=None):
     return _make_voice(scenes, kind, names, False)
 
 
-def level_tempos(scenes, durs, lo=0.86, hi=1.18, tol=0.07):
-    """The narration speed is EVENED OUT (user complaint, Dec 14, 2026: the narrator is very fast in one place and very slow in another): the speaking
-    rate (words per second of the trimmed audio) of every scene is compared with the MEDIAN rate of the video and the scene is sped up or slowed
-    down to it (at most between x0.86 and x1.18, differences under 7 percent are left alone). Free, no quota. Returns one tempo per scene."""
+def silences(path, min_sil=0.18):
+    """[(start, end), ...] of the pauses of a recording."""
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                          f"silencedetect=noise=-35dB:d={min_sil}", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return list(zip([float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)],
+                    [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]))
+
+
+def level_tempos(scenes, durs, lo=0.93, hi=1.07, tol=0.10, talk=None):
+    """Only a clearly fast or slow paragraph is corrected, and only a little (Dec 22, 2026: the earlier correction by words per second,
+    x0.86 to x1.18, itself made the narrator sound faster and slower). The rate is LETTERS per second of SPEECH (pauses not counted)."""
+    talk = talk or durs
     rates = []
-    for k_, d_ in enumerate(durs):
+    for k_, d_ in enumerate(talk):
         s_ = scenes[k_] if k_ < len(scenes) else {}
-        w_ = len(str(s_.get("narration_fa") or "").split())
-        rates.append(w_ / d_ if (d_ and d_ > 1.0 and w_ >= 8) else None)
+        t_ = str(s_.get("narration_fa") or "")
+        rates.append(len(letters_only(t_)) / d_ if (d_ and d_ > 1.0 and len(t_.split()) >= 15) else None)
     ok = sorted(r_ for r_ in rates if r_)
     if len(ok) < 3:
         return [1.0] * len(durs)
     target = ok[len(ok) // 2]
     out = []
     for r_ in rates:
-        if not r_:
-            out.append(1.0)
-            continue
-        t_ = target / r_
+        t_ = target / r_ if r_ else 1.0
         out.append(1.0 if abs(t_ - 1.0) <= tol else max(lo, min(hi, t_)))
     return out
+
+
+def subtitle_spans(sil, total, weights):
+    """Subtitle times (Dec 22, 2026: the text lagged behind the narrator). The share of letters is measured on the SPEECH time only
+    (the pauses are skipped), then each cut is moved to a real pause when one is very close."""
+    speech, last = [], 0.0
+    for a, b in sil:
+        if a > last:
+            speech.append((last, a))
+        last = max(last, b)
+    if total > last:
+        speech.append((last, total))
+    spoken = sum(b - a for a, b in speech) or total
+    speech = speech or [(0.0, total)]
+    wsum = float(sum(weights)) or 1.0
+    cuts, acc, prev = [], 0.0, 0.0
+    for w in weights[:-1]:
+        acc += w
+        need, t = spoken * acc / wsum, total
+        for a, b in speech:
+            if need <= b - a:
+                t = a + need
+                break
+            need -= b - a
+        near = [(a, b) for a, b in sil if a - 0.6 <= t <= b + 0.6]
+        if near:
+            a, b = min(near, key=lambda x: abs((x[0] + x[1]) / 2 - t))
+            t = b - min((b - a) / 2, 0.12)
+        t = max(t, prev + 0.2)
+        cuts.append(t)
+        prev = t
+    edges = [0.0] + cuts + [max(total, prev + 0.2)]
+    return list(zip(edges[:-1], edges[1:]))
 
 
 def _make_voice(scenes, kind, names, use_gemini):
@@ -6727,6 +6938,14 @@ def _make_voice(scenes, kind, names, use_gemini):
         if use_gemini:
             continue                                  # already read (and cut) by gemini_voice_groups
         key = "spoken_fa" if spoken != plain else "narration_fa"
+        if s.get("part") == "personal":
+            parts_ = []
+            for n_, piece in enumerate(x for q in split_sentences(plain) for x in chunk_phrases(q, 12)):
+                parts_.append(WORK / f"note_{n_:02d}.wav")
+                speak(piece, parts_[-1])
+            concat_wavs(parts_, p, gap=0.15)
+            wavs.append(p)
+            continue
         try:
             speak(spoken, p)
         except RuntimeError as e:
@@ -6756,7 +6975,8 @@ def _make_voice(scenes, kind, names, use_gemini):
         sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-af", TRIM, str(t)])
         trimmed.append(t if t.exists() and probe_duration(t) > 0.5 else p)
     raw = [probe_duration(p) for p in trimmed]
-    tempos = level_tempos(scenes, raw)
+    talk = [max(d_ - sum(b_ - a_ for a_, b_ in silences(p_)), 0.0) for p_, d_ in zip(trimmed, raw)]
+    tempos = level_tempos(scenes, raw, talk=talk)
     if any(abs(t_ - 1.0) > 0.001 for t_ in tempos):
         print("Voice speed evened out: " + ", ".join(f"{t_:.2f}" for t_ in tempos), flush=True)
     raw = [d / t_ for d, t_ in zip(raw, tempos)]
@@ -9383,8 +9603,7 @@ _LATIN_RUN = re.compile(r"[A-Za-z](?:[A-Za-z0-9'\u2019\-]|\.(?=[A-Za-z]))*(?:\.?
 def bidi_wrap(line):
     """A line with English names: the whole line is a right-to-left paragraph (RLI...PDI) and every English name is
     an isolated left-to-right run (LRI...PDI), so the order of the Persian sentence is never scrambled."""
-    if not _LATIN_RUN.search(line):
-        return line
+    # EVERY line is a right-to-left paragraph: without this a purely Persian line showed its «.» or «:» on the wrong (right) end
     return "\u2067" + _LATIN_RUN.sub(lambda m: "\u2066" + m.group(0) + "\u2069", line) + "\u2069"
 
 
@@ -9494,9 +9713,7 @@ def build_video(scenes, durs, out_path, names=None):
             try:
                 vmp3 = WORK / f"voice_{i:02d}.mp3"
                 real = probe_duration(vmp3)
-                extras = [0.3 if end_ else (0.12 if x.rstrip().endswith(("،", ",")) else 0.0) for x, end_ in phr_all]
-                cuts = split_by_silence(vmp3, [max(len(x), 1) for x, _ in phr_all], extras,
-                                        min_gap=0.25, min_sil=0.1, window_min=0.9, win_frac=0.12)
+                cuts = subtitle_spans(silences(vmp3), real, [max(len(x), 1) for x, _ in phr_all])
                 k_ = d / real if real > 0 else 1.0
                 pspans = [(a * k_, b * k_) for a, b in cuts]
             except Exception as e:  # noqa: BLE001
@@ -9508,8 +9725,6 @@ def build_video(scenes, durs, out_path, names=None):
             for w_ in wts:
                 pspans.append((d * acc / tot_w, d * (acc + w_) / tot_w))
                 acc += w_
-        if pspans and len(pspans) == len(phr_all) and not hook_parts(s.get("narration_fa")):
-            pspans = stabilize_spans(pspans, [max(len(x), 1) for x, _ in phr_all], d)        # no lagging text followed by a rush
         for idx_, ((x, end_), (sa, sb)) in enumerate(zip(phr_all, pspans)):
             if end_:
                 SENT_ENDS.append(t + sb)
@@ -9519,7 +9734,7 @@ def build_video(scenes, durs, out_path, names=None):
                 end += PAD * 0.5
             n += 1
             srt.append(f"{n}\n{srt_time(start)} --> {srt_time(end)}\n{bidi_wrap(x)}\n")
-        t += length
+        t += total_frames / FPS          # the real length of the clip: no drift over 20 clips
 
     if _dropped_chars:
         note("Subtitle characters removed (would be rectangles): "
@@ -9544,7 +9759,7 @@ def build_video(scenes, durs, out_path, names=None):
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: WM,{font_family},10,&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
+            f"Style: WM,{font_family},{WM_FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,"
             f"{1 if _sub_bold else 0},0,0,0,100,100,0,0,3,2,0,1,10,10,10,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
             f"Dialogue: 0,0:00:00.00,9:59:59.00,WM,,0,0,0,,{wm}\n", encoding="utf-8")
@@ -10239,7 +10454,7 @@ def publish_site_page(book, src, scenes, cover_img=None, site_dir=None):
 # ---------------------------------------------------------------- the owner's own note (YouTube: a real person behind the channel)
 PERSONAL_FILE = ROOT / "azim_personal.json"
 PERSONAL_ON = os.environ.get("AZIM_PERSONAL", "1") != "0"
-PERSONAL_MAX_SECONDS = 35
+PERSONAL_MAX_SECONDS = 90
 
 
 def tg_call(method, **data):
@@ -10389,7 +10604,18 @@ def ask_personal_note(book, script=None):
         print(f"Personal question skipped: {str(e)[:120]}", flush=True)
 
 
-def add_personal_scene(scenes, durs, book, kind, script):
+def text_note(book):
+    """The owner's unused TEXT note for this book: it is read together with the story, by the SAME voice, word for word."""
+    if not PERSONAL_ON:
+        return ""
+    collect_personal_notes()
+    st = personal_state()
+    note = next((n for n in st["notes"] if n.get("book") == book["title_en"] and not n.get("used")), None)
+    t = " ".join(str((note or {}).get("text") or "").split()) if (note or {}).get("kind") == "text" else ""
+    return t if len(t.split()) >= 4 else ""
+
+
+def add_personal_scene(scenes, durs, book, kind, script, ready=None):
     """The owner's note becomes the LAST scene of the video (same picture as the last scene): his own voice (cleaned a little), subtitles from a
     Gemini transcription; a text note is read by the free local voice. Any problem leaves the video as it is."""
     if not PERSONAL_ON or durs is None:
@@ -10405,7 +10631,9 @@ def add_personal_scene(scenes, durs, book, kind, script):
         raw = WORK / "personal_raw.wav"
         mp3 = WORK / f"voice_{i:02d}.mp3"
         text = ""
-        if note["kind"] == "voice":
+        if ready and note["kind"] == "text":          # already read with the story (same voice)
+            text = ready[0]
+        elif note["kind"] == "voice":
             info = tg_call("getFile", file_id=note["file_id"])
             fp = (info or {}).get("file_path")
             dl = requests.get(f"https://api.telegram.org/file/bot{BOT_TOKEN}/{fp}", timeout=90)
@@ -10424,7 +10652,7 @@ def add_personal_scene(scenes, durs, book, kind, script):
                 "-c:a", "libmp3lame", "-q:a", "4", str(mp3)])
         if len(text.split()) < 4 or not mp3.exists():
             raise RuntimeError("the note has no usable words")
-        dur = probe_duration(mp3)
+        dur = ready[1] if (ready and note["kind"] == "text") else probe_duration(mp3)
         if dur < 2.0:
             raise RuntimeError("the note is too short")
         last_imgs = sorted(WORK.glob(f"img_{i - 1:02d}_*.jpg"))
@@ -10690,7 +10918,7 @@ KNOWN_ERRORS = (
     ("E75", "شخصیت‌ها روی امواج راه می‌رفتند", "در هر تصویر آبی (نه فقط دریا): یادداشت + جایگزینی جمله + داور", "راه رفتن روی آب"),
     ("E76", "پا به سر چسبیده بود، بدن خیلی کوتاه یا بدون بدن، سر بزرگ‌تر از بدن، پاها کوتاه‌تر از بدن (خیلی تکرار می‌شود)", "ریشه‌ای: همهٔ تصاویر دارای آدم کمر به بالا کشیده می‌شوند (پا و کفش اصلاً کشیده نمی‌شود) + آناتومی کمر به بالا + داور سر بزرگ/کاریکاتور", "قاب کمر به بالا برای یک نفر"),
     ("E77", "جملهٔ «این کتاب را … نوشت» سه بار در ویدئو آمد", "نام نویسنده فقط یک بار در جملهٔ عنوان؛ کد جملهٔ نویسنده را در جاهای دیگر حذف می‌کند + دستور نوشتن", "جملهٔ نویسنده"),
-    ("E78", "سرعت راوی جایی خیلی تند و جایی خیلی کند است", "یکنواخت‌سازی سرعت هر بند با میانهٔ ویدئو (۰٫۸۶ تا ۱٫۱۸)", "یکنواختی سرعت"),
+    ("E78", "سرعت راوی جایی خیلی تند و جایی خیلی کند است", "اصلاح کم سرعت (۰٫۹۳ تا ۱٫۰۷) بر پایهٔ زمان گفتار", "یکنواختی سرعت"),
     ("E79", "ویزارد (جادوگر شهر اوز) در ابتدا معرفی نشد و بیننده تا آخر سردرگم ماند", "قانون «چه کسی کیست» برای همهٔ شخصیت‌ها (حتی اگر فقط از او حرف زده شود) + کلید unexplained در آزمون بیننده + فهرست نقش‌ها گسترده شد", "معرفی شخصیت"),
     ("E80", "یک شخصیت دو بار در کنار خودش کشیده شد", "نام تکراری در فهرست حاضران حذف می‌شود + داور «همان شخص دو بار»", "شخصیت یک بار"),
     ("E81", "تصاویر جمع‌بندی به داستان ربطی نداشت (دوباره)", "همان E63 (رویداد واقعی داستان) + داور: آدم ایستاده رو به بیننده نمرهٔ پایین", "رویداد جمع‌بندی"),
@@ -10706,7 +10934,7 @@ KNOWN_ERRORS = (
     ("E91", "فونت زیرنویس و نوشتهٔ Samurai Reader گوشهٔ ویدئو یک شماره بزرگ‌تر شود", "زیرنویس ۱۳→۱۴ و نوشتهٔ گوشه ۹→۱۰", "اندازهٔ زیرنویس"),
     ("E92", "سوال اول داستان: جملهٔ «می‌خواهیم به چرایی این سوال برسیم که:» + مکث + سوال + مکث", "جملهٔ ثابت HOOK_INTRO + مکث وسط و آخر در صدا", "سوال اول با مکث"),
     ("E93", "سه جادوگر در تصویر عیناً شبیه هم بودند", "هر عضو گروه هم‌نوع سن، چهره، مو و لباس جدا می‌گیرد + قانون ۲۶ + داور", "گروه متمایز"),
-    ("E94", "متن زیرنویس از راوی عقب می‌ماند و ناگهان تند می‌رود تا برسد", "هر برش زیرنویس حداکثر حدود یک ثانیه از جای متناسب با حروف فاصله دارد + پنجرهٔ تنگ‌تر", "هم‌زمانی زیرنویس"),
+    ("E94", "متن زیرنویس از راوی عقب می‌ماند و ناگهان تند می‌رود تا برسد", "زمان زیرنویس روی زمان گفتار (بدون مکث‌ها)", "هم‌زمانی زیرنویس"),
     ("E95", "در صحنهٔ مبارزه و جنگ سلاح‌ها درهم و دفرمه‌اند", "دو جنگجوی بزرگ جدا از هم با یک سلاح سالم که هرگز هم را قطع نمی‌کنند، بقیه سایه‌های ریز + واژه‌های جنگ بیشتر", "نبرد بدون سلاح درهم"),
     ("E96", "تصویر اتفاق مهم دقیقاً خودِ اتفاق را نشان نمی‌داد", "کارت اتفاق (چه کسی، چه کاری، با چه کسی/چیزی، شیء، مکان، نتیجهٔ دیدنی) در همان تماس طراحی ساخته و عیناً به دستور نقاشی می‌رود", "کارت اتفاق"),
     ("E97", "اتفاق مهم فقط یک یا دو بار کشیده می‌شد و نسخهٔ بد می‌ماند", "تا سه نسخه (تا وقتی دفتر Cloudflare اجازه دهد) و یک تماس داور با کارت", "سه نسخهٔ اتفاق مهم"),
@@ -10714,6 +10942,18 @@ KNOWN_ERRORS = (
     ("E99", "علت و نتیجهٔ اتفاق در یک تصویر چپانده می‌شد", "تصویر لحظهٔ تعیین‌کننده است و نتیجه به تصویر بعدی می‌رود (قانون در دستور طراحی)", "علت و نتیجه جدا"),
     ("E100", "اتفاق مهم با سهمیهٔ کم همان روز فقط یک نسخهٔ ضعیف می‌گرفت", "اگر نورون رایگان امروز کم بود، ربات منتظر سهمیهٔ روز بعد می‌ماند (تصاویر ذخیره‌شده می‌مانند) تا اتفاق مهم نسخهٔ کامل بگیرد", "انتظار سهمیه برای اتفاق مهم"),
     ("E101", "همان ضعف تصویر اتفاق مهم برای یک نوع اتفاق (مرگ، نبرد، کشف...) پشت‌سرهم تکرار می‌شد", "حافظهٔ موفقیت: نوع اتفاق و عنصر کم‌شده ثبت و یادآور مثبت به دستور بعدی همان نوع داده می‌شود (بدون تماس اضافه)", "حافظهٔ اتفاق مهم"),
+    ("E102", "زیرنویس و «Samurai Reader» هنوز کوچک بود", "زیرنویس ۱۷ و گوشه ۱۲", "اندازهٔ زیرنویس"),
+    ("E103", "متن از راوی عقب می‌افتاد (دوباره)", "زمان زیرنویس از روی زمان گفتار بدون مکث‌ها", "هم‌زمانی زیرنویس"),
+    ("E104", "فرماندهٔ سیاه‌پوست سفیدپوست کشیده شد", "رنگ پوست از متن منبع", "پوست فرمانده"),
+    ("E105", "نگارش فارسی ضعیف و جای نادرست کلمهٔ انگلیسی", "ویراستاری آخر؛ نام مکان فارسی", "ویراستاری فارسی"),
+    ("E106", "قاتل هنگام کشتن لبخند داشت", "حذف لبخند در صحنهٔ تلخ", "قاتل بدون لبخند"),
+    ("E107", "سرعت راوی تغییر می‌کرد", "اصلاح سرعت فقط کم و بر پایهٔ زمان گفتار", None),
+    ("E108", "گردنبند و زنجیر ساعت تغییر و جابه‌جا می‌شد", "حذف، مگر در داستان باشد", "بدون گردنبند و ساعت"),
+    ("E109", "اتفاقات مهم دقیق گفته نمی‌شد", "۳ تا ۶ جمله برای اتفاق مهم", "رویداد مهم دقیق"),
+    ("E110", "سوال اول کوتاه و مکث کم", "سوال دست‌کم دو جمله و مکث دو ثانیه", "سوال دو جمله‌ای و مکث"),
+    ("E111", "بخش پایانی حدود ۳۰ درصد ویدئو بود", "حداکثر ۱۰ درصد", "پایان کوتاه"),
+    ("E112", "متن شخصی کاربر با صدای دیگر و خراب خوانده شد", "با همان صدای ویدئو و کلمه‌به‌کلمه", "متن شخصی با همان صدا"),
+    ("E113", "نقطه و دونقطهٔ زیرنویس سمت اشتباه می‌افتاد", "هر خط زیرنویس راست‌به‌چپ", "نقطه سمت درست"),
 )
 
 
@@ -10878,7 +11118,7 @@ def run_self_tests():
         drop_repeated_sentences(_ad, book=_bk)
         check("جملهٔ نویسنده", sum(1 for sc_ in _ad["scenes"] for x_ in split_sentences(sc_["narration_fa"]) if is_author_sentence(x_, _bk)) == 1 and "THE AUTHOR IS NAMED ONLY ONCE" in TONE_RULES)
         _lv = level_tempos([{"narration_fa": " ".join(["کلمه"] * 20)}] * 5, [10, 10, 10, 5, 10])
-        check("یکنواختی سرعت", _lv[3] < 0.9 and _lv[0] == 1.0 and all(0.86 <= t_ <= 1.18 for t_ in _lv))
+        check("یکنواختی سرعت", _lv[3] <= 0.94 and _lv[0] == 1.0 and all(0.93 <= t_ <= 1.07 for t_ in _lv))
         check("معرفی شخصیت", "WHO IS WHO" in TONE_RULES and "unexplained" in inspect.getsource(story_gate) and "جادوگر" in _ROLE_FA.pattern)
         check("فونت زیرنویس", "resolve()" in inspect.getsource(setup_sub_font))
         _rj = [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: x"}]
@@ -10931,15 +11171,15 @@ def run_self_tests():
         check("چهرهٔ اسب جدا", "clear gap" in _o and "animal head" in _o)
         _o2 = build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Two men argue at a table.", event_en="Paul argues", heart_event=True))
         check("اتفاق مهم تا نقاشی", "Key moment" in _o2 and 'v["heart_event"]' in inspect.getsource(align_visuals) and '"heart_event": bool(v.get("heart_event"))' in inspect.getsource(align_visuals))
-        check("اندازهٔ زیرنویس", SUB_FONT_SIZE == 14 and "WM,{font_family},10," in inspect.getsource(build_video))
+        check("اندازهٔ زیرنویس", SUB_FONT_SIZE == 17 and WM_FONT_SIZE == 12 and "{WM_FONT_SIZE}" in inspect.getsource(build_video))
         check("سوال اول با مکث", hook_parts("الف ب. " + HOOK_INTRO + " چرا؟") == ("الف ب.", HOOK_INTRO, "چرا؟") and hook_parts("بدون سوال") is None
               and "HOOK_INTRO" in inspect.getsource(add_analysis) and "add_hook_pause" in inspect.getsource(_make_voice) and "apad=pad_dur" in inspect.getsource(_make_voice))
         _gn = group_distinct_note("Three wizards stand in a hall")
         check("گروه متمایز", "clearly different" in _gn and _gn.count("one ") == 3 and group_distinct_note("one man walks") == ""
               and "clearly different" in build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Three wizards stand in a hall.")))
-        _sp = stabilize_spans([(0, 1), (1, 9), (9, 10), (10, 12)], [10, 10, 10, 10], 12)
-        check("هم‌زمانی زیرنویس", all(abs(_sp[k][1] - 3.0 * (k + 1)) <= 1.01 for k in range(3)) and all(_sp[k][1] <= _sp[k + 1][1] for k in range(3))
-              and "stabilize_spans" in inspect.getsource(build_video))
+        _sp = subtitle_spans([(3.0, 5.0)], 10.0, [10, 10, 10, 10])
+        check("هم‌زمانی زیرنویس", len(_sp) == 4 and abs(_sp[0][1] - 2.0) < 0.1 and abs(_sp[1][1] - 6.0) < 0.1 and abs(_sp[2][1] - 8.0) < 0.1
+              and "subtitle_spans" in inspect.getsource(build_video))
         _o3 = build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Two men struggle over a letter.", event_en="Paul takes the letter", heart_event=True,
                                                      event_card={"doers": "Paul", "action": "snatches", "receiver": "Duncan", "object": "a sealed letter", "place": "a stone hall", "result": "the letter torn in two"}))
         check("کارت اتفاق", "snatches" in _o3 and "visible result: the letter torn in two" in _o3 and key_card_text({}) == "" and '"event_card": v.get("event_card") or {}' in inspect.getsource(align_visuals))
@@ -10954,6 +11194,27 @@ def run_self_tests():
               and "KEY_HINT.get(" in inspect.getsource(build_prompt))
         check("علت و نتیجه جدا", "DECISIVE ACTION" in inspect.getsource(align_visuals))
         check("نبرد بدون سلاح درهم", "never cross" in FIGHT_NOTE and "Fight drawn simply" in FIGHT_NOTE and bool(FIGHT_RX.search("a war between two armies")))
+        _ch = apply_skin(strip_jewelry([{"name": "Othello", "look_en": "man, 40, with a pocket watch chain", "tag_en": "", "key_en": "", "signature_en": ""},
+                                        {"name": "Iago", "look_en": "man, 28, wearing a necklace with a pendant", "tag_en": "", "key_en": "", "signature_en": ""}], "a ring"),
+                        "Othello, a Moorish general, marries Desdemona. Iago hates him.")
+        check("پوست فرمانده", "very dark brown skin" in _ch[0]["look_en"] and "dark" not in _ch[1]["look_en"])
+        check("بدون گردنبند و ساعت", "watch" not in _ch[0]["look_en"] and "necklace" not in _ch[1]["look_en"] and "pendant" not in _ch[1]["look_en"]
+              and "necklace" in strip_jewelry_text("a necklace", "she lost her necklace") and not any("necklace" in x or "watch" in x for x in _ACCESSORIES_F + _ACCESSORIES_M))
+        _g = grim_guard({"visual_en": "A man smiling strangles a woman.", "event_en": "", "emotion_en": ""}, "او را خفه کرد")
+        check("قاتل بدون لبخند", "smil" not in _g["visual_en"] and "mouth closed" in _g["emotion_en"]
+              and grim_guard({"visual_en": "Friends smile."}, "آنها شاد بودند")["visual_en"] == "Friends smile.")
+        _sc = [{"part": "story", "narration_fa": "کلمه " * 900}, {"part": "analysis", "narration_fa": " ".join(["یک دو سه چهار پنج شش هفت هشت نه ده."] * 30)},
+               {"part": "wrap", "narration_fa": "در جمع‌بندی، خوب. پایان است."}]
+        trim_closing({"scenes": _sc})
+        check("پایان کوتاه", closing_words(_sc) <= 105 and ANALYSIS_WORDS <= 90)
+        check("سوال دو جمله‌ای و مکث", hook_question(HOOK_INTRO + " اگر چنین شود. چه می‌کنی؟")[1] == 2 and HOOK_PAUSE_MID >= 1.7 and HOOK_PAUSE_END >= 1.7
+              and "ensure_hook(" in inspect.getsource(main))
+        check("ویراستاری فارسی", accept_edit("او به Venice رفت.", "او به ونیز رفت.") and not accept_edit("او رفت.", "Tom رفت.") and "persian_edit(" in inspect.getsource(main))
+        _rb = rebeat([{"narration_fa": "الف ب پ. ت ث ج چ.", "beats": ["الف ب.", "پ ت ث."]}])[0]["beats"]
+        check("تصویرها پس از ویرایش", len(_rb) == 2 and " ".join(_rb) == "الف ب پ. ت ث ج چ.")
+        check("متن شخصی با همان صدا", "scenes + extra_" in inspect.getsource(main) and 's.get("part") == "personal"' in inspect.getsource(_make_voice))
+        check("رویداد مهم دقیق", "IMPORTANT EVENTS IN DETAIL" in TONE_RULES)
+        check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -11172,8 +11433,10 @@ def main():
 
     script = second_opinion(script, book, src)
     script = add_analysis(script, book, src)
+    script = trim_closing(persian_edit(ensure_hook(script, book), book))
     if script.get("visual_version") != VISUAL_VERSION:
         script = align_visuals(script, book, src)
+    rebeat(script["scenes"])
     scenes = script["scenes"]
     _pd = load_json(PENDING_FILE, None)
     if _pd and _pd.get("script") is not None:        # the finished script (with its analysis and picture plan) is saved for the next days
@@ -11198,11 +11461,15 @@ def main():
             pending["script"] = script
             save_json(PENDING_FILE, pending)
     durs = None
+    note_text, note_ready = ("" if STAGE["v"] == "prep" else text_note(book)), None
     for _try in range(1 if STAGE["v"] == "prep" else 3):
         if STAGE["v"] == "prep":
             break                                    # the voice is made on the final day (Gemini voice quota of that day)
         try:
-            durs = make_voice(scenes, kind, script.get("names") or {})
+            extra_ = [{"part": "personal", "narration_fa": note_text, "spoken_fa": note_text}] if note_text else []
+            durs = make_voice(scenes + extra_, kind, script.get("names") or {})
+            if extra_:
+                note_ready = (note_text, durs.pop())
             break
         except ScriptTooShort as e:
             if _try >= 2:
@@ -11219,6 +11486,7 @@ def main():
                 script = align_visuals(script, book, src)
             scenes = script["scenes"]
 
+    apply_skin(strip_jewelry(script.get("characters", []), str(src.get("text") or "")), str(src.get("text") or ""))
     apply_glasses(script.get("characters", []), str(src.get("text") or ""))     # a saved script of an older version gets its glasses too
     unique_scars(script.get("characters", []))                                   # one scar for one person only
     seed = int(time.time()) % 100000
@@ -11294,6 +11562,10 @@ def main():
                 sc["visual_en"] = ("Medium-wide shot. " + " ".join(str(s.get("action_en") or "").split()) + " Place: "
                                    + " ".join(str(s.get("setting_en") or "").split()))
                 sc["event_en"] = " ".join(str(s.get("action_en") or "").split())
+            for k_ in ("visual_en", "event_en", "people_en"):
+                if sc.get(k_):
+                    sc[k_] = strip_jewelry_text(sc[k_], str(src.get("text") or ""))
+            grim_guard(sc, beat)
             inject_subjects(sc, beat, script.get("subjects"))
             inject_event(sc, beat)
             figurative_fix(sc, beat)               # «a monstrous storm»: the storm is drawn, never a monster
@@ -11442,7 +11714,7 @@ def main():
 
     JOBS_FOR_THUMB[:] = [j for j in jobs if not j.get("card")]
     final = WORK / "azim_final.mp4"
-    add_personal_scene(scenes, durs, book, kind, script)      # the owner's own note, last scene (only when he sent one)
+    add_personal_scene(scenes, durs, book, kind, script, ready=note_ready)      # the owner's own note, last scene (only when he sent one)
     total = build_video(scenes, durs, final, script.get("names") or {})
     print(f"video length = {total:.1f}s, size = {final.stat().st_size / 1e6:.1f} MB", flush=True)
 
