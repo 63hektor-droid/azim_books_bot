@@ -187,43 +187,43 @@
   "scenes": [
    {
     "part": "open",
-    "narration_fa": "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت.",
+    "narration_fa": "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت. می‌خواهیم به چرایی این سوال برسیم که: اگر انسان همه قدرت و ثروت خود را به پای تایید دروغین دیگران بریزد، چه چیزی برایش باقی می‌ماند؟",
     "ev_ids": [],
     "source_en": "",
     "characters_present": [],
     "setting_en": "the main place of the story",
     "action_en": "the main hero in the key situation",
     "mood_en": "",
-    "spoken_fa": "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت.",
+    "spoken_fa": "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت. می‌خواهیم به چرایی این سوال برسیم که: اگر انسان همه قدرت و ثروت خود را به پای تایید دروغین دیگران بریزد، چه چیزی برایش باقی می‌ماند؟",
     "beats": [
-     "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت."
+     "«شاه لیر» با نام اصلی King Lear اثری از William Shakespeare است. او این اثر را در اواخر سال هزار و ششصد و پنج یا اوایل هزار و ششصد و شش نوشت. می‌خواهیم به چرایی این سوال برسیم که: اگر انسان همه قدرت و ثروت خود را به پای تایید دروغین دیگران بریزد، چه چیزی برایش باقی می‌ماند؟"
     ],
     "beat_visuals": [
      {
-      "visual_en": "Medium-wide shot from head to knees. King Lear sits upon his high carved oak throne in the ancient hall. Foreground: a heavy carved timber bench with a wolf pelt, a polished royal map table, a bronze wall sconce dripping beeswax, and scattered fresh river flagstones. Middle ground: massive rough-hewn granite block walls hung with woven wool stags-and-boars tapestries, soot-darkened vaulted oak beams, tall iron-basket braziers burning aromatic pine logs, and an ornate wooden royal map table. Background: distant arched openings framing rolling green British hills under a pale cloudy sky. Late afternoon, autumn season, flickering amber torchlight casting deep shadows, smoky atmosphere. No other person anywhere in the picture.",
-      "event_en": "King Lear sits upon his high wooden throne in the ancient hall.",
+      "visual_en": "Medium-wide shot from head to knees. An elderly monarch sits alone on a wooden throne in a timber hall. Foreground: an ornate wooden royal map table with a rolled parchment, a heavy iron brazier with glowing embers, a scattered bundle of dry rushes on flagstones, a carved wooden footstool. Middle ground: massive rough-hewn granite walls hung with woven wool tapestries showing stags, thick soot-darkened oak beams overhead, a tall iron-basket brazier casting amber light, heavy timber benches, arched stone pillars with wax drips. Background: distant arched openings framing rolling green British hills under a pale cloudy sky. Late afternoon light, soft amber glow and deep shadows, quiet contemplative atmosphere. No other person anywhere in the picture.",
+      "event_en": "An elderly monarch sits alone on a wooden throne in a timber hall.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear"
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "carved timber throne",
-       "stone walls",
-       "woven tapestries",
-       "iron brazier"
+       "elderly monarch Lear",
+       "massive carved timber throne",
+       "rough-hewn granite walls",
+       "woven wool tapestries",
+       "flickering amber braziers"
       ],
-      "people_en": "exactly one person: the elderly monarch King Lear, nobody else",
+      "people_en": "exactly one person: the elderly monarch Lear, nobody else",
       "others": [],
-      "time_en": "late 1605",
-      "emotion_en": "Lear: deep weary eyes, furrowed brow, solemn unsmiling mouth",
+      "time_en": "",
+      "emotion_en": "Lear: deep weary wrinkles, tense furrowed brow, serious solemn lips",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
       "event_card": {},
       "roles": {
-       "Lear": "the aging king, sitting regally upon his high carved oak throne"
+       "Lear": "the elderly monarch, sitting alone on the high throne and gazing forward"
       }
      }
     ]
@@ -250,8 +250,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Side-view medium-wide shot. King Lear gathers his three daughters in the great hall to divide his kingdom. Foreground: an abdication footstool of polished oak, a heavy iron-reinforced chest, scattered fresh green rushes, and a bronze oil lamp. Middle ground: the massive pre-Roman timber and stone great hall with rough-hewn granite block walls, tall iron-basket braziers casting amber light, vaulted soot-darkened oak beams, an ornate wooden royal map table spread with parchment maps, and carved timber benches. Background: distant arched doorways opening to rolling green British hills under a pale cloudy sky. Afternoon light, autumn, warm flickering torchlight and soft daylight mingling. No other person anywhere in the picture.",
-      "event_en": "King Lear gathers his three daughters in the great hall to divide his kingdom.",
+      "visual_en": "Side-view medium-wide shot. King Lear gathers his court to divide his kingdom among his three daughters. Foreground: a heavy carved timber bench, a bronze wall sconce with a flickering candle, a scattered pile of fresh green rushes, an iron-bound wooden chest. Middle ground: the throne hall with rough granite blocks, an ornate wooden royal map table with parchment scrolls spread across it, massive oak beams overhead, iron-basket braziers burning aromatic pine logs, tall stone pillars. Background: distant arched openings revealing green British hills under an overcast sky. Bright amber indoor torchlight mixed with cool daylight from the arches, majestic dramatic mood. No other person anywhere in the picture.",
+      "event_en": "King Lear gathers his court to divide his kingdom among his three daughters.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear",
@@ -260,36 +260,38 @@
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "Goneril",
-       "Cordelia",
-       "wooden royal map table",
-       "throne dais"
+       "King Lear on the dais",
+       "Goneril in olive green gown",
+       "Cordelia in burgundy kirtle",
+       "ornate royal map table",
+       "high throne draped in wolf pelt"
       ],
-      "people_en": "exactly 3 people: King Lear, Goneril, and Cordelia, nobody else",
-      "others": [],
+      "people_en": "exactly 3 people: the elderly monarch Lear, the noblewoman Goneril, and the princess Cordelia, nobody else",
+      "others": [
+       "Regan: a noblewoman with navy blue blond plaited hair and an red navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Lear: serious commanding eyes, firm lined mouth; Goneril: cold calculating eyes, thin severe lips; Cordelia: soft hazel eyes, calm gentle mouth",
+      "emotion_en": "Lear: stern lined mouth, focused eyes; Goneril: cold calculating eyes, severe lips; Cordelia: soft warm eyes, gentle expression",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "gathers",
+       "action": "gathers his court and points at the map",
        "receiver": "his three daughters",
-       "object": "the kingdom map",
+       "object": "the royal map table and parchment scrolls",
        "place": "Throne Hall of Lear's Palace",
-       "result": "the three daughters stand before the king awaiting his command"
+       "result": "the kingdom division is announced before the assembled sisters"
       },
       "roles": {
-       "Lear": "the king, gesturing toward the map table before his three daughters",
-       "Goneril": "the eldest daughter, standing tall and watching her father intently",
-       "Cordelia": "the youngest daughter, standing beside her sisters with gentle posture"
+       "Lear": "the elderly monarch, standing beside the royal map table and gesturing to his daughters",
+       "Goneril": "the eldest daughter, standing upright and listening to her father with a calculating gaze",
+       "Cordelia": "the youngest daughter, standing gracefully with folded hands and watching her father"
       }
      },
      {
-      "visual_en": "Low-angle medium-wide shot. King Lear demands declarations of love from his daughters over the royal map. Foreground: carved timber benches, a wolf pelt drape, a heavy iron brazier with glowing embers, and scattered dry rushes. Middle ground: the great hall with rough granite stone pillars, woven wool tapestries showing wild boars, a wooden royal map table with spread parchment scrolls, and soot-darkened oak beams. Background: arched stone doorways opening to misty green hills under an overcast sky. Late afternoon light, warm amber torchglow reflecting on polished wood. No other person anywhere in the picture.",
-      "event_en": "King Lear demands declarations of love from his daughters over the royal map.",
+      "visual_en": "Over-the-shoulder medium-wide shot. King Lear asks each daughter to declare her love to receive land. Foreground: the corner of an ornate wooden royal map table, a heavy bronze wool-stuffed cushion on a bench, a fallen wax drip on flagstones, a bronze fibula brooch. Middle ground: the high throne draped in a wolf pelt, rough granite walls hung with woven wool stags tapestries, tall iron iron-basket braziers casting amber light, massive oak beams, stone pillars. Background: distant arched openings framing rolling green British hills. Warm flickering torchlight, dramatic and expectant atmosphere. No other person anywhere in the picture.",
+      "event_en": "King Lear asks each daughter to declare her love to receive land.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear",
@@ -298,31 +300,33 @@
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "Goneril",
-       "Cordelia",
-       "royal map table",
-       "stone pillars"
+       "Lear leaning forward on the throne",
+       "Goneril speaking with flattering gestures",
+       "Cordelia standing quietly",
+       "wolf pelt draped on high throne",
+       "stone pillars with sconces"
       ],
-      "people_en": "exactly 3 people: King Lear, Goneril, and Cordelia, nobody else",
-      "others": [],
+      "people_en": "exactly 3 people: the elderly monarch Lear, the noblewoman Goneril, and the princess Cordelia, nobody else",
+      "others": [
+       "Regan: a noblewoman with navy blue blond plaited hair and an red navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Lear: expectant glowing eyes, parted lips; Goneril: calculating arched eyebrows, smiling severe lips; Cordelia: troubled hazel eyes, downturned mouth",
+      "emotion_en": "Lear: expectant eyes, slight smile; Goneril: bright eager eyes, wide flattering smile; Cordelia: serious reserved eyes, closed lips",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "demands",
-       "receiver": "his daughters",
-       "object": "words of love for land",
+       "action": "demands a declaration of love",
+       "receiver": "his daughters Goneril and Cordelia",
+       "object": "the high throne and map",
        "place": "Throne Hall of Lear's Palace",
-       "result": "the daughters prepare to speak their flattering declarations"
+       "result": "the daughters prepare to make their speeches for inheritance"
       },
       "roles": {
-       "Lear": "the king, raising his hand to demand flattering words of love",
-       "Goneril": "the eldest daughter, speaking with exaggerated flattering gestures",
-       "Cordelia": "the youngest daughter, listening with quiet hesitation"
+       "Lear": "the elderly monarch, leaning forward from the high throne and gesturing toward his daughters",
+       "Goneril": "the eldest daughter, extending her hands toward her father with an eager flattering expression",
+       "Cordelia": "the youngest daughter, standing slightly back with lowered eyes and calm posture"
       }
      }
     ]
@@ -349,8 +353,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Furious King Lear disowns Cordelia as she speaks with honest simplicity. Foreground: the edge of the polished royal map table, a dropped parchment scroll, a brass wall sconce, and fresh green floor rushes. Middle ground: rough-hewn granite block walls hung with woven wool tapestries showing stags, massive oak support pillars with candle wax drips, and carved high throne draped in wolf pelt. Background: tall arched timber doorways framing grey overcast British hills. Harsh amber torchlight and cold daylight casting dramatic shadows. No other person anywhere in the picture.",
-      "event_en": "Furious King Lear disowns Cordelia as she speaks with honest simplicity.",
+      "visual_en": "Low-angle medium-wide shot. An enraged King Lear points at the retreating Cordelia to disown her. Foreground: a heavy carved timber bench, a scattered bundle of fresh rushes, an iron-bound wooden chest, a dropped bronze brooch. Middle ground: the dais with the high oak throne draped in a wolf pelt, rough-hewn granite walls hung with woven wool stags tapestries, tall iron iron-basket braziers burning pine logs, massive vaulted oak beams. Background: distant arched openings framing dark storm clouds gathering over green British hills. Harsh flickering amber light from braziers, tense and tragic atmosphere. No other person anywhere in the picture.",
+      "event_en": "An enraged King Lear points at the retreating Cordelia to disown her.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear",
@@ -358,68 +362,68 @@
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "Cordelia",
-       "stone pillars",
-       "tapestries",
-       "wooden map table"
+       "enraged Lear pointing a trembling hand",
+       "Cordelia turning away sorrowfully",
+       "high oak throne",
+       "granite walls with tapestries",
+       "stone flagstone floor"
       ],
-      "people_en": "exactly 2 people: King Lear and Cordelia, nobody else",
+      "people_en": "exactly 2 people: the elderly monarch Lear and the princess Cordelia, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: wide angry eyes, furrowed bushy brows, trembling stern mouth; Cordelia: tearful hazel eyes, quivering soft rose lips",
+      "emotion_en": "Lear: wide furious eyes, furrowed brow, tightened pale lips; Cordelia: wet downcast eyes, trembling downturned mouth, sad expression",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "disowns",
+       "action": "disowns and banishes",
        "receiver": "Cordelia",
-       "object": "her royal inheritance",
+       "object": "his royal authority and the throne",
        "place": "Throne Hall of Lear's Palace",
-       "result": "Cordelia is cast out without land or inheritance"
+       "result": "Cordelia is stripped of her inheritance and cast out in disgrace"
       },
       "roles": {
-       "Lear": "the enraged king, pointing his finger in stern rejection at Cordelia",
-       "Cordelia": "the heartbroken princess, holding her hands crossed over her chest in sorrow"
+       "Lear": "the elderly monarch, standing wrathfully from the throne and pointing an accusatory finger",
+       "Cordelia": "the princess, turning away with a sorrowful expression and lowered head"
       }
      },
      {
-      "visual_en": "Medium-wide shot from head to knees. King Lear banishes protesting Kent while offering portionless Cordelia away. Foreground: a carved timber bench, heavy oak double entrance doors, scattered straw, and a burning iron-basket brazier. Middle ground: rough granite stone pillars, woven wool stags tapestries, the high throne draped in wolf pelt, and a wooden royal map table. Background: distant arched openings revealing stormy grey British hills. Dramatic torchlight and overcast daylight blending. No other person anywhere in the picture.",
-      "event_en": "King Lear banishes protesting Kent while offering portionless Cordelia away.",
+      "visual_en": "Medium-wide shot from head to knees. The loyal counselor Kent protests while the king gestures him away. Foreground: a heavy carved timber bench, a bronze wall sconce, scattered river flagstones, a rolled parchment map. Middle ground: the high oak throne on the dais, rough granite walls hung with woven wool tapestries, tall iron-basket braziers, massive soot-darkened ceiling beams, stone pillars. Background: distant arched openings framing pale cloudy skies over green British hills. Harsh flickering amber torchlight, dramatic and sorrowful mood. No other person anywhere in the picture.",
+      "event_en": "The loyal counselor Kent protests while the king gestures him away.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear",
-       "Kent",
-       "Cordelia"
+       "Cordelia",
+       "Kent"
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "Kent",
-       "Cordelia",
-       "throne dais",
-       "stone pillars"
+       "furious Lear gesturing banishment",
+       "counselor Kent stepping forward in protest",
+       "Cordelia standing with a necklace",
+       "high timber throne",
+       "stone pillar"
       ],
-      "people_en": "exactly 3 people: King Lear, Kent, and Cordelia, nobody else",
+      "people_en": "exactly 3 people: the elderly monarch Lear, the princess Cordelia, and the counselor Kent, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: fierce glaring eyes, tightly clamped pale lips; Kent: intense grizzled eyebrows, wide firm objecting mouth; Cordelia: sorrowful wet eyes, downturned lips",
+      "emotion_en": "Lear: blazing angry eyes, tense scowling brow; Cordelia: sorrowful moist eyes, sad lips; Kent: fierce determined eyes, wide firm mouth",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "banishes and gives away",
+       "action": "banishes Kent and hands Cordelia over",
        "receiver": "Kent and Cordelia",
-       "object": "exile and portionless hand",
+       "object": "his royal staff and decrees",
        "place": "Throne Hall of Lear's Palace",
-       "result": "Kent is banished and Cordelia departs with the King of France"
+       "result": "Kent is exiled and Cordelia departs without a dowry"
       },
       "roles": {
-       "Lear": "the wrathful king, pointing toward the exit in banishment",
-       "Kent": "the loyal counselor, stepping forward with raised protesting hands",
-       "Cordelia": "the portionless princess, bowing her head in sorrow"
+       "Lear": "the elderly monarch, waving his arm to banish his counselor with an angry glare",
+       "Cordelia": "the princess, holding her necklace and looking back with a tearful face",
+       "Kent": "the loyal counselor, stepping forward with raised hands to protest the unjust decree"
       }
      }
     ]
@@ -444,8 +448,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Over-the-shoulder medium-wide shot. Enraged King Lear curses Goneril and departs from her hall. Foreground: heavy carved timber entrance doors pushed wide open, rough flagstone floor, and a sputtering bronze wall sconce. Middle ground: rough-hewn granite block walls hung with dark woven wool tapestries, massive oak support pillars, and a heavy carved timber bench. Background: distant rolling green hills under heavy storm clouds. Evening twilight, harsh amber torchlight casting long flickering shadows across the hall. No other person anywhere in the picture.",
-      "event_en": "Enraged King Lear curses Goneril and departs from her hall.",
+      "visual_en": "Side-view medium-wide shot. King Lear curses Goneril in fury and storms away from her. Foreground: heavy double-timber entrance doors thrown open, a wooden royal map table, a scattered pile of straw rushes, a bronze bowl. Middle ground: rough-hewn granite walls hung with woven wool tapestries, tall iron-basket braziers casting harsh red flames, massive oak beams, stone pillars with wax drips. Background: distant arched openings revealing dark stormy clouds over green hills. Flickering torchlight, angry and turbulent atmosphere. No other person anywhere in the picture.",
+      "event_en": "King Lear curses Goneril in fury and storms away from her.",
       "location": "throne_hall_of_lears_palace",
       "characters_present": [
        "Lear",
@@ -453,30 +457,30 @@
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "Goneril",
-       "timber entrance doors",
-       "stone pillars",
-       "tapestries"
+       "furious Lear raising his staff",
+       "cold Goneril standing with arms crossed",
+       "heavy double-timber entrance doors",
+       "granite walls",
+       "iron-basket braziers"
       ],
-      "people_en": "exactly 2 people: King Lear and Goneril, nobody else",
+      "people_en": "exactly 2 people: the elderly monarch Lear and the noblewoman Goneril, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: bulging angry eyes, raised bushy eyebrows, screaming pale lips; Goneril: cold green eyes, thin unyielding lips",
+      "emotion_en": "Lear: furious blazing eyes, twisted mouth in rage; Goneril: cold green eyes, severe thin lips with a scornful smirk",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "curses and leaves",
+       "action": "curses Goneril and departs",
        "receiver": "Goneril",
-       "object": "her palace and half his retinue",
+       "object": "the heavy timber entrance doors",
        "place": "Throne Hall of Lear's Palace",
-       "result": "Lear abandons Goneril's hall to travel to Regan's residence"
+       "result": "Lear leaves Goneril's residence in rage to seek Regan"
       },
       "roles": {
-       "Lear": "the furious king, raising both arms in a bitter curse toward Goneril",
-       "Goneril": "the cold eldest daughter, standing with folded arms and a severe expression"
+       "Lear": "the elderly monarch, raising his arms in a curse and turning away toward the doors",
+       "Goneril": "the eldest daughter, standing tall with a cold arrogant smirk and folded arms"
       }
      }
     ]
@@ -501,8 +505,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Side-view medium-wide shot. Deceptive Edmund drives innocent Edgar to flee with a forged letter. Foreground: uneven cobbles slick with rainwater, scattered straw, and an iron ring with a burning torch. Middle ground: fortified Celtic drystone defensive walls, heavy wooden stable gates, stone stairs leading to the inner hall, and iron-reinforced portcullises. Background: rugged surrounding pine forest ridges under a darkening overcast sky. Late evening, smoky red torchlight casting harsh shadows across the courtyard stones. No other person anywhere in the picture.",
-      "event_en": "Deceptive Edmund drives innocent Edgar to flee with a forged letter.",
+      "visual_en": "Medium-wide shot from head to knees. Edmund hands a forged letter to his deceived father while Edgar flees. Foreground: uneven cobbles slick with rainwater, scattered straw, deep cart ruts, a heavy iron-reinforced wooden gate. Middle ground: gray drystone defensive walls, timber battlements, iron torches burning with smoky red flames, a rough wooden table, stone stairs leading to the inner hall. Background: dark pine forests crowning rugged surrounding ridges under an overcast evening sky. Harsh red torchlight and cold twilight, deceptive and tense mood. No other person anywhere in the picture.",
+      "event_en": "Edmund hands a forged letter to his deceived father while Edgar flees.",
       "location": "gloucesters_castle_courtyard",
       "characters_present": [
        "Edmund",
@@ -510,30 +514,30 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edmund",
-       "Edgar",
-       "forged letter",
-       "stone stairs",
-       "stable gates"
+       "Edmund holding a folded parchment letter",
+       "Edgar fleeing in the background",
+       "gray drystone defensive walls",
+       "cobblestone courtyard",
+       "smoking iron torches"
       ],
-      "people_en": "exactly 2 people: Edmund and Edgar, nobody else",
+      "people_en": "exactly 2 people: the nobleman Edmund and the fleeing nobleman Edgar, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Edmund: sharp piercing eyes, arrogant smiling lips; Edgar: wide shocked eyes, raised eyebrows, parted tense mouth",
+      "emotion_en": "Edmund: arrogant triumphant eyes, defined smirk; Edgar: wide fearful eyes, tense running mouth",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edmund",
-       "action": "deceives with forged letter",
-       "receiver": "Edgar",
-       "object": "forged treason letter",
+       "action": "presents a forged letter to incriminate his brother",
+       "receiver": "Gloucester",
+       "object": "the rolled parchment letter",
        "place": "Gloucester's Castle Courtyard",
-       "result": "Edgar is driven into outlaw exile as Poor Tom"
+       "result": "Edgar is branded a traitor and forced to flee as an outlaw"
       },
       "roles": {
-       "Edmund": "the schemer, holding a folded parchment letter with a cunning smirk",
-       "Edgar": "the startled brother, stepping back in alarm toward the gateway"
+       "Edmund": "the schemer, holding out a forged letter with an arrogant smirk",
+       "Edgar": "the escaping nobleman, running hurriedly toward the castle gates in his purple tunic"
       }
      }
     ]
@@ -559,8 +563,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Low-angle medium-wide shot. Reckless Regan and Cornwall lock their gates against aging King Lear. Foreground: uneven wet cobbles, deep cart ruts, scattered straw, and a sputtering iron wall torch. Middle ground: massive wooden fortress gates clamped shut with iron bolts, gray drystone defensive walls, and timber battlements. Background: rugged surrounding ridges under a pitch-black stormy sky. Nighttime, flickering red torchlight reflecting off rain-slicked stones and howling wind. No other person anywhere in the picture.",
-      "event_en": "Reckless Regan and Cornwall lock their gates against aging King Lear.",
+      "visual_en": "Side-view medium-wide shot. An elderly King Lear is driven out through the heavy castle gates. Foreground: uneven cobbles slick with rainwater and mud, scattered straw, deep cart ruts, an iron ring with a smoking torch. Middle ground: massive wooden stable gates slamming shut, gray drystone defensive walls, timber battlements, iron braziers casting harsh red light, stone stairs. Background: rugged surrounding ridges under an overcast stormy sky. Cold twilight and harsh torchlight, cruel and tragic atmosphere. No other person anywhere in the picture.",
+      "event_en": "An elderly King Lear is driven out through the heavy castle gates.",
       "location": "gloucesters_castle_courtyard",
       "characters_present": [
        "Lear",
@@ -568,63 +572,65 @@
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
+       "gaunt Lear holding his heavy woolen mantle",
        "heavy wooden stable gates",
-       "stone walls",
-       "cobbled courtyard",
-       "torches"
+       "gray drystone defensive walls",
+       "cobblestone courtyard with mud",
+       "smoking red iron torches"
       ],
-      "people_en": "exactly 1 person: King Lear, nobody else",
-      "others": [],
+      "people_en": "exactly one person: the elderly monarch Lear, nobody else",
+      "others": [
+       "Cornwall: a nobleman in armor, standing behind the closed wooden gates with, black hair, clothes in red and forest green, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Lear: frantic wide eyes, trembling grief-stricken mouth, furrowed brow",
+      "emotion_en": "Lear: shocked wide eyes, trembling downturned mouth, heartbroken expression",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Regan and Cornwall",
-       "action": "reject and lock out",
+       "doers": "Cornwall and Regan",
+       "action": "drive out and lock out",
        "receiver": "King Lear",
-       "object": "castle gates",
+       "object": "the heavy wooden castle gates",
        "place": "Gloucester's Castle Courtyard",
-       "result": "Lear is driven out into the stormy night"
+       "result": "Lear is banished into the stormy night without shelter"
       },
       "roles": {
-       "Lear": "the rejected king, beating his clenched fists against the massive closed castle gates"
+       "Lear": "the elderly monarch, stepping backward out of the castle gates with a devastated expression"
       }
      },
      {
-      "visual_en": "Side-view medium-wide shot. Desolate King Lear wanders alone through a torrential storm on the heath. Foreground: drenched peat, puddles of churning mud, storm debris, and sodden gorse bushes. Middle ground: jagged limestone outcrops, a dilapidated turf-and-wattle shepherd's hovel with a rotting thatch roof, and crooked timber posts. Background: vast windswept moorland under a pitch-black sky split by jagged violet lightning. Nighttime, torrential rain driven by gale winds, flashing purple lightning illuminating the desolate landscape. No other person anywhere in the picture.",
-      "event_en": "Desolate King Lear wanders alone through a torrential storm on the heath.",
+      "visual_en": "Low-angle medium-wide shot. An exhausted King Lear wanders aimlessly across a stormy windswept moor. Foreground: drenched peat, puddles of churning mud, scattered storm debris, sodden heather clumps. Middle ground: a dilapidated turf-and-wattle shepherd's hovel with a rotting thatch roof sagging over crooked timber posts, jagged limestone outcrops, a low mossy turf bench. Background: distant rolling hills obscured by sheets of driving rain, pitch-black sky split by jagged violet lightning. Flashing violet lightning and flickering lantern light, fierce and desolate atmosphere. No other person anywhere in the picture.",
+      "event_en": "An exhausted King Lear wanders aimlessly across a stormy windswept moor.",
       "location": "stormy_heath_and_hovel",
       "characters_present": [
        "Lear"
       ],
       "kind": "event",
       "must_show": [
-       "King Lear",
-       "drenched peat",
-       "limestone outcrops",
-       "lightning",
-       "gorse bushes"
+       "disheveled Lear in teal mantle",
+       "dilapidated turf-and-wattle hovel",
+       "jagged limestone outcrops",
+       "pitch-black sky with violet lightning",
+       "torrents of driving rain"
       ],
-      "people_en": "exactly 1 person: King Lear, nobody else",
+      "people_en": "exactly one person: the elderly monarch Lear, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: wide wild staring eyes, open screaming mouth, rain-drenched wrinkled face",
+      "emotion_en": "Lear: wild wide frantic eyes, open shouting mouth, strained weathered face",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "King Lear",
-       "action": "wanders and loses sanity",
+       "action": "wanders through the tempest and loses his sanity",
        "receiver": "himself",
-       "object": "stormy heath",
+       "object": "the stormy moor and hovel threshold",
        "place": "Stormy Heath and Hovel",
-       "result": "Lear wanders madly across the windswept moor"
+       "result": "Lear goes mad amidst the raging thunderstorm"
       },
       "roles": {
-       "Lear": "the distraught mad king, staggering forward with arms raised against the gale"
+       "Lear": "the elderly monarch, staggering through the mud with arms raised against the gale"
       }
      }
     ]
@@ -649,73 +655,79 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Cruel Cornwall blinds loyal Gloucester inside the fortified castle hall. Foreground: a rough wooden torture chair clamped to stone, iron braziers where glowing irons are heated, and scattered straw. Middle ground: gray drystone defensive walls, timber battlements, iron torch rings, and deep cart ruts. Background: rugged surrounding ridges under an overcast evening sky. Evening, smoky red torchlight casting harsh shadows across stone floors. No other person anywhere in the picture.",
-      "event_en": "Cruel Cornwall blinds loyal Gloucester inside the fortified castle hall.",
+      "visual_en": "Medium-wide shot from head to knees. Cornwall gouges out Gloucester's eyes in the courtyard while Edmund watches. Foreground: wet uneven cobbles, a discarded iron shackle, a pool of dark liquid, a heavy iron-bound wooden stool. Middle ground: Cornwall, a nobleman in steel plate armor, stands over the bound Gloucester, who is a gray-haired elderly nobleman in a linen tunic, seated in a rough wooden torture chair. Edmund, a nobleman in a navy blue leather jerkin, stands nearby, pointing with an arrogant smirk. Background: gray drystone defensive walls, iron braziers with heating irons, heavy stable gates, dark evening sky. Smoky red torchlight and cold shadows, violent and cruel mood. No other person anywhere in the picture.",
+      "event_en": "Cornwall gouges out Gloucester's eyes in the courtyard while Edmund watches.",
       "location": "gloucesters_castle_courtyard",
       "characters_present": [
-       "Lear",
-       "Edmund"
+       "Edmund",
+       "Lear"
       ],
       "kind": "event",
       "must_show": [
+       "Edmund in navy blue jerkin pointing",
        "rough wooden torture chair",
-       "stone walls",
-       "iron braziers",
-       "blinding irons",
-       "cobbled floor"
+       "iron braziers with blinding irons",
+       "gray drystone defensive walls",
+       "wet cobblestone floor"
       ],
-      "people_en": "exactly 2 people: two unnamed castle guards holding a victim, nobody else",
+      "people_en": "exactly 3 people: the nobleman Cornwall, the elderly nobleman Gloucester, and the nobleman Edmund, nobody else",
       "others": [
-       "A brutal castle guard with scarred skin, black hair, holding an iron, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
-       "Another merciless guard with dark hair, a heavy wool tunic, assisting in, blond hair, clothes in forest green and red, stocky build, long narrow face, a short stubble beard"
+       "Cornwall: a nobleman in steel plate armor, standing over the chair, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "Gloucester: an elderly nobleman with white hair, bound to a chair, stocky build, long narrow face, a short stubble beard"
       ],
       "time_en": "",
-      "emotion_en": "the guards: stern cold unfeeling eyes, tight unsmiling lips",
-      "gentle_en": "",
+      "emotion_en": "Edmund: cold ambitious eyes, smug confident smirk; Cornwall: ruthless cruel eyes, stern set lips",
+      "gentle_en": "Side-view medium-wide shot. Edmund stands pointing toward the castle hall while guards look on anxiously. Foreground: uneven wet cobbles, scattered straw, iron rust. Middle ground: a rough wooden chair by stone walls, iron braziers with glowing coals, gray drystone defensive walls, heavy wooden gates, stone stairs. Background: rugged surrounding ridges under an overcast evening sky. Smoky red torchlight and cold shadow, tense and dramatic mood. No other person anywhere in the picture.",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Cornwall",
-       "action": "gouges out eyes",
+       "doers": "Cornwall and Edmund",
+       "action": "perpetrate the blinding of Gloucester",
        "receiver": "Gloucester",
-       "object": "blinding irons",
+       "object": "the iron blinding tools and torture chair",
        "place": "Gloucester's Castle Courtyard",
-       "result": "Gloucester is blinded for aiding the exiled king"
+       "result": "Gloucester's eyes are gouged out in brutal retribution"
       },
-      "roles": {}
+      "roles": {
+       "Cornwall": "the torturer, performing the act of blinding",
+       "Gloucester": "the victim, bound to the chair",
+       "Edmund": "the schemer, pointing toward his father with a smirk"
+      }
      },
      {
-      "visual_en": "Medium-wide shot from head to knees. A furious servant strikes a fatal blow against brutal Cornwall. Foreground: uneven cobbles slick with rainwater, a dropped iron dagger, scattered straw, and mud. Middle ground: massive wooden stable gates, iron-reinforced portcullises, gray drystone defensive walls, and smoking iron torches. Background: dark pine forests crowning rugged surrounding ridges under an overcast evening sky. Evening twilight, smoky red torchlight casting harsh dramatic shadows. No other person anywhere in the picture.",
-      "event_en": "A furious servant strikes a fatal blow against brutal Cornwall.",
+      "visual_en": "Medium-wide shot from head to knees. A loyal servant strikes a fatal blow against Cornwall in the courtyard. Foreground: rain-slicked cobblestones, scattered straw, a dropped iron sword, a heavy wooden torture chair. Middle ground: the servant, a working-class man in a coarse brown wool tunic, lunges forward with a steel sword; Cornwall, a nobleman in steel plate armor, collapses backward with a shocked expression. Background: gray drystone defensive walls, smoking iron braziers casting red light, stone stairs leading up, dark pine forests under an overcast evening sky. Harsh red torchlight and dramatic shadows, violent and chaotic atmosphere. No other person anywhere in the picture.",
+      "event_en": "A loyal servant strikes a fatal blow against Cornwall in the courtyard.",
       "location": "gloucesters_castle_courtyard",
       "characters_present": [],
       "kind": "event",
       "must_show": [
-       "dented iron sword",
-       "stone walls",
-       "cobbles",
-       "iron torch",
-       "wooden gate"
+       "servant wielding a drawn iron sword",
+       "Cornwall collapsing backward",
+       "gray drystone defensive walls",
+       "smoking iron braziers",
+       "rain-slicked cobblestones"
       ],
-      "people_en": "exactly 2 people: a servant and an attacking adversary, nobody else",
+      "people_en": "exactly 2 people: the loyal servant and the nobleman Cornwall, nobody else",
       "others": [
-       "A loyal castle servant with short black hair, wearing a coarse wool, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
-       "A wounded Celtic nobleman with dark hair, wearing an embroidered wool mantle, blond hair, clothes in navy blue and red, stocky build, long narrow face, a neat mustache"
+       "Servant: a working-class man with short dark hair, wearing a coarse wool, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
       ],
       "time_en": "",
-      "emotion_en": "the servant: wide determined eyes, gritted teeth; the adversary: shocked wide eyes, parted pale lips",
-      "gentle_en": "",
+      "emotion_en": "Servant: blazing angry eyes, tense shouting mouth; Cornwall: shocked wide eyes, pale collapsing face, parted lips",
+      "gentle_en": "Medium-wide shot from head to knees. A loyal servant steps forward to shield Gloucester from Cornwall in the courtyard. Foreground: rain-slicked cobblestones, scattered straw, a dropped wooden staff, deep cart ruts. Middle ground: gray drystone defensive walls, smoking iron braziers casting red light, a rough wooden chair, heavy wooden stable gates, stone stairs. Background: dark pine forests under an overcast evening sky. Harsh red torchlight and dramatic shadows, tense and dramatic atmosphere. No other person anywhere in the picture.",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "a loyal servant",
-       "action": "strikes",
+       "doers": "the loyal servant",
+       "action": "attacks and fatally wounds",
        "receiver": "Cornwall",
-       "object": "iron sword",
+       "object": "an iron sword",
        "place": "Gloucester's Castle Courtyard",
-       "result": "Cornwall receives a fatal wound from the servant"
+       "result": "Cornwall is mortally wounded by the intervening servant"
       },
-      "roles": {}
+      "roles": {
+       "Cornwall": "the nobleman, collapsing backward from a fatal wound",
+       "Servant": "the attacker, striking the fatal blow"
+      }
      }
     ]
    },
@@ -738,30 +750,39 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "High-angle medium-wide shot. Loyal Edgar guides his blind father along the dizzying cliffs of Dover. Foreground: wind-flattened sea grass, wild samphire, scattered chalk dust, and windblown limestone pebbles. Middle ground: steep chalk precipice, weathered gorse bushes, a winding dirt pathway climbing down the ridge, and jagged white limestone boulders. Background: turbulent blue-gray ocean waves crashing far below onto pebbled shores under a brisk breezy blue sky. Daytime, clear coastal sunlight mingling with blowing sea salt mist. No other person anywhere in the picture.",
-      "event_en": "Loyal Edgar guides his blind father along the dizzying cliffs of Dover.",
+      "visual_en": "Side-view medium-wide shot. Edgar guides his blind father along the high chalk cliffs of Dover. Foreground: wind-flattened sea grass, wild samphire, jagged white limestone boulders, scattered chalk dust and windblown pebbles. Middle ground: the steep chalk precipice dropping vertically, a cluster of weathered gorse bushes, a winding dirt pathway climbing down the ridge. Background: turbulent blue-gray ocean waves crashing far below onto pebbled shores, distant hazy horizons meeting the sea line under a breezy blue sky. Bright coastal sunlight and sea salt mist, somber and tender atmosphere. No other person anywhere in the picture.",
+      "event_en": "Edgar guides his blind father along the high chalk cliffs of Dover.",
       "location": "cliffs_of_dover",
       "characters_present": [
        "Edgar"
       ],
       "kind": "event",
       "must_show": [
-       "Edgar",
-       "chalk limestone boulders",
-       "sea grass",
-       "wind-flattened gorse bushes",
-       "winding dirt pathway"
+       "Edgar in purple belted tunic",
+       "wind-flattened sea grass",
+       "jagged white limestone boulders",
+       "steep chalk precipice",
+       "turbulent blue-gray ocean waves"
       ],
-      "people_en": "exactly 1 person: Edgar, nobody else",
-      "others": [],
+      "people_en": "exactly one person: the nobleman Edgar, nobody else",
+      "others": [
+       "Gloucester: an elderly blind nobleman with gray hair and a dark cloak, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edgar: watchful observant eyes, steady resolute mouth",
+      "emotion_en": "Edgar: compassionate worried eyes, tender firm mouth",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {},
+      "event_card": {
+       "doers": "Edgar",
+       "action": "guides and tricks",
+       "receiver": "Gloucester",
+       "object": "a wooden walking staff and chalk cliff edge",
+       "place": "Cliffs of Dover",
+       "result": "Gloucester is dissuaded from suicide through Edgar's clever deception"
+      },
       "roles": {
-       "Edgar": "disguised guide, leading his blind father carefully along the precipice path"
+       "Edgar": "the nobleman, holding out a guiding hand to support his blind father near the cliff edge"
       }
      }
     ]
@@ -786,8 +807,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Low-angle medium-wide shot. Brave Edgar fights and slays Oswald near the Dover precipice. Foreground: wind-flattened sea grass, wild samphire, chalk dust, and scattered limestone pebbles. Middle ground: steep chalk precipice dropping to ocean waves, weathered gorse bushes, and a winding dirt pathway. Background: turbulent blue-gray ocean waves crashing far below under a brisk breezy blue sky. Daytime, clear coastal sunlight and blowing sea salt mist. No other person anywhere in the picture.",
-      "event_en": "Brave Edgar fights and slays Oswald near the Dover precipice.",
+      "visual_en": "Medium-wide shot from head to knees. Edgar strikes down Oswald near the grassy path of Dover cliffs. Foreground: wind-flattened sea grass, wild samphire, jagged white limestone boulders, a dropped leather pouch. Middle ground: Edgar, a nobleman in a purple belted tunic, stands with a drawn iron sword; Oswald, a court steward in a dark doublet, lies on the grass with a shocked expression. Background: the steep chalk precipice dropping vertically, weathered gorse bushes, a winding dirt pathway, turbulent blue-gray ocean waves crashing far below, distant hazy sea horizon under a breezy blue sky. Bright coastal sunlight and sea spray, violent and urgent atmosphere. No other person anywhere in the picture.",
+      "event_en": "Edgar strikes down Oswald near the grassy path of Dover cliffs.",
       "location": "cliffs_of_dover",
       "characters_present": [
        "Edgar",
@@ -795,36 +816,37 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edgar",
-       "chalk cliff edge",
-       "limestone boulders",
-       "sea grass",
-       "dented iron sword"
+       "Edgar in purple tunic wielding a sword",
+       "fallen servant Oswald on grass",
+       "wind-flattened sea grass",
+       "jagged white limestone boulders",
+       "chalk cliff edge in background"
       ],
-      "people_en": "exactly 1 person: Edgar, nobody else",
+      "people_en": "exactly 2 people: the nobleman Edgar and the court steward Oswald, nobody else",
       "others": [
-       "A fallen royal steward with dark hair, wearing a coarse wool tunic, black hair, clothes in red and mustard yellow, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Oswald: a court steward with short dark hair, wearing a dark doublet, black hair, clothes in red and mustard yellow, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
       ],
       "time_en": "",
-      "emotion_en": "Edgar: fierce focused eyes, gritted determined mouth",
-      "gentle_en": "",
+      "emotion_en": "Edgar: intense focused eyes, firm set lips; Oswald: wide shocked eyes, pale falling face",
+      "gentle_en": "Medium-wide shot from head to knees. Edgar steps forward to disarm Oswald near the grassy path of Dover cliffs. Foreground: wind-flattened sea grass, wild samphire, jagged white limestone boulders, a dropped leather pouch. Middle ground: the steep chalk precipice, weathered gorse bushes, a winding dirt pathway, scattered chalk dust. Background: turbulent blue-gray ocean waves crashing far below, distant hazy sea horizon under a breezy blue sky. Bright coastal sunlight and sea spray, tense and dramatic atmosphere. No other person anywhere in the picture.",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edgar",
        "action": "fights and slays",
        "receiver": "Oswald",
-       "object": "iron sword",
+       "object": "an iron sword and a leather letter pouch",
        "place": "Cliffs of Dover",
-       "result": "Oswald is slain and his secret letter is recovered"
+       "result": "Oswald is slain and the secret letter is recovered"
       },
       "roles": {
-       "Edgar": "the brave defender, wielding his sword in battle to protect his father"
+       "Edgar": "the nobleman, lowering his sword after striking down the attacker",
+       "Oswald": "the attacker, lying on the grass after being struck"
       }
      },
      {
-      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Edgar discovers Goneril's secret love letter in the slain courier's pocket. Foreground: wind-flattened sea grass, wild samphire, scattered chalk dust, and a fallen leather pouch. Middle ground: jagged white limestone boulders, steep chalk precipice edges, and weathered gorse bushes. Background: turbulent blue-gray ocean waves crashing far below under a brisk breezy blue sky. Daytime, clear coastal sunlight mingling with wisps of blowing sea salt mist. No other person anywhere in the picture.",
-      "event_en": "Edgar discovers Goneril's secret love letter in the slain courier's pocket.",
+      "visual_en": "Over-the-shoulder medium-wide shot. Edgar holds up Goneril's secret letter extracted from the slain courier. Foreground: wind-flattened sea grass, wild samphire, jagged white limestone boulders, a fallen leather pouch. Middle ground: Edgar, a nobleman in a purple belted tunic, stands holding a parchment letter with a wax seal; the body of Oswald, in a dark doublet, lies on the ground nearby. Background: the steep chalk precipice dropping vertically, weathered gorse bushes, a winding dirt pathway, turbulent blue-gray ocean waves crashing far below, distant hazy sea horizon under a breezy blue sky. Bright coastal sunlight and sea salt mist, revealing and triumphant atmosphere. No other person anywhere in the picture.",
+      "event_en": "Edgar holds up Goneril's secret letter extracted from the slain courier.",
       "location": "cliffs_of_dover",
       "characters_present": [
        "Edgar",
@@ -832,29 +854,32 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edgar",
-       "parchment letter",
-       "chalk boulders",
-       "sea grass",
-       "gorse bushes"
+       "Edgar holding a folded parchment letter with a wax seal",
+       "fallen courier on grass",
+       "wind-flattened sea grass",
+       "jagged white limestone boulders",
+       "chalk cliff edge"
       ],
-      "people_en": "exactly 1 person: Edgar, nobody else",
-      "others": [],
+      "people_en": "exactly 2 people: the nobleman Edgar and the court steward Oswald, nobody else",
+      "others": [
+       "Oswald: the fallen courier, lying on the grass, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edgar: wide observant eyes, astonished parted lips, furrowed brow",
+      "emotion_en": "Edgar: focused observant eyes, tight resolute lips",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edgar",
-       "action": "recovers and reads",
-       "receiver": "the secret letter",
-       "object": "parchment letter",
+       "action": "retrieves and reads the secret letter",
+       "receiver": "the letter",
+       "object": "a folded parchment letter with a wax seal",
        "place": "Cliffs of Dover",
-       "result": "Goneril's treasonous plot is fully exposed"
+       "result": "the treasonous plot of Goneril and Edmund is fully exposed"
       },
       "roles": {
-       "Edgar": "the nobleman, holding up the incriminating folded parchment letter with a serious expression"
+       "Edgar": "the nobleman, examining the recovered letter",
+       "Oswald": "the slain courier, lying on the ground"
       }
      }
     ]
@@ -881,44 +906,46 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Side-view medium-wide shot shows Kent firmly guiding Lear into the French camp. Kent, in his mustard yellow tunic, holds Lear's arm to support his unsteady step. Lear, in his teal royal mantle, looks dazed, his long gray hair blowing in the breeze. Foreground: trampled muddy earth, a discarded iron sword, and a wooden stake. Middle ground: several conical leather tents, a smoldering campfire, and a timber council table. Background: distant ships in Dover harbor and white chalk ridges under an overcast dawn sky. The light is soft and hazy with smoky orange reflections from the fires. Everything is calm and somber, no other person anywhere in the picture.",
-      "event_en": "Kent leads the frail and confused Lear into the French military camp.",
+      "visual_en": "Medium-wide shot from head to knees. Cordelia cares for the recovering King Lear inside a military tent. Foreground: a wooden council table with a lit clay oil lamp, a woven wool blanket, a wooden bowl. Middle ground: a conical linen military pavilion with red and white banners, a rough wooden cot with straw mattress, wooden tent poles, timber stakes. Background: rolling coastal meadows, distant ships anchored in Dover harbor beneath chalk ridges. Soft dawn light illuminating the tent interior, tender and peaceful atmosphere. No other person anywhere in the picture.",
+      "event_en": "Cordelia cares for the recovering King Lear inside a military tent.",
       "location": "military_camp_near_dover",
       "characters_present": [
-       "Kent",
        "Lear",
-       "Cordelia"
+       "Cordelia",
+       "Kent"
       ],
       "kind": "event",
       "must_show": [
-       "Kent leading Lear",
-       "military tents",
-       "muddy camp ground",
-       "Dover chalk ridges in distance"
+       "Cordelia in burgundy kirtle holding Lear's hand",
+       "Lear resting on a wooden cot",
+       "Kent standing nearby",
+       "conical linen military pavilion",
+       "wooden council table"
       ],
-      "people_en": "exactly 2 people: Kent and Lear, nobody else",
+      "people_en": "exactly 3 people: the elderly monarch Lear, the princess Cordelia, and the counselor Kent, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Kent: determined, protective; Lear: disoriented, weary, eyes unfocused",
+      "emotion_en": "Lear: calm peaceful eyes, softened lips; Cordelia: loving warm eyes, gentle reassuring smile; Kent: relieved steady eyes, firm calm mouth",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Kent",
-       "action": "guiding",
-       "receiver": "Lear",
-       "object": "the military camp",
-       "place": "military camp near Dover",
-       "result": "Lear is safely within the protection of the French camp"
+       "doers": "Cordelia and Kent",
+       "action": "tend to and comfort",
+       "receiver": "King Lear",
+       "object": "a wooden cot and clay oil lamp",
+       "place": "Military Camp near Dover",
+       "result": "Lear's madness abates and sanity returns under Cordelia's care"
       },
       "roles": {
-       "Kent": "guiding the frail king by his arm into the camp",
-       "Lear": "leaning heavily on Kent, walking with a slow, unsteady gait"
+       "Lear": "the elderly monarch, sitting on a cot with a calm reclaimed expression",
+       "Cordelia": "the princess, holding her father's hand with deep affectionate care",
+       "Kent": "the loyal counselor, standing watchfully near the tent entrance with a relieved face"
       }
      },
      {
-      "visual_en": "Medium shot shows Lear kneeling on the rug of a military tent, his face wet with tears as he looks up at Cordelia. Cordelia, in her burgundy kirtle, leans down, placing her hands softly on his shoulders to comfort him. Foreground: a wooden stool with a silver goblet, a folded woolen blanket, and a small oil lamp. Middle ground: heavy canvas tent walls, a central timber support beam, and a wooden chest. Background: the tent opening showing soft daylight and a glimpse of the camp meadow. The light is warm and golden, filtering through the canvas, creating a peaceful, intimate atmosphere. No other person anywhere in the picture.",
-      "event_en": "Lear kneels before Cordelia and asks for her forgiveness.",
+      "visual_en": "Medium shot from the head to the hips. Lear kneels on the packed earth floor of a military tent, his gray hair disheveled, head bowed in deep shame. Cordelia stands before him, leaning down, her hands outstretched in a gesture of forgiveness and love. Foreground: a wooden stool with a silver basin and a folded linen cloth. Middle ground: the interior of a canvas military tent with wooden poles and red banners hanging from the roof. Background: the soft light of dawn filtering through the tent entrance. The atmosphere is quiet, tender, and deeply emotional. No other person anywhere in the picture.",
+      "event_en": "Lear kneels in shame before Cordelia, who gently reaches out to him.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Lear",
@@ -926,28 +953,29 @@
       ],
       "kind": "event",
       "must_show": [
-       "Lear kneeling",
-       "Cordelia reaching out",
-       "inside a military tent"
+       "Lear kneeling on the tent floor",
+       "Cordelia reaching out with both hands",
+       "tent fabric walls",
+       "soft morning light"
       ],
       "people_en": "exactly 2 people: Lear and Cordelia, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: tearful, remorseful, eyes looking up; Cordelia: tender, compassionate, smiling sadly",
+      "emotion_en": "Lear: eyes filled with tears, trembling lips, humble posture; Cordelia: soft compassionate smile, gentle eyes, reaching out",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lear",
-       "action": "kneeling",
+       "action": "kneels in shame",
        "receiver": "Cordelia",
        "object": "forgiveness",
-       "place": "military tent",
-       "result": "Lear is reconciled with his daughter"
+       "place": "a military tent",
+       "result": "Lear kneels before his daughter"
       },
       "roles": {
-       "Lear": "kneeling on the ground and holding Cordelia's hands",
-       "Cordelia": "bending down to touch Lear's shoulders with gentle comfort"
+       "Lear": "the elderly monarch, kneeling on the ground and bowing his head in shame before his daughter",
+       "Cordelia": "the princess, leaning forward and reaching out with her hands to comfort her father"
       }
      }
     ]
@@ -975,8 +1003,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Low-angle medium-wide shot captures the moment of capture. Edmund, in his navy blue leather jerkin, stands tall and triumphant, pointing his sword toward the fallen Lear. Lear, in his teal mantle, sits on the churned, muddy ground, looking up in shock. Foreground: a broken shield, a trampled banner, and muddy cart ruts. Middle ground: the chaos of the battle, soldiers pushing forward, and burning tent flaps. Background: a dark, overcast sky filled with thick black smoke from the campfires. The light is harsh and gray, with flickering orange flames casting long, sharp shadows across the battlefield. No other person anywhere in the picture except the soldiers.",
-      "event_en": "Edmund stands over the captured Lear during the chaotic battle.",
+      "visual_en": "Low-angle medium-wide shot. Edmund stands in the foreground, his navy blue leather jerkin visible, pointing his sword toward the French camp. His expression is fierce and determined. Foreground: a splintered wooden shield and a scattered pile of arrows. Middle ground: the chaotic camp with conical leather tents, some beginning to catch fire. Background: the grey sky obscured by thick, swirling smoke from the battle. The light is harsh and orange from the nearby campfires. Edmund leads his soldiers, who are shown as small, blurred figures charging in the distance. No other person anywhere in the picture.",
+      "event_en": "Edmund leads his soldiers in a fierce attack against the French camp.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Edmund",
@@ -984,94 +1012,103 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edmund",
-       "Lear",
-       "soldiers in the background",
-       "battle smoke"
+       "Edmund pointing his sword forward",
+       "advancing soldiers in the background",
+       "burning tents",
+       "smoke rising in the air"
       ],
-      "people_en": "exactly 2 main people: Edmund and Lear; a small group of British soldiers in the background, nobody else",
-      "others": [],
+      "people_en": "exactly 1 person: Edmund, nobody else",
+      "others": [
+       "a small group of soldiers in iron breastplates and leather tunics, charging, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edmund: triumphant, cold, arrogant; Lear: shocked, defeated, sorrowful",
+      "emotion_en": "Edmund: fierce determined expression, narrowed eyes, mouth set firmly in anger",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edmund",
-       "action": "capturing",
-       "receiver": "Lear",
-       "object": "a prison tent",
-       "place": "military camp near Dover",
-       "result": "Lear is imprisoned by Edmund's forces"
+       "action": "leads the attack",
+       "receiver": "the French camp",
+       "object": "sword",
+       "place": "a military camp",
+       "result": "the camp is under attack"
       },
       "roles": {
-       "Edmund": "pointing his sword at the captured Lear",
-       "Lear": "sitting on the muddy ground, looking up at Edmund with despair"
+       "Edmund": "the commander, pointing his sword toward the enemy camp to signal the attack"
       }
      },
      {
-      "visual_en": "Medium-wide shot shows Cordelia being escorted by two armored British soldiers. Cordelia, in her burgundy kirtle, walks with her head held high but a sad expression. The soldiers wear iron-reinforced leather armor. Foreground: muddy grass, a dropped wooden bucket, and a discarded iron dagger. Middle ground: the rows of military tents, wooden palisades, and the bustling camp. Background: the grey, overcast sky above the Dover chalk cliffs. The light is dim and cold, emphasizing the tragedy of the moment. No other person anywhere in the picture.",
-      "event_en": "Cordelia is led away by soldiers as a prisoner.",
+      "visual_en": "Side-view medium-wide shot. British soldiers in chainmail and leather tunics lead the elderly Lear and Cordelia toward the rear of the camp. Lear walks with a frail, stumbling gait, his gaunt face showing deep shock. Cordelia, her burgundy kirtle slightly torn, looks back at her father with intense distress. Foreground: a trampled mud path with abandoned weapons. Middle ground: the smoke-filled camp with tents and trampled grass. Background: the overcast grey sky of the battlefield. The light is dim and cold, reflecting the bleakness of the defeat. No other person anywhere in the picture.",
+      "event_en": "British soldiers capture the elderly Lear and Cordelia amidst the smoke of battle.",
       "location": "military_camp_near_dover",
       "characters_present": [
+       "Lear",
        "Cordelia"
       ],
       "kind": "event",
       "must_show": [
-       "Cordelia",
-       "two British soldiers"
+       "Lear and Cordelia being led away",
+       "two soldiers holding their arms",
+       "smoke-filled battlefield",
+       "discarded banners on the ground"
       ],
-      "people_en": "exactly 3 people: Cordelia and 2 British soldiers, nobody else",
-      "others": [],
+      "people_en": "exactly 4 people: Lear, Cordelia, and two British soldiers, nobody else",
+      "others": [
+       "two soldiers in chainmail and helmets, holding the arms of Lear and, blond hair, clothes in navy blue and red, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Cordelia: dignified, resigned, sad eyes; soldiers: stern and cold",
+      "emotion_en": "Lear: shocked and confused, eyes wide; Cordelia: distressed and protective, looking at her father",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "soldiers",
-       "action": "capturing",
-       "receiver": "Cordelia",
-       "object": "a prison tent",
-       "place": "military camp near Dover",
-       "result": "Cordelia is taken prisoner"
+       "doers": "British soldiers",
+       "action": "capture",
+       "receiver": "Lear and Cordelia",
+       "object": "chains",
+       "place": "the military camp",
+       "result": "Lear and Cordelia are prisoners"
       },
       "roles": {
-       "Cordelia": "walking between the soldiers with her hands bound",
-       "soldiers": "escorting Cordelia toward the prison tent"
+       "Lear": "the captured king, being led away by a soldier",
+       "Cordelia": "the captured princess, being held by a soldier while she looks toward her father"
       }
      },
      {
-      "visual_en": "Medium shot shows Edmund leaning in to whisper to a prison guard at the entrance of a dark tent. Edmund, in his navy blue leather jerkin, has an arrogant smirk. The guard, dressed in rough wool, nods, holding a heavy iron key. Foreground: a torch stuck in the mud, a pile of ropes, and a wooden barrel. Middle ground: the dark, ominous entrance of the prison tent, leather cords, and timber stakes. Background: the silhouettes of distant camp pavilions against a gloomy, dark gray sky. The light is minimal, with the torch casting flickering, deep-red shadows. No other person anywhere in the picture.",
-      "event_en": "Edmund whispers his secret order to a prison guard.",
+      "visual_en": "Medium shot from the waist up. Edmund, in his navy blue jerkin, leans forward to hand a sealed scroll to a grim-faced prison guard. The guard's face is weathered and stern, his hand reaching out to take the parchment. Foreground: the edge of a wooden table holding a lit candle. Middle ground: the dark, claustrophobic entrance of a prison tent with heavy ropes. Background: the camp at dusk, with shadows lengthening across the ground. The light is flickering and low, casting deep shadows on their faces. The atmosphere is secretive and ominous. No other person anywhere in the picture.",
+      "event_en": "Edmund hands a secret, sealed scroll to a prison guard.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Edmund"
       ],
       "kind": "event",
       "must_show": [
-       "Edmund",
-       "a prison guard",
-       "the entrance to a dark tent"
+       "Edmund holding a scroll with a wax seal",
+       "the grim prison guard receiving the order",
+       "heavy iron keys hanging from the guard's belt",
+       "a dark tent entrance"
       ],
       "people_en": "exactly 2 people: Edmund and a prison guard, nobody else",
-      "others": [],
+      "others": [
+       "a prison guard in a heavy dark tunic with a chain of, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edmund: cunning, secretive, smirking; guard: obedient, neutral",
+      "emotion_en": "Edmund: cold and calculating, a smirk on his lips; the guard: stoic and obedient",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edmund",
-       "action": "giving secret order",
-       "receiver": "guard",
-       "object": "execution order",
-       "place": "prison tent",
-       "result": "the guard accepts the order to execute Lear and Cordelia"
+       "action": "gives a secret order",
+       "receiver": "the prison guard",
+       "object": "a sealed scroll",
+       "place": "a prison tent",
+       "result": "the execution order is delivered"
       },
       "roles": {
-       "Edmund": "whispering into the ear of the prison guard",
-       "guard": "nodding and holding a large iron key"
+       "Edmund": "the schemer, handing a secret death warrant to the guard",
+       "guard": "the recipient, taking the scroll with a serious expression"
       }
      }
     ]
@@ -1097,8 +1134,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Medium shot shows Albany, a noble lord, standing at a timber council table, his hands trembling as he holds the open letter. Albany wears a rich, heavy wool tunic. Foreground: a wax-sealed parchment, a small metal seal, and a wooden inkwell. Middle ground: the tent's wooden support structure, leather straps, and a hanging oil lantern. Background: the interior of the spacious command tent with red and white banners. The light is steady and bright from the lantern, casting clear, focused light on the letter. No other person anywhere in the picture.",
-      "event_en": "Albany reads the incriminating letter in his command tent.",
+      "visual_en": "Low-angle medium-wide shot. Albany stands inside his command tent, holding an open letter with a broken wax seal. Foreground: a wooden table covered with a detailed map of pre-Roman Britain, an iron inkwell, a quill. Middle ground: Albany, a nobleman in a heavy wool tunic, stands with a shocked expression; the interior of the command tent with heavy wool tapestries and a bronze brazier. Background: the entrance of the tent revealing the camp at midday, distant canvas tents. The light is bright and sharp, highlighting the expression of anger and betrayal on his face. No other person anywhere in the picture.",
+      "event_en": "Albany reads a secret, incriminating letter inside his command tent.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Edgar",
@@ -1106,32 +1143,33 @@
       ],
       "kind": "event",
       "must_show": [
-       "Albany",
-       "the open letter",
-       "a timber council table"
+       "Albany holding a letter",
+       "the letter showing a wax seal",
+       "an ornate wooden table",
+       "a map of Britain on the table"
       ],
-      "people_en": "exactly 1 person: Albany, nobody else",
+      "people_en": "exactly 1 person: the nobleman Albany, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Albany: shocked, angry, resolute eyes",
+      "emotion_en": "Albany: shocked, brows furrowed, eyes wide with anger",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Albany",
-       "action": "reading",
-       "receiver": "none",
-       "object": "Goneril's letter",
-       "place": "command tent",
-       "result": "Albany discovers the treason of Edmund and Goneril"
+       "action": "reads the treasonous letter",
+       "receiver": "the letter",
+       "object": "a wax-sealed scroll",
+       "place": "a command tent",
+       "result": "the conspiracy is revealed"
       },
       "roles": {
-       "Albany": "holding the open letter and staring at it with fury"
+       "Albany": "the noble, reading the secret letter and discovering the treason"
       }
      },
      {
-      "visual_en": "Side-view medium-wide shot shows Albany confronting Edmund and Goneril. Edmund, bound by guards, stands defiantly. Goneril glares at Albany. In the foreground, Regan lies on the floor, pale and dying from the poison. Foreground: a knocked-over chair, a spilled goblet, and a discarded hair ribbon. Middle ground: the command tent, timber pillars, and guards holding spears. Background: the entrance showing the camp at dusk. The light is dramatic, with a mix of lantern light inside and the dim blue light of twilight outside. No other person anywhere in the picture except the guards.",
-      "event_en": "Albany arrests Edmund and Goneril while the poisoned Regan collapses.",
+      "visual_en": "Medium-wide shot. Albany stands firmly, pointing a finger at Edmund, who stands with his arms crossed defiantly. Behind them, Regan is collapsed on the floor, her body limp, her face pale and lifeless. Two guards stand ready beside Edmund. Foreground: a spilled goblet of wine near Regan. Middle ground: the command tent with heavy wooden tent stakes and armor hanging on the walls. Background: the bright daylight outside the tent entrance. The light is stark, highlighting the tension and the tragic death in the scene. No other person anywhere in the picture.",
+      "event_en": "Albany arrests Edmund while Regan lies collapsed on the ground nearby.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Edmund",
@@ -1139,32 +1177,33 @@
       ],
       "kind": "event",
       "must_show": [
-       "Albany",
-       "Edmund",
-       "Goneril",
-       "Regan on the ground",
-       "guards"
+       "Albany pointing at Edmund",
+       "Edmund looking defiant",
+       "Regan collapsed on the ground",
+       "two soldiers standing behind Edmund"
       ],
-      "people_en": "exactly 4 main people: Albany, Edmund, Goneril, and Regan (collapsed); a few guards in the background, nobody else",
-      "others": [],
+      "people_en": "exactly 4 people: Albany, Edmund, Regan, and two guards, nobody else",
+      "others": [
+       "two guards in armor standing by Edmund, black hair, clothes in red and forest green, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "Regan, collapsed on the tent floor, blond hair, clothes in mustard yellow and red, stocky build, long narrow face, a full beard"
+      ],
       "time_en": "",
-      "emotion_en": "Albany: stern, commanding; Edmund: defiant, pale; Goneril: shocked, hateful; Regan: pale, dying",
+      "emotion_en": "Albany: stern and authoritative, eyes blazing; Edmund: defiant and cold; Regan: pale, eyes closed, collapsed",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Albany",
-       "action": "arresting",
-       "receiver": "Edmund and Goneril",
-       "object": "treason",
-       "place": "command tent",
-       "result": "Edmund and Goneril are arrested while Regan dies"
+       "action": "arrests Edmund",
+       "receiver": "Edmund",
+       "object": "treasonous letter",
+       "place": "the camp tent",
+       "result": "Edmund is arrested and Regan is dead"
       },
       "roles": {
-       "Albany": "pointing toward the prisoners",
-       "Edmund": "standing defiantly with hands bound by guards",
-       "Goneril": "glaring at Albany while being held",
-       "Regan": "lying on the floor, dying from poison"
+       "Albany": "the leader, arresting Edmund for treason",
+       "Edmund": "the accused, standing tall and defiant before Albany",
+       "Regan": "the dying sister, lying on the floor after being poisoned"
       }
      }
     ]
@@ -1191,41 +1230,44 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Low-angle medium-wide shot shows Edgar and Edmund locked in a fierce sword fight within the combat ring. Edgar, in full armor with a visor covering his face, strikes downward. Edmund, in his navy blue jerkin, parries with a desperate, grim expression. Foreground: the trampled earth of the ring, a wooden stake, and a fallen leather glove. Middle ground: the circular boundary of the ring, wooden poles, and a crowd of soldiers in the background. Background: a stormy, darkening afternoon sky with heavy grey clouds. The light is harsh and cold, casting long, sharp shadows across the dirt. No other person anywhere in the picture except the soldiers.",
-      "event_en": "Edgar and Edmund fight a duel in the combat ring.",
+      "visual_en": "Side-view medium-wide shot. Edgar, clad in polished bronze armor with a closed visor, clashes his sword against Edmund's weapon. Edmund, in his navy blue leather jerkin, parries the blow with a snarling expression. Foreground: the wooden perimeter stakes of the combat arena. Middle ground: the dusty, trampled ground of the camp. Background: a distant line of soldiers watching the fight under the overcast afternoon sky. The light is flat and grey, emphasizing the gravity of the duel. No other person anywhere in the picture.",
+      "event_en": "Edgar, in full armor, duels Edmund in an open arena.",
       "location": "military_camp_near_dover",
       "characters_present": [
-       "Edgar",
-       "Edmund"
+       "Edmund",
+       "Edgar"
       ],
       "kind": "event",
       "must_show": [
-       "Edgar",
-       "Edmund",
-       "combat ring with stakes"
+       "Edgar with his helmet visor closed",
+       "Edmund holding his sword",
+       "a wooden combat arena",
+       "soldiers watching in the background"
       ],
       "people_en": "exactly 2 people: Edgar and Edmund, nobody else",
-      "others": [],
+      "others": [
+       "a crowd of soldiers standing behind the arena stakes, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edgar: determined, fierce, eyes focused; Edmund: aggressive, desperate, mouth set in a grimace",
+      "emotion_en": "Edgar: focused and intense; Edmund: snarling and aggressive",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edgar",
-       "action": "dueling",
+       "action": "fights Edmund",
        "receiver": "Edmund",
        "object": "swords",
        "place": "combat ring",
-       "result": "Edgar defeats Edmund in trial by combat"
+       "result": "the duel begins"
       },
       "roles": {
-       "Edgar": "striking with his sword at Edmund",
-       "Edmund": "parrying the blow with his own sword"
+       "Edgar": "the champion, fighting his brother in a duel",
+       "Edmund": "the defendant, clashing swords with his brother"
       }
      },
      {
-      "visual_en": "Medium-wide shot shows Edgar standing over a defeated Edmund. Edgar, in his armor, is sheathing his sword. Edmund lies on the ground, wounded from the fight. Foreground: the ring's dirt, a broken sword hilt, and a discarded leather belt. Middle ground: the combat ring's stakes, the trampled grass, and the distant command tent. Background: the overcast sky at twilight, with the first stars beginning to appear. The light is dim, with a somber and cold atmosphere. No other person anywhere in the picture.",
+      "visual_en": "Low-angle medium-wide shot. Edgar stands over a fallen Edmund, his sword lowered, breathing heavily. Edmund lies on the trampled grass, his face contorted in pain. In the far background, Goneril is seen from behind, running toward the forest, her olive green gown trailing behind her. Foreground: a discarded, bent iron sword lying in the mud. Middle ground: the wooden stakes of the combat arena. Background: the grey, overcast sky over the camp. The light is dim, with shadows stretching across the field. No other person anywhere in the picture.",
       "event_en": "Edgar stands over the defeated Edmund after their duel.",
       "location": "military_camp_near_dover",
       "characters_present": [
@@ -1234,28 +1276,32 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edgar",
-       "Edmund on the ground",
-       "swords"
+       "Edmund fallen on the ground",
+       "Edgar holding his sword",
+       "Goneril fleeing in the background",
+       "the combat arena stakes"
       ],
-      "people_en": "exactly 2 people: Edgar and Edmund, nobody else",
-      "others": [],
+      "people_en": "exactly 3 people: Edgar, Edmund, and Goneril, nobody else",
+      "others": [
+       "Goneril, seen from behind as she flees the camp, black hair, clothes in red and navy blue, slim build, round face"
+      ],
       "time_en": "",
-      "emotion_en": "Edgar: solemn, tired, eyes cast down; Edmund: pained, defeated, eyes closing",
+      "emotion_en": "Edgar: solemn and exhausted; Edmund: pained and defeated; Goneril: terrified, fleeing",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edgar",
-       "action": "defeating",
+       "action": "defeats Edmund",
        "receiver": "Edmund",
-       "object": "a sword",
-       "place": "combat ring",
-       "result": "Edmund is mortally wounded and defeated"
+       "object": "sword",
+       "place": "combat arena",
+       "result": "Edmund is wounded and Goneril flees"
       },
       "roles": {
-       "Edgar": "standing over Edmund, sheathing his sword",
-       "Edmund": "lying on the ground, wounded and broken"
+       "Edgar": "the victor, standing over his fallen brother",
+       "Edmund": "the defeated, lying on the ground",
+       "Goneril": "the fleeing woman, running away from the camp"
       }
      }
     ]
@@ -1284,8 +1330,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Medium shot shows the dying Edmund on the ground, pointing a trembling hand toward a piece of parchment held by a weeping messenger. Edmund's face is pale and drawn with pain. Foreground: a discarded iron helmet, a blood-stained cloth, and a tuft of crushed grass. Middle ground: the camp tents, a wooden supply crate, and flickering torches. Background: the darkening, stormy twilight sky with wind whipping the banners. The light is dim and mournful, coming from the flickering torches. No other person anywhere in the picture.",
-      "event_en": "A dying Edmund confesses his secret order while the tragic news arrives.",
+      "visual_en": "Medium shot from the waist up. Edmund lies propped against a wooden crate, his hand pointing toward the prison tent in the distance. Foreground: a fallen bronze helmet on the muddy ground, a leather belt with an iron buckle. Middle ground: Edmund, a nobleman in a navy blue leather jerkin, looks pained and desperate; a messenger, a man in a dark tunic, is seen running toward the prison tent in the background. Background: the camp tents, a low stone wall, and the darkening, stormy twilight sky. The light is fading into deep blues and purples, reflecting the tragedy of the moment. No other person anywhere in the picture.",
+      "event_en": "Edmund, dying, points to the prison tent to send rescuers.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Edmund",
@@ -1293,60 +1339,190 @@
       ],
       "kind": "event",
       "must_show": [
-       "Edmund",
-       "a messenger",
-       "a piece of parchment"
+       "Edmund lying on the ground",
+       "a messenger running toward the prison tent",
+       "the prison tent with dark shadows",
+       "a fallen helmet"
       ],
-      "people_en": "exactly 2 people: Edmund and a messenger, nobody else",
-      "others": [],
+      "people_en": "exactly 2 people: Edmund and the messenger, nobody else",
+      "others": [
+       "messenger: a man in a dark tunic, running toward the prison, blond hair, clothes in forest green and red, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Edmund: regretful, dying, pain; messenger: sad, shocked",
+      "emotion_en": "Edmund: eyes wide with panic and regret, hand reaching out; messenger: determined and urgent",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Edmund",
-       "action": "confessing",
-       "receiver": "messenger",
-       "object": "confession parchment",
-       "place": "military camp",
-       "result": "the truth about Cordelia's execution is revealed too late"
+       "action": "orders the rescue",
+       "receiver": "the messenger",
+       "object": "a command",
+       "place": "the military camp",
+       "result": "the rescue mission begins too late"
       },
       "roles": {
-       "Edmund": "pointing feebly to the parchment",
-       "messenger": "holding the parchment and bowing his head in grief"
+       "Edmund": "the dying man, pointing toward the prison to save Cordelia",
+       "messenger": "the courier, running to deliver the urgent message"
       }
      },
      {
-      "visual_en": "Medium-wide shot captures the tragic scene of Lear cradling Cordelia's lifeless body in his arms. Lear, in his teal mantle, bows his head, his face a mask of devastating sorrow. Foreground: a wooden bench, a dropped crown, and a single withered flower. Middle ground: the interior of a dark, rain-drenched tent, wooden support beams, and shadows. Background: the stormy twilight sky seen through the tent's open flap, with banners fluttering in the wind. The light is very dim, cool, and melancholic, with deep shadows emphasizing the finality of the scene. No other person anywhere in the picture.",
-      "event_en": "Lear cradles the body of Cordelia and dies of grief.",
+      "visual_en": "Medium shot from the head to the hips. Lear sits on the ground, cradling the lifeless Cordelia in his arms. His face is a mask of unbearable grief, his eyes fixed on her pale, still features. Foreground: a discarded, empty rope lying on the ground, hinting at the tragedy. Middle ground: the dark, heavy fabric of the prison tent entrance. Background: the stormy twilight sky with flashes of distant violet lightning. The light is cold and pale, casting long shadows. The scene is one of profound silence and sorrow. No other person anywhere in the picture.",
+      "event_en": "Lear cradles the body of Cordelia in his arms, his face full of grief.",
       "location": "military_camp_near_dover",
       "characters_present": [
        "Lear"
       ],
       "kind": "event",
       "must_show": [
-       "Lear",
-       "Cordelia's body",
-       "a wooden bench"
+       "Lear holding Cordelia",
+       "Cordelia's still form",
+       "a storm-darkened sky",
+       "the corner of a prison tent"
       ],
-      "people_en": "exactly 1 person: Lear, nobody else (the lifeless body of Cordelia is an object)",
-      "others": [],
+      "people_en": "exactly 1 person: Lear, nobody else",
+      "others": [
+       "Cordelia, lying lifeless in Lear's arms, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Lear: devastated, weeping, face filled with pure sorrow",
+      "emotion_en": "Lear: face twisted in deep, inconsolable sorrow, eyes wet with tears",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lear",
-       "action": "cradling",
-       "receiver": "Cordelia's body",
-       "object": "the dead body",
-       "place": "military camp",
+       "action": "cradles Cordelia",
+       "receiver": "Cordelia",
+       "object": "lifeless body",
+       "place": "prison tent",
        "result": "Lear dies of grief"
       },
       "roles": {
-       "Lear": "cradling Cordelia's lifeless body in his arms and bowing his head in grief"
+       "Lear": "the grieving father, holding his dead daughter"
+      }
+     }
+    ]
+   },
+   {
+    "part": "analysis",
+    "narration_fa": "این اثر نمایشنامه‌ای تراژیک است که ویلیام شکسپیر آن را در اواخر هزار و ششصد و پنج یا اوایل هزار و ششصد و شش میلادی نوشته است. موضوع اصلی کتاب پیامدهای آزمون عشق شاه لیر است که در آن قدرت و سرزمین خود را بر اساس میزان چاپلوسی دخترانش تقسیم می‌کند. این نمایش درباره مفاهیمی چون نابینایی، جنون و سرشت انسان است. این اثر در دنیایی پیش از روم باستان در بریتانیا جریان دارد و تاریکی لحن و پیچیدگی شعری آن برجسته است.",
+    "spoken_fa": "این اثر نمایشنامه‌ای تراژیک است که ویلیام شکسپیر آن را در اواخر هزار و ششصد و پنج یا اوایل هزار و ششصد و شش میلادی نوشته است. موضوع اصلی کتاب پیامدهای آزمون عشق شاه لیر است که در آن قدرت و سرزمین خود را بر اساس میزان چاپلوسی دخترانش تقسیم می‌کند. این نمایش درباره مفاهیمی چون نابینایی، جنون و سرشت انسان است. این اثر در دنیایی پیش از روم باستان در بریتانیا جریان دارد و تاریکی لحن و پیچیدگی شعری آن برجسته است.",
+    "source_en": "",
+    "characters_present": [],
+    "beats": [
+     "این اثر نمایشنامه‌ای تراژیک است که ویلیام شکسپیر آن را در اواخر هزار و ششصد و پنج یا اوایل هزار و ششصد و شش میلادی نوشته است. موضوع اصلی کتاب پیامدهای آزمون عشق شاه لیر است که در آن قدرت و سرزمین خود را بر اساس میزان چاپلوسی دخترانش تقسیم می‌کند.",
+     "این نمایش درباره مفاهیمی چون نابینایی، جنون و سرشت انسان است. این اثر در دنیایی پیش از روم باستان در بریتانیا جریان دارد و تاریکی لحن و پیچیدگی شعری آن برجسته است."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Lear stands at a large, ornate wooden map table in the great hall. He points toward a section of the map with his finger. Foreground: a heavy bronze seal on the table. Middle ground: the massive granite pillars of the hall, hung with wool tapestries depicting stags. Background: the high oak throne draped in a wolf pelt. The room is filled with the warm, flickering amber light of iron-basket braziers. The atmosphere is grand and imposing. No other person anywhere in the picture.",
+      "event_en": "Lear stands before a map table, dividing his kingdom among his daughters.",
+      "location": "throne_hall_of_lears_palace",
+      "characters_present": [
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear pointing at a large wooden map on the table",
+       "the royal throne in the background",
+       "tapestries on the stone walls",
+       "braziers casting golden light"
+      ],
+      "people_en": "exactly 1 person: Lear, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: stern, proud, and authoritative",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Lear",
+       "action": "divides his kingdom",
+       "receiver": "his daughters",
+       "object": "a map of Britain",
+       "place": "throne hall",
+       "result": "the kingdom is divided"
+      },
+      "roles": {
+       "Lear": "the king, pointing at the map to divide his lands"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Lear walks through the rain-drenched moorland, his teal mantle soaked and heavy. He looks around with a lost, confused expression. Foreground: a cluster of storm-lashed boulders and sodden heather. Middle ground: the dilapidated turf-and-wattle hovel with its sagging thatch roof. Background: the pitch-black sky split by jagged violet lightning. The scene is cold, dark, and chaotic, with mud puddles reflecting the lightning flashes. No other person anywhere in the picture.",
+      "event_en": "Lear wanders the stormy heath, his mind failing him.",
+      "location": "stormy_heath_and_hovel",
+      "characters_present": [
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear stumbling over a rocky path",
+       "the dilapidated shepherd's hovel",
+       "jagged lightning in the sky",
+       "driving rain"
+      ],
+      "people_en": "exactly 1 person: Lear, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: lost, wide-eyed, expression of inner turmoil and confusion",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Lear",
+       "action": "wanders in the storm",
+       "receiver": "the heath",
+       "object": "a hovel",
+       "place": "the stormy heath",
+       "result": "Lear goes mad"
+      },
+      "roles": {
+       "Lear": "the mad king, wandering through the storm"
+      }
+     }
+    ]
+   },
+   {
+    "part": "analysis",
+    "narration_fa": "هنگامی که این اثر پدید آمد، نسخه‌های متعددی از آن به چاپ رسید و اجرای آن از سال هزار و ششصد و شش میلادی آغاز شد. مردم هنوز این کتاب را می‌خوانند زیرا روابط خانوادگی، فریب، قدرت و سقوط انسان را با عمق زیادی به تصویر می‌کشد. درس این کتاب برای زندگی امروز این است که اعتماد کورکورانه به چاپلوسی و راندن کسانی که حقیقت را با صداقت می‌گویند، انسان را به سوی نابودی و پشیمانی می‌برد.",
+    "spoken_fa": "هنگامی که این اثر پدید آمد، نسخه‌های متعددی از آن به چاپ رسید و اجرای آن از سال هزار و ششصد و شش میلادی آغاز شد. مردم هنوز این کتاب را می‌خوانند زیرا روابط خانوادگی، فریب، قدرت و سقوط انسان را با عمق زیادی به تصویر می‌کشد. درس این کتاب برای زندگی امروز این است که اعتماد کورکورانه به چاپلوسی و راندن کسانی که حقیقت را با صداقت می‌گویند، انسان را به سوی نابودی و پشیمانی می‌برد.",
+    "source_en": "",
+    "characters_present": [],
+    "beats": [
+     "هنگامی که این اثر پدید آمد، نسخه‌های متعددی از آن به چاپ رسید و اجرای آن از سال هزار و ششصد و شش میلادی آغاز شد. مردم هنوز این کتاب را می‌خوانند زیرا روابط خانوادگی، فریب، قدرت و سقوط انسان را با عمق زیادی به تصویر می‌کشد. درس این کتاب برای زندگی امروز این است که اعتماد کورکورانه به چاپلوسی و راندن کسانی که حقیقت را با صداقت می‌گویند، انسان را به سوی نابودی و پشیمانی می‌برد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Edgar stands in the center of the courtyard, his purple tunic worn and dusty. He looks toward the heavy wooden stocks near the gateway. Foreground: an iron-reinforced portcullis frame. Middle ground: the grey, drystone defensive walls of the castle. Background: the overcast sky of late evening, with smoky red torches casting long shadows across the uneven cobbles. The atmosphere is somber and reflective, highlighting the cost of the deceptions he witnessed. No other person anywhere in the picture.",
+      "event_en": "Edgar, in his beggar's rags, stands in the courtyard, reflecting on his journey.",
+      "location": "gloucesters_castle_courtyard",
+      "characters_present": [
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edgar in his worn tunic",
+       "the heavy wooden stocks",
+       "the stone castle walls",
+       "smoky torches"
+      ],
+      "people_en": "exactly 1 person: Edgar, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edgar: thoughtful, weary, and observant",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Edgar",
+       "action": "reflects on the truth",
+       "receiver": "himself",
+       "object": "the castle courtyard",
+       "place": "Gloucester's castle",
+       "result": "the truth is revealed"
+      },
+      "roles": {
+       "Edgar": "the disguised nobleman, standing amidst the ruins of his father's house"
       }
      }
     ]
@@ -1366,33 +1542,38 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Side-view medium-wide shot shows the blinded Gloucester standing in his castle courtyard. His eyes are covered with simple linen bandages, and he stands with his hands outstretched as if feeling the cold stone. Foreground: the iron blinding irons on a brazier, scattered straw, and a piece of broken stone. Middle ground: the imposing gray drystone defensive walls, the heavy timber gates, and the iron-reinforced portcullis. Background: the dark, overcast sky over the rugged ridges. The light is harsh and cold, casting deep shadows that emphasize the gravity of the scene. No other person anywhere in the picture.",
-      "event_en": "Gloucester stands blinded in his courtyard, reflecting on his past mistakes.",
-      "location": "gloucesters_castle_courtyard",
-      "characters_present": [],
+      "visual_en": "Medium shot from the head to the hips. Lear is seated on the cold earth of the camp, holding his daughter. His expression is one of absolute sorrow. Foreground: a discarded, mud-stained red and white banner. Middle ground: the interior of a command tent with ropes and wooden stakes. Background: the dim, grey twilight of the camp as the tragedy concludes. The light is soft and sad, reflecting the finality of their loss. No other person anywhere in the picture.",
+      "event_en": "Lear holds Cordelia, his grief reflecting the tragic end of his journey.",
+      "location": "military_camp_near_dover",
+      "characters_present": [
+       "Lear"
+      ],
       "kind": "event",
       "must_show": [
-       "Gloucester",
-       "blinding irons",
-       "stone walls"
+       "Lear's sorrowful face",
+       "Cordelia in his arms",
+       "the backdrop of the military camp",
+       "a fallen banner"
       ],
-      "people_en": "exactly 1 person: the blinded Gloucester, nobody else",
-      "others": [],
+      "people_en": "exactly 1 person: Lear, nobody else",
+      "others": [
+       "Cordelia, lying lifeless, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Gloucester: pained, introspective, sad, eyes covered by bandages",
+      "emotion_en": "Lear: deeply sorrowful, eyes closed, head bowed",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
       "event_card": {
-       "doers": "Cornwall",
-       "action": "gouging eyes",
-       "receiver": "Gloucester",
-       "object": "blinding irons",
-       "place": "castle courtyard",
-       "result": "Gloucester is blinded for his loyalty"
+       "doers": "Lear",
+       "action": "mourns Cordelia",
+       "receiver": "Cordelia",
+       "object": "lifeless body",
+       "place": "the military camp",
+       "result": "Lear dies of grief"
       },
       "roles": {
-       "Gloucester": "standing in the center of the courtyard, hands held out as if searching for truth"
+       "Lear": "the tragic king, mourning the loss of his truth-telling daughter"
       }
      }
     ]
@@ -1412,37 +1593,36 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "Low-angle medium-wide shot shows Lear standing protectively in front of Cordelia as British soldiers approach them. Lear, in his teal mantle, looks defiant despite his age. Cordelia, in her burgundy kirtle, holds his arm. Foreground: muddy, trampled grass, a discarded shield, and a broken wooden spear. Middle ground: the rows of conical leather tents, timber palisades, and the encroaching soldiers. Background: the grey, stormy sky above the chalk ridges. The light is dim and dramatic, with the battle's smoke creating a hazy, ominous atmosphere. No other person anywhere in the picture except the soldiers.",
-      "event_en": "The British army defeats the French forces, capturing Lear and Cordelia.",
-      "location": "military_camp_near_dover",
+      "visual_en": "Medium-wide shot from head to knees. Edgar stands before the empty wooden punishment stocks. He holds his father's gold medallion in his hand, looking down at it with a sad, serious expression. Foreground: the heavy, iron-reinforced stocks on the cobbles. Middle ground: the stone stairs leading to the inner hall. Background: the overcast sky of the castle courtyard, with cold light filtering down. The atmosphere is quiet, heavy with the memory of the betrayal and the cost of the deceit. No other person anywhere in the picture.",
+      "event_en": "Edgar stands beside the empty stocks where his father once suffered, holding his father's medallion.",
+      "location": "gloucesters_castle_courtyard",
       "characters_present": [
-       "Lear",
-       "Cordelia"
+       "Edgar"
       ],
       "kind": "event",
       "must_show": [
-       "Lear",
-       "Cordelia",
-       "British soldiers"
+       "Edgar holding a medallion",
+       "the empty wooden stocks",
+       "the stone courtyard",
+       "a dark iron brazier"
       ],
-      "people_en": "exactly 2 main people: Lear and Cordelia; a group of British soldiers in the background, nobody else",
+      "people_en": "exactly 1 person: Edgar, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lear: shocked, protective; Cordelia: dignified, resilient",
+      "emotion_en": "Edgar: solemn, eyes fixed on the empty stocks",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
       "event_card": {
-       "doers": "British soldiers",
-       "action": "capturing",
-       "receiver": "Lear and Cordelia",
-       "object": "shackles",
-       "place": "military camp",
-       "result": "Lear and Cordelia are taken prisoner"
+       "doers": "Edgar",
+       "action": "stands by the stocks",
+       "receiver": "the empty place",
+       "object": "a gold medallion",
+       "place": "the courtyard",
+       "result": "the truth remains"
       },
       "roles": {
-       "Lear": "standing in front of Cordelia to protect her from the soldiers",
-       "Cordelia": "clinging to Lear's arm while facing the soldiers"
+       "Edgar": "the witness of the truth, standing at the site of his father's suffering"
       }
      }
     ]
@@ -1939,48 +2119,31 @@
   "gate_notes": {
    "round": 1,
    "retelling": [
-    "King Lear, an aging monarch, attempts to divide his kingdom among his three daughters based on their professions of love.",
-    "He banishes his youngest daughter, Cordelia, for her honesty, and exiles his loyal advisor, Kent.",
-    "Lear stays with his other daughters, Goneril and Regan, but they mistreat him and force him into a storm, causing his madness.",
-    "Simultaneously, Edmund deceives his father, Gloucester, causing his brother, Edgar, to flee.",
-    "Gloucester is blinded by Cornwall for helping Lear, but he is later saved and guided by his son, Edgar.",
-    "Cordelia leads an army to rescue her father, but they are captured and imprisoned by Edmund.",
-    "Albany discovers the treachery of Edmund and Goneril, leading to a duel where Edgar defeats Edmund.",
-    "Ultimately, Cordelia is executed in prison, leading a heartbroken Lear to die of grief.",
-    "The story serves as a warning against the dangers of vanity and manipulation."
+    "King Lear decides to divide his kingdom among his three daughters based on who expresses the most love.",
+    "He banishes his honest daughter Cordelia and his loyal advisor Kent, sending Cordelia to France without a dowry.",
+    "After being mistreated and expelled by his daughters Goneril and Regan, the King wanders into a storm and loses his sanity.",
+    "Meanwhile, Edmund tricks his father Gloucester into believing his son Edgar is a traitor, leading to Gloucester being blinded.",
+    "Edgar, disguised as a beggar, saves his father and eventually exposes the treachery of Edmund and Goneril.",
+    "Cordelia cares for the recovered King, but they are captured by the British army led by Edmund.",
+    "Edmund orders their execution, but is defeated in combat by Edgar and dies after confessing.",
+    "Although he tries to save them, Cordelia is found dead, causing Lear to die of grief."
    ],
    "confusing": [
     {
      "id": "5.0",
-     "problem": "It is not explained how Lear traveled to Regan's house or how much time passed between the events at Goneril's and Regan's houses."
-    },
-    {
-     "id": "11.2",
-     "problem": "It is mentioned that Regan died from a poison given by Goneril, but the narration never explained when or how this poisoning took place."
-    },
-    {
-     "id": "2.3",
-     "problem": "King of France is not explained: add ONE short sentence (or a clause) that says who or what it is, what it can do or why it matters, why it is in the story and how it is related to the hero"
-    },
-    {
-     "id": "8.0",
-     "problem": "Oswald is not explained: add ONE short sentence (or a clause) that says who or what it is, what it can do or why it matters, why it is in the story and how it is related to the hero"
-    },
-    {
-     "id": "4.0",
-     "problem": "the relation of Edmund and Gloucester is never said: add ONE short clause that says how they are related (only from the facts), so the viewer knows why they act toward each other as they do"
+     "problem": "It is mentioned that Lear went to Regan's house, but it is not explained who Cornwall is before he appears."
     },
     {
      "id": "11.0",
-     "problem": "the relation of Albany and Goneril is never said: add ONE short clause that says how they are related (only from the facts), so the viewer knows why they act toward each other as they do"
+     "problem": "Albany is introduced as a character without any prior mention or explanation of his relationship to the existing plot."
     },
     {
-     "id": "6.2",
-     "problem": "illogical when read literally; the author probably meant: A servant kills Cornwall during the conflict.. Say what REALLY happened"
+     "id": "4.0",
+     "problem": "Gloucester is not explained: add ONE short sentence (or a clause) that says who or what it is, what it can do or why it matters, why it is in the story and how it is related to the hero"
     },
     {
-     "id": "13.1",
-     "problem": "illogical when read literally; the author probably meant: The messengers arrived too late to stop the guards from hanging Cordelia.. Say what REALLY happened"
+     "id": "5.2",
+     "problem": "illogical when read literally; the author probably meant: The King suffered a mental breakdown due to extreme psychological distress.. Say what REALLY happened"
     },
     {
      "id": "1.2",
@@ -1995,7 +2158,7 @@
      "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
     },
     {
-     "id": "5.2",
+     "id": "6.2",
      "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
     },
     {
@@ -2005,6 +2168,14 @@
     {
      "id": "12.3",
      "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "13.3",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "6.0",
+     "problem": "first mention of Edmund: add a few words that tell who this person is (age or job and the relation to the hero)"
     }
    ],
    "irrelevant": [
@@ -2017,10 +2188,24 @@
    "missing": []
   },
   "visual_version": 32,
-  "story_defers": 0
+  "story_defers": 1,
+  "second_opinion": true,
+  "analysis_done": true,
+  "hook": "اگر انسان همه قدرت و ثروت خود را به پای تایید دروغین دیگران بریزد، چه چیزی برایش باقی می‌ماند؟",
+  "author": {
+   "gender": "man",
+   "look_en": "The man in his early forties is heavy-set with short white hair styled neatly, visible from behind. He wears a heavy chestnut brown doublet over a white linen shirt and dark trousers.",
+   "scenes_en": [
+    "The writer sits at a sturdy wooden writing desk, holding a sharp quill, examining a blank parchment, and dipping it into a small inkwell, all positioned in the lower part of the room.",
+    "The writer sits in a grand high-backed armchair, resting a heavy manuscript on his knees, clutching a quill pen, and glancing at a rolled-up parchment scroll resting down below.",
+    "The writer sits at a long library reading table, flipping through a thick leather-bound book, holding an iron bookmark, and resting his hand near a small brass candleholder at the bottom.",
+    "The writer sits on a low wooden stool by a hearth, sketching plot notes with a goose feather pen on a loose sheet of paper, beside a heavy leather portfolio."
+   ]
+  }
  },
  "attempts": 0,
  "version": 26,
  "date": "2026-12-22",
- "defers": 1
+ "defers": 1,
+ "prep_done_date": "2026-12-22"
 }
