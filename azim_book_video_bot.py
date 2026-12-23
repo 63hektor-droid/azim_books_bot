@@ -6832,6 +6832,15 @@ def gemini_voice_allowed():
     return n < GEMINI_VIDEOS_PER_DAY
 
 
+MAX_FILL = 30.0      # a voice this many seconds short is filled with slightly longer pauses between paragraphs
+
+
+def scene_pause(total_talk, n):
+    """Pause after each scene: 0.25 s, a little longer only when the voice is slightly too short for an 8-minute video."""
+    gap = MIN_SECONDS * MIN_SLOW * 1.03 - (total_talk + 0.25 * n)
+    return 0.25 + (gap + 0.5) / n if n and 0 < gap <= MAX_FILL else 0.25
+
+
 def make_voice(scenes, kind, names=None):
     """ONE engine and ONE voice for the WHOLE video. If Gemini TTS fails on any paragraph, the whole video is
     read again by Pocket TTS (never one paragraph with one voice and the next with another)."""
@@ -6996,6 +7005,10 @@ def _make_voice(scenes, kind, names, use_gemini):
     if any(abs(t_ - 1.0) > 0.001 for t_ in tempos):
         print("Voice speed evened out: " + ", ".join(f"{t_:.2f}" for t_ in tempos), flush=True)
     raw = [d / t_ for d, t_ in zip(raw, tempos)]
+    global PAD
+    PAD = scene_pause(sum(raw), len(raw))
+    if PAD > 0.25:
+        print(f"Voice a little short: pause between paragraphs is {PAD:.2f} s.", flush=True)
     total = sum(d + PAD for d in raw)
     factor = 1.0
     if total > MAX_SECONDS:
@@ -11145,7 +11158,9 @@ def run_self_tests():
         _pn = {}
         check("صدای کوتاه کتاب را رد نمی‌کند", "King Lear" not in rejected_titles(_w8) and "King Lear" in rejected_titles(_w8 * 2)
               and [wait_for_main_voice(_pn, "pocket") for _ in range(4)] == [True, True, True, False]
-              and not wait_for_main_voice(None, "pocket") and not wait_for_main_voice({"a": 1}, "gemini"))
+              and not wait_for_main_voice(None, "pocket") and not wait_for_main_voice({"a": 1}, "gemini")
+              and scene_pause(500, 18) == 0.25 and scene_pause(300, 18) == 0.25
+              and 431 - 4.5 + scene_pause(431 - 4.5, 18) * 18 >= MIN_SECONDS * MIN_SLOW * 1.03)
         check("رد نرم کتاب", "Pinocchio" not in rejected_titles(_rj) and "Pinocchio" in rejected_titles(_r2) and "Old Book" in rejected_titles(_r3))
         check("فقط کتاب بدون حق نشر", first_publication_year({"text": "It was first published in 1950 by Geoffrey Bles."}) == 1950
               and first_publication_year({"text": "A novel published in 1847 under a pen name."}) == 1847
