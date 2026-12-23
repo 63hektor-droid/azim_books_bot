@@ -330,12 +330,12 @@ def rejected_titles(rejected):
     # a famous book that failed only because its first script/voice was too short (a weak writing run) is NOT lost at the first failure
     short_n = {}
     for r in rejected:
-        if isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a 3-minute video"):
+        if isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a"):
             short_n[r.get("title_en")] = short_n.get(r.get("title_en"), 0) + 1
     return [r["title_en"] if isinstance(r, dict) else str(r) for r in rejected
             if not (isinstance(r, dict) and "no usable Plot section" in str(r.get("reason") or "")
                     and tag not in str(r.get("reason") or ""))
-            and not (isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a 3-minute video")
+            and not (isinstance(r, dict) and str(r.get("reason") or "").startswith("too short for a")
                      and short_n.get(r.get("title_en"), 0) < SHORT_RETRIES)]
 
 
@@ -2865,6 +2865,17 @@ def recheck_story(data, book, src):
 MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 900)   # story + analysis; below this the video is shorter than 8 minutes
 
 
+SHORT_WAITS = 3      # how many times a finished script waits for the Gemini voice before the book is given up
+
+
+def wait_for_main_voice(pending, engine):
+    """The backup voice (Pocket TTS) reads faster, so a script can be long enough for Gemini and too short for it."""
+    if pending is None or engine == "gemini" or int(pending.get("short_waits") or 0) >= SHORT_WAITS:
+        return False
+    pending["short_waits"] = int(pending.get("short_waits") or 0) + 1
+    return True
+
+
 def expand_short_script(script, book, src, target_words):
     """The narration is too short for a 3-minute video: the story scenes are told again a little LONGER (more cause, action and
     result of the SAME event, only facts of the source), instead of rejecting a good book. Returns the script (unchanged when it failed)."""
@@ -2902,8 +2913,13 @@ Return JSON exactly: {{"scenes": [{{"i": <same number>, "fa": "the longer Persia
             except Exception:  # noqa: BLE001
                 continue
             old = scenes[i]["narration_fa"] if i in idx else ""
+            if not (old and len(old.split()) < len(t.split()) <= len(old.split()) * 3) or re.search(r"[A-Za-z0-9]", t):
+                print(f"Length repair: scene {i} not used ({len(old.split())} -> {len(t.split())} words, "
+                      f"Latin or digit: {bool(re.search(r'[A-Za-z0-9]', t))})", flush=True)
             if old and len(old.split()) < len(t.split()) <= len(old.split()) * 3 and not re.search(r"[A-Za-z0-9]", t):
                 got[i] = t
+        if not got:
+            print(f"Length repair: no longer scene was returned (story scenes: {len(idx)}).", flush=True)
         if got:
             for i, t in got.items():
                 scenes[i]["narration_fa"] = t
@@ -10954,6 +10970,7 @@ KNOWN_ERRORS = (
     ("E111", "بخش پایانی حدود ۳۰ درصد ویدئو بود", "حداکثر ۱۰ درصد", "پایان کوتاه"),
     ("E112", "متن شخصی کاربر با صدای دیگر و خراب خوانده شد", "با همان صدای ویدئو و کلمه‌به‌کلمه", "متن شخصی با همان صدا"),
     ("E113", "نقطه و دونقطهٔ زیرنویس سمت اشتباه می‌افتاد", "هر خط زیرنویس راست‌به‌چپ", "نقطه سمت درست"),
+    ("E114", "کتاب مشهور (شاه لیر) به‌خاطر کوتاه بودن صدا همان بار اول برای همیشه رد شد", "بار اول دوباره امتحان می‌شود؛ با صدای پشتیبان متن نگه داشته می‌شود تا صدای Gemini بخواند", "صدای کوتاه کتاب را رد نمی‌کند"),
 )
 
 
@@ -11124,6 +11141,11 @@ def run_self_tests():
         _rj = [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: x"}]
         _r2 = _rj + [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: y"}]
         _r3 = [{"title_en": "Old Book", "reason": "Gemini blocked the prompt: z"}]
+        _w8 = [{"title_en": "King Lear", "reason": "too short for an 8-minute video: x"}]
+        _pn = {}
+        check("صدای کوتاه کتاب را رد نمی‌کند", "King Lear" not in rejected_titles(_w8) and "King Lear" in rejected_titles(_w8 * 2)
+              and [wait_for_main_voice(_pn, "pocket") for _ in range(4)] == [True, True, True, False]
+              and not wait_for_main_voice(None, "pocket") and not wait_for_main_voice({"a": 1}, "gemini"))
         check("رد نرم کتاب", "Pinocchio" not in rejected_titles(_rj) and "Pinocchio" in rejected_titles(_r2) and "Old Book" in rejected_titles(_r3))
         check("فقط کتاب بدون حق نشر", first_publication_year({"text": "It was first published in 1950 by Geoffrey Bles."}) == 1950
               and first_publication_year({"text": "A novel published in 1847 under a pen name."}) == 1847
@@ -11474,6 +11496,11 @@ def main():
         except ScriptTooShort as e:
             if _try >= 2:
                 # three length repairs did not help: only now the book is rejected (the rule: every video is longer than 3 minutes)
+                if wait_for_main_voice(pending, VOICE_USED.get("engine")):
+                    pending["attempts"] = max(0, int(pending.get("attempts", 0)) - 1)    # a wait is not a failed try
+                    save_json(PENDING_FILE, pending)
+                    print(f"WAIT: {e} with the backup voice. The script is kept; a later run reads it with the Gemini voice.", flush=True)
+                    sys.exit(0)
                 print(f"STOP: {e}. The book is rejected and the next run takes another book.", flush=True)
                 reject_book(rejected, book, f"too short for an 8-minute video: {e}")
                 save_json(REJECTED_FILE, rejected)
