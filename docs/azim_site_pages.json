@@ -403,5 +403,14 @@
   "author_en": "William Shakespeare",
   "date": "2026-12-21",
   "cover": true
+ },
+ {
+  "slug": "king-lear",
+  "title_fa": "شاه لیر",
+  "title_en": "King Lear",
+  "author_fa": "ویلیام شکسپیر",
+  "author_en": "William Shakespeare",
+  "date": "2026-12-23",
+  "cover": true
  }
 ]

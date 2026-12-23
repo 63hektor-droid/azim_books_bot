@@ -899,5 +899,16 @@
   "wiki": "Othello",
   "date": "2026-12-21",
   "posted_at": "2026-12-21T07:50+03:30"
+ },
+ {
+  "title_en": "King Lear",
+  "title_fa": "شاه لیر",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-23",
+  "wiki": "King Lear",
+  "date": "2026-12-23",
+  "posted_at": "2026-12-23T15:01+03:30"
  }
 ]

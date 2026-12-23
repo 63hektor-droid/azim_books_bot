@@ -1,12 +1,13 @@
 {
- "hands": 39.76,
- "style": 92.16,
- "face": 26.11,
- "animal": 18.05,
- "head": 15.95,
- "legs": 9.97,
- "people": 18.58,
- "invented": 1.53,
- "child": 0.88,
- "empty": 0.72
+ "hands": 37.8,
+ "style": 99.34,
+ "face": 36.19,
+ "animal": 22.34,
+ "head": 13.56,
+ "legs": 8.47,
+ "people": 21.79,
+ "invented": 1.3,
+ "child": 0.75,
+ "empty": 0.61,
+ "weapon": 1.0
 }
