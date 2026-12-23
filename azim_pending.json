@@ -1,0 +1,2236 @@
+{
+ "book": {
+  "title_en": "King Lear",
+  "title_fa": "شاه لیر",
+  "author_en": "William Shakespeare",
+  "author_fa": "ویلیام شکسپیر",
+  "wikipedia_title_en": "King Lear",
+  "wikipedia_title_fa": "",
+  "book_type": "play",
+  "author_gender": "man"
+ },
+ "src": {
+  "text": "INTRODUCTION (what the novel is, who wrote it, when):\nThe Tragedy of King Lear, often shortened to King Lear, is a tragedy written by William Shakespeare in late 1605 or early 1606. Set in pre-Roman Britain, the play depicts the consequences of King Lear's love-test, in which he divides his power and land according to the praise of his daughters. The play is known for its dark tone, complex poetry, and prominent motifs concerning blindness, madness and human nature.\nThe earliest known performance was on Saint Stephen's Day in 1606. Modern editors derive their texts from three extant publications: the 1608 quarto (Q1), the 1619 quarto (Q2, unofficial and based on Q1), and the 1623 First Folio. The quarto versions differ significantly from the folio version.\nIn 1681, after the English Restoration, Nahum Tate produced a revised version with a romantic subplot and a less bleak ending. This version displaced Shakespeare's from the professional s\n\nPLOT (an editor-reviewed concise summary of the whole story, 709 words; the ONLY source of the events):\nThe play begins with the Earls of Gloucester and Kent discussing Lear's succession plans. Gloucester introduces his illegitimate son, Edmund. The court arrives and Lear announces he will finalise the marriage of his youngest daughter, Cordelia, to either the Duke of Burgundy or the King of France. Lear will also abdicate, granting a third of his kingdom to each daughter, provided they declare their love for him. Goneril and Regan make flattering speeches but Cordelia says she loves him according to her duty. Outraged, Lear disowns Cordelia, dividing her inheritance between her two sisters. Lear sets conditions: he retains the title of king, he will reside with Goneril and Regan, and he keeps a retinue of a hundred knights. Kent chastises Lear for abdicating and for disowning Cordelia, so Lear banishes him. Lear offers Cordelia without a dowry to her suitors. France accepts, admiring her honesty.\nAmbitious Edmund resents the way he carries a stigma for his birth and plots to supplant his legitimate brother, Edgar, with a forged letter. Meanwhile, rather than leaving, Kent has disguised himself as 'Caius'. Lear hires him after he beats Goneril's servant, Oswald, for lack of manners. Goneril has lost patience with hosting the king and his retinue of knights, who have become a disorderly mob, and so orders him to dismiss half his knights. Enraged, Lear curses Goneril and threatens to take back his power, before departing for Regan's residence. In a private conversation, Lear fears he might be going mad. After encouraging Edgar to fly the castle, Edmund insinuates his brother was planning to murder Gloucester. Convinced, the earl disinherits Edgar, proclaiming him an outlaw. Edgar is pursued across the countryside, causing him to adopt the persona of a mad beggar named Tom o' Bedlam.\nRegan and her husband, the Duke of Cornwall, arrive at Gloucester's home. Kent and Oswald quarrel, leading Cornwall and Regan to place Kent in the stocks. When Lear sees his messenger stocked, he struggles to control his rage. Together, Goneril and Regan decide to dismiss his knights. Lear goes mad, running out into a storm. Regan, Goneril, and Cornwall shut the gates after him, despite Gloucester's protests. Lear and the Fool are found on the heath by Kent, who leads them to shelter. In a hovel, they encounter Edgar as the mad beggar. During the stormy night, Gloucester arrives and encourages Kent to take Lear to Dover, where he knows a French army will land to restore the king. Edmund reveals Gloucester's intelligence to Cornwall and Regan. When Gloucester returns, Cornwall gouges out his eyes as retribution. One of Cornwall's servants intervenes, mortally wounding Cornwall. Discovering Edmund's betrayal, Gloucester realises that Edgar was innocent. The blinded earl is thrown out, hiring Poor Tom, whom he fails to recognise as his outlawed son, to lead him to Dover.\n\nGoneril instructs Oswald to kill Gloucester and to deliver a letter to Edmund, for whom she has an adulterous infatuation. The widowed Regan is also attracted to Edmund, who is pitting the two sisters against each other. Edgar tricks the suicidal Gloucester into thinking he has survived a leap from the cliffs of Dover. They meet Lear again, who discourses madly about kingship, flattery, and hypocrisy. Oswald tries to kill Gloucester but is slain by Edgar. In Oswald's pocket, Edgar finds Goneril's letter to Edmund. Cordelia is reconciled with Lear, whose madness abates enough for him to ask her forgiveness. Regan, Goneril, Albany, and Edmund meet with their forces, preparing for battle. In disguise, Edgar gives Goneril's letter to Albany. The British defeat the French, capturing Lear and Cordelia. Edmund sends them to prison with covert orders for execution.\nRegan declares she will marry Edmund, not knowing she has been poisoned by Goneril. Albany uses the letter to proclaim Edmund and Goneril as traitors. Regan collapses and dies. Edmund calls for trial by combat and Edgar appears as an anonymous champion, defeating Edmund. Goneril flees, killing herself off-stage. Edgar reveals himself and Gloucester's recent death. A repentant, dying Edmund discloses his order to kill Lear and Cordelia. Lear carries the dead Cordelia in his arms, before dying of grief. Albany offers to share power: Kent refuses, expecting soon to follow Lear into the grave. Edgar neither accepts nor declines.\n\nSECOND SOURCE - PLOT from the Persian Wikipedia (another editor's summary of the SAME novel: use it to confirm events, to fill what the English PLOT skips and to understand a term; when they disagree the English PLOT wins; write every name as in the English text):\nINTRODUCTION (Persian): شاه لیر یا لیرشاه (انگلیسی: King Lear) نمایشنامه تراژیک اثر ویلیام شکسپیر در ردیف بزرگ‌ترین و ارزنده‌ترین آثار وی جای دارد. به احتمال زیاد وی آن را در سال ۱۶۰۵ نوشته است. تاکنون آثار متعددی بر اساس این نمایشنامه در ایران اجرا و به روی صحنه رفته‌اند.\n\nPLOT: پرده اول: صحنه اول (واقع در قصر شاه لیر): در اولین صحنه، لیر شاه قصد دارد قلمروهای تحت فرمان خود را به دخترانش واگذار کند و به همین جهت از دخترانش توقع دارد که با کلمات تسلی بخش میزان علاقهٔ خود به پدرشان را بیان کنند. گونریل و ریگان با کلمات چرب و نرم پدرشان را رام کرده و سهم خود را می‌گیرند ولی کوردیلیا، دختر کوچک شاه که عمیقاً پدرش را دوست دارد و زبان چاپلوسی ندارد مورد خشم پدر قرار گرفته و هیچ سهمی نمی‌گیرد. لرد کنت که از تصمیم عجولانه و نابخردانه لیر در خشم است، به او اعتراض می‌کند و به این ترتیب لیر به او فرصتی پنج روزه برای رفتن از کشور می‌دهد. دوک بورگندی که قبلاً قرار بود شوهر کوردیلیا باشد (ولی هدفش از این عشق تنها رسیدن به پول و مقام بود) با بدگویی‌های شاه از او، از ازدواج منصرف می‌شود و به این ترتیب با خشم جنون آمیز لیر کوردیلیا به یک باره از قامت محبوب‌ترین فرزند به منفورترین موجود در نظر پدرش تبدیل شده و بدون هیچ گونه مراسمی مثل یک کنیز به پادشاه فرانسه داده می‌شود، ولی پادشاه فرانسه که عاشق کوردیلیا شده او را به عنوان ملکه فرانسه به سرزمین خود می‌برد. در پایان این صحنه گونریل و ریگان با هم خصوصی صحبت کرده و برخلاف ادعایشان لیر را پیرمرد احمق خطاب می‌کنند. صحنه دوم (واقع در تالاری در خانه گلوستر): ادموند پسر نامشروع گلوستر به‌دلیل اینکه مردم بین او و ادگار فرق می‌گذارند و او را برتر از خودش می‌دانند عصبانی است و به همین دلیل با یک نامهٔ جعلی طوری تظاهر می‌کند که گویی ادگار قصد دارد املاک گلوستر را تصاحب کند. گلوستر امر می‌دهد که ادموند از صحت و سقم این قضیه مطلع شود. ادموند هم به ادگار می‌گوید که پدرش بسیار از دست او خشمگین است و برای همین توصیه می‌کند که به منزل او بیاید و مسلح باشد چون احتمال هر کاری از سوی گلوستر بعید نیست. صحنه سوم (اتاقی در خانه دوک آلبانی): گونریل که به واسطهٔ چاپلوسی اش بر نیمی از سرزمین حاکم است با ازوالد صحبت می‌کند و پرده از روحیات درونی خود برمی‌دارد. او دستور می‌دهد که تمام خدمتکارانش و اعضای قصر نسبت به لیر و ملازمانش (صد شوالیه وفادار به شاه) بی اعتنایی کنند تا لیر دست از رفتارش که به عقیدهٔ گونریل گستاخانه است، بردارد. صحنه چهارم (تالاری در قصر): لرد کنت که قصد دارد دوباره در رکاب شاه باشد با هویت جعلی خودش را به امپراتور نزدیک می‌کند و ملازم او می‌شود. از آن سو افراد گونریل به فرمانش، یک رفتار تحقیرآمیز نسبت به شاه در پیش می‌گیرند که باعث خشونت بیشتر لیر و نزدیکانش می‌شود. گونریل قصد دارد کاری کند تا لیر تمام ملازمانش که اکثراً شوالیه‌های وفادار هستند را از خود دور کند تا نفوذش در قصر کمرنگ شود. با رفتاری که در پیش می‌گیرد لیر افسوس می‌خورد که چرا کوردیلیا را بیرون کرد و بعد دخترش را نفرین کرده و برای یک رفتار محترمانه راهی منزل ریگان می‌شود، غافل از اینکه پیش از این گونریل، ریگان را هم با خود هم رأی کرده است تا جلوی نفوذ پدرش را بگیرد. صحنه پنجم (حیاط روبروی قصر): در این صحنهٔ کوتاه لیر فرمانی را به‌وسیلهٔ لرد کنت به گلوستر می‌فرستد و آماده می‌شود که به همراه دلقک به دیدار ریگان برود ولی دلقک مطمئن است که از این دیدار هم هیچ سودی نصیب لیر نمی‌شود. لیر در این صحنه عمیقاً برای کوردیلیا احساس افسوس می‌کند. پرده دوم: صحنه اول (قلعهٔ گلوستر): ادموند با حیله‌ای که سوار می‌کند، ادگار را خائن معرفی کرده و طی نبردی ساختگی خودش را زخمی کرده و گلوستر را نسبت به پسرش\n\nSECOND SOURCE - PLOT from the French Wikipedia (another editor's summary of the SAME novel: use it to confirm events, to fill what the English PLOT skips and to understand a term; when they disagree the English PLOT wins; write every name as in the English text):\nINTRODUCTION (French): Le Roi Lear (en anglais : King Lear) est une tragédie en cinq actes en vers et en prose, qu'on suppose avoir été écrite entre 1603 et 1606 par William Shakespeare et jouée le 26 décembre 1606 au palais de Whitehall de Londres en présence du roi Jacques Ier d'Angleterre. Shakespeare a placé l’action de cette pièce dans une Grande-Bretagne préchrétienne, soit vers 800 de notre ère, de façon que les personnages ne puissent trouver qu’en eux-mêmes et dans leur environnement terrestre la réponse à leurs souffrances et à leurs questionnements. La pièce s'inspire entre autres de l’Historia regum Britanniæ de Geoffroy de Monmouth, qui évoque la figure légendaire de Leir, roi mythique de l'île de Bretagne à l'époque celtique précédant la conquête romaine et de sa fille Cordélia. Elle contient une double intrigue (procédé habituel chez l'auteur) dont l'action secondaire contribue à renforcer les différents moments de l'action principale. Il existe deux versions distinctes de la pièce : The True Chronicle of the History of the Life and Death of King Lear and His Three Daughters (Chronique véridique de\n\nPLOT: Dans la grande salle du palais des rois de l'île de Bretagne, le vieux roi Lear réunit ses filles, leurs maris et son fidèle ami le comte de Kent. Il annonce son désir de se retirer du pouvoir et sa décision de diviser son royaume entre ses trois filles, Goneril mariée au duc d'Albany, Régane épouse de Cornouailles et Cordélia, la plus jeune, courtisée par le duc de Bourgogne et le roi de France. La plus large part sera offerte à celle qui saura lui déclarer qu'elle l'aime le plus. Alors que les deux aînées n'hésitent pas à jouer la carte de la flagornerie, Cordélia se montre sobre et sincère en affirmant qu'elle devra un jour la moitié de son affection à un futur mari bien qu'elle aime profondément son père. Blessé par cette réserve qui pique d'autant plus son orgueil qu'elle émane de son enfant préférée, Lear déshérite Cordélia, partage le royaume entre les deux autres sœurs, la chasse impitoyablement et annonce qu'il ira vivre alternativement sur les terres de Goneril et de Régane avec sa suite d'une centaine de chevaliers. Le comte de Kent, proche du roi, s'oppose à ce traitement injuste et tente de faire entendre raison au souverain qui, excédé, le bannit également. Apprenant l'infortune de Cordélia, le duc de Bourgogne renonce à ses vues mais le roi de France, sa passion raffermie par tant de vertus qu'il juge plus précieuses qu'une dot, annonce que Cordélia régnera sur la belle France où elle trouvera mieux que ce qu'elle a perdu. Parallèlement se déroule au château du comte de Gloucester une seconde intrigue sur le même thème de l'amour filial. Le comte a deux fils, Edgar, l'enfant légitime, et Edmond, son bâtard. Ce dernier trahit son père et son frère par ambition et pour gagner l'héritage auquel son statut de bâtard ne lui donne pas droit. Il déclare ainsi à la scène 2 « Ainsi donc, Edgar le légitime, il faut que j’aie votre patrimoine [...] Que je [le] doive à mon esprit, sinon à ma naissance ! ». Par une fausse lettre, qu'il révèle soi-disant contre son gré, Edmond démontre à Gloucester qu'Edgar cherche à usurper la succession tout en se montrant habilement le défenseur de son frère qu'il semble vouloir protéger du courroux de ce père. Dans un jeu de dupes, il pousse Edgar à se sauver pour mieux convaincre ensuite son père, en se blessant lui-même, que la raison de cette fuite est la lutte entre les deux frères provoquée par Edgar en raison du refus d'Edmond d'attenter à la vie du comte. Tous les hommes d'armes étant à sa recherche et les ports surveillés, Edgar trouve refuge dans la lande sous les oripeaux du pauvre Tom, mendiant de Bedlam. Cependant, Kent, décidé à protéger son roi, retourne déguisé au palais et, se présentant sous le nom de Caius, se fait engager comme serviteur par Lear. Il aide le roi à corriger Oswald, l'intendant de Goneril, qui, sur ordre de sa maîtresse se refusait à servir Lear. Celui-ci commence à réaliser l'ascendant que Goneril a pris sur son père : elle ne le respecte plus, lui ordonne de se mieux comporter et de réduire sa suite qu'elle accuse de se quereller avec ses gens. Le fou se moque des malheurs du roi et de cette inversion des rôles. Furieux, Lear annonce qu'il part pour la maison de Régane dont il pense qu'elle lui réservera une affection et un sort meilleur. Albany, pris à témoin, tente de raisonner son épouse mais Goneril lui reproche sa « douceur d'agneau » et envoie Oswald prévenir sa sœur\n\nSECOND SOURCE - PLOT from the German Wikipedia (another editor's summary of the SAME novel: use it to confirm events, to fill what the English PLOT skips and to understand a term; when they disagree the English PLOT wins; write every name as in the English text):\nINTRODUCTION (German): König Lear (frühneuenglisch The Tragedie of King Lear) ist ein Schauspiel von William Shakespeare. Das Werk handelt vom Schicksal Lears und seiner Töchter, die in den gewaltsamen Wirren einer Reichsteilung zu Tode kommen. Shakespeares Quellen waren die Historia Regum Britanniae des Geoffrey von Monmouth aus dem Jahr 1136 und Holinsheds Chronicles of England von 1587. Das Schauspiel entstand vermutlich um das Jahr 1606. Die früheste belegte Aufführung datiert vom 26. Dezember 1606 am englischen Hof. Die erste Druckausgabe ist die Quarto von 1608. In der First Folio von 1623 erschien eine revidierte Version. Die erste deutsche Übersetzung ist Wielands 1762 erschienene Prosaversion; die deutsche Erstaufführung fand 1778 in Hamburg unter der Regie von Friedrich Ludwig Schröder statt. Die bekannteste moderne Adaption des Werkes ist Akira Kurosawas Verfilmung unter dem Titel Ran.\n\nPLOT: Bibliographische Vorbemerkungen: Da von dem Text des Werkes zwei deutlich verschiedene Versionen existieren – die Quarto-Version von 1608 („The History of King Lear“) und die Folio-Version von 1623 („The Tragedy of King Lear“) –, bieten die Herausgeber der Shakespeare-Ausgaben unterschiedliche Lösungen an. Die Einzelausgabe des „The Oxford-Shakespeare“ von Stanley Wells gibt einen Quarto-basierten Text wieder. Jay Halio („New-Cambridge-Shakespeare“), Jonathan Bate („RSC“) und Grace Ioppolo („Norton“) drucken einen Folio-basierten Text. Reginald Foakes, der Herausgeber der dritten Arden-Ausgabe, hat – genauso wie seine Vorgänger W. J. Craig und Kenneth Muir – eine sogenannte Kompilation, einen Hybrid-Text aus Quarto und Folio, hergestellt. Die Herausgeber der Gesamtausgabe „The Oxford Shakespeare“ drucken die beiden frühen Textausgaben des Werkes als aus ihrer Sicht gleichermaßen autoritative Fassungen, die in unterschiedlichen Phasen der Werkgeschichte und Bühnenpraxis entstanden seien. Die hier wiedergegebene Darstellung der Handlung verwendet die zweisprachige Ausgabe von Frank Günther, deren Text auf der zweiten Arden-Ausgabe von Kenneth Muir basiert, der ebenso wie die dritte Arden-Ausgabe ein kollationierter Text ist. Auch der Herausgeber der englisch-deutschen Studienausgabe Werner Brönnimann bietet einen kollationierten Text, in dem (ähnlich wie in der Arden³-Ausgabe von Reginald Foakes) „Quarto-Only-Text“ durch ein hochgestelltes Q und „Folio-Only-Text“ analog durch ein hochgestelltes F gekennzeichnet werden. Die Unterteilung des Textes und folglich die Zählung in Akte und Szenen unterscheidet sich zwischen Quarto- und Foliotext. Die Quarto ist in 24 Szenen eingeteilt, während der Foliotext eine durchgehende Einteilung nach Akten, die in Szenen unterteilt sind, bietet. Da die Szene 17 der Quarto vollständig im Foliotext fehlt, verschiebt sich die Zählung der Szenen in Akt 4 in einem kollationierten Text ab der Szene 3. Es wird eine zusätzliche Szene eingeschoben, so dass der vierte Akt sieben statt sechs Szenen enthält. Je nach Herausgeber gibt es eine weitere Variante der Textaufteilung. In der First Folio hat der zweite Akt nur zwei Szenen. Diese wird aber, einer langen Tradition folgend, manchmal in drei kürzere Szenen aufgeteilt, sodass in einzelnen Ausgaben der zweite Akt zwei Szenen, in anderen vier Szenen hat. Akt I: Im ersten Akt werden alle Konflikte ausgebreitet, die das Drama antreiben: Lears Abdankung, die Reichsteilung, die Verbannung von Cordelia und Kent, die Pläne der älteren Schwestern, ihren Vater zu entmachten, und Edmunds Intrige gegen seinen Vater und seinen Halbbruder. [Szene 1] Die Eröffnungsszene spielt am Hof des Königs und beginnt mit einer Unterhaltung der beiden Lehensmänner Kent und Gloucester. Sie thematisieren mit den ersten Sätzen die Frage, wen Lear bevorzugt, und sein Vorhaben, das Königreich zu teilen. Dann stellt Gloucester seinen unehelichen Sohn Edmund vor („… der Hurensohn muss halt anerkannt sein.“). Der König tritt auf und verkündet dem Hofstaat die Gründe für die Zusammenkunft („Derweil erklärn wir Unsern tiefern Plan.“). Er will abdanken, das Reich unter seinen drei Töchtern aufteilen und seine Jüngste verheiraten. Zuvor aber will er mit einer Liebesprobe herausfinden, wem er die größten Schätze seines Reiches vermachen kann („Von welcher solln Wir sagen, sie liebt Uns am meisten?“). Er plant wohl, seine Lieblingstochter Cordelia zu bevorzugen. Während die beiden Älteren, Goneril und Regan, ihrem Vater überschwängliche Bekundungen machen und dann reich entlohnt werden, verweigert die Jüngste ein Zeugnis ihrer Zuneigung zum Vater („Unglücklich, wie ich bin, drum kann ich’s Herz mir in den Mund nicht heben.“). Lear ist darüber so erzürnt, dass er sie enterbt („… bei dem heilgen Sonnenfeuerkranz … hiermit entsag ich aller Vaterpflicht.“) und ihren Anteil am Reich unter Regan und Goneril aufteilt („… zu zweier Töchter Mitgift schluckt die Dritte.“). Es kommt zu einem offenen Streit zwischen Lear und Kent, der Cordelia verteidigt und seinem König vorwirft, einen großen Fehler zu machen („Alter Mann, was tust du?“). In maßloser Wut verbannt",
+  "text_write": "INTRODUCTION (what the novel is, who wrote it, when):\nThe Tragedy of King Lear, often shortened to King Lear, is a tragedy written by William Shakespeare in late 1605 or early 1606. Set in pre-Roman Britain, the play depicts the consequences of King Lear's love-test, in which he divides his power and land according to the praise of his daughters. The play is known for its dark tone, complex poetry, and prominent motifs concerning blindness, madness and human nature.\nThe earliest known performance was on Saint Stephen's Day in 1606. Modern editors derive their texts from three extant publications: the 1608 quarto (Q1), the 1619 quarto (Q2, unofficial and based on Q1), and the 1623 First Folio. The quarto versions differ significantly from the folio version.\nIn 1681, after the English Restoration, Nahum Tate produced a revised version with a romantic subplot and a less bleak ending. This version displaced Shakespeare's from the professional s\n\nPLOT (an editor-reviewed concise summary of the whole story, 709 words; the ONLY source of the events):\nThe play begins with the Earls of Gloucester and Kent discussing Lear's succession plans. Gloucester introduces his illegitimate son, Edmund. The court arrives and Lear announces he will finalise the marriage of his youngest daughter, Cordelia, to either the Duke of Burgundy or the King of France. Lear will also abdicate, granting a third of his kingdom to each daughter, provided they declare their love for him. Goneril and Regan make flattering speeches but Cordelia says she loves him according to her duty. Outraged, Lear disowns Cordelia, dividing her inheritance between her two sisters. Lear sets conditions: he retains the title of king, he will reside with Goneril and Regan, and he keeps a retinue of a hundred knights. Kent chastises Lear for abdicating and for disowning Cordelia, so Lear banishes him. Lear offers Cordelia without a dowry to her suitors. France accepts, admiring her honesty.\nAmbitious Edmund resents the way he carries a stigma for his birth and plots to supplant his legitimate brother, Edgar, with a forged letter. Meanwhile, rather than leaving, Kent has disguised himself as 'Caius'. Lear hires him after he beats Goneril's servant, Oswald, for lack of manners. Goneril has lost patience with hosting the king and his retinue of knights, who have become a disorderly mob, and so orders him to dismiss half his knights. Enraged, Lear curses Goneril and threatens to take back his power, before departing for Regan's residence. In a private conversation, Lear fears he might be going mad. After encouraging Edgar to fly the castle, Edmund insinuates his brother was planning to murder Gloucester. Convinced, the earl disinherits Edgar, proclaiming him an outlaw. Edgar is pursued across the countryside, causing him to adopt the persona of a mad beggar named Tom o' Bedlam.\nRegan and her husband, the Duke of Cornwall, arrive at Gloucester's home. Kent and Oswald quarrel, leading Cornwall and Regan to place Kent in the stocks. When Lear sees his messenger stocked, he struggles to control his rage. Together, Goneril and Regan decide to dismiss his knights. Lear goes mad, running out into a storm. Regan, Goneril, and Cornwall shut the gates after him, despite Gloucester's protests. Lear and the Fool are found on the heath by Kent, who leads them to shelter. In a hovel, they encounter Edgar as the mad beggar. During the stormy night, Gloucester arrives and encourages Kent to take Lear to Dover, where he knows a French army will land to restore the king. Edmund reveals Gloucester's intelligence to Cornwall and Regan. When Gloucester returns, Cornwall gouges out his eyes as retribution. One of Cornwall's servants intervenes, mortally wounding Cornwall. Discovering Edmund's betrayal, Gloucester realises that Edgar was innocent. The blinded earl is thrown out, hiring Poor Tom, whom he fails to recognise as his outlawed son, to lead him to Dover.\n\nGoneril instructs Oswald to kill Gloucester and to deliver a letter to Edmund, for whom she has an adulterous infatuation. The widowed Regan is also attracted to Edmund, who is pitting the two sisters against each other. Edgar tricks the suicidal Gloucester into thinking he has survived a leap from the cliffs of Dover. They meet Lear again, who discourses madly about kingship, flattery, and hypocrisy. Oswald tries to kill Gloucester but is slain by Edgar. In Oswald's pocket, Edgar finds Goneril's letter to Edmund. Cordelia is reconciled with Lear, whose madness abates enough for him to ask her forgiveness. Regan, Goneril, Albany, and Edmund meet with their forces, preparing for battle. In disguise, Edgar gives Goneril's letter to Albany. The British defeat the French, capturing Lear and Cordelia. Edmund sends them to prison with covert orders for execution.\nRegan declares she will marry Edmund, not knowing she has been poisoned by Goneril. Albany uses the letter to proclaim Edmund and Goneril as traitors. Regan collapses and dies. Edmund calls for trial by combat and Edgar appears as an anonymous champion, defeating Edmund. Goneril flees, killing herself off-stage. Edgar reveals himself and Gloucester's recent death. A repentant, dying Edmund discloses his order to kill Lear and Cordelia. Lear carries the dead Cordelia in his arms, before dying of grief. Albany offers to share power: Kent refuses, expecting soon to follow Lear into the grave. Edgar neither accepts nor declines.",
+  "en_words": 709,
+  "url": "https://en.wikipedia.org/wiki/King_Lear",
+  "title": "King Lear",
+  "credit": "منبع خلاصه: ویکی‌پدیا (CC BY-SA)",
+  "extra_urls": [
+   "https://fa.wikipedia.org/wiki/%D8%B4%D8%A7%D9%87_%D9%84%DB%8C%D8%B1",
+   "https://fr.wikipedia.org/wiki/Le_Roi_Lear",
+   "https://de.wikipedia.org/wiki/K%C3%B6nig_Lear"
+  ],
+  "gutenberg": false,
+  "quotes": [],
+  "angle": ""
+ },
+ "script": {
+  "characters": [
+   {
+    "name": "Lear",
+    "look_en": "Male, 70 years old; tall and frail build; pale skin; eyes are blue and sharp; eyebrows are bushy and white; mouth is thin-lipped; hair is long, flowing, and white; wears a heavy, floor-length royal mantle over a tunic; deep purple velvet mantle with gold trim over a linen tunic. Eyes: brown eyes; eyebrows the color of the hair. Face: an angular face with deep-set eyes, thick eyebrows and a hooked nose. Facial hair: clean-shaven with a bare smooth upper lip and chin.",
+    "tag_en": "Elderly king, white hair, frail, wearing a grand purple mantle.",
+    "age": 70,
+    "hair_color": "gray",
+    "hair_style": "long flowing",
+    "top_en": "linen tunic",
+    "top_color": "purple",
+    "bottom_en": "woolen leggings",
+    "bottom_color": "purple",
+    "eye_color": "brown",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "clean-shaven",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "an angular face with deep-set eyes, thick eyebrows and a hooked nose",
+    "facial_en": "clean-shaven",
+    "key_en": "gray long flowing hair, clean-shaven with a bare smooth upper lip and chin, wearing a purple linen tunic and purple woolen leggings, with a leather belt with a buckle",
+    "signature_en": "a leather belt with a buckle"
+   },
+   {
+    "name": "Cordelia",
+    "look_en": "Female, 20 years old; small and graceful build; fair skin; eyes are hazel and bright; eyebrows are arched and dark; mouth is small and soft; hair is long, wavy, and dark black; clean-shaven; wears a simple, floor-length linen dress with a waist tie; dress is a deep shade of burgundy. Eyes: blue eyes; eyebrows the color of the hair. Face: a round face with full cheeks and a small snub nose. The trousers or skirt color is red.",
+    "tag_en": "Young woman, dark black hair, graceful, wearing a simple burgundy dress. The trousers or skirt color is red.",
+    "age": 20,
+    "hair_color": "black",
+    "hair_style": "long wavy",
+    "top_en": "linen dress",
+    "top_color": "burgundy",
+    "bottom_en": "linen dress",
+    "bottom_color": "red",
+    "eye_color": "blue",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "clean-shaven",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "a round face with full cheeks and a small snub nose",
+    "facial_en": "",
+    "key_en": "black long wavy hair, wearing a burgundy linen dress and red linen dress, with an embroidered collar",
+    "signature_en": "an embroidered collar"
+   },
+   {
+    "name": "Edmund",
+    "look_en": "Male, 25 years old; tall and athletic build; olive skin; eyes are blue and piercing; eyebrows are straight and dark; mouth is firm; hair is short, straight, and brown; wears a fitted leather doublet and trousers; doublet is burnt navy blue. Eyes: hazel eyes; eyebrows the color of the hair. Face: an oval face with high cheekbones and large almond-shaped eyes. Facial hair: clean-shaven with a bare smooth upper lip and chin.",
+    "tag_en": "Young man, brown hair, athletic, wearing a burnt navy blue doublet.",
+    "age": 25,
+    "hair_color": "brown",
+    "hair_style": "short straight",
+    "top_en": "leather doublet",
+    "top_color": "navy blue",
+    "bottom_en": "leather trousers",
+    "bottom_color": "orange",
+    "eye_color": "hazel",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "clean-shaven",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "an oval face with high cheekbones and large almond-shaped eyes",
+    "facial_en": "clean-shaven",
+    "key_en": "brown short straight hair, clean-shaven with a bare smooth upper lip and chin, wearing a navy blue leather doublet and orange leather trousers, with a bow tie",
+    "signature_en": "a bow tie"
+   },
+   {
+    "name": "Edgar",
+    "look_en": "Male, 28 years old; broad-shouldered and muscular build; tan skin; eyes are light brown and kind; eyebrows are thick and dark; mouth is gentle; hair is short, curly, and blond; wears a practical woolen tunic and breeches; tunic is forest green blue. Eyes: gray eyes; eyebrows the color of the hair. Face: a square face with a strong jaw and a broad nose. Facial hair: a short stubble beard.",
+    "tag_en": "Young man, blond hair, muscular, wearing a forest green blue tunic.",
+    "age": 28,
+    "hair_color": "blond",
+    "hair_style": "short curly",
+    "top_en": "woolen tunic",
+    "top_color": "forest green",
+    "bottom_en": "woolen breeches",
+    "bottom_color": "navy",
+    "eye_color": "gray",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "a short stubble beard",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "a square face with a strong jaw and a broad nose",
+    "facial_en": "a short stubble beard",
+    "key_en": "blond short curly hair, a short stubble beard, wearing a forest green woolen tunic and navy woolen breeches, with a long scarf",
+    "signature_en": "a long scarf"
+   },
+   {
+    "name": "Goneril",
+    "look_en": "Female, 35 years old; tall and heavy build; fair skin; eyes are green and cold; eyebrows are thin and arched; mouth is narrow and hard; hair is long, braided, and light copper red; clean-shaven; wears a structured gown with a belt; gown is light mustard yellow. Eyes: brown eyes; eyebrows the color of the hair. Face: a long narrow face with a high forehead and a long straight nose.",
+    "tag_en": "Woman, light copper red hair, heavy, wearing a light mustard yellow structured gown.",
+    "age": 35,
+    "hair_color": "copper red",
+    "hair_style": "long braided",
+    "top_en": "structured gown",
+    "top_color": "mustard yellow",
+    "bottom_en": "structured gown",
+    "bottom_color": "gray",
+    "eye_color": "brown",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "clean-shaven",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "a long narrow face with a high forehead and a long straight nose",
+    "facial_en": "",
+    "key_en": "copper red long braided hair, wearing a mustard yellow structured gown and gray structured gown, with a hair ribbon",
+    "signature_en": "a hair ribbon"
+   },
+   {
+    "name": "Regan",
+    "look_en": "Female, 30 years old; short and round build; pale skin; eyes are dark brown and expressive; eyebrows are soft; mouth is small; hair is short, soft, and gray; clean-shaven; wears a layered dress with a wide collar; dress is deep white. Eyes: blue eyes; eyebrows the color of the hair. Face: a heart-shaped face with a pointed chin and a small pointed nose. The trousers or skirt color is forest green.",
+    "tag_en": "Woman, gray hair, round, wearing a deep white dress. The trousers or skirt color is forest green.",
+    "age": 30,
+    "hair_color": "gray",
+    "hair_style": "short soft",
+    "top_en": "layered dress",
+    "top_color": "white",
+    "bottom_en": "layered dress",
+    "bottom_color": "forest green",
+    "eye_color": "blue",
+    "hair_in_source": false,
+    "eyes_in_source": false,
+    "outfit_color_in_source": false,
+    "species_en": "human",
+    "species_note_en": "",
+    "facial_hair": "clean-shaven",
+    "facial_hair_in_source": false,
+    "glasses": false,
+    "nonhuman": false,
+    "face_en": "a heart-shaped face with a pointed chin and a small pointed nose",
+    "facial_en": "",
+    "key_en": "gray short soft hair, wearing a white layered dress and forest green layered dress, with a white apron",
+    "signature_en": "a white apron"
+   }
+  ],
+  "scenes": [
+   {
+    "part": "open",
+    "narration_fa": "ویلیام شکسپیر نمایش‌نامه «King Lear» را در سال‌های شانزده و پنج و شانزده و شش میلادی نوشت.",
+    "ev_ids": [],
+    "source_en": "",
+    "characters_present": [],
+    "setting_en": "the main place of the story",
+    "action_en": "the main hero in the key situation",
+    "mood_en": "",
+    "spoken_fa": "ویلیام شکسپیر نمایش‌نامه «King Lear» را در سال‌های شانزده و پنج و شانزده و شش میلادی نوشت.",
+    "beats": [
+     "ویلیام شکسپیر نمایش‌نامه «King Lear» را در سال‌های شانزده و پنج و شانزده و شش میلادی نوشت."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the head to the hips. King Lear sits on his high-backed throne, his white hair flowing over his purple mantle. Foreground: a heavy oak table with iron-wrought candelabras. Middle ground: the Great Hall with rough-hewn grey granite walls, worn patterned wool rugs on the stone floor, and high arched windows. Background: the bleak, grey overcast sky visible through the narrow windows. The light is cold and dusty, streaming in from the windows to highlight the King's face. No other person anywhere in the picture.",
+      "event_en": "King Lear sits on his throne in the grand palace hall.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "King Lear on his throne",
+       "stone walls of the hall",
+       "Celtic carvings on the throne",
+       "heavy iron candelabras"
+      ],
+      "people_en": "exactly one person: the elderly King Lear, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a calm, regal expression with a distant, thoughtful gaze",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Lear": "King Lear, sitting majestically on his high-backed wooden throne"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "کتاب King Lear اثر William Shakespeare پادشاه سالمندی به نام Lear می‌خواهد سرزمین خود را میان دخترانش تقسیم کند. برای همین او دختران بزرگ خود به نام‌های Goneril و Regan و کوچک‌ترین دخترش را به دربار فرا می‌خواند. سپس پادشاه از هر کدام از دختران می‌خواهد میزان علاقه خود را به او به زبان بیاورند تا سهم بزرگ تری از خاک کشور را به او ببخشد.",
+    "ev_ids": [
+     1
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Lear",
+     "Goneril",
+     "Regan"
+    ],
+    "setting_en": "The court, daytime",
+    "action_en": "Lear calls his daughters to test their love.",
+    "mood_en": "tense and formal",
+    "spoken_fa": "کتاب King Lear اثر William Shakespeare پادشاه سالمندی به نام Lear می‌خواهد سرزمین خود را میان دخترانش تقسیم کند. برای همین او دختران بزرگ خود به نام‌های Goneril و Regan و کوچک‌ترین دخترش را به دربار فرا می‌خواند. سپس پادشاه از هر کدام از دختران می‌خواهد میزان علاقه خود را به او به زبان بیاورند تا سهم بزرگ تری از خاک کشور را به او ببخشد.",
+    "beats": [
+     "کتاب King Lear اثر William Shakespeare پادشاه سالمندی به نام Lear می‌خواهد سرزمین خود را میان دخترانش تقسیم کند. برای همین او دختران بزرگ خود به نام‌های Goneril",
+     "و Regan و کوچک‌ترین دخترش را به دربار فرا می‌خواند.",
+     "سپس پادشاه از هر کدام از دختران می‌خواهد میزان علاقه خود را به او به زبان بیاورند تا سهم بزرگ تری از خاک کشور را به او ببخشد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from the waist up. Lear leans over a long oak table, gesturing toward a parchment map of his kingdom, while Goneril and Regan stand before him, watching with intense, calculating expressions. Foreground: the weathered oak table with the parchment map and a heavy iron inkstand. Middle ground: Lear standing before his throne, Goneril in her mustard yellow gown, and Regan in her white layered dress, with the grey granite walls adorned with carved Celtic knots behind them. Background: the grand heavy doors of the palace entrance. The light is soft and moody, casting long shadows across the stone floor. No other person anywhere in the picture.",
+      "event_en": "Lear gestures toward a map of his kingdom laid on the table.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear gesturing at a map",
+       "Goneril and Regan standing before him",
+       "the oak table",
+       "the throne behind him",
+       "stone walls"
+      ],
+      "people_en": "exactly 3 people: King Lear, Goneril, and Regan, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a determined and serious expression, looking down at the map",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "points at the map",
+       "receiver": "the map",
+       "object": "parchment map",
+       "place": "royal palace hall",
+       "result": "the map lies open on the table"
+      },
+      "roles": {
+       "Lear": "Lear, pointing with his hand at a parchment map spread on the table"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Lear stands before his carved throne, gesturing with his hand toward Goneril and Regan, who stand before him. Foreground: a worn, patterned wool rug. Middle ground: Lear in his purple mantle, Goneril in her mustard yellow structured gown, and Regan in her white layered dress, all on the stone dais. Background: the high-arched windows and the heavy oak timber beams of the Great Hall. The light is sharp and cold, illuminating their faces. Lear is the center of attention, his posture commanding. Goneril and Regan look toward him, hands at their sides. No other person anywhere in the picture.",
+      "event_en": "Lear gestures to Goneril and Regan standing before his throne.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Goneril",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear gesturing",
+       "Goneril and Regan standing",
+       "the court dais",
+       "the throne"
+      ],
+      "people_en": "exactly 3 people: King Lear, Goneril, and Regan, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: expectant and authoritative; Goneril: attentive; Regan: curious",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "summons his daughters",
+       "receiver": "Goneril and Regan",
+       "object": "the royal court",
+       "place": "royal palace hall",
+       "result": "the daughters stand before the throne"
+      },
+      "roles": {
+       "Lear": "Lear, gesturing with his arm towards his two daughters",
+       "Goneril": "Goneril, standing respectfully before her father",
+       "Regan": "Regan, standing beside her sister and listening to the King"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Lear sits on his throne, leaning forward with his hands on the armrests, listening to Goneril. Foreground: the edge of the dais with patterned rugs. Middle ground: Goneril stands, hands raised in a flattering gesture, while Regan stands slightly behind her, watching. The hall is filled with the cold light from the high windows, illuminating the intricate carvings on the throne. Background: the massive stone walls and the heavy timber ceiling. The atmosphere is tense and formal. Lear's eyes are sharp and focused on Goneril. No other person anywhere in the picture.",
+      "event_en": "Lear listens as Goneril speaks, gesturing with her hands.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Goneril",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear leaning forward",
+       "Goneril speaking",
+       "Regan waiting",
+       "the throne dais"
+      ],
+      "people_en": "exactly 3 people: King Lear, Goneril, and Regan, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: hopeful and intense; Goneril: flattering, with a wide, insincere smile",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Goneril",
+       "action": "declares her love",
+       "receiver": "Lear",
+       "object": "the kingdom",
+       "place": "royal palace hall",
+       "result": "Lear prepares to divide the land"
+      },
+      "roles": {
+       "Lear": "Lear, leaning forward on his throne to hear his daughter",
+       "Goneril": "Goneril, gesturing with her hands while speaking to her father",
+       "Regan": "Regan, waiting for her turn to speak with a polite expression"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "پس از آن Goneril و Regan با سخنان چاپلوسانه و دروغین به پدر اظهار عشق می‌کنند. اما کوچک‌ترین دختر پادشاه به نام Cordelia حاضر نمی‌شود برای گرفتن زمین به پدر دروغ بگوید و با صداقت اعلام می‌کند به اندازه وظیفه دختری‌اش پدر را دوست دارد. لیر از پاسخ کوردلیا خشمگین شد و او را از ارث محروم کرد. در همان حال مشاور وفادار پادشاه به نام Kent به این رفتار ناعادلانه اعتراض می‌کند و Lear او را نیز از کشور تبعید می‌کند.",
+    "ev_ids": [
+     2
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Lear",
+     "Cordelia",
+     "Goneril",
+     "Regan"
+    ],
+    "setting_en": "The court, daytime",
+    "action_en": "Lear disowns Cordelia and banishes Kent.",
+    "mood_en": "angry and shocking",
+    "spoken_fa": "پس از آن Goneril و Regan با سخنان چاپلوسانه و دروغین به پدر اظهار عشق می‌کنند. اما کوچک‌ترین دختر پادشاه به نام Cordelia حاضر نمی‌شود برای گرفتن زمین به پدر دروغ بگوید و با صداقت اعلام می‌کند به اندازه وظیفه دختری‌اش پدر را دوست دارد. لیر از پاسخ کوردلیا خشمگین شد و او را از ارث محروم کرد. در همان حال مشاور وفادار پادشاه به نام Kent به این رفتار ناعادلانه اعتراض می‌کند و Lear او را نیز از کشور تبعید می‌کند.",
+    "beats": [
+     "پس از آن Goneril و Regan با سخنان چاپلوسانه و دروغین به پدر اظهار عشق می‌کنند. اما کوچک‌ترین دختر پادشاه به نام",
+     "Cordelia حاضر نمی‌شود برای گرفتن زمین به پدر دروغ بگوید و با صداقت اعلام می‌کند به اندازه وظیفه دختری‌اش پدر را دوست دارد.",
+     "لیر از پاسخ کوردلیا خشمگین شد و او را از ارث محروم کرد. در همان حال مشاور وفادار پادشاه به نام Kent به این رفتار ناعادلانه اعتراض می‌کند و Lear او را نیز از کشور تبعید می‌کند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. Lear gestures toward Cordelia, who stands quietly, her hands folded in her burgundy dress with her head bowed. Goneril stands nearby, watching with a triumphant smirk. Foreground: the oak table with iron candelabras. Middle ground: Lear on his dais, his purple mantle draped over his legs, Cordelia standing on the stone floor. The hall is lit by shafts of dusty, cold light. Background: the grey stone walls and the high, arched windows. The tension is palpable as Cordelia remains silent. Lear's eyebrows are knit together, his posture tense. No other person anywhere in the picture.",
+      "event_en": "Lear turns to Cordelia, who looks down, refusing to speak falsely.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear gesturing to Cordelia",
+       "Cordelia standing with her head bowed",
+       "Goneril standing nearby",
+       "the throne",
+       "the court table"
+      ],
+      "people_en": "exactly 3 people: King Lear, Goneril, and Cordelia, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: expectant, then impatient; Cordelia: sad, with a soft, sincere expression",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Cordelia",
+       "action": "refuses to lie",
+       "receiver": "Lear",
+       "object": "love",
+       "place": "royal palace hall",
+       "result": "Lear becomes angry"
+      },
+      "roles": {
+       "Lear": "Lear, gesturing toward Cordelia to speak her love",
+       "Cordelia": "Cordelia, standing still with her head slightly bowed, looking at the floor"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Cordelia stands calmly, one hand raised slightly as she speaks. Lear sits on his throne, his knuckles white as he grips the carved wood armrests. Foreground: the edge of the dais with a worn rug. Middle ground: Lear in his purple mantle, Cordelia in her burgundy linen dress, with the stone walls of the hall behind them. The light is dramatic, highlighting the contrast between Cordelia's soft expression and Lear's sudden rage. Background: the grey granite walls and the high timber beams. No other person anywhere in the picture.",
+      "event_en": "Cordelia speaks honestly as Lear stares at her with growing anger.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Cordelia speaking",
+       "Lear gripping the throne armrests",
+       "the throne",
+       "the stone floor"
+      ],
+      "people_en": "exactly 2 people: King Lear and Cordelia, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Cordelia: sincere, calm face; Lear: face reddening with anger, mouth thinned",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Cordelia",
+       "action": "speaks her truth",
+       "receiver": "Lear",
+       "object": "duty",
+       "place": "royal palace hall",
+       "result": "Lear is enraged"
+      },
+      "roles": {
+       "Cordelia": "Cordelia, gesturing softly with one hand while speaking her truth",
+       "Lear": "Lear, gripping the armrests of his throne, glaring at Cordelia"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. In the great hall, an enraged monarch clad in a rich purple mantle steps down from his raised platform, pointing a harsh finger of exile toward his loyal councillor. The nobleman, dressed in a rugged grey woolen tunic, stands resolute with a defiant expression, his arms hidden inside his wide sleeves, rejecting the unjust punishment. Foreground: a heavy iron candle stand with flickering tallow candles and a carved wooden bench. Middle ground: the two men confronting each other across the polished flagstone floor. Background: sweeping granite arches, decorative tapestry wall hangings, and dark oak wall paneling. The illumination comes from high flaming torches, casting dramatic, dancing shadows across the stone space. No other person anywhere in the picture.",
+      "event_en": "Lear rises from his throne to banish Kent, who stands defiant.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear rising and pointing",
+       "Kent standing with his arms crossed",
+       "the throne",
+       "the court table"
+      ],
+      "people_en": "exactly 2 people: King Lear and Kent, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: furious, face flushed; Kent: serious, determined, and brave",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "banishes Kent",
+       "receiver": "Kent",
+       "object": "the kingdom",
+       "place": "royal palace hall",
+       "result": "Kent turns to leave"
+      },
+      "roles": {
+       "Lear": "Lear, rising from his throne and pointing toward the door",
+       "Kent": "Kent, standing his ground before the King, his expression resolute"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در شهر دیگری فرزند نامشروع ارلِ Gloucester به نام Edmund نقشه‌ای می‌کشد تا برادر قانونی خود به نام Edgar را از ارث محروم کند. چون Edmund از جایگاه پست خود در جامعه ناراحت است نامه‌ای جعلی می‌نویسد تا پدر را فریب دهد. سپس او این نامه دروغین را طوری پنهان می‌کند که پدر گمان کند Edgar قصد جان او را دارد.",
+    "ev_ids": [
+     3
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Edmund"
+    ],
+    "setting_en": "Gloucester's home, daytime",
+    "action_en": "Edmund plots against Edgar with a forged letter.",
+    "mood_en": "deceptive and dark",
+    "spoken_fa": "در شهر دیگری فرزند نامشروع ارلِ Gloucester به نام Edmund نقشه‌ای می‌کشد تا برادر قانونی خود به نام Edgar را از ارث محروم کند. چون Edmund از جایگاه پست خود در جامعه ناراحت است نامه‌ای جعلی می‌نویسد تا پدر را فریب دهد. سپس او این نامه دروغین را طوری پنهان می‌کند که پدر گمان کند Edgar قصد جان او را دارد.",
+    "beats": [
+     "در شهر دیگری فرزند نامشروع ارل Gloucester به نام Edmund نقشه‌ای می‌کشد تا برادر قانونی خود به نام Edgar را از ارث محروم کند. چون Edmund از جایگاه پست خود در جامعه ناراحت است نامه‌ای جعلی می‌نویسد تا پدر را فریب دهد.",
+     "سپس او این نامه دروغین را طوری پنهان می‌کند که پدر گمان کند Edgar قصد جان او را دارد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up. Edmund sits at a rough oak table, his quill scratching across a piece of parchment. Foreground: a flickering iron candle holder casting a warm glow. Middle ground: Edmund in his navy blue leather doublet, the stone wall of the residence behind him. Background: a heavy wooden door and a small window showing the dim, overcast sky. The atmosphere is deceptive and quiet. Edmund's eyes are focused on his work, his mouth set in a thin, calculated line. No other person anywhere in the picture.",
+      "event_en": "Edmund sits at a table, writing a forged letter by candlelight.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edmund",
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund writing with a quill",
+       "parchment on the table",
+       "a flickering candle",
+       "stone walls of Gloucester's home"
+      ],
+      "people_en": "exactly one person: Edmund, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: a cunning, sly smile, eyes narrowed in concentration",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "writes a forged letter",
+       "receiver": "Gloucester",
+       "object": "the letter",
+       "place": "Gloucester's residence",
+       "result": "the letter is ready"
+      },
+      "roles": {
+       "Edmund": "Edmund, sitting at a table and carefully writing a fake letter"
+      }
+     },
+     {
+      "visual_en": "High-angle medium-wide shot. Inside the quiet castle passage, a deceitful young man in a navy blue leather doublet kneels close to the wall to conceal a folded parchment letter under a woven floor runner. He casts a sharp, secret glance around the hallway to ensure no observers witness his calculated treachery against his brother. Foreground: an overturned oak stool and a stack of leather-bound ledgers resting on the stone flags. Middle ground: the kneeling young man working discreetly in the shadow of the doorway. Background: rough granite castle walls, a heavy iron-reinforced door, and a narrow arrow slit looking out into dusk. Dim torch light casts long, brooding shadows across the corridor. No other person anywhere in the picture.",
+      "event_en": "Edmund places the forged letter on the floor for his father to find.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edmund",
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund placing the letter",
+       "the floorboards",
+       "the corner of a stone wall",
+       "a doorway"
+      ],
+      "people_en": "exactly one person: Edmund, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: a smirk of triumph, eyes darting to check for witnesses",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "hides the letter",
+       "receiver": "Gloucester",
+       "object": "the letter",
+       "place": "Gloucester's home",
+       "result": "the letter is discovered by the father"
+      },
+      "roles": {
+       "Edmund": "Edmund, carefully placing the letter on the floor near a doorway"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "سپس در اقامتگاه Goneril، او به پدرش Lear دستور داد که نیمی از شوالیه‌های همراه خود را مرخص کند، چون آن‌ها با رفتار پرخاشگرانه خود نظم خانه را به هم زده بودند. لیر از این رفتار دخترش خشمگین شد و خانه او را ترک کرد.",
+    "ev_ids": [
+     4
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Goneril",
+     "Lear"
+    ],
+    "setting_en": "Goneril's residence, indoors, day",
+    "action_en": "Goneril confronts Lear about his knights, Lear curses her and leaves.",
+    "mood_en": "Tense and confrontational",
+    "spoken_fa": "سپس در اقامتگاه Goneril، او به پدرش Lear دستور داد که نیمی از شوالیه‌های همراه خود را مرخص کند، چون آن‌ها با رفتار پرخاشگرانه خود نظم خانه را به هم زده بودند. لیر از این رفتار دخترش خشمگین شد و خانه او را ترک کرد.",
+    "beats": [
+     "سپس در اقامتگاه Goneril، او به پدرش Lear دستور داد که نیمی از شوالیه‌های همراه خود را مرخص کند، چون آن‌ها با رفتار پرخاشگرانه خود نظم خانه را به هم زده بودند. لیر از این رفتار دخترش خشمگین شد و خانه او را ترک کرد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. Goneril stands tall, her hand pointed toward the heavy oak door. Lear turns away from her, his back to the viewer, his hands clenched into fists. Foreground: a patterned wool rug on the cold stone floor. Middle ground: Goneril in her mustard yellow structured gown, Lear in his purple mantle, standing in the Great Hall. Background: the stone walls and the high, arched windows. The light is sharp, emphasizing the harshness of the moment. Lear is walking toward the exit. No other person anywhere in the picture.",
+      "event_en": "Goneril gestures dismissively at Lear, who turns to leave in fury.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Goneril pointing to the door",
+       "Lear turning away",
+       "the hall interior",
+       "a heavy wooden door"
+      ],
+      "people_en": "exactly 2 people: King Lear and Goneril, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Goneril: cold, hard, and demanding; Lear: shocked and deeply angry",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Goneril",
+       "action": "dismisses knights",
+       "receiver": "Lear",
+       "object": "the retinue",
+       "place": "Goneril's residence",
+       "result": "Lear departs in rage"
+      },
+      "roles": {
+       "Goneril": "Goneril, gesturing toward the door as she demands Lear leave",
+       "Lear": "Lear, turning his back on Goneril with a fist clenched in rage"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در همان حال در قلعه Gloucester، پسر فریبکار او یعنی Edmund با ادعای دروغینِ قصد برادرش برای قتل پدر، او را متقاعد کرد که حکم دستگیری Edgar را صادر کند. در نتیجه Edgar که جان خود را در خطر دید، از ترس حکم پدرش به ناچار فرار کرد و برای پنهان ماندن، خود را به شکل یک گدای دیوانه درآورد. این فریبکاری بی رحمانه باعث شد که پدرش او را برای همیشه از خود براند و از خانه بیرون کند.",
+    "ev_ids": [
+     5
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Edmund",
+     "Edgar"
+    ],
+    "setting_en": "Gloucester's castle, indoors, day",
+    "action_en": "Edmund tricks Gloucester into outlawing Edgar, Edgar flees in disguise.",
+    "mood_en": "Deceptive and desperate",
+    "spoken_fa": "در همان حال در قلعه Gloucester، پسر فریبکار او یعنی Edmund با ادعای دروغینِ قصد برادرش برای قتل پدر، او را متقاعد کرد که حکم دستگیری Edgar را صادر کند. در نتیجه Edgar که جان خود را در خطر دید، از ترس حکم پدرش به ناچار فرار کرد و برای پنهان ماندن، خود را به شکل یک گدای دیوانه درآورد. این فریبکاری بی رحمانه باعث شد که پدرش او را برای همیشه از خود براند و از خانه بیرون کند.",
+    "beats": [
+     "در همان حال در قلعه Gloucester، پسر فریبکار او یعنی Edmund با ادعای دروغین قصد برادرش برای قتل پدر، او را متقاعد کرد که حکم دستگیری Edgar را صادر کند.",
+     "در نتیجه Edgar که جان خود را در خطر دید، از ترس حکم پدرش به ناچار فرار کرد و برای پنهان ماندن، خود را به شکل یک گدای دیوانه درآورد.",
+     "این فریبکاری بی رحمانه باعث شد که پدرش او را برای همیشه از خود براند و از خانه بیرون کند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the head to the hips with the people large in the frame and the place behind them. Inside the castle chamber, the scheming bastard son wearing a dark navy blue leather doublet gestures earnestly toward a forged parchment, convincing his elderly father of a betrayal. The aging nobleman, dressed in a heavy embroidered dark tunic, stares in anguish at the document with a distraught expression, his hands clasped behind his back. Foreground: a small wooden side table bearing a wax seal, a quill, and a bronze inkwell. Middle ground: the two men positioned closely near the stone wall as the deception unfolds. Background: a faded woven tapestry hanging on grey stone walls and a small barred window. Warm candle flame illuminates their faces against cool morning ambient light. No other person anywhere in the picture.",
+      "event_en": "Edmund whispers into Gloucester's ear, who looks shocked and angry.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edmund",
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund gesturing",
+       "Gloucester look of alarm",
+       "the castle room",
+       "a table with documents"
+      ],
+      "people_en": "exactly 2 people: Edmund and Gloucester, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: false concern, eyes wide; Gloucester: confused, fearful, and angry",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "tricks Gloucester",
+       "receiver": "Gloucester",
+       "object": "the arrest warrant",
+       "place": "Gloucester's castle",
+       "result": "Gloucester orders Edgar's arrest"
+      },
+      "roles": {
+       "Edmund": "Edmund, leaning in to whisper lies to his father",
+       "Gloucester": "Gloucester, listening with a look of growing horror"
+      }
+     },
+     {
+      "visual_en": "Side-view medium-wide shot. On the bleak heath, a desperate young nobleman wearing a torn forest green tunic runs through the wilderness while ripping his clothes to alter his appearance. His hair is tangled, and his face shows intense fear and determination as he prepares to transform into a destitute wanderer to save his life. Foreground: jagged grey boulders, damp moss, and clumps of wild heath grass. Middle ground: the fleeing man moving quickly across the rough terrain in profile. Background: rolling barren hills, distorted leafless shrubs, and heavy rain clouds sweeping across the horizon. The lighting is cold, pale gray afternoon daylight preceding a harsh storm. No other person anywhere in the picture.",
+      "event_en": "Edgar tears his clothes to look like a beggar on the heath.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edgar tearing his tunic",
+       "the heath terrain",
+       "twisted shrubs",
+       "the stormy sky"
+      ],
+      "people_en": "exactly one person: Edgar, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edgar: desperate, pained, and determined to survive",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edgar",
+       "action": "disguises himself",
+       "receiver": "Edgar",
+       "object": "beggar's rags",
+       "place": "the stormy heath",
+       "result": "Edgar becomes Poor Tom"
+      },
+      "roles": {
+       "Edgar": "Edgar, pulling at his forest green tunic to tatter it"
+      }
+     },
+     {
+      "visual_en": "Eye-level shot through a doorway or window. Framed by the timber archway of the castle gates, a banished young man in tattered, soiled garments walks along a dusty path, driven away from his ancestral home forever. He pauses briefly to look back over his shoulder with profound sadness before continuing his lonely journey into exile. Foreground: the thick oak frame of the archway with iron hinges and a cobblestone threshold. Middle ground: the exiled son stepping out onto the rutted dirt road outside the fortress. Background: high curtain walls of the castle and a winding dirt track leading toward dark pine woods. The late afternoon light is low and cool, casting long shadows across the road. No other person anywhere in the picture.",
+      "event_en": "Edgar walks away from the castle gates in the rain.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edgar walking away",
+       "the stone castle wall",
+       "the heavy gate",
+       "the muddy ground"
+      ],
+      "people_en": "exactly one person: Edgar, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edgar: profound sadness and loneliness, eyes cast downward",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Gloucester",
+       "action": "banishes Edgar",
+       "receiver": "Edgar",
+       "object": "the property",
+       "place": "Gloucester castle courtyard",
+       "result": "Edgar is outlawed"
+      },
+      "roles": {
+       "Edgar": "Edgar, walking slowly away from the castle with a heavy heart"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "پس از آن در خانه Gloucester، وقتی Kent که یکی از وفاداران Lear بود به Oswald حمله کرد، Regan و همسرش Cornwall او را برای تنبیه در کند و بند انداختند.",
+    "ev_ids": [
+     6
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Regan"
+    ],
+    "setting_en": "Gloucester's home, outdoors, day",
+    "action_en": "Regan and Cornwall put Kent in the stocks.",
+    "mood_en": "Hostile and punitive",
+    "spoken_fa": "پس از آن در خانه Gloucester، وقتی Kent که یکی از وفاداران Lear بود به Oswald حمله کرد، Regan و همسرش Cornwall او را برای تنبیه در کند و بند انداختند.",
+    "beats": [
+     "پس از آن در خانه Gloucester، وقتی Kent که یکی از وفاداران Lear بود به Oswald حمله کرد، Regan و همسرش Cornwall او را برای تنبیه در کند و بند انداختند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Over-the-shoulder medium-wide shot. Looking past the shoulder of a ruthless noblewoman dressed in a clean white gown, the loyal councillor sits trapped on the hard ground with his wooden ankles locked inside heavy wooden stocks. He glares upward with stubborn defiance, his hands hidden in his sleeves, refusing to bow to her cruel punishment in the courtyard. Foreground: the shoulder and draped sleeve of the standing woman in the corner of the frame. Middle ground: the imprisoned knight bound in wooden restraints on the open flagstones. Background: tall stone courtyard walls, an iron-ringed mounting post, a wooden water barrel, and a gloomy grey sky above. The scene is illuminated by flat, overcast afternoon light that reveals every hard edge of the stone. No other person anywhere in the picture.",
+      "event_en": "Regan watches as Kent is locked into the wooden stocks.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Regan",
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Kent in the stocks",
+       "the wooden stocks",
+       "Regan standing nearby",
+       "the stone wall"
+      ],
+      "people_en": "exactly 2 people: Kent and Regan, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Kent: defiant, angry, but trapped; Regan: cold, satisfied, and smug",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Regan and Cornwall",
+       "action": "stocks Kent",
+       "receiver": "Kent",
+       "object": "the stocks",
+       "place": "Gloucester castle courtyard",
+       "result": "Kent is trapped"
+      },
+      "roles": {
+       "Kent": "Kent, sitting in the stocks with his legs locked in the wood",
+       "Regan": "Regan, standing near the stocks and looking down at Kent with a smirk"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "وقتی Lear رسید و بی‌پناهی خدمتکارش را دید، از دخترانش Goneril و Regan خواست که با شوالیه‌هایش پذیرای او باشند. اما آن دو دختر همهٔ شوالیه‌های پدرشان را بیرون کردند و درهای قلعه را به روی او بستند. لیر از این رفتار دخترانش دچار فروپاشی روانی شد. لیر به دشت رفت و در شب طوفانی سرگردان شد.",
+    "ev_ids": [
+     7
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Lear",
+     "Goneril",
+     "Regan"
+    ],
+    "setting_en": "The heath, stormy night",
+    "action_en": "Lear wanders in the storm, raging against the weather after his daughters locked him out.",
+    "mood_en": "Tragic and tempestuous",
+    "spoken_fa": "وقتی Lear رسید و بی‌پناهی خدمتکارش را دید، از دخترانش Goneril و Regan خواست که با شوالیه‌هایش پذیرای او باشند. اما آن دو دختر همهٔ شوالیه‌های پدرشان را بیرون کردند و درهای قلعه را به روی او بستند. لیر از این رفتار دخترانش دچار فروپاشی روانی شد. لیر به دشت رفت و در شب طوفانی سرگردان شد.",
+    "beats": [
+     "وقتی Lear رسید و بی‌پناهی خدمتکارش را دید، از دخترانش Goneril",
+     "و Regan خواست که با شوالیه‌هایش پذیرای او باشند. اما آن دو دختر همه شوالیه‌های پدرشان را بیرون کردند و درهای قلعه را به روی او بستند.",
+     "لیر از این رفتار دخترانش دچار فروپاشی روانی شد. لیر به دشت رفت و در شب طوفانی سرگردان شد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. Lear stands in the center of the courtyard, his hand pointed toward the stocks. Goneril stands to the side, her face turned away in a gesture of dismissal. Foreground: the dusty earth of the courtyard. Middle ground: Lear in his purple mantle, Goneril in her mustard yellow gown, with the stone ramparts behind them. Background: the cloudy sky. The light is stark, casting deep shadows against the stone wall. Lear is the picture of fury. No other person anywhere in the picture.",
+      "event_en": "Lear gestures angrily at the stocks while Goneril turns her face away.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Lear",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear pointing at the stocks",
+       "Goneril turning away",
+       "the stone wall",
+       "the courtyard ground"
+      ],
+      "people_en": "exactly 2 people: King Lear and Goneril, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: raging, eyes wide with fury; Goneril: cold, indifferent, and haughty",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "demands Kent's release",
+       "receiver": "Goneril",
+       "object": "the stocks",
+       "place": "Gloucester castle courtyard",
+       "result": "the daughters refuse"
+      },
+      "roles": {
+       "Lear": "Lear, pointing with his finger at the stocks where Kent is trapped",
+       "Goneril": "Goneril, turning her head away to ignore her father's plea"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Regan pushes the heavy wooden gate closed, her face cold and set. Lear stands just outside, his hand outstretched toward the gate, his expression one of heartbreak. Foreground: the muddy ground of the courtyard. Middle ground: Regan in her white dress inside the gate, Lear in his purple mantle outside. Background: the stone walls and the grey, stormy sky. The light is dim and blue-toned, highlighting the rain beginning to fall. No other person anywhere in the picture.",
+      "event_en": "Regan and Goneril shut the heavy gate as Lear stands in the rain.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Lear",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Regan pushing the gate shut",
+       "Lear outside the gate",
+       "the heavy gate",
+       "the stone wall"
+      ],
+      "people_en": "exactly 2 people: King Lear and Regan, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Regan: cold and uncaring; Lear: devastated, mouth agape, eyes wide with grief",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Regan and Goneril",
+       "action": "shuts the gates",
+       "receiver": "Lear",
+       "object": "the castle gate",
+       "place": "Gloucester castle courtyard",
+       "result": "Lear is locked out"
+      },
+      "roles": {
+       "Regan": "Regan, pushing the heavy iron-bound gate shut against her father",
+       "Lear": "Lear, standing outside the gate, his hand reaching toward the closing door"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Lear stumbles across the uneven, muddy ground of the heath, his purple mantle whipping wildly in the wind. Foreground: twisted, wind-beaten shrubs and jagged rocks. Middle ground: Lear, his white hair and beard matted with rain, his face showing the signs of his madness. Background: the turbulent, dark charcoal sky with jagged white lightning illuminating the desolate landscape. The light is moody and blue-toned. Lear is the only figure, his posture bent against the gale. No other person anywhere in the picture.",
+      "event_en": "Lear wanders alone on the heath during a violent storm.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear walking through wind",
+       "the twisted shrubs",
+       "the muddy ground",
+       "the stormy sky with lightning"
+      ],
+      "people_en": "exactly one person: King Lear, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: lost, wide-eyed in madness, mouth slightly parted",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "wanders the heath",
+       "receiver": "the heath",
+       "object": "the stormy night",
+       "place": "the stormy heath",
+       "result": "Lear is lost in the storm"
+      },
+      "roles": {
+       "Lear": "Lear, stumbling across the rocky heath as the wind blows his robes"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در همان زمان، Edmund خائنانه نامه‌ای به شوهر Regan داد که نشان می‌داد پدرش Gloucester به Lear کمک کرده است. شوهر Regan با خواندن نامه، Gloucester را خائن خواند و او را محکم به صندلی بست. سپس او جلوی چشمان Regan، هر دو چشم این پیرمرد را با قساوت بیرون کشید. در نتیجه، Gloucester نابینا شد و در همان تاریکی به خیانت پسرش Edmund پی برد.",
+    "ev_ids": [
+     8
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Edmund",
+     "Regan"
+    ],
+    "setting_en": "Gloucester's castle, night",
+    "action_en": "Cornwall gouges out Gloucester's eyes in front of Regan while Gloucester learns of Edmund's betrayal.",
+    "mood_en": "Cruel and shocking",
+    "spoken_fa": "در همان زمان، Edmund خائنانه نامه‌ای به شوهر Regan داد که نشان می‌داد پدرش Gloucester به Lear کمک کرده است. شوهر Regan با خواندن نامه، Gloucester را خائن خواند و او را محکم به صندلی بست. سپس او جلوی چشمان Regan، هر دو چشم این پیرمرد را با قساوت بیرون کشید. در نتیجه، Gloucester نابینا شد و در همان تاریکی به خیانت پسرش Edmund پی برد.",
+    "beats": [
+     "در همان زمان، Edmund خائنانه نامه‌ای به شوهر Regan داد که نشان می‌داد پدرش Gloucester",
+     "به Lear کمک کرده است. شوهر Regan با خواندن نامه، Gloucester را خائن خواند و او را محکم به صندلی بست.",
+     "سپس او جلوی چشمان Regan، هر دو چشم این پیرمرد را با قساوت بیرون کشید. در نتیجه، Gloucester نابینا شد و در همان تاریکی به خیانت پسرش Edmund پی برد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up. Edmund stands in the center, extending his hand to offer a piece of yellowed, aged parchment to Regan. Regan stands opposite, her hands reaching out to receive the letter with a cautious expression. Foreground: a wooden barrel with a rusted iron rim and a pile of dry hay. Middle ground: the high, grey granite walls of the courtyard, a heavy iron-wrought gate, and a small, barred window in the stone wall behind them. Background: a clear, bright, unforgiving sky above the ramparts. The light is sharp, morning-bright, and casts long shadows against the stone. No other person anywhere in the picture.",
+      "event_en": "Edmund hands a forged letter to Regan in the castle yard.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Edmund",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund handing a piece of parchment to Regan",
+       "stone ramparts",
+       "dusty ground",
+       "Regan looking suspicious"
+      ],
+      "people_en": "exactly 2 people: Edmund and Regan, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: a sly, calculated smile; Regan: narrow, suspicious eyes and a thin-lipped frown.",
+      "gentle_en": "Medium shot from the waist up. Edmund stands in the center, extending his hand to offer a piece of yellowed, aged parchment to Regan. Regan stands opposite, her hands reaching out to receive the letter with a cautious expression. Foreground: a wooden barrel with a rusted iron rim and a pile of dry hay. Middle ground: the high, grey granite walls of the courtyard, a heavy iron-wrought gate, and a small, barred window in the stone wall behind them. Background: a clear, bright, unforgiving sky above the ramparts. The light is sharp, morning-bright, and casts long shadows against the stone. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "hands",
+       "receiver": "Regan",
+       "object": "a forged letter",
+       "place": "Gloucester Castle Courtyard",
+       "result": "Regan holds the letter and looks at Edmund"
+      },
+      "roles": {
+       "Edmund": "the treacherous son, handing a forged letter to Regan",
+       "Regan": "the suspicious daughter, reaching out to take the letter"
+      }
+     },
+     {
+      "visual_en": "Side-view medium-wide shot. In the secluded section of the courtyard, an angry nobleman in dark leather armor violently binds an elderly lord to a sturdy oak chair with coarse hemp rope. The elderly lord twists in distress, protesting his innocence while being secured against his will as a traitor. Foreground: a wooden wheelbarrow filled with chopped firewood and discarded iron tools resting on dusty earth. Middle ground: the standing aggressor pulling the ropes taut around the seated old man. Background: imposing granite fortress walls, a heavy timber door, and an unlit iron torch bracket. The setting is bathed in a harsh, cold twilight, creating sharp contrasts and moodiness across the stone backdrop. No other person anywhere in the picture.",
+      "event_en": "Regan's husband ties Gloucester to a heavy wooden chair.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Lear",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Gloucester tied to a wooden chair",
+       "rope",
+       "stone wall",
+       "Regan's husband holding the letter"
+      ],
+      "people_en": "exactly 2 people: Gloucester and Cornwall, nobody else.",
+      "others": [
+       "Cornwall: 45 years old, tall, strong, dark hair, wearing a red woolen, slim build, round face, a neat mustache"
+      ],
+      "time_en": "",
+      "emotion_en": "Gloucester: terrified wide eyes and trembling mouth; Cornwall: angry, flushed face and furrowed brows.",
+      "gentle_en": "Medium shot from the waist up. Cornwall stands over Gloucester, who is seated in a heavy, oak-carved chair. Cornwall is pulling a rough hemp rope taut around Gloucester's chest and the chair back. Foreground: a discarded iron lantern on the dusty ground and a bundle of iron chains. Middle ground: the high, sturdy stone ramparts, a heavy wooden post, and a small, iron-barred window looking out from the surrounding barracks. Background: the bleak, grey sky above the courtyard. The light is harsh and unforgiving, casting deep shadows against the stone walls. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Cornwall",
+       "action": "ties",
+       "receiver": "Gloucester",
+       "object": "a heavy wooden chair",
+       "place": "Gloucester Castle Courtyard",
+       "result": "Gloucester is bound to the chair with ropes"
+      },
+      "roles": {
+       "Regan": "the woman who watches the scene",
+       "Cornwall": "the husband who ties Gloucester to the chair"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Cornwall stands over the bound Gloucester, his hands reaching towards the old man's face. Gloucester is hunched over, his hands shielding his eyes in a gesture of agony. Regan stands to the side, watching with a cold, detached expression. Foreground: a spilled water bucket, a discarded iron key, and a pile of wet hay. Middle ground: the high stone ramparts of the castle, a heavy wooden post, and a small iron-barred window in the background wall. Background: the grey, overcast sky. The light is cold, sharp, and unforgiving, casting harsh shadows across the courtyard floor. No other person anywhere in the picture.",
+      "event_en": "Cornwall gouges out Gloucester's eyes while Regan watches.",
+      "location": "gloucester_castle_yard",
+      "characters_present": [
+       "Regan",
+       "Edmund"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Gloucester covering his face",
+       "Cornwall standing over him",
+       "Regan watching",
+       "wooden chair"
+      ],
+      "people_en": "exactly 3 people: Gloucester, Cornwall, and Regan, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Gloucester: pained, shocked face with hands shielding his eyes; Cornwall: a cruel, cold expression; Regan: a grim, satisfied smirk.",
+      "gentle_en": "Medium-wide shot from head to knees. Cornwall stands near the bound Gloucester, who is hunched over, his hands shielding his face in a gesture of profound distress. Regan stands to the side, watching with a cold, serious expression. Foreground: a spilled water bucket, a discarded iron key, and a pile of wet hay. Middle ground: the high stone ramparts of the castle, a heavy wooden post, and a small iron-barred window in the background wall. Background: the grey, overcast sky. The light is cold, sharp, and unforgiving, casting harsh shadows across the courtyard floor. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Cornwall",
+       "action": "gouges",
+       "receiver": "Gloucester",
+       "object": "his eyes",
+       "place": "Gloucester Castle Courtyard",
+       "result": "Gloucester is blinded and in pain"
+      },
+      "roles": {
+       "Gloucester": "the old man being blinded",
+       "Cornwall": "the man committing the act",
+       "Regan": "the woman observing the cruelty"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "پس از آن، Gloucester نابینا را از قلعه بیرون انداختند تا در دشت سرگردان شود. در این میان، پسرش Edgar که خود را به شکل گدایی دیوانه درآورده بود، او را پیدا کرد. Edgar هویت واقعی خود را فاش نکرد تا بتواند از او مراقبت کند. برای همین، او دست پدر نابینایش را گرفت و راهنمای او به سمت شهر Dover شد.",
+    "ev_ids": [
+     9
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Edgar"
+    ],
+    "setting_en": "The countryside, day",
+    "action_en": "Edgar, disguised as a mad beggar, takes his blind father Gloucester by the hand to lead him to Dover.",
+    "mood_en": "Sorrowful yet tender",
+    "spoken_fa": "پس از آن، Gloucester نابینا را از قلعه بیرون انداختند تا در دشت سرگردان شود. در این میان، پسرش Edgar که خود را به شکل گدایی دیوانه درآورده بود، او را پیدا کرد. Edgar هویت واقعی خود را فاش نکرد تا بتواند از او مراقبت کند. برای همین، او دست پدر نابینایش را گرفت و راهنمای او به سمت شهر Dover شد.",
+    "beats": [
+     "پس از آن، Gloucester نابینا را از قلعه بیرون انداختند تا در دشت سرگردان شود. در این میان، پسرش Edgar که خود را به شکل گدایی دیوانه درآورده بود، او را پیدا کرد. Edgar هویت واقعی خود را فاش نکرد تا بتواند از او مراقبت کند. برای همین، او دست پدر نابینایش را گرفت و راهنمای او به سمت شهر Dover شد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. Edgar, wearing tattered, mud-stained woolen clothes and a worn scarf, gently holds the hand of the blind Gloucester. Gloucester has a white cloth bandage tied around his eyes and his head is slightly bowed in sorrow. They are walking along a narrow, muddy path. Foreground: sharp, jagged rocks covered in moss, and a patch of yellow gorse. Middle ground: the rolling, desolate hills of the heath, twisted shrubs, and a rotting-wood hovel nearby. Background: dark, swirling charcoal clouds with a faint light on the distant mountains. The light is dim, blue-toned, and moody. No other person anywhere in the picture.",
+      "event_en": "Edgar, disguised as a beggar, leads the blind Gloucester across the heath.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Edgar"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Gloucester with bandages over his eyes",
+       "Edgar in tattered beggar clothes",
+       "Edgar holding Gloucester's hand",
+       "rocky terrain"
+      ],
+      "people_en": "exactly 2 people: Gloucester and Edgar, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Gloucester: a look of deep sorrow and confusion; Edgar: a gentle, protective, and determined expression.",
+      "gentle_en": "Side-view medium-wide shot. Edgar, wearing tattered, mud-stained woolen clothes and a worn scarf, gently holds the hand of the blind Gloucester. Gloucester has a white cloth bandage tied around his eyes and his head is slightly bowed in sorrow. They are walking along a narrow, muddy path. Foreground: sharp, jagged rocks covered in moss, and a patch of yellow gorse. Middle ground: the rolling, desolate hills of the heath, twisted shrubs, and a rotting-wood hovel nearby. Background: dark, swirling charcoal clouds with a faint light on the distant mountains. The light is dim, blue-toned, and moody. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edgar",
+       "action": "leads",
+       "receiver": "Gloucester",
+       "object": "a muddy path",
+       "place": "The Stormy Heath",
+       "result": "they walk toward the cliffs"
+      },
+      "roles": {
+       "Gloucester": "the blind old man, being guided",
+       "Edgar": "the disguised son, guiding his father"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در همان نزدیکی، ارتش کشور فرانسه به فرماندهی Cordelia برای بازگرداندن این پادشاه سالخورده به ساحل Dover رسید. Cordelia پدر سرگردانش را پیدا کرد و با مهربانی او را به اردوگاه برد تا طبیبان درمانش کنند. لیر با دیدن کوردلیا به هوش آمد و از او طلب بخشش کرد. کوردلیا پدرش را بخشید.",
+    "ev_ids": [
+     10
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Cordelia",
+     "Lear"
+    ],
+    "setting_en": "The French military camp near Dover, inside a quiet tent, soft morning light",
+    "action_en": "Cordelia kneels beside Lear's bed, gently weeping as Lear awakens, recognizes her, and weeps in reconciliation",
+    "mood_en": "Tender, emotional, and sorrowful relief",
+    "spoken_fa": "در همان نزدیکی، ارتش کشور فرانسه به فرماندهی Cordelia برای بازگرداندن این پادشاه سالخورده به ساحل Dover رسید. Cordelia پدر سرگردانش را پیدا کرد و با مهربانی او را به اردوگاه برد تا طبیبان درمانش کنند. لیر با دیدن کوردلیا به هوش آمد و از او طلب بخشش کرد. کوردلیا پدرش را بخشید.",
+    "beats": [
+     "در همان نزدیکی، ارتش کشور فرانسه به فرماندهی Cordelia برای بازگرداندن این پادشاه سالخورده به ساحل Dover رسید. Cordelia پدر سرگردانش را پیدا کرد و با مهربانی او را به اردوگاه برد تا طبیبان درمانش کنند.",
+     "لیر با دیدن کوردلیا به هوش آمد و از او طلب بخشش کرد. کوردلیا پدرش را بخشید."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Cordelia, dressed in a simple burgundy linen gown, is embracing the frail Lear, who wears his torn royal mantle. They are standing near the precipitous edge of the chalky cliffs. Foreground: sparse, dry grass, a rocky alcove, and a small, discarded leather pouch. Middle ground: the vast, vertical white limestone face of the cliff, the churning, dark sea crashing against the rocks below. Background: a morning-bright, pale sky with the faint silhouettes of distant gulls. The light is crisp and clear, casting long, sharp shadows across the limestone surface. No other person anywhere in the picture.",
+      "event_en": "Cordelia finds and embraces the wandering Lear near the cliffs of Dover.",
+      "location": "dover_cliffs",
+      "characters_present": [
+       "Cordelia",
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Cordelia holding Lear",
+       "Lear looking frail and confused",
+       "cliff edge",
+       "sea below"
+      ],
+      "people_en": "exactly 2 people: Cordelia and Lear, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Cordelia: tears of relief and deep compassion; Lear: a look of dazed, gentle recognition.",
+      "gentle_en": "Low-angle medium-wide shot. Cordelia, dressed in a simple burgundy linen gown, is embracing the frail Lear, who wears his torn royal mantle. They are standing near the precipitous edge of the chalky cliffs. Foreground: sparse, dry grass, a rocky alcove, and a small, discarded leather pouch. Middle ground: the vast, vertical white limestone face of the cliff, the churning, dark sea crashing against the rocks below. Background: a morning-bright, pale sky with the faint silhouettes of distant gulls. The light is crisp and clear, casting long, sharp shadows across the limestone surface. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Cordelia",
+       "action": "embraces",
+       "receiver": "Lear",
+       "object": "her arms",
+       "place": "The Cliffs of Dover",
+       "result": "Lear is comforted by Cordelia"
+      },
+      "roles": {
+       "Cordelia": "the daughter, holding and comforting her father",
+       "Lear": "the dazed king, leaning on his daughter"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up. Lear, wearing his purple tunic, is kneeling on the floor, holding Cordelia's hands in his. Cordelia, in her burgundy dress, leans down with a compassionate look. Foreground: a wooden table with a bowl of water and a clean linen cloth. Middle ground: the interior of a military tent with heavy, rough-hewn oak poles and draped coarse woolen fabric in earth tones. Background: soft morning light filtering through the tent flap, casting a warm glow. The mood is quiet, tender, and solemn. No other person anywhere in the picture.",
+      "event_en": "Lear kneels before Cordelia and holds her hands in forgiveness.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear kneeling",
+       "Cordelia holding his hands",
+       "tent fabric",
+       "soft morning light"
+      ],
+      "people_en": "exactly 2 people: Lear and Cordelia, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a face full of remorse and hope; Cordelia: a gentle, forgiving smile with tears.",
+      "gentle_en": "Medium shot from the waist up. Lear, wearing his purple tunic, is kneeling on the floor, holding Cordelia's hands in his. Cordelia, in her burgundy dress, leans down with a compassionate look. Foreground: a wooden table with a bowl of water and a clean linen cloth. Middle ground: the interior of a military tent with heavy, rough-hewn oak poles and draped coarse woolen fabric in earth tones. Background: soft morning light filtering through the tent flap, casting a warm glow. The mood is quiet, tender, and solemn. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "asks for forgiveness",
+       "receiver": "Cordelia",
+       "object": "her hands",
+       "place": "French military camp near Dover",
+       "result": "they reconcile"
+      },
+      "roles": {
+       "Lear": "the repentant king, kneeling to ask for forgiveness",
+       "Cordelia": "the forgiving daughter, holding his hands"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "اما در سوی دیگر، سپاه بریتانیا به فرماندهی Edmund و همراهی دو خواهر، یعنی Goneril و Regan، به میدان نبرد آمدند. پس از آن، جنگی سخت میان دو لشکر درگرفت و نیروهای بریتانیایی به سرعت ارتش فرانسه را شکست دادند. سربازان بریتانیایی سپس Lear و دخترش Cordelia را در چادرهایشان محاصره و اسیر کردند. Edmund این دو اسیر بی‌دفاع را به دست نگهبانان سپرد تا آن‌ها را به سوی زندان ببرند.",
+    "ev_ids": [
+     11
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Lear",
+     "Cordelia",
+     "Edmund",
+     "Goneril",
+     "Regan"
+    ],
+    "setting_en": "A smoke-filled battlefield near Dover, overcast and grim",
+    "action_en": "British soldiers capture the defenseless Lear and Cordelia while Edmund stands victoriously, ordering them taken away",
+    "mood_en": "Bleak, tense, and catastrophic",
+    "spoken_fa": "اما در سوی دیگر، سپاه بریتانیا به فرماندهی Edmund و همراهی دو خواهر، یعنی Goneril و Regan، به میدان نبرد آمدند. پس از آن، جنگی سخت میان دو لشکر درگرفت و نیروهای بریتانیایی به سرعت ارتش فرانسه را شکست دادند. سربازان بریتانیایی سپس Lear و دخترش Cordelia را در چادرهایشان محاصره و اسیر کردند. Edmund این دو اسیر بی‌دفاع را به دست نگهبانان سپرد تا آن‌ها را به سوی زندان ببرند.",
+    "beats": [
+     "اما در سوی دیگر، سپاه بریتانیا به فرماندهی Edmund و همراهی دو خواهر، یعنی Goneril",
+     "و Regan، به میدان نبرد آمدند. پس از آن، جنگی سخت میان دو لشکر درگرفت و نیروهای بریتانیایی به سرعت ارتش فرانسه را شکست دادند.",
+     "سربازان بریتانیایی سپس Lear و دخترش Cordelia را در چادرهایشان محاصره و اسیر کردند.",
+     "Edmund این دو اسیر بی‌دفاع را به دست نگهبانان سپرد تا آن‌ها را به سوی زندان ببرند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Eye-level shot through an arched stone opening. Edmund, in his navy blue leather doublet, strides forward, gesturing toward the horizon. Goneril, in her mustard yellow gown, walks beside him with a hard, determined expression. Foreground: a rough stone floor, a discarded iron shield, and a heavy wooden door. Middle ground: soldiers in chainmail marching in the distance, carrying iron-tipped spears. Background: a bleak, overcast sky and the rolling hills of the heath, with smoke rising in the distance. The light is cold and grey, casting long shadows. No other person anywhere in the picture.",
+      "event_en": "Edmund leads Goneril and a group of soldiers to the battlefield.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Edmund",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund in armor",
+       "Goneril with a stern face",
+       "soldiers in the background",
+       "battle standards"
+      ],
+      "people_en": "exactly 2 people: Edmund and Goneril, nobody else.",
+      "others": [
+       "soldiers: 5 men, middle-aged, wearing chainmail and iron helmets, carrying spears, seen, gray hair, clothes in red and navy blue, slim build, round face, a neat mustache"
+      ],
+      "time_en": "",
+      "emotion_en": "Edmund: a cold, ambitious smirk; Goneril: a hard, determined, and cruel look.",
+      "gentle_en": "Eye-level shot through an arched stone opening. Edmund, in his navy blue leather doublet, strides forward, gesturing toward the horizon. Goneril, in her mustard yellow gown, walks beside him with a hard, determined expression. Foreground: a rough stone floor, a discarded iron shield, and a heavy wooden door. Middle ground: soldiers in chainmail marching in the distance, carrying iron-tipped spears. Background: a bleak, overcast sky and the rolling hills of the heath, with smoke rising in the distance. The light is cold and grey, casting long shadows. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "leads",
+       "receiver": "Goneril",
+       "object": "an army",
+       "place": "The British camp",
+       "result": "they arrive at the battlefield"
+      },
+      "roles": {
+       "Edmund": "the commander, leading the army",
+       "Goneril": "the sister, walking beside him with a grim face"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Edmund stands in the center, his sword raised, pointing toward the retreating French forces. Regan stands beside him, watching the chaos with a cold, triumphant smirk. Foreground: a discarded, broken wooden banner lying in the mud, a rusty iron helmet, and a patch of burnt grass. Middle ground: the smoke-filled battlefield with figures of soldiers in the distance, and the jagged hills of the heath. Background: a thick, dark, and overcast sky filled with smoke. The light is dim, grey, and harsh, casting long, deep shadows. No other person anywhere in the picture.",
+      "event_en": "The British army defeats the French army on the battlefield.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Edmund",
+       "Regan"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund pointing his sword",
+       "Regan watching from a distance",
+       "fallen wooden banners",
+       "battlefield smoke"
+      ],
+      "people_en": "exactly 2 people: Edmund and Regan, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: an intense, triumphant glare; Regan: a satisfied, cold smirk.",
+      "gentle_en": "Low-angle medium-wide shot. Edmund stands in the center, his hand raised, pointing toward the retreating French forces. Regan stands beside him, watching the scene with a cold, triumphant smirk. Foreground: a discarded, broken wooden banner lying in the mud, a rusty iron helmet, and a patch of burnt grass. Middle ground: the smoke-filled battlefield with figures of soldiers in the distance, and the jagged hills of the heath. Background: a thick, dark, and overcast sky filled with smoke. The light is dim, grey, and harsh, casting long, deep shadows. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "defeats",
+       "receiver": "the French army",
+       "object": "a sword",
+       "place": "A smoke-filled battlefield",
+       "result": "the French army is defeated"
+      },
+      "roles": {
+       "Edmund": "the commander, pointing his sword at the retreating French",
+       "Regan": "the sister, watching the victory"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up. Lear, with a protective arm around Cordelia, stands firm as two British soldiers with iron-tipped spears step into the frame. Cordelia clutches Lear's purple mantle, her eyes wide with fear. Foreground: a wooden crate with a broken lid and a scattered pile of rope. Middle ground: the interior of the tent with heavy, coarse, dark woolen drapes and wooden support beams. Background: the bleak, grey, and overcast sky visible through the tent opening. The light is dim, cold, and harsh, casting deep shadows on their faces. No other person anywhere in the picture.",
+      "event_en": "British soldiers surround and capture Lear and Cordelia in their tent.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Lear",
+       "Cordelia"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear holding Cordelia",
+       "two soldiers with spears",
+       "torn tent fabric",
+       "gloom"
+      ],
+      "people_en": "exactly 4 people: Lear, Cordelia, and two soldiers, nobody else.",
+      "others": [
+       "soldier 1: 30 years old, white hair, chainmail, iron spear, slim build, round face, a neat mustache",
+       "soldier 2: 35 years old, blond hair, chainmail, iron spear, stocky build, long narrow face, a full beard"
+      ],
+      "time_en": "",
+      "emotion_en": "Lear: a defiant, protective scowl; Cordelia: wide, frightened, and sad eyes; soldiers: cold, emotionless faces.",
+      "gentle_en": "Medium shot from the waist up. Lear, with a protective arm around Cordelia, stands firm as two British soldiers with iron-tipped spears step into the frame. Cordelia clutches Lear's purple mantle, her eyes wide with fear. Foreground: a wooden crate with a broken lid and a scattered pile of rope. Middle ground: the interior of the tent with heavy, coarse, dark woolen drapes and wooden support beams. Background: the bleak, grey, and overcast sky visible through the tent opening. The light is dim, cold, and harsh, casting deep shadows on their faces. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "soldiers",
+       "action": "capture",
+       "receiver": "Lear and Cordelia",
+       "object": "the tent",
+       "place": "A military camp",
+       "result": "they are held prisoner"
+      },
+      "roles": {
+       "Lear": "the king, shielding his daughter from the soldiers",
+       "Cordelia": "the daughter, clinging to her father"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Edmund stands in the foreground, his hand pointing dismissively toward the exit. In the middle ground, a guard is leading the captured Lear and Cordelia toward the dark, heavy entrance of a stone building. Foreground: a discarded leather belt with a metal buckle and a pile of iron chains on the cold stone floor. Middle ground: the high, grey granite walls of the camp, a heavy wooden beam, and a flickering iron candelabra. Background: the dark, overcast sky visible through an opening. The light is dim, cold, and harsh, casting long, deep shadows. No other person anywhere in the picture.",
+      "event_en": "Edmund gestures for guards to take the captured Lear and Cordelia away.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edmund",
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund pointing toward the exit",
+       "Lear and Cordelia being led away",
+       "two guards with iron swords",
+       "stone floor"
+      ],
+      "people_en": "exactly 4 people: Edmund, Lear, Cordelia, and a guard, nobody else.",
+      "others": [
+       "guard: 40 years old, broad build, white hair, chainmail, iron sword, slim build, round face, a neat mustache"
+      ],
+      "time_en": "",
+      "emotion_en": "Edmund: a cold, arrogant smirk; Lear: a look of weary, dignified defiance; Cordelia: a sad, resigned gaze.",
+      "gentle_en": "Medium-wide shot from head to knees. Edmund stands in the foreground, his hand pointing dismissively toward the exit. In the middle ground, a guard is leading the captured Lear and Cordelia toward the dark, heavy entrance of a stone building. Foreground: a discarded leather belt with a metal buckle and a pile of iron chains on the cold stone floor. Middle ground: the high, grey granite walls of the camp, a heavy wooden beam, and a flickering iron candelabra. Background: the dark, overcast sky visible through an opening. The light is dim, cold, and harsh, casting long, deep shadows. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund",
+       "action": "orders",
+       "receiver": "guards",
+       "object": "Lear and Cordelia",
+       "place": "British military camp",
+       "result": "they are led away"
+      },
+      "roles": {
+       "Edmund": "the commander, ordering the imprisonment",
+       "Lear": "the king, being led away in chains"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در اردوگاه بریتانیا، نامه‌ای مخفیانه فاش شد که خیانت و پیمان‌شکنی مشترک Edmund و Goneril را ثابت می‌کرد. در نتیجه، Edgar با شمشیر به میدان آمد و در مبارزه‌ای تن‌به‌تن، برادر خائن خود Edmund را از پای درآورد. در همان زمان، حسادت میان دو خواهر به اوج رسید و Regan با سمی که خواهرش به او داده بود، جان باخت. سپس Goneril نیز از شدت رسوایی و شکست نقشه‌هایش، با چاقو به زندگی خود پایان داد.",
+    "ev_ids": [
+     12
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Edgar",
+     "Edmund",
+     "Goneril",
+     "Regan"
+    ],
+    "setting_en": "The British camp pavilion, harsh daylight, tense assembly of soldiers",
+    "action_en": "Edgar strikes down Edmund with his sword while the poisoned Regan collapses and Goneril flees in panic",
+    "mood_en": "Violent, tragic, and fatalistic",
+    "spoken_fa": "در اردوگاه بریتانیا، نامه‌ای مخفیانه فاش شد که خیانت و پیمان‌شکنی مشترک Edmund و Goneril را ثابت می‌کرد. در نتیجه، Edgar با شمشیر به میدان آمد و در مبارزه‌ای تن‌به‌تن، برادر خائن خود Edmund را از پای درآورد. در همان زمان، حسادت میان دو خواهر به اوج رسید و Regan با سمی که خواهرش به او داده بود، جان باخت. سپس Goneril نیز از شدت رسوایی و شکست نقشه‌هایش، با چاقو به زندگی خود پایان داد.",
+    "beats": [
+     "در اردوگاه بریتانیا، نامه‌ای مخفیانه فاش شد که خیانت و پیمان‌شکنی مشترک Edmund و Goneril را ثابت می‌کرد. در نتیجه،",
+     "Edgar با شمشیر به میدان آمد و در مبارزه‌ای تن‌به‌تن، برادر خائن خود Edmund را از پای درآورد.",
+     "در همان زمان، حسادت میان دو خواهر به اوج رسید و Regan با سمی که خواهرش به او داده بود، جان باخت. سپس Goneril نیز از شدت رسوایی و شکست نقشه‌هایش، با چاقو به زندگی خود پایان داد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the head to the hips. Edmund holds a piece of parchment with a broken wax seal, his eyes wide with alarm. Goneril leans over his shoulder, her face twisted in a mixture of anger and fear as she reads the incriminating words. Foreground: a stone table with a heavy iron dagger and a half-empty clay goblet. Middle ground: the interior of the pavilion, with thick, coarse woolen drapes and stone blocks. Background: the bleak, overcast sky seen through a tent flap. The light is dim, cold, and harsh, casting long, deep shadows across their faces. No other person anywhere in the picture.",
+      "event_en": "Edmund and Goneril look at a secret letter, their faces showing tension.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edmund",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund holding the letter",
+       "Goneril looking over his shoulder",
+       "a seal on the letter",
+       "stone table"
+      ],
+      "people_en": "exactly 2 people: Edmund and Goneril, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edmund: a look of panicked realization; Goneril: an intense, angry, and fearful glare.",
+      "gentle_en": "Medium shot from the head to the hips. Edmund holds a piece of parchment with a broken wax seal, his eyes wide with alarm. Goneril leans over his shoulder, her face twisted in a mixture of anger and fear as she reads the incriminating words. Foreground: a stone table with a heavy iron dagger and a half-empty clay goblet. Middle ground: the interior of the pavilion, with thick, coarse woolen drapes and stone blocks. Background: the bleak, overcast sky seen through a tent flap. The light is dim, cold, and harsh, casting long, deep shadows across their faces. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edmund and Goneril",
+       "action": "read",
+       "receiver": "a secret letter",
+       "object": "a stone table",
+       "place": "British camp pavilion",
+       "result": "their betrayal is exposed"
+      },
+      "roles": {
+       "Edmund": "the man holding the revealing letter",
+       "Goneril": "the woman looking at the letter with alarm"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Edgar stands firmly, his sword point lowered toward the kneeling Edmund. Edmund is clutching his side, his face contorted in pain and defeat. Foreground: two fallen iron swords on the packed, dusty earth and a discarded leather glove. Middle ground: the stone barracks of the camp, with high, sturdy walls and a heavy wooden gate in the background. Background: a bleak, grey, and overcast sky. The light is harsh, cold, and unforgiving, casting deep, dramatic shadows against the stone walls. No other person anywhere in the picture.",
+      "event_en": "Edgar defeats Edmund in a sword fight.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Edgar",
+       "Edmund"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edgar with a sword",
+       "Edmund falling to his knees",
+       "fallen swords",
+       "dusty ground"
+      ],
+      "people_en": "exactly 2 people: Edgar and Edmund, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Edgar: a determined, serious look; Edmund: a face twisted in pain and defeat.",
+      "gentle_en": "Low-angle medium-wide shot. Edgar stands firmly, his hand signaling the end of the struggle as he stands over the kneeling Edmund. Edmund is clutching his side, his face contorted in pain and defeat. Foreground: two fallen iron swords on the packed, dusty earth and a discarded leather glove. Middle ground: the stone barracks of the camp, with high, sturdy walls and a heavy wooden gate in the background. Background: a bleak, grey, and overcast sky. The light is harsh, cold, and unforgiving, casting deep, dramatic shadows against the stone walls. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Edgar",
+       "action": "defeats",
+       "receiver": "Edmund",
+       "object": "a sword",
+       "place": "The British camp",
+       "result": "Edmund is wounded and defeated"
+      },
+      "roles": {
+       "Edgar": "the champion, defeating the traitor",
+       "Edmund": "the traitor, falling to his knees in defeat"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Regan is collapsed on the stone floor, her face pale and still. Goneril stands nearby, holding a small iron knife, her gaze fixed with hollow desperation before she sinks down. Foreground: a fallen wine goblet with dark liquid spilled on the cold stone, and a discarded hair ribbon. Middle ground: the interior of the pavilion with rough stone walls, heavy wooden beams, and a flickering iron candelabra. Background: the dark, overcast sky visible through an opening. The light is dim, cold, and harsh, casting deep, long shadows across the scene. No other person anywhere in the picture.",
+      "event_en": "Regan lies dying as Goneril takes her own life with a knife.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Regan",
+       "Goneril"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Regan collapsed",
+       "Goneril holding a small knife",
+       "fallen wine goblet",
+       "stone floor"
+      ],
+      "people_en": "exactly 2 people: Regan and Goneril, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Regan: a pale, dying expression; Goneril: a look of hollow, desperate finality.",
+      "gentle_en": "Medium-wide shot from head to knees. Regan is collapsed on the stone floor, her face pale and still. Goneril stands nearby, her expression one of deep sorrow and finality as she lowers her head. Foreground: a fallen wine goblet with dark liquid spilled on the cold stone, and a discarded hair ribbon. Middle ground: the interior of the pavilion with rough stone walls, heavy wooden beams, and a flickering iron candelabra. Background: the dark, overcast sky visible through an opening. The light is dim, cold, and harsh, casting long, deep shadows across the scene. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Goneril",
+       "action": "takes her own life",
+       "receiver": "herself",
+       "object": "a knife",
+       "place": "British camp pavilion",
+       "result": "both sisters are dead"
+      },
+      "roles": {
+       "Regan": "the sister, dying from poison",
+       "Goneril": "the sister, preparing to end her own life"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "اما دستور مخفیانه‌ای که Edmund پیش از مرگش برای اعدام داده بود دیر رسید و Cordelia در زندان کشته شد. لیر پیکر کوردلیا را در آغوش گرفت و به میان جمع بازگشت. لیر از شدت اندوه مرگ کوردلیا جان باخت. در نهایت پادشاه کهنسال در کنار پیکر Cordelia جان سپرد و داستان غم‌انگیز فرمانروایی‌اش به پایان رسید.",
+    "ev_ids": [
+     13
+    ],
+    "source_en": "",
+    "characters_present": [
+     "Lear",
+     "Cordelia"
+    ],
+    "setting_en": "Inside the prison camp, gloomy and desolate",
+    "action_en": "Lear carries the lifeless body of Cordelia, weeps bitterly, and collapses to his death over her body.",
+    "mood_en": "Heartbreaking, tragic, solemn",
+    "spoken_fa": "اما دستور مخفیانه‌ای که Edmund پیش از مرگش برای اعدام داده بود دیر رسید و Cordelia در زندان کشته شد. لیر پیکر کوردلیا را در آغوش گرفت و به میان جمع بازگشت. لیر از شدت اندوه مرگ کوردلیا جان باخت. در نهایت پادشاه کهنسال در کنار پیکر Cordelia جان سپرد و داستان غم‌انگیز فرمانروایی‌اش به پایان رسید.",
+    "beats": [
+     "اما دستور مخفیانه‌ای که Edmund پیش از مرگش برای اعدام داده بود دیر رسید و Cordelia در زندان کشته شد. لیر پیکر کوردلیا را در آغوش گرفت و به میان جمع بازگشت.",
+     "لیر از شدت اندوه مرگ کوردلیا جان باخت. در نهایت پادشاه کهنسال در کنار پیکر Cordelia جان سپرد و داستان غم‌انگیز فرمانروایی‌اش به پایان رسید."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Eye-level shot through a doorway or window. Framed through the heavy stone archway of a prison cell, a heartbroken old king walks forward while cradling the motionless body of his youngest daughter in his arms. His face is twisted in devastating anguish, while her peaceful face rests against his shoulder as he steps out from captivity. Foreground: open iron cell bars and rusted chains coiled on damp flagstones. Middle ground: the grieving father carrying his deceased child through the threshold. Background: dark granite walls of the corridor, stone steps descending, and a wall-mounted oil lamp. Cold daylight from the doorway blends with warm flickering lamplight, creating deep shadows. No other person anywhere in the picture.",
+      "event_en": "Lear carries the lifeless Cordelia in his arms out of the prison.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia",
+       "Edmund"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear holding Cordelia's body",
+       "stone prison walls",
+       "heavy iron door",
+       "gloomy atmosphere"
+      ],
+      "people_en": "exactly 2 people: Lear and Cordelia, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a face of crushing, hollow grief; Cordelia: a still, peaceful, and lifeless expression.",
+      "gentle_en": "Medium-wide shot from head to knees. Lear stands in the center, his face a mask of quiet grief, gently holding Cordelia in his arms. Cordelia's dark hair hangs down, her face peaceful and still. Foreground: a discarded, empty iron shackle on the cold, damp stone floor and a small, dropped wooden cross. Middle ground: the high, grey granite walls of the prison, a heavy, iron-barred door, and a small, dusty, narrow window. Background: the cold, grey, overcast sky visible through the prison entrance. The light is dim, grey, and solemn, casting long, deep shadows. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "carries",
+       "receiver": "Cordelia",
+       "object": "the prison",
+       "place": "Inside the prison camp",
+       "result": "Lear carries Cordelia to the assembly"
+      },
+      "roles": {
+       "Lear": "the broken king, carrying his dead daughter",
+       "Cordelia": "the dead daughter, limp in Lear's arms"
+      }
+     },
+     {
+      "visual_en": "High-angle medium-wide shot. Looking down onto the cold dungeon floor, the weary monarch collapses beside his deceased daughter, his strength failing as he dies from unbearable heartbreak. His trembling hand rests gently near her face while Cordelia lies motionless in her burgundy dress, bringing their tragic story to a sorrowful end. Foreground: an extinguished iron torch holder and a small puddle of water reflecting faint light on stone flags. Middle ground: the fallen king resting lifeless beside his daughter. Background: rough grey granite prison walls, a simple wooden bench, and a small high barred window. Pale, solemn moonlight filters down through the narrow window, casting a quiet glow over the scene. No other person anywhere in the picture.",
+      "event_en": "Lear collapses and dies beside the body of Cordelia.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear collapsed on the floor",
+       "Cordelia's body lying nearby",
+       "lit candle",
+       "stone floor"
+      ],
+      "people_en": "exactly 2 people: Lear and Cordelia, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a final, peaceful expression of release; Cordelia: a still, lifeless face.",
+      "gentle_en": "Medium-wide shot from head to knees. Lear has collapsed onto the cold stone floor, his hand resting near Cordelia's still form. Cordelia lies on the floor, her burgundy dress draped around her. Foreground: a single lit candle in an iron holder casting a dim, flickering light, and a wilted flower. Middle ground: the rough stone walls of the prison, a heavy wooden bench, and a small, barred window. Background: the vast, dark, and gloomy sky visible through the prison doorway. The light is dim, warm from the candle, and cold from the outside, casting long, deep shadows. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": true,
+      "event_card": {
+       "doers": "Lear",
+       "action": "dies",
+       "receiver": "himself",
+       "object": "the floor",
+       "place": "Inside the prison camp",
+       "result": "both are dead"
+      },
+      "roles": {
+       "Lear": "the dying king, collapsing beside his daughter",
+       "Cordelia": "the dead daughter, lying on the floor"
+      }
+     }
+    ]
+   },
+   {
+    "part": "wrap",
+    "narration_fa": "این داستان درباره عواقب فریب و از دست دادن خرد است. داستان نشان می‌دهد که نادیده گرفتن حقیقت به تباهی منجر می‌شود.",
+    "ev_ids": [],
+    "source_en": "",
+    "characters_present": [],
+    "setting_en": "the main place of the story",
+    "action_en": "the main hero in the key situation",
+    "mood_en": "",
+    "spoken_fa": "این داستان درباره عواقب فریب و از دست دادن خرد است. داستان نشان می‌دهد که نادیده گرفتن حقیقت به تباهی منجر می‌شود.",
+    "beats": [
+     "این داستان درباره عواقب فریب و از دست دادن خرد است. داستان نشان می‌دهد که نادیده گرفتن حقیقت به تباهی منجر می‌شود."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Lear, his long white hair flowing, is embracing Cordelia in the Great Hall. Cordelia, in her burgundy dress, looks up at him with a loving smile. Foreground: a worn, patterned wool rug, a carved wooden footstool, and a silver goblet on a small table. Middle ground: the king's high-backed throne carved with Celtic knots, heavy oak timber beams on the ceiling, and high, arched windows. Background: the grey, overcast sky outside. The light is soft, warm, and golden, filtering through the high windows, casting gentle shadows across the stone floor. No other person anywhere in the picture.",
+      "event_en": "Cordelia is reconciled with Lear, whose madness abates.",
+      "location": "royal_palace_hall",
+      "characters_present": [
+       "Lear",
+       "Cordelia"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Lear and Cordelia in a tender embrace",
+       "stone throne",
+       "royal mantle",
+       "soft morning light"
+      ],
+      "people_en": "exactly 2 people: Lear and Cordelia, nobody else.",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Lear: a look of profound peace and clarity; Cordelia: a gentle, loving, and relieved smile.",
+      "gentle_en": "Low-angle medium-wide shot. Lear, his long white hair flowing, is embracing Cordelia in the Great Hall. Cordelia, in her burgundy dress, looks up at him with a loving smile. Foreground: a worn, patterned wool rug, a carved wooden footstool, and a silver goblet on a small table. Middle ground: the king's high-backed throne carved with Celtic knots, heavy oak timber beams on the ceiling, and high, arched windows. Background: the grey, overcast sky outside. The light is soft, warm, and golden, filtering through the high windows, casting gentle shadows across the stone floor. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Lear": "the king, finding peace with his daughter",
+       "Cordelia": "the daughter, embracing her father"
+      }
+     }
+    ]
+   },
+   {
+    "part": "wrap",
+    "narration_fa": "چاپلوسی می‌تواند روابط انسانی را نابود کند. حقیقت تلخ از فریب شیرین بهتر است.",
+    "ev_ids": [],
+    "source_en": "",
+    "characters_present": [],
+    "setting_en": "the main place of the story",
+    "action_en": "the main hero in the key situation",
+    "mood_en": "",
+    "spoken_fa": "چاپلوسی می‌تواند روابط انسانی را نابود کند. حقیقت تلخ از فریب شیرین بهتر است.",
+    "beats": [
+     "چاپلوسی می‌تواند روابط انسانی را نابود کند. حقیقت تلخ از فریب شیرین بهتر است."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. Edmund stands in the foreground, gesturing toward the captured Lear and Cordelia, who are surrounded by British soldiers. Lear stands with a dignified, weary expression, his hand on Cordelia's shoulder. Cordelia looks resigned and sad. Foreground: a discarded iron spear, a patch of mud, and a torn piece of a royal banner. Middle ground: the tents of the camp with coarse woolen drapes, and the rolling hills of the heath in the distance. Background: a dark, swirling mass of charcoal clouds with flashes of lightning. The light is dim, blue-toned, and moody. No other person anywhere in the picture.",
+      "event_en": "The British forces defeat the French army and capture Lear and Cordelia.",
+      "location": "the_stormy_heath",
+      "characters_present": [
+       "Edmund",
+       "Lear"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Edmund leading soldiers",
+       "Lear and Cordelia surrounded",
+       "battlefield tents",
+       "stormy clouds"
+      ],
+      "people_en": "exactly 4 people: Edmund, Lear, Cordelia, and a soldier, nobody else.",
+      "others": [
+       "soldier: 30 years old, white hair, chainmail, iron spear, slim build, round face, a neat mustache"
+      ],
+      "time_en": "",
+      "emotion_en": "Edmund: a cold, triumphant glare; Lear: a look of weary, dignified defiance; Cordelia: a sad, resigned gaze.",
+      "gentle_en": "Side-view medium-wide shot. Edmund stands in the foreground, gesturing toward the captured Lear and Cordelia, who are surrounded by British soldiers. Lear stands with a dignified, weary expression, his hand on Cordelia's shoulder. Cordelia looks resigned and sad. Foreground: a discarded iron spear, a patch of mud, and a torn piece of a royal banner. Middle ground: the tents of the camp with coarse woolen drapes, and the rolling hills of the heath in the distance. Background: a dark, swirling mass of charcoal clouds with flashes of lightning. The light is dim, blue-toned, and moody. No other person anywhere in the picture.",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Edmund": "the commander, capturing the king",
+       "Lear": "the captive king, standing with his daughter"
+      }
+     }
+    ]
+   }
+  ],
+  "style_key": "storybook",
+  "art_style_en": "finished hand-drawn pencil illustration with thin confident contour lines and clean precise fine hatching, gray and black graphite pencil only with no color at all, soft graphite shading with light hatching on white paper, attractive semi-realistic characters with symmetrical faces and natural-size expressive eyes never a caricature, hair of many fine flowing strand lines, natural realistic human proportions with a real neck and shoulders and chest under a head of natural size and never a caricature and never a big head on a small body, richly detailed backgrounds drawn with many small pencil-line objects and textures, whole picture in this one style, never a photograph",
+  "era_en": "Pre-Roman Britain, circa 800 AD. Clothing of that time: Tunic-style garments of coarse wool and linen, belted at the waist. Over-tunics, cloaks fastened with iron brooches, leather boots, and simple woolen leggings. Natural earth-toned fabrics, no modern tailoring.",
+  "locations": [
+   {
+    "id": "royal_palace_hall",
+    "name_en": "The Great Hall of the Royal Palace",
+    "detail_en": "A massive stone structure built from rough-hewn, grey granite blocks. The floor is covered in worn, patterned wool rugs over cold stone, with heavy oak timber beams forming the ceiling. High, narrow arched windows allow shafts of dusty, cold light to pierce the interior. The furniture consists of a large, high-backed wooden throne carved with geometric Celtic knots, a long oak table for court business, and heavy iron-wrought candelabras. Outside, a bleak, grey, overcast sky suggests impending rain. The air is slightly damp and smells of cedar and old stone. The essential features are the throne of the King, the dais of the court, and the grand heavy doors of the entrance."
+   },
+   {
+    "id": "the_stormy_heath",
+    "name_en": "The Stormy Heath",
+    "detail_en": "A vast, desolate, open landscape of rolling hills and rocky outcrops, dominated by twisted, wind-beaten shrubs and patches of yellow gorse. The ground is muddy, uneven, and slick with rain. The sky is a turbulent, dark, swirling mass of charcoal clouds, with occasional flashes of jagged, white lightning. The light is dim, moody, and blue-toned. Far away, the silhouettes of distant, jagged mountains can be seen against the horizon. The essential features are the humble, rotting-wood hovel used for shelter, the exposed rocky terrain where the king wanders, and the narrow, muddy path leading toward the distant, hidden cliffs of Dover."
+   },
+   {
+    "id": "gloucester_castle_yard",
+    "name_en": "Gloucester Castle Courtyard",
+    "detail_en": "A fortified, walled courtyard with high, sturdy stone ramparts. The ground is packed, dusty earth, showing signs of heavy traffic and iron-rimmed carriage wheels. A central, heavy wooden post stands as a permanent fixture. There are small, iron-barred windows looking out from the surrounding stone barracks and stables. The light is sharp, bright, and unforgiving. The atmosphere is militaristic and cold, with the smell of wet hay and iron. The essential features are the heavy wooden stocks used for public shaming, the gate that leads to the main residence, and the stone wall against which the messenger is detained."
+   },
+   {
+    "id": "dover_cliffs",
+    "name_en": "The Cliffs of Dover",
+    "detail_en": "A dramatic, vertical drop of white chalky rock meeting the churning, dark sea below. The ground at the edge is thin, sparse grass that looks dry and fragile. The sky is vast, windy, and filled with the cries of distant gulls. The light is pale, crisp, and morning-bright, casting long shadows against the limestone face. There are no buildings here, only the raw, natural power of the landscape. The essential features are the precipitous edge of the cliff used for the feigned suicide, the narrow, winding track leading down, and the nearby rocky alcove where the blinded earl and his guide find rest."
+   }
+  ],
+  "outline": [
+   {
+    "id": 1,
+    "who_en": "King Lear",
+    "what_en": "Lear holds a love-test to divide his kingdom among his daughters.",
+    "where_en": "The court",
+    "because_en": "",
+    "role_en": "setup",
+    "quote_en": "Lear announces he will finalise the marriage of his youngest daughter, Cordelia, to either the Duke of Burgundy or the King of France. Lear will also abdicate, granting a third of his kingdom to each daughter, provided they declare their lo",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     1
+    ],
+    "weight": 5
+   },
+   {
+    "id": 2,
+    "who_en": "Lear and Cordelia",
+    "what_en": "Lear disowns the honest Cordelia and banishes Kent for protesting.",
+    "where_en": "The court",
+    "because_en": "Cordelia speaks with sincere duty rather than flattering speeches.",
+    "role_en": "inciting incident",
+    "quote_en": "Outraged, Lear disowns Cordelia, dividing her inheritance between her two sisters.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     2
+    ],
+    "weight": 5
+   },
+   {
+    "id": 3,
+    "who_en": "Edmund",
+    "what_en": "Edmund plots to supplant his legitimate brother Edgar with a forged letter.",
+    "where_en": "Gloucester's home",
+    "because_en": "Edmund resents the stigma attached to his birth.",
+    "role_en": "complication",
+    "quote_en": "Ambitious Edmund resents the way he carries a stigma for his birth and plots to supplant his legitimate brother, Edgar, with a forged letter.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     3
+    ],
+    "weight": 5
+   },
+   {
+    "id": 4,
+    "who_en": "Goneril and Lear",
+    "what_en": "Goneril orders Lear to dismiss half his knights, causing Lear to curse her and depart.",
+    "where_en": "Goneril's residence",
+    "because_en": "Lear's retinue of knights has become a disorderly mob.",
+    "role_en": "complication",
+    "quote_en": "Goneril has lost patience with hosting the king and his retinue of knights, who have become a disorderly mob, and so orders him to dismiss half his knights.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     4
+    ],
+    "weight": 4
+   },
+   {
+    "id": 5,
+    "who_en": "Edmund and Edgar",
+    "what_en": "Edmund tricks Gloucester into outlawing Edgar, who flees as a mad beggar.",
+    "where_en": "Gloucester's castle",
+    "because_en": "Edmund insinuates that Edgar was planning to murder Gloucester.",
+    "role_en": "turning point",
+    "quote_en": "Convinced, the earl disinherits Edgar, proclaiming him an outlaw. Edgar is pursued across the countryside, causing him to adopt the persona of a mad beggar named Tom o' Bedlam.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     5
+    ],
+    "weight": 4
+   },
+   {
+    "id": 6,
+    "who_en": "Regan, Cornwall, and Kent",
+    "what_en": "Regan and Cornwall put Kent in the stocks for quarreling with Oswald.",
+    "where_en": "Gloucester's home",
+    "because_en": "Kent defends Lear's honor against Oswald.",
+    "role_en": "complication",
+    "quote_en": "Kent and Oswald quarrel, leading Cornwall and Regan to place Kent in the stocks.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     6
+    ],
+    "weight": 4
+   },
+   {
+    "id": 7,
+    "who_en": "Lear",
+    "what_en": "Lear goes mad and runs out into a stormy night.",
+    "where_en": "The heath",
+    "because_en": "Regan and Goneril shut their gates after dismissing his knights.",
+    "role_en": "crisis",
+    "quote_en": "Lear goes mad, running out into a storm. Regan, Goneril, and Cornwall shut the gates after him.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     7
+    ],
+    "weight": 5
+   },
+   {
+    "id": 8,
+    "who_en": "Cornwall and Gloucester",
+    "what_en": "Cornwall gouges out Gloucester's eyes as retribution for helping Lear.",
+    "where_en": "Gloucester's castle",
+    "because_en": "Edmund reveals Gloucester's intelligence regarding the French army.",
+    "role_en": "crisis",
+    "quote_en": "When Gloucester returns, Cornwall gouges out his eyes as retribution. One of Cornwall's servants intervenes, mortally wounding Cornwall.",
+    "dies": [
+     "Cornwall"
+    ],
+    "flashback": false,
+    "covers": [
+     8
+    ],
+    "weight": 5
+   },
+   {
+    "id": 9,
+    "who_en": "Edgar and Gloucester",
+    "what_en": "The blinded Gloucester is guided toward Dover by the disguised Edgar.",
+    "where_en": "The countryside",
+    "because_en": "Gloucester discovers Edmund's betrayal and realizes Edgar was innocent.",
+    "role_en": "complication",
+    "quote_en": "The blinded earl is thrown out, hiring Poor Tom, whom he fails to recognise as his outlawed son, to lead him to Dover.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     9
+    ],
+    "weight": 4
+   },
+   {
+    "id": 10,
+    "who_en": "Cordelia and Lear",
+    "what_en": "Cordelia is reconciled with Lear, whose madness abates.",
+    "where_en": "The French camp near Dover",
+    "because_en": "A French army lands to restore the king.",
+    "role_en": "turning point",
+    "quote_en": "Cordelia is reconciled with Lear, whose madness abates enough for him to ask her forgiveness.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     10
+    ],
+    "weight": 4
+   },
+   {
+    "id": 11,
+    "who_en": "British forces, Lear, and Cordelia",
+    "what_en": "The British forces defeat the French army and capture Lear and Cordelia.",
+    "where_en": "The battlefield",
+    "because_en": "Regan, Goneril, Albany, and Edmund meet with their forces to prepare for battle.",
+    "role_en": "climax",
+    "quote_en": "The British defeat the French, capturing Lear and Cordelia. Edmund sends them to prison with covert orders for execution.",
+    "dies": [],
+    "flashback": false,
+    "covers": [
+     11
+    ],
+    "weight": 5
+   },
+   {
+    "id": 12,
+    "who_en": "Edgar and Edmund",
+    "what_en": "Edgar defeats Edmund in trial by combat, and Goneril and Regan die.",
+    "where_en": "The British camp",
+    "because_en": "Albany uses Goneril's letter to proclaim Edmund and Goneril as traitors.",
+    "role_en": "resolution",
+    "quote_en": "Edmund calls for trial by combat and Edgar appears as an anonymous champion, defeating Edmund. Goneril flees, killing herself off-stage.",
+    "dies": [
+     "Regan",
+     "Goneril",
+     "Edmund"
+    ],
+    "flashback": false,
+    "covers": [
+     12,
+     13
+    ],
+    "weight": 5
+   },
+   {
+    "id": 13,
+    "who_en": "Lear",
+    "what_en": "Lear dies of grief holding the dead Cordelia.",
+    "where_en": "The prison",
+    "because_en": "Edmund's covert orders lead to Cordelia's execution despite a late repentant recall.",
+    "role_en": "resolution",
+    "quote_en": "Lear carries the dead Cordelia in his arms, before dying of grief.",
+    "dies": [
+     "Cordelia",
+     "Lear"
+    ],
+    "flashback": false,
+    "covers": [
+     14
+    ],
+    "weight": 5
+   }
+  ],
+  "subjects": [],
+  "spine": {
+   "logline": "An aging king divides his kingdom based on hollow flattery, plunging his realm into chaos and madness.",
+   "heroes": [
+    {
+     "name": "Lear",
+     "role_en": "An aging king who divides his kingdom and loses his mind."
+    },
+    {
+     "name": "Cordelia",
+     "role_en": "The youngest daughter of Lear, honest and loving her father truly."
+    },
+    {
+     "name": "Edmund",
+     "role_en": "The ambitious illegitimate son of Gloucester who plots against his family."
+    },
+    {
+     "name": "Edgar",
+     "role_en": "The legitimate son of Gloucester who is tricked and becomes a beggar."
+    }
+   ],
+   "events": [
+    {
+     "id": 1,
+     "who_en": "King Lear",
+     "what_en": "Lear holds a love-test to divide his kingdom among his daughters.",
+     "where_en": "The court",
+     "because_en": "",
+     "role_en": "setup",
+     "quote_en": "Lear announces he will finalise the marriage of his youngest daughter, Cordelia, to either the Duke of Burgundy or the King of France. Lear will also abdicate, granting a third of his kingdom to each daughter, provided they declare their lo",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      1
+     ],
+     "weight": 5
+    },
+    {
+     "id": 2,
+     "who_en": "Lear and Cordelia",
+     "what_en": "Lear disowns the honest Cordelia and banishes Kent for protesting.",
+     "where_en": "The court",
+     "because_en": "Cordelia speaks with sincere duty rather than flattering speeches.",
+     "role_en": "inciting incident",
+     "quote_en": "Outraged, Lear disowns Cordelia, dividing her inheritance between her two sisters.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      2
+     ],
+     "weight": 5
+    },
+    {
+     "id": 3,
+     "who_en": "Edmund",
+     "what_en": "Edmund plots to supplant his legitimate brother Edgar with a forged letter.",
+     "where_en": "Gloucester's home",
+     "because_en": "Edmund resents the stigma attached to his birth.",
+     "role_en": "complication",
+     "quote_en": "Ambitious Edmund resents the way he carries a stigma for his birth and plots to supplant his legitimate brother, Edgar, with a forged letter.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      3
+     ],
+     "weight": 5
+    },
+    {
+     "id": 4,
+     "who_en": "Goneril and Lear",
+     "what_en": "Goneril orders Lear to dismiss half his knights, causing Lear to curse her and depart.",
+     "where_en": "Goneril's residence",
+     "because_en": "Lear's retinue of knights has become a disorderly mob.",
+     "role_en": "complication",
+     "quote_en": "Goneril has lost patience with hosting the king and his retinue of knights, who have become a disorderly mob, and so orders him to dismiss half his knights.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      4
+     ],
+     "weight": 4
+    },
+    {
+     "id": 5,
+     "who_en": "Edmund and Edgar",
+     "what_en": "Edmund tricks Gloucester into outlawing Edgar, who flees as a mad beggar.",
+     "where_en": "Gloucester's castle",
+     "because_en": "Edmund insinuates that Edgar was planning to murder Gloucester.",
+     "role_en": "turning point",
+     "quote_en": "Convinced, the earl disinherits Edgar, proclaiming him an outlaw. Edgar is pursued across the countryside, causing him to adopt the persona of a mad beggar named Tom o' Bedlam.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      5
+     ],
+     "weight": 4
+    },
+    {
+     "id": 6,
+     "who_en": "Regan, Cornwall, and Kent",
+     "what_en": "Regan and Cornwall put Kent in the stocks for quarreling with Oswald.",
+     "where_en": "Gloucester's home",
+     "because_en": "Kent defends Lear's honor against Oswald.",
+     "role_en": "complication",
+     "quote_en": "Kent and Oswald quarrel, leading Cornwall and Regan to place Kent in the stocks.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      6
+     ],
+     "weight": 4
+    },
+    {
+     "id": 7,
+     "who_en": "Lear",
+     "what_en": "Lear goes mad and runs out into a stormy night.",
+     "where_en": "The heath",
+     "because_en": "Regan and Goneril shut their gates after dismissing his knights.",
+     "role_en": "crisis",
+     "quote_en": "Lear goes mad, running out into a storm. Regan, Goneril, and Cornwall shut the gates after him.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      7
+     ],
+     "weight": 5
+    },
+    {
+     "id": 8,
+     "who_en": "Cornwall and Gloucester",
+     "what_en": "Cornwall gouges out Gloucester's eyes as retribution for helping Lear.",
+     "where_en": "Gloucester's castle",
+     "because_en": "Edmund reveals Gloucester's intelligence regarding the French army.",
+     "role_en": "crisis",
+     "quote_en": "When Gloucester returns, Cornwall gouges out his eyes as retribution. One of Cornwall's servants intervenes, mortally wounding Cornwall.",
+     "dies": [
+      "Cornwall"
+     ],
+     "flashback": false,
+     "covers": [
+      8
+     ],
+     "weight": 5
+    },
+    {
+     "id": 9,
+     "who_en": "Edgar and Gloucester",
+     "what_en": "The blinded Gloucester is guided toward Dover by the disguised Edgar.",
+     "where_en": "The countryside",
+     "because_en": "Gloucester discovers Edmund's betrayal and realizes Edgar was innocent.",
+     "role_en": "complication",
+     "quote_en": "The blinded earl is thrown out, hiring Poor Tom, whom he fails to recognise as his outlawed son, to lead him to Dover.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      9
+     ],
+     "weight": 4
+    },
+    {
+     "id": 10,
+     "who_en": "Cordelia and Lear",
+     "what_en": "Cordelia is reconciled with Lear, whose madness abates.",
+     "where_en": "The French camp near Dover",
+     "because_en": "A French army lands to restore the king.",
+     "role_en": "turning point",
+     "quote_en": "Cordelia is reconciled with Lear, whose madness abates enough for him to ask her forgiveness.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      10
+     ],
+     "weight": 4
+    },
+    {
+     "id": 11,
+     "who_en": "British forces, Lear, and Cordelia",
+     "what_en": "The British forces defeat the French army and capture Lear and Cordelia.",
+     "where_en": "The battlefield",
+     "because_en": "Regan, Goneril, Albany, and Edmund meet with their forces to prepare for battle.",
+     "role_en": "climax",
+     "quote_en": "The British defeat the French, capturing Lear and Cordelia. Edmund sends them to prison with covert orders for execution.",
+     "dies": [],
+     "flashback": false,
+     "covers": [
+      11
+     ],
+     "weight": 5
+    },
+    {
+     "id": 12,
+     "who_en": "Edgar and Edmund",
+     "what_en": "Edgar defeats Edmund in trial by combat, and Goneril and Regan die.",
+     "where_en": "The British camp",
+     "because_en": "Albany uses Goneril's letter to proclaim Edmund and Goneril as traitors.",
+     "role_en": "resolution",
+     "quote_en": "Edmund calls for trial by combat and Edgar appears as an anonymous champion, defeating Edmund. Goneril flees, killing herself off-stage.",
+     "dies": [
+      "Regan",
+      "Goneril",
+      "Edmund"
+     ],
+     "flashback": false,
+     "covers": [
+      12,
+      13
+     ],
+     "weight": 5
+    },
+    {
+     "id": 13,
+     "who_en": "Lear",
+     "what_en": "Lear dies of grief holding the dead Cordelia.",
+     "where_en": "The prison",
+     "because_en": "Edmund's covert orders lead to Cordelia's execution despite a late repentant recall.",
+     "role_en": "resolution",
+     "quote_en": "Lear carries the dead Cordelia in his arms, before dying of grief.",
+     "dies": [
+      "Cordelia",
+      "Lear"
+     ],
+     "flashback": false,
+     "covers": [
+      14
+     ],
+     "weight": 5
+    }
+   ],
+   "world_en": "",
+   "subjects": [],
+   "title_fa": "شاه لیر",
+   "author_fa": "ویلیام شکسپیر",
+   "ending_en": "Lear dies of grief over the executed Cordelia after losing his kingdom and sanity, leaving the surviving lords to pick up the pieces.",
+   "idea_en": "The play depicts the consequences of King Lear's love-test, exploring prominent motifs concerning blindness, madness and human nature.",
+   "author_en": "The Tragedy of King Lear was written by William Shakespeare in late 1605 or early 1606."
+  },
+  "polished": true,
+  "gate_notes": {
+   "round": 1,
+   "retelling": [
+    "An aging king named Lear decides to divide his kingdom among his daughters based on how much they praise him.",
+    "His older daughters flatter him, but his youngest daughter Cordelia speaks honestly, causing Lear to banish her and his loyal counselor Kent.",
+    "Meanwhile, Edmund plots against his legitimate brother Edgar, tricking their father Gloucester into banishing Edgar.",
+    "Lear's older daughters mistreat him and strip him of his knights, driving him to madness in a storm.",
+    "Edmund betrays Gloucester to the British rulers, leading to Gloucester's eyes being gouged out before he is guided to Dover by the disguised Edgar.",
+    "Cordelia's French army invades to help Lear, but the British forces defeat them and capture Lear and Cordelia.",
+    "Edgar defeats Edmund in combat, Goneril and Regan die, but Cordelia is executed in prison and Lear dies of grief holding her body."
+   ],
+   "confusing": [
+    {
+     "id": "2.2",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "2.3",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "7.2",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "7.3",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "8.1",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "10.2",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "10.3",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    },
+    {
+     "id": "11.2",
+     "problem": "it does not follow from the sentence before it: join it with a natural connector (چون، برای همین، اما، سپس، در نتیجه) or the pronoun that points back"
+    }
+   ],
+   "irrelevant": [
+    "0.0"
+   ],
+   "missing": []
+  },
+  "visual_version": 32,
+  "story_defers": 0
+ },
+ "attempts": 0,
+ "version": 26,
+ "date": "2026-12-23",
+ "defers": 1
+}
