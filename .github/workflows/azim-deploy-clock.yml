@@ -29,7 +29,7 @@ jobs:
           compatibility_date = "2026-12-01"
           workers_dev = false
           [triggers]
-          crons = ["30 3 * * *", "10 5 * * *", "30 10 * * *", "10 12 * * *"]
+          crons = ["30 3 * * *", "10 5 * * *", "30 10 * * *", "10 12 * * *", "*/15 * * * *"]
           TOML
           sed -i 's/^          //' clock/wrangler.toml
           cat clock/wrangler.toml

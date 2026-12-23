@@ -7,11 +7,13 @@
 // Cron Triggers (UTC): 30 3 * * *   and   30 10 * * *     (= 07:00 and 14:00 Iran; the video is posted at 08:00 and 15:00)
 //                      optional backup: 10 5 * * *  and  10 12 * * *
 
-const REPO = "63hektor-droid/azim_books_bot";
-const WORKFLOW = "azim-book-video.yml";
+const BOOK = { repo: "63hektor-droid/azim_books_bot", workflow: "azim-book-video.yml", inputs: { from_clock: "1" } };
+// Gift bot: every 15 minutes. GITHUB_TOKEN must also have the azim_gift_scout repo (Actions: read and write).
+const GIFT = { repo: "63hektor-droid/azim_gift_scout", workflow: "azim_gift_scout.yml", inputs: { mode: "run" } };
+const GIFT_CRON = "*/15 * * * *";
 
-async function startWorkflow(env) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+async function startWorkflow(env, job) {
+  const r = await fetch(`https://api.github.com/repos/${job.repo}/actions/workflows/${job.workflow}/dispatches`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
@@ -19,16 +21,16 @@ async function startWorkflow(env) {
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "azim-cron-worker",
     },
-    body: JSON.stringify({ ref: "main", inputs: { from_clock: "1" } }),
+    body: JSON.stringify({ ref: "main", inputs: job.inputs }),
   });
   const text = await r.text();
-  console.log(`dispatch status=${r.status} ${text.slice(0, 200)}`);   // 204 = started
+  console.log(`${job.workflow} dispatch status=${r.status} ${text.slice(0, 200)}`);   // 204 = started
   return r.status;
 }
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(startWorkflow(env));
+    ctx.waitUntil(startWorkflow(env, controller.cron === GIFT_CRON ? GIFT : BOOK));
   },
   // no public trigger: anybody who knew the address could otherwise start runs. Test from the dashboard instead
   // (Worker -> Settings -> Triggers -> Cron Triggers -> "Trigger scheduled event" or Workers "Test scheduled").
