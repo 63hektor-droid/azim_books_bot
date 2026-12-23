@@ -1,6 +1,7 @@
 {
- "date_pt": "2026-12-20",
+ "date_pt": "2026-12-22",
  "used": {
-  "gemini-3.8-flash-tts": 10
+  "gemini-3.8-flash-tts": 6,
+  "gemini-3.8-flash-lite-tts": 9
  }
 }
