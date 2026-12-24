@@ -3619,12 +3619,24 @@ def second_opinion(script, book, src):
     return script
 
 
+def ensure_wrap_marker(scenes):
+    """The wrap-up keeps the words «در جمع‌بندی». When an earlier rewrite dropped them, every later repair and review was refused
+    by the safety check, so the words are put back before those steps (Dec 24, 2026)."""
+    if scenes and not has_wrapup(scenes):
+        wrap = next((x for x in scenes[-3:] if x.get("part") == "wrap" and x.get("narration_fa", "").strip()), None)
+        if wrap:
+            wrap["narration_fa"] = "در جمع‌بندی، " + wrap["narration_fa"].lstrip()
+            if wrap.get("spoken_fa"):
+                wrap["spoken_fa"] = "در جمع‌بندی، " + wrap["spoken_fa"].lstrip()
+    return scenes
+
+
 def story_gate(data, book, src, round_=1):
     """Step C (1 to 4 Gemini calls): a viewer who NEVER read the book hears ONLY the narration, retells the story and says
     after which sentence he got lost, which sentences do not belong to the story and which key event he did not hear.
     The repair works on single sentences (replace / delete / insert after), so everything that was fine stays exactly as
     it is. Any trouble keeps the narration as it is."""
-    scenes = data["scenes"]
+    scenes = ensure_wrap_marker(data["scenes"])
     rows = sentence_table(scenes)
     spine = data.get("spine") or {}
     ev_list = [{"id": e["id"], "event": e["what_en"]} for e in (spine.get("events") or [])]
@@ -3862,7 +3874,7 @@ def review_script(data, book, src):
     """Step C (ONE Gemini call): fact check + wording/tone polish + the voice-only text with FULL diacritics.
     "narration_fa" is the subtitle; "spoken_fa" is only read by the voice. If the call fails or a text does not
     pass the strict word-for-word check, the original narration is used for that paragraph."""
-    scenes = data["scenes"]
+    scenes = ensure_wrap_marker(data["scenes"])
     items = [{"i": i, "narration_fa": s["narration_fa"]} for i, s in enumerate(scenes)]
     prompt = f"""You are, at the same time, a strict fact checker, a senior Persian (Iranian) editor and a pronunciation
 editor for a text-to-speech voice.
@@ -10984,6 +10996,7 @@ KNOWN_ERRORS = (
     ("E112", "متن شخصی کاربر با صدای دیگر و خراب خوانده شد", "با همان صدای ویدئو و کلمه‌به‌کلمه", "متن شخصی با همان صدا"),
     ("E113", "نقطه و دونقطهٔ زیرنویس سمت اشتباه می‌افتاد", "هر خط زیرنویس راست‌به‌چپ", "نقطه سمت درست"),
     ("E114", "کتاب مشهور (شاه لیر) به‌خاطر کوتاه بودن صدا همان بار اول برای همیشه رد شد", "بار اول دوباره امتحان می‌شود؛ با صدای پشتیبان متن نگه داشته می‌شود تا صدای Gemini بخواند", "صدای کوتاه کتاب را رد نمی‌کند"),
+    ("E115", "خلاصه مبهم و بی‌ربط ماند چون اصلاح خودکار آن هر بار رد می‌شد", "اگر کلمهٔ «جمع‌بندی» حذف شده باشد، پیش از اصلاح برگردانده می‌شود", "اصلاح خلاصه رد نمی‌شود"),
 )
 
 
@@ -11251,6 +11264,9 @@ def run_self_tests():
         check("تصویرها پس از ویرایش", len(_rb) == 2 and " ".join(_rb) == "الف ب پ. ت ث ج چ.")
         check("متن شخصی با همان صدا", "scenes + extra_" in inspect.getsource(main) and 's.get("part") == "personal"' in inspect.getsource(_make_voice))
         check("رویداد مهم دقیق", "IMPORTANT EVENTS IN DETAIL" in TONE_RULES)
+        _w = [{"part": "story", "narration_fa": "الف."}, {"part": "wrap", "narration_fa": "این کتاب درباره عشق است."}]
+        check("اصلاح خلاصه رد نمی‌شود", not has_wrapup(_w) and has_wrapup(ensure_wrap_marker(_w)) and has_wrapup(ensure_wrap_marker(_w))
+              and _w[1]["narration_fa"].count("جمع‌بندی") == 1 and "ensure_wrap_marker(" in inspect.getsource(story_gate))
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
