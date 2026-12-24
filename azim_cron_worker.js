@@ -8,9 +8,37 @@
 //                      optional backup: 10 5 * * *  and  10 12 * * *
 
 const BOOK = { repo: "63hektor-droid/azim_books_bot", workflow: "azim-book-video.yml", inputs: { from_clock: "1" } };
-// Gift bot: every 15 minutes. GITHUB_TOKEN must also have the azim_gift_scout repo (Actions: read and write).
+// Gift bot: full scan every 15 minutes; in between, a short reply run only when a message is waiting
+// (needs the Worker secret GIFT_BOT_TOKEN, used to peek without consuming the message). GITHUB_TOKEN must also have the azim_gift_scout repo (Actions: read and write).
 const GIFT = { repo: "63hektor-droid/azim_gift_scout", workflow: "azim_gift_scout.yml", inputs: { mode: "run" } };
-const GIFT_CRON = "*/15 * * * *";
+const GIFT_CRON = "* * * * *";
+const GIFT_REPLY = { ...GIFT, inputs: { mode: "reply" } };
+
+async function messageWaiting(env) {
+  // no offset: Telegram keeps the message for the bot itself
+  const r = await fetch(`https://api.telegram.org/bot${env.GIFT_BOT_TOKEN}/getUpdates?limit=1&timeout=0`);
+  const data = await r.json();
+  return Boolean(data.ok && data.result.length);
+}
+
+async function giftBusy(env) {
+  const r = await fetch(`https://api.github.com/repos/${GIFT.repo}/actions/workflows/${GIFT.workflow}/runs?per_page=5`, {
+    headers: {
+      "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+      "Accept": "application/vnd.github+json",
+      "User-Agent": "azim-cron-worker",
+    },
+  });
+  if (!r.ok) return true;
+  return (await r.json()).workflow_runs.some((run) => run.status !== "completed");
+}
+
+async function giftTick(env, time) {
+  if (new Date(time).getUTCMinutes() % 15 === 0) return startWorkflow(env, GIFT);
+  if (env.GIFT_BOT_TOKEN && await messageWaiting(env) && !(await giftBusy(env))) {
+    return startWorkflow(env, GIFT_REPLY);
+  }
+}
 
 async function startWorkflow(env, job) {
   const r = await fetch(`https://api.github.com/repos/${job.repo}/actions/workflows/${job.workflow}/dispatches`, {
@@ -30,7 +58,7 @@ async function startWorkflow(env, job) {
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(startWorkflow(env, controller.cron === GIFT_CRON ? GIFT : BOOK));
+    ctx.waitUntil(controller.cron === GIFT_CRON ? giftTick(env, controller.scheduledTime) : startWorkflow(env, BOOK));
   },
   // no public trigger: anybody who knew the address could otherwise start runs. Test from the dashboard instead
   // (Worker -> Settings -> Triggers -> Cron Triggers -> "Trigger scheduled event" or Workers "Test scheduled").
