@@ -16,9 +16,17 @@ const GIFT_REPLY = { ...GIFT, inputs: { mode: "reply" } };
 
 async function messageWaiting(env) {
   // no offset: Telegram keeps the message for the bot itself
-  const r = await fetch(`https://api.telegram.org/bot${env.GIFT_BOT_TOKEN}/getUpdates?limit=1&timeout=0`);
+  const api = `https://api.telegram.org/bot${env.GIFT_BOT_TOKEN}`;
+  const r = await fetch(`${api}/getUpdates?limit=20&timeout=0`);
   const data = await r.json();
-  return Boolean(data.ok && data.result.length);
+  if (!data.ok) return false;
+  // a pressed button is confirmed at once: the bot itself starts too late for that
+  await Promise.all(data.result.filter((u) => u.callback_query).map((u) => fetch(`${api}/answerCallbackQuery`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ callback_query_id: u.callback_query.id, text: "ثبت شد؛ جواب کمی بعد می‌آید" }),
+  })));
+  return Boolean(data.result.length);
 }
 
 async function giftBusy(env) {
