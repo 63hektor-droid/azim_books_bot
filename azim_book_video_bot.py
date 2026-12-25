@@ -7250,6 +7250,56 @@ def _plural_marks(o, j):
 _INSECT_RX = re.compile(r"\b(?:giant |huge |big |enormous )?(?:beetles?|insects?|bugs?|cockroach(?:es)?|vermin|scarabs?|spiders?)\b", re.I)
 
 
+def compact_prompt(chars, scene, ref_names=None, fix=""):
+    """Short ordered prompt: event, people, place, shot, style. Always inside what the picture service reads (1900 characters)."""
+    byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
+    clean = lambda t: " ".join(str(t or "").replace("_", " ").split())
+    names = pick_present(chars, [n for n in (scene.get("characters_present") or []) if n in byname], scene.get("people_cap"))
+    ref_idx = {n: k + 1 for k, n in enumerate(ref_names or [])}
+    roles = scene.get("roles") if isinstance(scene.get("roles"), dict) else {}
+    event = _trim_words(clean(scene.get("event_en") or scene.get("action_en")), 45).rstrip(".")
+    emo = _trim_words(clean(scene.get("emotion_en")), 18)
+    people = []
+    for n in names:
+        c = byname[n]
+        who = f"reference image {ref_idx[n]}" if n in ref_idx else _trim_words(clean(c.get("look_en")), 20)
+        act = _trim_words(clean(roles.get(n)), 14)
+        people.append(f"{n} ({who})" + (f": {act}" if act else ""))
+    others = [_trim_words(clean(o), 10) for o in (scene.get("others") or [])][:max(MAX_PEOPLE - len(names), 0)]
+    people += [o for o in others if o]
+    parts = [f"Pencil sketch illustration of one clear moment: {event}."]
+    if fix:          # the judge asked for this in a redraw: it stands right after the event, so it is never cut
+        parts.append(f"Must clearly show: {_trim_words(clean(fix), 40)}.")
+    if people:
+        parts.append(f"Only {len(people)} {'person' if len(people) == 1 else 'people'}: " + "; ".join(people) + ".")
+        if ref_idx:
+            parts.append("Keep each face, hair and clothes of the reference image, but a new pose that performs the action.")
+        parts.append("They look at each other or at what they are doing, never at the viewer.")
+    creatures = [_trim_words(clean(x), 20) for x in (scene.get("creatures_en") or []) if str(x).strip()][:2]
+    if creatures:
+        parts.append("Also: " + "; ".join(creatures) + ".")
+    if emo and people:
+        parts.append(f"Feelings: {emo}.")
+    guards = " ".join(clean(scene.get(k)) for k in ("sea_en", "river_en", "guard_en", "animal_en", "alone_en") if scene.get(k))
+    if guards:
+        parts.append(_trim_words(guards, 45))
+    if FIGHT_RX.search(event):
+        parts.append("Only one weapon; the two people stay apart.")
+    place = _trim_words(clean(scene.get("location")), 8)
+    era = _trim_words(clean(str(scene.get("era_en") or "").split(". Clothing of that time")[0]), 14)
+    parts.append(f"Place: {place}." + (f" Era: {era}." if era else ""))
+    parts.append("Medium shot from the waist up, place visible behind. Natural head size, two arms and two hands each.")
+    parts.append("Light hand-drawn graphite pencil on white paper, fine hatching, no color, not a photo, no writing.")
+    return " ".join(parts)[:1900 - len(PLACE_NOTE) - 1]
+
+
+def compact_ok(chars, scene):
+    """The short prompt is for ordinary story pictures with human characters. Writer / book pictures, creatures and crowds keep the long one."""
+    byname = {c.get("name"): c for c in chars if isinstance(c, dict)}
+    names = [n for n in (scene.get("characters_present") or []) if n in byname]
+    return bool(names) and scene.get("kind") in (None, "", "event") and not scene.get("creatures_en") and not any(byname[n].get("nonhuman") for n in names)
+
+
 def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_ref=False):
     """What happens (the event) and the detailed place come first, then the people, then the era and the style. The whole
     text stays inside the word limit so that nothing important is cut away: when it is too long, the people's notes are
@@ -11172,6 +11222,7 @@ KNOWN_ERRORS = (
     ("E113", "نقطه و دونقطهٔ زیرنویس سمت اشتباه می‌افتاد", "هر خط زیرنویس راست‌به‌چپ", "نقطه سمت درست"),
     ("E114", "کتاب مشهور (شاه لیر) به‌خاطر کوتاه بودن صدا همان بار اول برای همیشه رد شد", "بار اول دوباره امتحان می‌شود؛ با صدای پشتیبان متن نگه داشته می‌شود تا صدای Gemini بخواند", "صدای کوتاه کتاب را رد نمی‌کند"),
     ("E115", "خلاصه مبهم و بی‌ربط ماند چون اصلاح خودکار آن هر بار رد می‌شد", "اگر کلمهٔ «جمع‌بندی» حذف شده باشد، پیش از اصلاح برگردانده می‌شود", "اصلاح خلاصه رد نمی‌شود"),
+    ("E127", "دستور تصویر از ۱۹۰۰ حرف بلندتر بود و آخرش بریده می‌شد", "دستور کوتاه و مرتب: اتفاق، آدم‌ها، مکان، قاب، سبک", "دستور تصویر کوتاه"),
 )
 
 
@@ -11217,6 +11268,9 @@ def run_self_tests():
         check("تصویر امن بدون آدم", not re.search(r"\b(?:man|woman|people|person)\b", sp.split("Setting:")[0].split("without any person or animal")[1], re.I) and "iron key" in sp)
         check("حافظهٔ خطا", classify_errors("a third hand and a big head") == ["hands", "head"] and error_hints_text({"hands": 5, "head": 1}).startswith("Take extra care: every hand"))
         # ---- Dec 6, 2026: the new recurring errors
+        _cp = compact_prompt(chars, {"event_en": "Paul hands Duncan a letter " * 3, "location": "stone_hall", "characters_present": ["Paul", "Duncan"],
+                                     "roles": {"Paul": "very long words " * 60}, "sea_en": "sea " * 300, "emotion_en": "sad " * 200}, ["Paul", "Duncan"], "the letter " * 200)
+        check("دستور تصویر کوتاه", len(_cp) + len(PLACE_NOTE) + 1 <= 1900 and "stone_hall" not in _cp and "graphite pencil" in _cp)
         import inspect
         _old_src = SRC_LOWER.get("t", "")
         try:
@@ -11852,7 +11906,11 @@ def main():
                 names = pick_present(chars, [n for n in (sc.get("characters_present") or [])], sc.get("people_cap"))
                 rn = [n for n in names if n in cast_refs][:MAX_REFS] if use_refs else []
                 sref = STYLE_REF["path"] if (STYLE_REF_GEN and use_refs and STYLE_REF["path"] and Path(STYLE_REF["path"]).exists() and sc.get("kind") != "author") else None
-                prompt_ = build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref))
+                if limit != PROMPT_WORDS and compact_ok(chars, sc):      # the long prompt was cut at 1900 characters (E127)
+                    sref = None
+                    prompt_ = compact_prompt(chars, sc, rn, fix)
+                else:
+                    prompt_ = build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref))
                 refs_ = [cast_refs[n] for n in rn] + ([str(sref)] if sref else [])
                 pr_ = PLACE_REF_OF.get(i) if use_refs else None
                 if pr_ and len(refs_) < 4 and sc.get("kind") != "author" and Path(pr_).exists():
