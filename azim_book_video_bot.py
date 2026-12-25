@@ -10155,22 +10155,39 @@ def _srt_seconds(t):
     return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
 
 
-def make_short(out_path, total):
+def short_moments(scenes, starts, total):
+    """Start times of the 2nd and 3rd Short: two important moments of the story, one from its first half and one from the second,
+    never from its last quarter (no spoiler of the ending). A paragraph marked as a key event wins; otherwise the middle one."""
+    story = [(sc, st) for sc, st in zip(scenes, starts) if sc.get("part") in (None, "", "story") and 55 <= st <= total - 45]
+    n = len(story)
+    picks = []
+    for lo, hi in ((0.15, 0.45), (0.50, 0.75)):
+        window = story[int(n * lo):max(int(n * hi), int(n * lo) + 1)]
+        if not window:
+            continue
+        key = [w for w in window if any(v.get("heart_event") for v in (w[0].get("beat_visuals") or []) if isinstance(v, dict))]
+        best = (key or window)[len(key or window) // 2]
+        if all(abs(best[1] - st) >= 60 for _, st in picks):
+            picks.append(best)
+    return picks
+
+
+def make_short(out_path, total, start=0.0):
     """A vertical YouTube Short (1080x1920, about 40-55 s) made from the START of the finished video (the title, the curiosity question and the first scene;
     no spoiler): the 16:9 picture in the middle of a blurred copy of itself, big subtitles under it, a closing line that points to the full video.
     It costs no Gemini call and no Cloudflare neuron. The link 'Related video' is added by hand in YouTube Studio."""
-    ends = [t for t in SCENE_STARTS if 38 <= t <= 58]
-    cut = ends[0] if ends else min(48.0, max(total - 1, 10.0))
+    ends = [t - start for t in SCENE_STARTS if 38 <= t - start <= 58]
+    cut = ends[0] if ends else min(48.0, max(total - start - 1, 10.0))
     srt = (WORK / "subs.srt").read_text(encoding="utf-8").replace("\r", "").strip().split("\n\n")
     keep, n = [], 0
     for blk in srt:
         lines = blk.split("\n")
         if len(lines) < 3 or "-->" not in lines[1]:
             continue
-        a_, b_ = (x.strip() for x in lines[1].split("-->"))
-        if _srt_seconds(b_) <= cut - 4:
+        a_, b_ = (_srt_seconds(x) - start for x in lines[1].split("-->"))
+        if a_ >= -0.3 and b_ <= cut - 4:
             n += 1
-            keep.append(f"{n}\n{lines[1]}\n" + "\n".join(lines[2:]))
+            keep.append(f"{n}\n{srt_time(max(a_, 0.0))} --> {srt_time(b_)}\n" + "\n".join(lines[2:]))
     n += 1
     keep.append(f"{n}\n{srt_time(cut - 4)} --> {srt_time(cut)}\nادامهٔ داستان در ویدیوی کامل کانال")
     (WORK / "short.srt").write_text("\n\n".join(keep) + "\n", encoding="utf-8")
@@ -10180,8 +10197,8 @@ def make_short(out_path, total):
     vf = ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.35[bg];"
           "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,"
           f"subtitles=short.srt:fontsdir=azim_fonts:force_style='{style}',fade=t=out:st={cut - 0.6:.2f}:d=0.6,format=yuv420p")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4", "-t", f"{cut:.2f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
-        "-crf", "23", "-maxrate", "6000k", "-bufsize", "12000k", "-c:a", "copy", "-movflags", "+faststart", str(out_path)], cwd=WORK)
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", "joined.mp4", "-t", f"{cut:.2f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "23", "-maxrate", "6000k", "-bufsize", "12000k", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out_path)], cwd=WORK)
     return cut
 
 
@@ -10217,6 +10234,15 @@ def write_youtube_files(book, src, script, final, total):
                           "زمان انتشار: یک تا دو روز بعد از ویدیوی بلند.")
         except Exception as e:  # noqa: BLE001
             print(f"Short skipped: {str(e)[:120]}", flush=True)
+        for k, (sc_, st_) in enumerate(short_moments(script["scenes"], SCENE_STARTS, total), 2):
+            try:
+                cut_ = make_short(out / f"azim_youtube_short_{k}.mp4", total, st_)
+                line_ = re.split(r"(?<=[.!؟])\s+", str(sc_.get("narration_fa") or "").strip())[0]
+                short_note += (f"\n\nShort شمارهٔ {k} (فایل azim_youtube_short_{k}.mp4، {int(cut_)} ثانیه):\n"
+                               f"عنوان: {(line_ or 'داستان رمان «' + tfa + '»')[:90]} #Shorts\n"
+                               f"زمان انتشار: {'سه تا چهار' if k == 2 else 'پنج تا شش'} روز بعد از ویدیوی بلند؛ «Related video» را روی ویدیوی کامل بگذار.")
+            except Exception as e:  # noqa: BLE001
+                print(f"Short {k} skipped: {str(e)[:120]}", flush=True)
         titles = [f"خلاصه و تحلیل رمان «{tfa}» | {afa}",
                   f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل",
                   (f"{hook} | رمان «{tfa}»" if hook else f"داستان کامل «{tfa}» در {int(total // 60)} دقیقه | {afa}")]
@@ -10247,7 +10273,7 @@ def write_youtube_files(book, src, script, final, total):
                  "۵. تصویر بندانگشتی: اولی را بگذار؛ در «Test and Compare» (فقط دسکتاپ) هر سه تصویر و هر سه عنوان را آزمایش کن (حداکثر ۳ مورد).\n"
                  "۶. ویدیو را در فهرست پخش «خلاصه رمان‌ها» بگذار و در ۲۰ ثانیهٔ آخر «صفحهٔ پایانی» اضافه کن (ویدیوی بعدی + دکمهٔ اشتراک).\n"
                  "۷. یک نظر سنجاق‌شده بنویس: «کدام کتاب را بعد مرور کنیم؟»\n"
-                 "۸. فایل azim_youtube_short.mp4 را هم آپلود کن (Shorts) و با «Related video» به ویدیوی کامل وصل کن.\n"
+                 "۸. سه فایل Short (azim_youtube_short.mp4 و _2 و _3) را در روزهای جدا آپلود کن و هرکدام را با «Related video» به ویدیوی کامل وصل کن.\n"
                  "۹. هویت ثابت کانال: همیشه یک نام، یک عکس پروفایل و یک بنر؛ توضیح کانال: «" + CHANNEL_THEME + "». ویدیوها را در ساعت‌های متفاوت منتشر کن، نه همه را پشت‌سر هم.\n"
                  "۱۰. اگر پیام صوتی یا متن خودت را فرستاده باشی، در انتهای ویدیو آمده و در توضیحات هم هست؛ این مهم‌ترین نشانهٔ «محتوای اصیل» است.\n")
         (out / "azim_youtube_info.txt").write_text(
@@ -11413,6 +11439,8 @@ def run_self_tests():
               and REF_PAIRS <= 4 and "relations_unclear" in inspect.getsource(story_gate) and "SIGNPOSTS" in inspect.getsource(write_scenes_chunked))
         check("فایل‌های یوتیوب", "make_thumbnail(" in inspect.getsource(write_youtube_files) and "azim_youtube_captions_fa.srt" in inspect.getsource(write_youtube_files)
               and "hashtags" in inspect.getsource(write_youtube_files) and "Test and Compare" in inspect.getsource(write_youtube_files))
+        _sm = short_moments([{"part": "story", "beat_visuals": [{"heart_event": k in (4, 11)}]} for k in range(16)], [60.0 + 30 * k for k in range(16)], 700)
+        check("سه شورت از لحظه‌های مهم", [st for _, st in _sm] == [180.0, 390.0])
         check("ویدیوی کوتاه", "make_short(" in inspect.getsource(write_youtube_files) and "1080:1920" in inspect.getsource(make_short)
               and "azim_youtube_short.mp4" in inspect.getsource(write_youtube_files))
         check("کتاب کودکان و منبع اصیل", is_for_children({"title_en": "The Adventures of Pinocchio"}) and not is_for_children({"title_en": "Crime and Punishment"})
