@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.parse
@@ -6632,7 +6633,7 @@ def gemini_voice_groups(scenes, kind):
     return [WORK / f"raw_{i:02d}.wav" for i in range(len(scenes))]
 
 
-VOICE_FIX_MAX = int(os.environ.get("AZIM_VOICE_FIX_MAX") or 3)     # at most this many paragraphs are re-read per video
+VOICE_FIX_MAX = int(os.environ.get("AZIM_VOICE_FIX_MAX") or 6)     # at most this many paragraphs are re-read per video
 
 
 def voice_missing_words(wav, text):
@@ -6660,6 +6661,19 @@ Return JSON: {{"missing": ["word", ...], "repeated_or_extra": ["phrase", ...]}} 
         return None
 
 
+VOICE_HOLE = 2.2       # a silence this long inside one paragraph is a cut in the voice, not a natural pause
+
+
+def voice_hole(wav):
+    """The longest silence INSIDE a paragraph recording when it is longer than VOICE_HOLE, else 0."""
+    try:
+        total = probe_duration(wav)
+        inner = [b - a for a, b in silences(wav, VOICE_HOLE) if a > 0.3 and b < total - 0.3]
+        return max(inner, default=0.0)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def verify_gemini_voice(scenes, kind):
     """A paragraph in which words were skipped is read again alone (up to VOICE_FIX_MAX per video). The new reading
     replaces the old one only if it misses fewer words. Any problem here never stops the video."""
@@ -6670,7 +6684,11 @@ def verify_gemini_voice(scenes, kind):
         wav = WORK / f"raw_{i:02d}.wav"
         plain = ((sc.get("spoken_fa") or sc["narration_fa"]) if GEMINI_TTS_TEXT == "spoken"
                  else sc["narration_fa"]).strip()
+        hole = voice_hole(wav)
         miss = voice_missing_words(wav, plain)
+        if hole:
+            note(f"  Voice check: paragraph {i} has a {hole:.1f} s hole in the sound.")
+            miss = (miss or []) + ["(hole)"] * 3
         if miss is None:
             unavailable += 1
             continue
@@ -6688,6 +6706,8 @@ def verify_gemini_voice(scenes, kind):
             break
         fixes += 1
         miss2 = voice_missing_words(new, plain)
+        if miss2 is not None and voice_hole(new):
+            miss2 = miss2 + ["(hole)"] * 3
         if miss2 is not None and len(miss2) < len(miss):
             shutil.copy(new, wav)
             note(f"  Paragraph {i}: the new reading is better and is used.")
@@ -9270,6 +9290,62 @@ def write_picture_report(jobs, notes, redrawn, final_scores):
         pass
 
 
+POLISH_RESERVE = float(os.environ.get("AZIM_POLISH_RESERVE") or 600)   # free neurons kept for the safe pictures and a re-run
+POLISH_TRIES = int(os.environ.get("AZIM_POLISH_TRIES") or 3)          # extra versions of one weak picture
+POLISH_TARGET = 9                                                      # a picture with this score is good enough
+
+
+def polish_pictures(jobs, best):
+    """MAXIMUM use of the free quotas (user, Dec 25, 2026): while free Cloudflare neurons and Gemini checks are left today, the weakest
+    pictures of the video get one more version each (4 per check call); the new one is kept only when it scores higher."""
+    tries, done = {}, 0
+    try:
+        while not os.environ.get("AZIM_IGNORE_CF_STATE") and cf_ledger_remaining() > POLISH_RESERVE:
+            cand = sorted((v[0], k) for k, v in best.items()
+                          if v[0] < POLISH_TARGET and tries.get(k, 0) < POLISH_TRIES and not jobs[k].get("card") and jobs[k].get("build"))[:4]
+            if not cand:
+                break
+            drawn, old = [], {}
+            for _s, k in cand:
+                if cf_ledger_remaining() <= POLISH_RESERVE:
+                    break
+                tries[k] = tries.get(k, 0) + 1
+                j = jobs[k]
+                old[k] = j["img"].read_bytes()
+                try:
+                    make_image(j["build"], j["img"], j["seed"] + 5000 * tries[k], 0)
+                    drawn.append(k)
+                except ImageServiceUnavailable:
+                    j["img"].write_bytes(old[k])
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    j["img"].write_bytes(old[k])
+                    print(f"Extra version of picture {k + 1} failed ({e}).", flush=True)
+            if not drawn:
+                continue
+            checked = set()
+            try:
+                for grp, models in _judge_groups(drawn, jobs):
+                    for k, r in zip(grp, check_images([jobs[x] for x in grp], models) or []):
+                        if r is None:
+                            continue
+                        checked.add(k)
+                        score = min(r[0], 3) if photo_like(jobs[k]["img"]) else r[0]
+                        if score > best[k][0]:
+                            best[k] = (score, jobs[k]["img"].read_bytes(), r[2] if len(r) > 2 else None)
+                            done += 1
+            finally:
+                for k in drawn:                        # the file always holds the best version
+                    jobs[k]["img"].write_bytes(best[k][1])
+            if not checked:
+                break
+    except (ImageServiceUnavailable, GeminiQuotaExhausted, GeminiBlocked) as e:
+        print(f"Extra picture versions stopped ({str(e)[:100]}).", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Extra picture versions skipped ({e}).", flush=True)
+    print(f"Spare quota: {sum(tries.values())} extra picture version(s) drawn, {done} picture(s) improved.", flush=True)
+
+
 def check_and_fix_images(jobs):
     """Every picture is checked (4 per Gemini call). A picture with a low score is drawn again with the missing
     thing at the START of the prompt, up to 2 times; the best picture of all tries is kept. If the check or the
@@ -9389,6 +9465,7 @@ def check_and_fix_images(jobs):
         except ImageServiceUnavailable as e:
             print(f"Redraw stopped ({e}): the best pictures so far are kept.", flush=True)
             break
+    polish_pictures(jobs, best)                            # the free quota that is left today goes into the weakest pictures
     for k, (score, data, box) in best.items():             # keep the best picture of all tries
         jobs[k]["img"].write_bytes(data)
         jobs[k]["painting_box"] = box
@@ -11079,6 +11156,8 @@ KNOWN_ERRORS = (
     ("E122", "«ادگار» «ادگر» خوانده شد", "املای ثابت اِدگار و اِدموند", "نام ادگار"),
     ("E123", "تصویر شخصیت دیگری به‌جای شخصیتِ جمله (ادموند و ادگار هنگام داستان دختران)", "شخصیت فرعی با شخصیت اصلی عوض نمی‌شود + فهرست ۸ شخصیت", "بدون جانشین"),
     ("E124", "تصویر از راوی عقب می‌ماند و تصویر لبخند رو به بیننده", "زمان تعویض تصویر روی زمان گفتار + تصویر جایگزین مشغول رویداد", "زمان تصویر"),
+    ("E125", "صدا واقعاً وسط ویدئو قطع شد", "سکوت بلند داخل پاراگراف کشف و همان پاراگراف دوباره خوانده می‌شود", "سوراخ صدا"),
+    ("E126", "از سهمیهٔ رایگان Gemini و Cloudflare بیشترین استفاده شود", "سهمیهٔ باقی‌مانده صرف نسخهٔ بهتر تصویرهای ضعیف و بازخوانی صدا می‌شود", "سهمیهٔ مانده"),
     ("E102", "زیرنویس و «Samurai Reader» هنوز کوچک بود", "زیرنویس ۱۷ و گوشه ۱۲", "اندازهٔ زیرنویس"),
     ("E103", "متن از راوی عقب می‌افتاد (دوباره)", "زمان زیرنویس از روی زمان گفتار بدون مکث‌ها", "هم‌زمانی زیرنویس"),
     ("E104", "فرماندهٔ سیاه‌پوست سفیدپوست کشیده شد", "رنگ پوست از متن منبع", "پوست فرمانده"),
@@ -11375,6 +11454,11 @@ def run_self_tests():
         check("بدون جانشین", drop_substitutes(["Lear", "Regan"], "Regan و Cornwall او را بستند.", _cc8) == ["Regan"]
               and drop_substitutes(["Lear"], "او رفت.", _cc8) == ["Lear"])
         check("زمان تصویر", "beat_ends(" in inspect.getsource(build_video))
+        _hw = Path(tempfile.gettempdir()) / "azim_hole_test.wav"
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:d=2", "-f", "lavfi", "-t", "3", "-i", "anullsrc=r=44100:cl=mono",
+            "-f", "lavfi", "-i", "sine=f=300:d=2", "-filter_complex", "[0][1][2]concat=n=3:v=0:a=1", str(_hw)])
+        check("سوراخ صدا", voice_hole(_hw) > 2.5 and "voice_hole(" in inspect.getsource(verify_gemini_voice))
+        check("سهمیهٔ مانده", "polish_pictures(" in inspect.getsource(check_and_fix_images) and VOICE_FIX_MAX >= 6)
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
