@@ -1,0 +1,29 @@
+name: azim-ab-test
+# temporary picture comparison; results go to the branch azim-ab
+on:
+  push:
+    branches: [azim-ab]
+    paths: [".github/workflows/azim-ab-test.yml"]
+permissions:
+  contents: write
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BOT_TOKEN: unused
+      CHANNEL_ID: unused
+      GEMINI_API_KEY: unused
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      AZIM_IGNORE_CF_STATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests fonttools
+      - run: python azim_ab_test.py
+      - run: |
+          git config user.name azim-bot
+          git config user.email azim-bot@users.noreply.github.com
+          git add -f ab
+          git commit -m "azim: picture comparison results"
+          git push

@@ -7250,6 +7250,47 @@ def _plural_marks(o, j):
 _INSECT_RX = re.compile(r"\b(?:giant |huge |big |enormous )?(?:beetles?|insects?|bugs?|cockroach(?:es)?|vermin|scarabs?|spiders?)\b", re.I)
 
 
+def compact_prompt(chars, scene, ref_names=None):
+    """Short ordered prompt: event, people, place, shot, style. Always inside what the picture service reads (1900 characters)."""
+    byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
+    clean = lambda t: " ".join(str(t or "").replace("_", " ").split())
+    names = pick_present(chars, [n for n in (scene.get("characters_present") or []) if n in byname], scene.get("people_cap"))
+    ref_idx = {n: k + 1 for k, n in enumerate(ref_names or [])}
+    roles = scene.get("roles") if isinstance(scene.get("roles"), dict) else {}
+    event = clean(scene.get("event_en") or scene.get("action_en")).rstrip(".")
+    emo = _trim_words(clean(scene.get("emotion_en")), 18)
+    people = []
+    for n in names:
+        c = byname[n]
+        who = f"reference image {ref_idx[n]}" if n in ref_idx else _trim_words(clean(c.get("look_en")), 20)
+        act = _trim_words(clean(roles.get(n)), 14)
+        people.append(f"{n} ({who})" + (f": {act}" if act else ""))
+    others = [_trim_words(clean(o), 10) for o in (scene.get("others") or [])][:max(MAX_PEOPLE - len(names), 0)]
+    people += [o for o in others if o]
+    parts = [f"Pencil sketch illustration of one clear moment: {event}."]
+    if people:
+        parts.append(f"Only {len(people)} {'person' if len(people) == 1 else 'people'}: " + "; ".join(people) + ".")
+        if ref_idx:
+            parts.append("Keep each face, hair and clothes of the reference image, but a new pose that performs the action.")
+        parts.append("They look at each other or at what they are doing, never at the viewer.")
+    creatures = [_trim_words(clean(x), 20) for x in (scene.get("creatures_en") or []) if str(x).strip()][:2]
+    if creatures:
+        parts.append("Also: " + "; ".join(creatures) + ".")
+    if emo and people:
+        parts.append(f"Feelings: {emo}.")
+    guards = " ".join(clean(scene.get(k)) for k in ("sea_en", "river_en", "guard_en", "animal_en", "alone_en") if scene.get(k))
+    if guards:
+        parts.append(_trim_words(guards, 45))
+    if FIGHT_RX.search(event):
+        parts.append("Only one weapon; the two people stay apart.")
+    place = _trim_words(clean(scene.get("location")), 8)
+    era = _trim_words(clean(str(scene.get("era_en") or "").split(". Clothing of that time")[0]), 14)
+    parts.append(f"Place: {place}." + (f" Era: {era}." if era else ""))
+    parts.append("Medium shot from the waist up, place visible behind. Natural head size, two arms and two hands each.")
+    parts.append("Light hand-drawn graphite pencil on white paper, fine hatching, no color, not a photo, no writing.")
+    return " ".join(parts)[:1900 - len(PLACE_NOTE) - 1]
+
+
 def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_ref=False):
     """What happens (the event) and the detailed place come first, then the people, then the era and the style. The whole
     text stays inside the word limit so that nothing important is cut away: when it is too long, the people's notes are
