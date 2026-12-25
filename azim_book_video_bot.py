@@ -472,7 +472,7 @@ AUTHOR_EN_FA = {"leo tolstoy": "لئو تولستوی", "lev tolstoy": "لئو �
 # Names that the voice read wrongly: the ONE spelling with vowel marks that the voice gets (subtitles show the name in English letters).
 # «Steinbeck»: «ش» (not «س») and the letter «ب» with a fatha (the voice said «استاین‌بِک»).
 FIXED_NAMES_FA = {"john steinbeck": "جان اِشتاین\u200cبَک", "steinbeck": "اِشتاین\u200cبَک",
-                  "friedrich": "فِریدْریش"}      # «Friedrich»: the end is «ش» (the voice said «فردریخ» in one place and «فردریش» in another)
+                  "friedrich": "فِریدْریش", "edgar": "اِدگار", "edmund": "اِدموند"}      # «Friedrich»: the end is «ش» (the voice said «فردریخ» in one place and «فردریش» in another)
 
 
 def _german_ich_fix(en, fa):
@@ -880,6 +880,7 @@ TONE_RULES = """- TONE AND FLOW: a warm storyteller who tells the story to ONE l
   reference («اما»، «بعد از آن»، «برای همین»، «در همین حال»، «تا این‌که»، «با این همه»، «چون»). It must NEVER be a list of
   short, separate statements. Sentences of 8 to 22 words (a few short ones only for emphasis), 3 to 5 sentences per
   paragraph, and the last sentence of a paragraph leads into the next paragraph.
+  EVERYDAY WORDS: no old or bookish expression that a listener may not know (never «کند و بند»): say it in plain words.
   CAUSE-AND-EFFECT CHAIN: the story is told as one chain of links. Before the events, the hero and his or her goal are introduced; then
   every sentence is ONE link: what happens, why («چون…»), and what follows («پس…»، «در نتیجه…»); the next sentence starts from the
   result of this one. Every important event of the source is told, in the order of the source; a sentence that is
@@ -1155,6 +1156,24 @@ def _norm_facial(v):
     if re.search(r"sideburn|whisker", v):
         return "long sideburns"
     return ""
+
+
+_MALE_ONLY_RX = re.compile(r"[;,]?\s*\b(?:facial hair\s*:?\s*)?(?:clean[- ]shaven(?: with a bare smooth upper lip and chin)?|"
+                           r"(?:a |an )?(?:short )?(?:stubble )?(?:beard|mustache|moustache|goatee)|(?:long )?sideburns)\b", re.I)
+
+
+def feminine_face(c):
+    """A woman or girl never carries a man's words («clean-shaven», beard...): the picture model drew her with a man's face."""
+    head = " ".join(str(c.get(k) or "") for k in ("tag_en", "look_en"))[:120]
+    if c.get("nonhuman") or not re.search(r"\b(?:woman|girl|female|lady)\b", head, re.I):
+        return c
+    for k in ("look_en", "tag_en", "key_en"):
+        if c.get(k):
+            c[k] = _MALE_ONLY_RX.sub("", str(c[k])).strip(" ,;")
+    c["facial_hair"] = c["facial_en"] = ""
+    if "feminine" not in str(c.get("key_en") or ""):
+        c["key_en"] = (str(c.get("key_en") or "") + ", feminine face").strip(" ,")
+    return c
 
 
 def set_facial_hair(chars):
@@ -1921,7 +1940,7 @@ Return JSON with exactly these keys:
 - "costume_en": 20 to 35 English words: what ordinary people of THAT time, place and social classes really wore
   (garments, fabrics, hats, shoes): daytime and working clothes, never nightwear; for a future, space or invented world: what
   its people wear at work. Historically correct: nothing modern in an old story.
-- "characters": the important characters, at most 6, most important first, each {{"name": "...", "look_en": "...", "tag_en": "...",
+- "characters": the important characters, at most 8, most important first (include a parent or other person who drives a main event), each {{"name": "...", "look_en": "...", "tag_en": "...",
   "age": 30, "face_type": 3, "hair_color": "...", "hair_style": "...", "top_en": "...", "top_color": "...", "bottom_en": "...", "bottom_color": "...",
   "eye_color": "...", "hair_in_source": false, "eyes_in_source": false, "outfit_color_in_source": false,
   "species_en": "human", "species_note_en": "", "facial_hair": "clean-shaven", "facial_hair_in_source": false, "glasses": false}}.
@@ -2041,18 +2060,18 @@ Rules:
                               "facial_hair_in_source": c.get("facial_hair_in_source") is True,
                               "glasses": c.get("glasses") is True,
                               "nonhuman": not _HUMAN_SPECIES.match(" ".join(str(c.get("species_en") or "human").split()) or "human")})
-        chars = vary_free_traits(chars[:6], d.get("natural_hair_colors"), d.get("natural_eye_colors"))
+        chars = vary_free_traits(chars[:8], d.get("natural_hair_colors"), d.get("natural_eye_colors"))
         chars = apply_age_gaps(chars, d.get("relations"))
         chars = fix_nightwear(chars, src["text"], era)
         chars = unique_scars(add_signatures(enforce_distinct_cast(enforce_distinct_faces(chars, picks))))
         chars = drop_unsupported_cane(chars, src["text"])
         chars = apply_skin(strip_jewelry(chars, src["text"]), src["text"])
         chars = apply_glasses(chars, src["text"])
-        chars = lock_identity(chars)
+        chars = [feminine_face(c) for c in lock_identity(chars)]
         if not era:
             return None
         print(f"Cast designed: {len(chars)} character(s), era: {era}", flush=True)
-        return {"era_en": era + (f". Clothing of that time: {costume}" if costume else ""), "characters": chars[:6],
+        return {"era_en": era + (f". Clothing of that time: {costume}" if costume else ""), "characters": chars[:8],
                 "locations": locations}
     except (GeminiBlocked, GeminiQuotaExhausted):
         raise
@@ -3361,7 +3380,7 @@ ANALYSIS_SHAPES = [
 
 
 HOOK_INTRO = "می‌خواهیم به چرایی این سوال برسیم که:"      # user rule (Dec 19, 2026): intro sentence + PAUSE + the question + PAUSE
-HOOK_PAUSE_MID = 1.7       # silence inserted between the intro sentence and the question (plus the natural pause of the voice)
+HOOK_PAUSE_MID = 1.8       # silence inserted between the intro sentence and the question (about 2 s with the trimmed natural pause)
 HOOK_PAUSE_END = 1.8       # silence after the question, before the story starts
 
 
@@ -3385,6 +3404,13 @@ def add_hook_pause(wav, text):
                             min_gap=0.5, min_sil=0.12, window_min=1.0, win_frac=0.15)
     if len(cuts) != 2:
         return wav
+    # cut only inside a REAL silence (never in the middle of a word) and make the whole pause about 2 seconds
+    mid = cuts[0][1]
+    real = [(a_, b_) for a_, b_ in silences(wav, 0.12) if a_ - 0.05 <= mid <= b_ + 0.05]
+    if not real:
+        return wav
+    a_, b_ = real[0]
+    cuts = [(0.0, min(a_ + 0.1, mid)), (max(b_ - 0.1, mid), cuts[1][1])]
     out = wav.with_name(wav.stem + "_hk.wav")
     fc = (f"[0:a]atrim=0:{cuts[0][1]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[a];"
           f"[0:a]atrim=start={cuts[1][0]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[b];"
@@ -5315,6 +5341,17 @@ def force_named_characters(present, narration, chars):
     return out[:MAX_PEOPLE + 1]      # a third person is kept here; dec6_guards cuts it to MAX_PEOPLE unless the sentence says «three»
 
 
+def drop_substitutes(present, narration, chars):
+    """The sentence names a person who has no look sheet: a main character who is NOT named in it is never drawn in his place."""
+    cast_words = {w.lower() for c in chars if isinstance(c, dict) for w in re.findall(r"[A-Za-z][A-Za-z'’\-]+", str(c.get("name") or ""))}
+    body = re.sub(r"(?:شهر|ساحل|جزیره|کشور|قلعه|قلعهٔ|دهکده|روستا|کتاب)\s+[A-Za-z][A-Za-z'’\-]*(?: [A-Z][A-Za-z'’\-]*)*", " ", str(narration))   # places and titles are not people
+    latin = re.findall(r"(?<![A-Za-z])[A-Z][a-z'’\-]{2,}", body)
+    named = [n for n in force_named_characters([], narration, chars)]
+    if not named or all(w.lower() in cast_words for w in latin):
+        return present
+    return [n for n in present if n in named]
+
+
 def _str_list(x, n):
     return [" ".join(str(i).split()) for i in (x if isinstance(x, list) else []) if str(i).strip()][:n]
 
@@ -5434,6 +5471,8 @@ a wasted picture.
 Main characters (name: how they look): {json.dumps(names, ensure_ascii=False)}
 
 Check EVERY plan:
+0. NO SUBSTITUTES: a person of the narration who is not among the main characters is written in "others" with a short look
+   (age, gender, clothes, role); NEVER put a main character in his or her place.
 1. PEOPLE COUNT: "people_en", "characters_present" and "others" together name exactly the people that the narration (and
    the source) says, no more, no fewer. "a mother and her child" is ONE adult and ONE child; when the source says she has
    one child, a second child never appears; no crowd, helper or family member that the part does not mention. \"visual_en\" must not contain ANY person that is
@@ -6073,6 +6112,8 @@ Parts: {json.dumps(items, ensure_ascii=False)}"""
             for v, it in zip(vis, items):
                 v["characters_present"] = force_named_characters(v["characters_present"], it["narration_fa"], chars)
                 v["heart_event"] = bool(it.get("heart_event"))                # an important event keeps its flag down to the drawing prompt
+            for it, v in zip(items, vis):
+                v["characters_present"] = drop_substitutes(v.get("characters_present") or [], it["narration_fa"], chars)
             fix_others_in_code(vis, chars)                                # free check in code: unnamed people look different
             k = 0
             for s in scenes:
@@ -7075,9 +7116,9 @@ ANATOMY_WAIST_SHORT = "Each person: own body, one head on a real neck, natural h
 CHILD_WAIST = "A child's head is one third of the upper body with a real neck and chest, never a bobblehead. "
 FIGHT_RX = re.compile(r"\b(?:fight\w*|duel\w*|battle\w*|combat\w*|wrestl\w*|brawl\w*|clash\w*|sword\w*|struggl\w*|attack\w*|stab\w*|strike|strikes|struck|"
                       r"war|wars|warriors?|weapons?|spears?|daggers?|knives|knife|axes?|sabres?|sabers?|arrows?|shoot\w*|slay\w*|slain|murder\w*|kill\w*)\b", re.I)
-FIGHT_NOTE = ("Fight drawn simply and cleanly: only the two main fighters are large, in side view with a clear gap between them; each holds exactly ONE whole straight "
-              "weapon in ONE hand, same kind and length, held upward in its own hand, and the two weapons never cross, touch or overlap; "
-              "bodies complete and symmetrical; any other fighters are tiny far-away silhouettes without weapon details. ")
+FIGHT_NOTE = ("Fight drawn simply and cleanly: only ONE weapon in the whole picture, held in one hand by one fighter; the other person is several "
+              "steps away with empty hands, a wide clear gap, bodies never cross; two arms and two hands each; "
+              "any army is tiny far-away silhouettes with banners, no weapon details. ")
 KEY_WAIT = os.environ.get("AZIM_KEY_WAIT", "1") != "0"      # a key picture is never drawn in a poor single version: it waits for the next daily quota
 ANIMAL_APART_NOTE = ("The person and the animal are two separate figures with a clear gap between them, never overlapping; the animal has its own long animal head "
                      "and the person a human face, the two heads far apart. ")
@@ -7195,7 +7236,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
     made shorter first, the picture description is cut only as the very last step. When a person has a reference picture
     (ref_names, in the order in which the pictures are sent), the prompt points to it by number: the model copies the
     face from there."""
-    byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
+    byname = {c.get("name"): feminine_face(dict(c)) for c in chars if isinstance(c, dict) and c.get("name")}
     _cre_txt = " ".join(str(x) for x in (scene.get("creatures_en") or []))
     _animal_only = bool(scene.get("creatures_en")) and bool(ANIMAL_EN_RX.search(_cre_txt)) and not VEHICLE_RX.search(_cre_txt + " " + str(scene.get("visual_en") or ""))
     # people shown from the waist up: no legs, no feet to get wrong (also beside an animal: a person with a horse was drawn with 3 legs, user Dec 19, 2026)
@@ -7367,6 +7408,8 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
                 desc += ", animal anatomy, never a human body or human face"
             parts.append(("character " if c.get("nonhuman") else "person ") + f"{k + 1}" + (f" = reference image {ri}" if ri else "") + f": {desc}"
                          + role_txt(c["name"]))
+        if len(present) == 2 and all(re.search(r"feminine", str(c.get("key_en") or "")) for c in present):
+            parts.append("The two women differ clearly in face, hair and dress")
         slots = max(cap_ - len(present), 0)
         duo = []
         for o in others:                      # «two agents» is two DIFFERENT people: the picture model would draw one face twice
@@ -7449,7 +7492,7 @@ def build_prompt(art, chars, scene, fix="", ref_names=None, limit=None, style_re
         if g_ and g_ in subject:          # the guard notes (octopus, ship scale...) shrink to the first one
             subject = subject.replace(g_, re.split(r"(?<=\.)\s+", g_)[0])
             out = compose(main, False, era_short, CLEAN_SHORT)
-        for old_, new_ in ((FIGHT_NOTE, "Two fighters apart, one whole weapon each. "), (no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
+        for old_, new_ in ((FIGHT_NOTE, "Two fighters apart, only one weapon. "), (no_extra_for(present) + ". ", ""), ("Everybody alive and upright. ", ""), ("Everybody wears proper day clothes. ", ""),
                            ("No animals. ", ""), (anat_, ANATOMY_WAIST_SHORT if waist else "Each person: own body, one head facing forward on the neck, two arms, two hands at the end of the arms, two long legs, closed shoes fully covering the feet, small head"),
                            (ERR_HINT["t"] or "\u0001", "")):
             count = count.replace(old_, new_)
@@ -8021,6 +8064,7 @@ def _simple_event_scene(sc):
     sc2["others"] = [] if sc2["characters_present"] else list(sc.get("others") or [])[:1]
     sc2["must_show"] = list(sc.get("must_show") or [])[:2]
     sc2["people_en"] = ""
+    sc2["emotion_en"] = (str(sc.get("emotion_en") or "serious") + ", eyes on the action, never posing or smiling at the viewer")
     return sc2
 
 
@@ -8204,7 +8248,7 @@ def make_cast_refs(chars, era, book, seed):
     era_short = str(era or "").split(". Clothing of that time")[0]
     index = {}
     alts = {}
-    for k, c in enumerate([x for x in chars if isinstance(x, dict) and x.get("name") and x.get("look_en")][:6]):
+    for k, c in enumerate([x for x in chars if isinstance(x, dict) and x.get("name") and x.get("look_en")][:8]):
         cseed = zlib.crc32((book["title_en"] + c["name"]).encode("utf-8")) % 1000000
         saved = SAVE_DIR / f"ref_{k}.jpg"
         small = WORK / f"ref_{k}.jpg"
@@ -9432,8 +9476,34 @@ def _fix_year_words(text):
     return _YEAR_RE.sub(lambda m: _YEAR_WORDS[m.group(1)], str(text or ""))
 
 
+_YEAR_UNIT = r"(?:یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه)"
+_YEAR_00_RUN = re.compile(r"(سال(?:\u200c?های)?(?:\s+بین)?\s+)((?:(?:هزار و )?(?:شانزده|پانزده|هفده|هجده|نوزده) و " + _YEAR_UNIT
+                          + r"(?![\u0600-\u06FF])(?:\s+(?:و|تا)\s+)?)+)")
+_YEAR_00_ONE = re.compile(r"(?:هزار و )?(شانزده|پانزده|هفده|هجده|نوزده) و (" + _YEAR_UNIT + r")(?![\u0600-\u06FF])")
+
+
+def _fix_year_zero(text):
+    """«سال‌های شانزده و پنج و شانزده و شش» is 1605 and 1606 with the zero lost: «هزار و ششصد و پنج و …» (only after «سال»)."""
+    return _YEAR_00_RUN.sub(lambda m: m.group(1) + _YEAR_00_ONE.sub(lambda n: _YEAR_WORDS[n.group(1)] + " و " + n.group(2), m.group(2)),
+                            str(text or ""))
+
+
+# old or bookish expressions that a listener does not understand -> everyday Persian
+_PLAIN_FA = (
+    (re.compile(r"در کند ?و ?(?:بند|زنجیر) (انداختند|انداخت|کردند|کرد)(?![\u0600-\u06FF])"),
+     lambda m: "با بستن پاهایش به تخته‌ای چوبی زندانی " + ("کردند" if m.group(1).endswith("ند") else "کرد")),
+    (re.compile(r"(?<![\u0600-\u06FF])کند ?و ?بند(?![\u0600-\u06FF])"), lambda m: "تختهٔ چوبیِ بستن پا"),
+)
+
+
+def _plain_words(text):
+    for rx, fn in _PLAIN_FA:
+        text = rx.sub(fn, text)
+    return text
+
+
 def fix_numbers(text):
-    text = _fix_year_words(text)
+    text = _plain_words(_fix_year_words(_fix_year_zero(text)))
     return _fix_numbers_core(text)
 
 
@@ -9697,6 +9767,22 @@ def stabilize_spans(spans, weights, d, max_dev=None):
 SENT_ENDS = []        # the time (seconds in the finished video) at which every spoken sentence ends: used to cut the Instagram version
 
 
+def beat_ends(mp3, d, weights):
+    """When each picture of a paragraph ends: measured on the SPEECH (pauses skipped), so a picture never lags behind the narrator."""
+    if len(weights) > 1:
+        try:
+            real = probe_duration(mp3)
+            spans = subtitle_spans(silences(mp3), real, weights)
+            return [b * d / real for _, b in spans]
+        except Exception as e:  # noqa: BLE001
+            note(f"  Picture timing by pauses failed ({str(e)[:80]}): characters are used.")
+    tot, acc, out = float(sum(weights)) or 1.0, 0.0, []
+    for w in weights:
+        acc += w
+        out.append(d * acc / tot)
+    return out
+
+
 def build_video(scenes, durs, out_path, names=None):
     scene_starts = []
     SENT_ENDS.clear()
@@ -9711,8 +9797,9 @@ def build_video(scenes, durs, out_path, names=None):
         beats = s.get("beats") or [s["narration_fa"]]
         bw = [max(len(x), 1) for x in beats]
         used, vparts = 0, []
+        ends_ = beat_ends(WORK / f"voice_{i:02d}.mp3", d, bw)
         for j in range(len(beats)):
-            frames = max(total_frames - used, 1) if j == len(beats) - 1 else max(round(total_frames * bw[j] / sum(bw)), 1)
+            frames = max(total_frames - used, 1) if j == len(beats) - 1 else max(round(ends_[j] * FPS) - used, 1)
             used += frames
             motion = camera_motion(i + j, frames)
             # The picture fills the 16:9 frame; a picture of a very different shape is fitted on a dark blurred copy of itself.
@@ -10983,6 +11070,15 @@ KNOWN_ERRORS = (
     ("E99", "علت و نتیجهٔ اتفاق در یک تصویر چپانده می‌شد", "تصویر لحظهٔ تعیین‌کننده است و نتیجه به تصویر بعدی می‌رود (قانون در دستور طراحی)", "علت و نتیجه جدا"),
     ("E100", "اتفاق مهم با سهمیهٔ کم همان روز فقط یک نسخهٔ ضعیف می‌گرفت", "اگر نورون رایگان امروز کم بود، ربات منتظر سهمیهٔ روز بعد می‌ماند (تصاویر ذخیره‌شده می‌مانند) تا اتفاق مهم نسخهٔ کامل بگیرد", "انتظار سهمیه برای اتفاق مهم"),
     ("E101", "همان ضعف تصویر اتفاق مهم برای یک نوع اتفاق (مرگ، نبرد، کشف...) پشت‌سرهم تکرار می‌شد", "حافظهٔ موفقیت: نوع اتفاق و عنصر کم‌شده ثبت و یادآور مثبت به دستور بعدی همان نوع داده می‌شود (بدون تماس اضافه)", "حافظهٔ اتفاق مهم"),
+    ("E116", "سال ۱۶۰۵ «شانزده و پنج» گفته و نوشته شد", "کد عدد سال را «هزار و ششصد و پنج» می‌کند", "سال با صفر"),
+    ("E117", "صدا در ثانیهٔ ۱۲ تا ۱۵ قطع شد", "برش مکثِ سوال فقط داخل سکوت واقعی و مکث حدود ۲ ثانیه", "مکث دو ثانیه"),
+    ("E118", "یکی از دختران چهرهٔ مردانه داشت", "واژه‌های مردانه (clean-shaven و ریش) از شخصیت زن حذف می‌شود", "چهرهٔ زنانه"),
+    ("E119", "دو خواهر کاملاً شبیه هم بودند", "یادداشت «دو زن کاملاً متفاوت» در دستور تصویر", None),
+    ("E120", "عبارت نامفهوم «در کند و بند انداخت»", "جایگزینی با عبارت ساده + قانون واژهٔ روزمره", "واژهٔ ساده"),
+    ("E121", "صحنهٔ نبرد: سلاح‌های درهم و چهار دست", "فقط یک سلاح در تصویر، دو نفر دور از هم", "یک سلاح"),
+    ("E122", "«ادگار» «ادگر» خوانده شد", "املای ثابت اِدگار و اِدموند", "نام ادگار"),
+    ("E123", "تصویر شخصیت دیگری به‌جای شخصیتِ جمله (ادموند و ادگار هنگام داستان دختران)", "شخصیت فرعی با شخصیت اصلی عوض نمی‌شود + فهرست ۸ شخصیت", "بدون جانشین"),
+    ("E124", "تصویر از راوی عقب می‌ماند و تصویر لبخند رو به بیننده", "زمان تعویض تصویر روی زمان گفتار + تصویر جایگزین مشغول رویداد", "زمان تصویر"),
     ("E102", "زیرنویس و «Samurai Reader» هنوز کوچک بود", "زیرنویس ۱۷ و گوشه ۱۲", "اندازهٔ زیرنویس"),
     ("E103", "متن از راوی عقب می‌افتاد (دوباره)", "زمان زیرنویس از روی زمان گفتار بدون مکث‌ها", "هم‌زمانی زیرنویس"),
     ("E104", "فرماندهٔ سیاه‌پوست سفیدپوست کشیده شد", "رنگ پوست از متن منبع", "پوست فرمانده"),
@@ -11267,6 +11363,18 @@ def run_self_tests():
         _w = [{"part": "story", "narration_fa": "الف."}, {"part": "wrap", "narration_fa": "این کتاب درباره عشق است."}]
         check("اصلاح خلاصه رد نمی‌شود", not has_wrapup(_w) and has_wrapup(ensure_wrap_marker(_w)) and has_wrapup(ensure_wrap_marker(_w))
               and _w[1]["narration_fa"].count("جمع‌بندی") == 1 and "ensure_wrap_marker(" in inspect.getsource(story_gate))
+        check("سال با صفر", fix_numbers("در سال‌های شانزده و پنج و شانزده و شش میلادی") == "در سال‌های هزار و ششصد و پنج و هزار و ششصد و شش میلادی"
+              and fix_numbers("او شانزده و پنج سکه داشت") == "او شانزده و پنج سکه داشت")
+        check("مکث دو ثانیه", HOOK_PAUSE_MID <= 1.8 and "silences(wav" in inspect.getsource(add_hook_pause))
+        _fw = feminine_face({"tag_en": "A 30-year-old woman", "look_en": "A woman; clean-shaven; long hair", "key_en": "gray hair"})
+        check("چهرهٔ زنانه", "shaven" not in _fw["look_en"] and "feminine" in _fw["key_en"])
+        check("واژهٔ ساده", "کند و بند" not in fix_numbers("او را در کند و بند انداختند."))
+        check("یک سلاح", "only ONE weapon" in FIGHT_NOTE)
+        check("نام ادگار", apply_fixed_names({"Edgar": "ادگر"})["Edgar"] == "اِدگار")
+        _cc8 = [{"name": "Lear"}, {"name": "Regan"}]
+        check("بدون جانشین", drop_substitutes(["Lear", "Regan"], "Regan و Cornwall او را بستند.", _cc8) == ["Regan"]
+              and drop_substitutes(["Lear"], "او رفت.", _cc8) == ["Lear"])
+        check("زمان تصویر", "beat_ends(" in inspect.getsource(build_video))
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
