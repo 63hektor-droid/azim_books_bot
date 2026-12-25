@@ -1,5 +1,5 @@
 {
- "offset": 610079601,
+ "offset": 610079602,
  "asked_book": "A Midsummer Night's Dream",
  "private_chat": 98702545,
  "notes": [
@@ -21,6 +21,16 @@
    "book": "King Lear",
    "date": "2026-12-22T14:01+03:30",
    "used": true,
+   "chat": 98702545
+  },
+  {
+   "kind": "text",
+   "file_id": "",
+   "text": "به زبان ساده، شکسپیر در این کتاب نشان می‌دهد که عقل به تنهایی برای درک عشق و زندگی کافی نیست و روان انسان برای رشد، ناچار است گاهی در دنیای خیال و ناخودآگاه گم شود تا خودش را پیدا کند.",
+   "duration": 0,
+   "book": "A Midsummer Night's Dream",
+   "date": "2026-12-25T07:02+03:30",
+   "used": false,
    "chat": 98702545
   }
  ]
