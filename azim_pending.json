@@ -186,49 +186,44 @@
   "scenes": [
    {
     "part": "open",
-    "narration_fa": "در این ویدیو، رمان «رؤیای شب نیمه تابستان»، با نام اصلی A Midsummer Night's Dream، نوشتهٔ William Shakespeare، را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعاً ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟",
+    "narration_fa": "در این ویدیو، رمان «A Midsummer Night's Dream» نوشتهٔ William Shakespeare را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعاً ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟",
     "ev_ids": [],
     "source_en": "",
     "characters_present": [],
     "setting_en": "the main place of the story",
     "action_en": "the main hero in the key situation",
     "mood_en": "",
-    "spoken_fa": "در این ویدیو، رمان «رؤیای شب نیمه تابستان»، با نام اصلی A Midsummer Night's Dream، نوشتهٔ William Shakespeare، را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعاً ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟",
+    "spoken_fa": "در این ویدیو، رمان «A Midsummer Night's Dream» نوشتهٔ William Shakespeare را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعاً ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟",
     "beats": [
-     "در این ویدیو، رمان «رؤیای شب نیمه تابستان»، با نام اصلی A Midsummer Night's Dream، نوشته William Shakespeare، را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعا ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟"
+     "در این ویدیو، رمان «A Midsummer Night's Dream» نوشته William Shakespeare را مرور می‌کنیم. می‌خواهیم به چرایی این سوال برسیم که: گاهی وسوسه می‌شویم برای رسیدن به قلب کسی، از جادو کمک بگیریم. اما آیا چنین عشقی واقعا ارزشمند است یا باید اجازه دهیم پیوندها به دور از هر اجباری شکل بگیرند؟"
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Hermia stands in the grand marble hall holding a leather-bound book. Foreground: polished limestone flags, a carved marble bench with a scroll, a bronze oil brazier with warm glowing embers, a scattered wool cloak. Middle ground: soaring fluted marble columns, carved classical reliefs on stone walls, tall open archways, a high coffered ceiling, polished stone table. Background: distant olive groves under a clear bright sky. Bright Mediterranean daylight, spring season, soft warm light from the right, serene peaceful atmosphere. No other person anywhere in the picture.",
-      "event_en": "Hermia stands in the grand marble hall holding a leather-bound book.",
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Hermia and Lysander stand together near carved marble benches, reflecting on love. In the foreground, a low marble balustrade with subtle relief carvings and an oil brazier. In the middle ground, towering fluted stone columns, a polished limestone floor with faint surface scratches, and a raised wooden dais holding ornate thrones. In the background, tall open marble archways showing sunny Athenian olive groves under a clear Mediterranean sky. Bright morning sunlight streaming through the arches casting soft shadows. No other person anywhere in the picture.",
+      "event_en": "Hermia and Lysander stand together in the Athenian palace hall contemplating their deep love.",
       "location": "dukes_palace_hall",
       "characters_present": [
-       "Hermia"
+       "Hermia",
+       "Lysander"
       ],
       "kind": "event",
       "must_show": [
-       "Hermia with dark wavy hair",
-       "burnt orange linen tunic top",
-       "burgundy pleated wool skirt",
-       "fluted marble columns"
+       "Hermia",
+       "Lysander",
+       "marble palace columns",
+       "raised stone dais"
       ],
-      "people_en": "exactly 1 person: Hermia, nobody else",
+      "people_en": "exactly 2 people: Hermia and Lysander, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Hermia: calm serene expression, soft focused eyes, gently smiling lips",
+      "emotion_en": "Hermia: thoughtful gentle expression, soft gaze; Lysander: warm romantic look, earnest eyes",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {
-       "doers": "Hermia",
-       "action": "stands holding a book",
-       "receiver": "none",
-       "object": "a leather-bound book",
-       "place": "dukes_palace_hall",
-       "result": "Hermia stands ready in the hall"
-      },
+      "event_card": {},
       "roles": {
-       "Hermia": "Hermia, standing in the marble hall and holding an open book"
+       "Hermia": "looking thoughtfully at Lysander with soft devotion",
+       "Lysander": "holding his hand near his chest while gazing gently at Hermia"
       }
      }
     ]
@@ -250,32 +245,28 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Theseus and Hippolyta stand together discussing wedding preparations in the palace hall. Foreground: a polished stone floor, a low marble table with wedding scrolls, a small bronze bowl, a draped wool throw. Middle ground: a raised wooden dais with two thrones, soaring fluted marble columns, stone walls with carved reliefs, tall open archways letting in bright sunlight. Background: distant green olive groves under a clear sky. Bright morning daylight, spring season, soft warm light from the left, festive anticipatory atmosphere. No other person anywhere in the picture.",
-      "event_en": "Theseus and Hippolyta stand together discussing wedding preparations in the palace hall.",
+      "visual_en": "Side-view medium-wide shot. Duke Theseus gestures toward grand festive banners as Queen Hippolyta smiles beside him near the palace dais. In the foreground, carved stone incense burners emitting faint fragrant smoke and a low bronze vessel on a tripod. In the middle ground, a raised wooden dais with twin carved marble thrones, soaring fluted columns, and decorative classical wall reliefs. In the background, wide open sunlit archways opening onto distant white stone Athenian buildings and clear blue skies. Warm bright midday light illuminating the polished limestone floor. No other person anywhere in the picture.",
+      "event_en": "Duke Theseus and Queen Hippolyta discuss their upcoming wedding celebration inside the grand palace hall.",
       "location": "dukes_palace_hall",
       "characters_present": [],
       "kind": "event",
       "must_show": [
-       "raised wooden dais",
-       "two thrones",
-       "stone pillars",
-       "scrolls"
+       "Duke Theseus",
+       "Queen Hippolyta",
+       "palace throne dais",
+       "marble archway"
       ],
       "people_en": "exactly 2 people: Duke Theseus and Queen Hippolyta, nobody else",
-      "others": [],
+      "others": [
+       "Duke Theseus, a 40-year-old regal man with dark curled hair, wearing a, gray hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "Queen Hippolyta, a 30-year-old Amazonian queen with long braided white hair, wearing, stocky build, long narrow face"
+      ],
       "time_en": "",
-      "emotion_en": "Theseus: focused calm expression, slight smile; Hippolyta: gentle serene look, soft eyes",
+      "emotion_en": "Theseus: expectant smiling face, noble gaze; Hippolyta: joyful calm expression, bright eyes",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {
-       "doers": "Theseus and Hippolyta",
-       "action": "stand discussing wedding plans",
-       "receiver": "each other",
-       "object": "wedding scrolls",
-       "place": "dukes_palace_hall",
-       "result": "wedding preparations are underway"
-      },
+      "event_card": {},
       "roles": {}
      }
     ]
@@ -303,8 +294,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Egeus stands before Theseus demanding that Hermia marry Demetrius. Foreground: polished limestone flags, a scattered decree scroll, a heavy bronze oil lamp, a carved wooden stool. Middle ground: a raised stone judgment dais, soaring fluted marble columns, stone walls with carved reliefs, heavy timber entrance doors. Background: distant bright archways opening to olive groves. Bright midday light, spring season, sharp side lighting, tense authoritative atmosphere. No other person anywhere in the picture.",
-      "event_en": "Egeus stands before Theseus demanding that Hermia marry Demetrius.",
+      "visual_en": "Medium-wide shot from head to knees. Egeus stands before Duke Theseus on the dais, angrily pointing his hand toward Hermia while demanding she marry Demetrius. Demetrius stands close by, gesturing earnestly, while Hermia turns away with resolute posture. In the foreground, official decree scrolls on a low stone table and a bronze brazier with soft glowing embers. In the middle ground, the raised wooden throne dais, fluted marble columns, and stone wall reliefs depicting ancient Athenian laws. In the background, tall open archways looking out onto olive trees under bright afternoon sun. Sharp sun beams casting clear shadows across the stone floor. No other person anywhere in the picture.",
+      "event_en": "Egeus angrily points toward Hermia while demanding Duke Theseus force her to marry Demetrius.",
       "location": "dukes_palace_hall",
       "characters_present": [
        "Hermia",
@@ -312,34 +303,38 @@
       ],
       "kind": "event",
       "must_show": [
-       "Hermia with dark wavy hair",
-       "Demetrius with copper red curly hair",
-       "raised judgment dais",
-       "stone table"
+       "Hermia",
+       "Demetrius",
+       "Egeus",
+       "Duke Theseus",
+       "marble palace dais"
       ],
-      "people_en": "exactly 1 person: Egeus, nobody else",
-      "others": [],
+      "people_en": "exactly 4 people: Hermia, Demetrius, Egeus, and Duke Theseus, nobody else",
+      "others": [
+       "Egeus, a 55-year-old stern Athenian father with gray hair and beard, wearing, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "Duke Theseus, a 40-year-old ruler in navy blue chiton and royal mantle, seated, stocky build, long narrow face, a neat mustache"
+      ],
       "time_en": "",
-      "emotion_en": "Hermia: tense defiant expression, furrowed brows, tightly closed lips; Demetrius: proud confident look, firm lips",
+      "emotion_en": "Hermia: defiant look, tight lips, resolute eyes; Demetrius: proud insistent gaze, raised chin; Egeus: angry furrowed brow, fierce stern eyes",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Egeus",
-       "action": "demands marriage to Demetrius",
-       "receiver": "Theseus",
-       "object": "ancient decree scroll",
-       "place": "dukes_palace_hall",
-       "result": "Egeus lodges his formal complaint against Hermia"
+       "action": "demands forced marriage",
+       "receiver": "Hermia",
+       "object": "Athenian law scroll",
+       "place": "Duke's Palace Hall",
+       "result": "a formal legal challenge brought before Theseus"
       },
       "roles": {
-       "Hermia": "Hermia, standing defiantly with her arms crossed near the marble pillar",
-       "Demetrius": "Demetrius, standing proudly with his hand on his belt looking toward the dais"
+       "Hermia": "standing firmly, turning her body slightly away from Egeus with defiant posture",
+       "Demetrius": "stepping forward next to Egeus, gesturing towards Hermia"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Lysander stands protectively beside Hermia as she resists her father's demand. Foreground: a polished stone floor, a heavy bronze oil brazier, a scattered parchment scroll, a carved wooden bench. Middle ground: soaring fluted marble columns, stone walls with carved classical reliefs, polished limestone flags, tall open archways. Background: distant stone steps leading to palace doors. Bright daylight, spring season, warm directional light from the right, tense dramatic atmosphere. No other person anywhere in the picture.",
-      "event_en": "Lysander stands protectively beside Hermia as she resists her father's demand.",
+      "visual_en": "Over-the-shoulder medium-wide shot. Lysander steps boldly in front of Hermia, gesturing toward Duke Theseus on the throne while Egeus stands nearby with an unyielding harsh posture. In the foreground, the back of Theseus's seated shoulder and the edge of his marble throne. In the middle ground, the center of the palace hall with fluted white columns, polished flagstones, and official scrolls on a stone stand. In the background, arched sunlit windows showing green Athenian hills. Bright daylight filling the high-ceilinged room. No other person anywhere in the picture.",
+      "event_en": "Lysander steps between Egeus and Hermia to protect her as Egeus demands severe punishment from Duke Theseus.",
       "location": "dukes_palace_hall",
       "characters_present": [
        "Hermia",
@@ -347,36 +342,38 @@
       ],
       "kind": "event",
       "must_show": [
-       "Hermia in burnt orange tunic top",
-       "Lysander in navy blue silk tunic",
-       "stone wall relief",
-       "marble pillar"
+       "Hermia",
+       "Lysander",
+       "Egeus",
+       "Duke Theseus",
+       "palace dais"
       ],
-      "people_en": "exactly 2 people: Hermia and Lysander, nobody else",
+      "people_en": "exactly 4 people: Hermia, Lysander, Egeus, and Duke Theseus, nobody else",
       "others": [
-       "Egeus, an elderly man with red beard pointing an angry finger from, slim build, round face, a neat mustache"
+       "Egeus, a 55-year-old stern Athenian father with gray hair and beard, wearing, slim build, round face, a neat mustache",
+       "Duke Theseus, a 40-year-old ruler in forest green chiton, seated on the throne, stocky build, long narrow face, a full beard"
       ],
       "time_en": "",
-      "emotion_en": "Hermia: worried furrowed brows, trembling lips, wide distressed eyes; Lysander: stern determined look, clenched jaw",
+      "emotion_en": "Hermia: distressed anxious look, wide tearful eyes; Lysander: brave protective expression, fierce passionate glare; Egeus: stern cold countenance",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Hermia and Lysander",
-       "action": "stand together resisting the arranged marriage",
-       "receiver": "Egeus",
-       "object": "none",
-       "place": "dukes_palace_hall",
-       "result": "Hermia's defiance is openly declared before the court"
+       "doers": "Lysander",
+       "action": "defends love for Hermia",
+       "receiver": "Theseus and Egeus",
+       "object": "palace dais",
+       "place": "Duke's Palace Hall",
+       "result": "open opposition to Egeus's demand for punishment"
       },
       "roles": {
-       "Hermia": "Hermia, standing with distressed expression and holding her hands near her chest",
-       "Lysander": "Lysander, standing firmly beside Hermia with a protective posture"
+       "Hermia": "clasping her hands together in emotional distress beside Lysander",
+       "Lysander": "stepping forward bravely with his arm positioned protectively near Hermia while addressing Theseus"
       }
      },
      {
-      "visual_en": "medium shot from the head to the hips with the people large in the frame and the place behind them. Hermia listens in despair as Theseus pronounces the harsh decree. Foreground: a polished limestone floor, a stone table holding official decree scrolls, a bronze oil brazier, a carved marble bench. Middle ground: a raised wooden dais with two thrones, soaring fluted marble columns, stone walls with carved classical reliefs, tall open archways. Background: distant olive groves under a clear sky. Bright midday light, spring season, dramatic side lighting from the archways, serious somber atmosphere. No other person anywhere in the picture.",
-      "event_en": "Hermia listens in despair as Theseus pronounces the harsh decree.",
+      "visual_en": "Low-angle medium-wide shot. Duke Theseus sits on his elevated throne extending an open hand as he delivers the sentence to Hermia, who stands firmly in the center hall while Demetrius observes from the side. In the foreground, a stone pedestal holding an unrolled legal scroll and a decorative bronze urn. In the middle ground, heavy timber palace doors, majestic marble pillars, and carved stone steps leading to the throne dais. In the background, sunlit Athenian city archways. Harsh side lighting casting dramatic long shadows across the floor. No other person anywhere in the picture.",
+      "event_en": "Duke Theseus pronounces the stern judgment upon Hermia as Demetrius watches attentively.",
       "location": "dukes_palace_hall",
       "characters_present": [
        "Hermia",
@@ -384,30 +381,32 @@
       ],
       "kind": "event",
       "must_show": [
-       "Hermia with dark wavy hair",
-       "burnt orange top",
-       "raised wooden dais",
-       "stone decree table"
+       "Hermia",
+       "Demetrius",
+       "Duke Theseus",
+       "decree scroll",
+       "throne dais"
       ],
-      "people_en": "exactly 1 person: Hermia, nobody else",
+      "people_en": "exactly 3 people: Hermia, Demetrius, and Duke Theseus, nobody else",
       "others": [
-       "Theseus, a tall regal duke with a golden circlet and red tunic, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Duke Theseus, a 40-year-old ruler wearing a red chiton and golden mantle, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
       ],
       "time_en": "",
-      "emotion_en": "Hermia: wide frightened eyes, raised eyebrows, trembling mouth, pale face",
+      "emotion_en": "Hermia: shocked solemn face, pale cheeks, defiant eyes; Demetrius: intense watchful look; Theseus: stern authoritative expression",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Theseus",
-       "action": "pronounces the harsh decree of death or nunhood",
+       "action": "issues legal ultimatum",
        "receiver": "Hermia",
-       "object": "official decree scroll",
-       "place": "dukes_palace_hall",
-       "result": "Hermia is given a terrifying ultimatum"
+       "object": "Athenian law scroll",
+       "place": "Duke's Palace Hall",
+       "result": "Hermia given four days to choose marriage, nunhood, or death"
       },
       "roles": {
-       "Hermia": "Hermia, standing with her hands clasped in front of her face in despair"
+       "Hermia": "standing before the dais with head held high despite the harsh decree",
+       "Demetrius": "watching Hermia with an expectant, intense expression"
       }
      }
     ]
@@ -432,38 +431,38 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Lysander and Hermia whisper together plotting their secret escape in the forest. Foreground: mossy soil, purple flower clusters, dewy grass, a fallen oak branch. Middle ground: massive gnarled oak trees, thick leafy canopy, wild ivy wrapping around trunks, a winding forest path. Background: distant rolling hills faintly visible through tree trunks. Pale moonlight filtering down through branches, night season, silver beams and deep shadows, mysterious clandestine atmosphere. No other person anywhere in the picture.",
-      "event_en": "Lysander and Hermia whisper together plotting their secret escape in the forest.",
-      "location": "enchanted_forest_glade",
+      "visual_en": "Eye-level shot through a doorway framing Lysander and Hermia. Lysander whispers urgently into Hermia's ear behind a heavy marble pillar while Hermia nods in secretive agreement. In the foreground, the dark timber arch of the palace corridor doorway. In the middle ground, a quiet corner of the hall with shadowed fluted columns, a marble bench, and a flickering oil lamp on a sconce. In the background, the open archway showing the darkening sky over distant Athenian hills at dusk. Dim twilight shadows blending with warm golden lantern light. No other person anywhere in the picture.",
+      "event_en": "Lysander leans close to Hermia near a shadowed palace pillar, whispering their secret plan to escape.",
+      "location": "dukes_palace_hall",
       "characters_present": [
        "Hermia",
        "Lysander"
       ],
       "kind": "event",
       "must_show": [
-       "Hermia in burnt orange tunic top",
-       "Lysander in navy blue silk tunic",
-       "massive gnarled oak trees",
-       "mossy ground"
+       "Hermia",
+       "Lysander",
+       "shadowed palace pillar",
+       "open exit door"
       ],
       "people_en": "exactly 2 people: Hermia and Lysander, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Hermia: hopeful yet anxious expression, soft glistening eyes, slightly parted lips; Lysander: determined confident look, focused eyes",
+      "emotion_en": "Hermia: hopeful secretive gaze, conspiratorial expression; Lysander: determined urgent eyes, hushed intense face",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lysander and Hermia",
-       "action": "plan their secret escape into the forest",
+       "action": "hatch escape plot",
        "receiver": "each other",
-       "object": "travel pack",
-       "place": "enchanted_forest_glade",
-       "result": "the lovers commit to fleeing Athens together"
+       "object": "secret wedding agreement",
+       "place": "Duke's Palace Hall corridor",
+       "result": "a plan to meet in the forest next evening"
       },
       "roles": {
-       "Hermia": "Hermia, holding Lysander's hands while looking intently at him",
-       "Lysander": "Lysander, holding Hermia's hands and pointing toward the forest path"
+       "Hermia": "listening intently to Lysander, leaning toward him with one hand on her tunic",
+       "Lysander": "leaning down to whisper into Hermia's ear while gesturing toward the open doorway"
       }
      }
     ]
@@ -491,77 +490,80 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Helena eagerly whispers Hermia's secret escape plan to Demetrius. Foreground: mossy soil, wild ivy leaves, a stone outcrop, dewy ferns. Middle ground: massive gnarled oak trees, thick leafy canopy, winding forest path, hanging Spanish moss. Background: distant dark woodland undergrowth. Pale moonlight filtering through branches, night season, cool silver light, tense secretive atmosphere. No other person anywhere in the picture.",
-      "event_en": "Helena eagerly whispers Hermia's secret escape plan to Demetrius.",
-      "location": "enchanted_forest_glade",
+      "visual_en": "Medium shot from the head to the hips. Hermia leans close to Helena in a quiet courtyard alcove, telling her the secret plan, while Helena stands listening with a deeply conflicted expression. In the foreground, a carved stone balustrade decorated with potted ivy plants. In the middle ground, smooth marble columns, a stone bench, and an ornamental wall relief. In the background, sunny Athenian rooftops under a bright clear sky. Warm afternoon sunlight illuminating Helena's blond braid and Hermia's dark hair. No other person anywhere in the picture.",
+      "event_en": "Hermia whispers the secret escape plan to Helena, who listens intently while contemplating revealing it.",
+      "location": "dukes_palace_hall",
       "characters_present": [
+       "Hermia",
        "Helena",
        "Demetrius"
       ],
       "kind": "event",
       "must_show": [
-       "Helena with blond braided hair",
-       "red linen chiton top",
-       "Demetrius with copper red curly hair",
-       "teal wool tunic"
+       "Hermia",
+       "Helena",
+       "palace courtyard bench",
+       "fluted marble column"
       ],
-      "people_en": "exactly 2 people: Helena and Demetrius, nobody else",
+      "people_en": "exactly 2 people: Hermia and Helena, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Helena: anxious eager eyes, hopeful expression, parted lips; Demetrius: stern surprised look, furrowed brow",
+      "emotion_en": "Hermia: trusting relieved smile, earnest eyes; Helena: longing conflicted look, subtle scheming gaze",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Helena",
-       "action": "reveals the secret escape plan",
-       "receiver": "Demetrius",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Demetrius learns of Hermia's flight into the woods"
+       "doers": "Hermia",
+       "action": "reveals escape plan",
+       "receiver": "Helena",
+       "object": "secret information",
+       "place": "Duke's Palace courtyard",
+       "result": "Helena acquires knowledge of the secret escape"
       },
       "roles": {
-       "Helena": "Helena, leaning forward urgently with her hands raised in explanation",
-       "Demetrius": "Demetrius, standing with a frowning face and listening intently with folded arms"
+       "Hermia": "holding Helena's arms gently as she confides her secret",
+       "Helena": "listening with a complex, calculating expression while looking slightly aside"
       }
      },
      {
-      "visual_en": "medium-wide shot from head to knees. Demetrius runs furiously along the forest path to hunt down the lovers. Foreground: mossy soil, scattered twigs, dewy grass, wild ferns. Middle ground: massive gnarled oak trees, thick leafy canopy, winding forest path, wild ivy. Background: distant dark woodland silhouettes. Pale moonlight filtering through branches, night season, swift motion blur on edges, tense urgent atmosphere. No other person anywhere in the picture.",
-      "event_en": "Demetrius runs furiously along the forest path to hunt down the lovers.",
+      "visual_en": "Medium-wide shot from head to knees. Demetrius storms angrily down a winding forest dirt path under towering trees, while Helena hurries right behind him trying to talk to him. In the foreground, wild ferns, mossy stones, and fallen tree branches on the forest floor. In the middle ground, gnarled ancient oak trunks wrapped in ivy, purple flower clusters, and a faint lingering mist. In the background, dense dark woods lit by pale blue moonlight filtering through the leafy canopy. Eerie cool moonlight creating dramatic shadows on the ground. No other person anywhere in the picture.",
+      "event_en": "Demetrius angrily strides along a dark forest path toward the woods while Helena speaks urgently behind him.",
       "location": "enchanted_forest_glade",
       "characters_present": [
+       "Helena",
        "Demetrius",
        "Hermia"
       ],
       "kind": "event",
       "must_show": [
-       "Demetrius with copper red curly hair",
-       "teal wool tunic",
-       "terracotta linen trousers",
-       "winding forest path"
+       "Helena",
+       "Demetrius",
+       "gnarled oak tree",
+       "forest path"
       ],
-      "people_en": "exactly 1 person: Demetrius, nobody else",
+      "people_en": "exactly 2 people: Helena and Demetrius, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Demetrius: furious angry eyes, clenched teeth, set jaw, flared nostrils",
+      "emotion_en": "Helena: desperate pleading eyes, trembling lips; Demetrius: angry scowling face, furious glare",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Demetrius",
-       "action": "runs furiously into the forest",
-       "receiver": "none",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Demetrius rushes off to pursue Hermia and Lysander"
+       "doers": "Helena",
+       "action": "betrays secret to Demetrius",
+       "receiver": "Demetrius",
+       "object": "escape news",
+       "place": "Enchanted Forest Glade entrance",
+       "result": "Demetrius storms into the forest to hunt Lysander"
       },
       "roles": {
-       "Demetrius": "Demetrius, sprinting fast along the path with arms pumping and angry expression"
+       "Helena": "reaching out towards Demetrius as she follows him",
+       "Demetrius": "striding forward furiously into the dark trees, turning his back on Helena"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Helena hurries desperately through the dark forest following Demetrius. Foreground: mossy ground, fallen leaves, dewy wild flowers, twisted roots. Middle ground: massive gnarled oak trees, thick leafy canopy, winding forest path, wild ivy. Background: distant dark woodland shadows. Pale moonlight filtering through branches, night season, silver beams, lonely desperate atmosphere. No other person anywhere in the picture.",
-      "event_en": "Helena hurries desperately through the dark forest following Demetrius.",
+      "visual_en": "Low-angle medium-wide shot. Helena follows Demetrius deeper into the dark misty woodland, extending her arms in earnest pleading while Demetrius rebuffs her with an annoyed backward glance. In the foreground, dew-covered grass, purple violets, and a twisted mossy root. In the middle ground, thick moss-covered oak trees, tangled wild vines, and a winding path. In the background, shadowy tree trunks vanishing into dark forest depths under silver moonlight. Shimmering moonbeams cutting through mist. No other person anywhere in the picture.",
+      "event_en": "Helena desperately pursues Demetrius as he harshly turns away from her deep in the moonlit forest.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Helena",
@@ -569,28 +571,29 @@
       ],
       "kind": "event",
       "must_show": [
-       "Helena with blond braided hair",
-       "red linen chiton top",
-       "olive green trailing wool skirt",
-       "gnarled tree trunk"
+       "Helena",
+       "Demetrius",
+       "dense foliage",
+       "pale silver moonlight"
       ],
-      "people_en": "exactly 1 person: Helena, nobody else",
+      "people_en": "exactly 2 people: Helena and Demetrius, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Helena: desperate worried eyes, furrowed brows, trembling lips, pale worried face",
+      "emotion_en": "Helena: sorrowful desperate face, tear-filled blue eyes; Demetrius: harsh annoyed look, cold contemptuous glare",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Helena",
-       "action": "walks hurriedly into the dark forest",
-       "receiver": "none",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Helena wanders into the dark woods after Demetrius"
+       "action": "pursues unrequited love",
+       "receiver": "Demetrius",
+       "object": "desperate devotion",
+       "place": "Enchanted Forest Glade path",
+       "result": "Demetrius rebuffs Helena deep in the woods"
       },
       "roles": {
-       "Helena": "Helena, walking hurriedly with outstretched hands and anxious gaze forward"
+       "Helena": "following Demetrius closely with outstretched hands, pleading for his affection",
+       "Demetrius": "walking away rapidly, raising a hand in harsh rejection toward Helena"
       }
      }
     ]
@@ -614,38 +617,40 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Oberon stands confronting Titania in a fierce argument among the ancient trees. Foreground: mossy soil, glowing purple flower clusters, dewy grass, fallen leaves. Middle ground: massive gnarled oak trees, thick leafy canopy, a tall hollow oak tree, wild ivy. Background: distant rolling hills under moonlight. Pale moonlight filtering down, night season, silver beams and deep shadows, magical conflicting atmosphere. No other person anywhere in the picture.",
-      "event_en": "Oberon stands confronting Titania in a fierce argument among the ancient trees.",
+      "visual_en": "Medium-wide shot from head to knees. Oberon stands in the woodland clearing angrily demanding the Indian boy, while Titania shields the young boy behind her flowing gown with a proud, defiant posture. In the foreground, glowing night blossoms, crushed petals, and a moss-covered boulder. In the middle ground, massive gnarled oak trunks, silver mist, and purple flower clusters. In the background, dense forest glade illuminated by radiant ethereal moonlight. Magical violet and silver glow filling the night air. No other person anywhere in the picture.",
+      "event_en": "Oberon confronts Titania in the glade while Titania protectively pulls the young Indian boy behind her.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Oberon"
       ],
       "kind": "event",
       "must_show": [
-       "Oberon with blond shoulder-length hair",
-       "forest green velvet tunic",
-       "silver silk trousers",
-       "hollow oak tree"
+       "Oberon",
+       "Queen Titania",
+       "Indian boy",
+       "gnarled hollow oak tree"
       ],
-      "people_en": "exactly 1 person: Oberon, nobody else",
+      "people_en": "exactly 3 characters: King Oberon, Queen Titania, and the young Indian boy, nobody else",
       "others": [
-       "Titania, a queenly fairy with long black hair and a shimmering red, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Queen Titania, a 30-year-old fairy queen with luminous skin, golden flowing hair, gray hair, clothes in red and navy blue, slim build, round face",
+       "Indian changeling boy, a 6-year-old boy with navy blue skin, dark hair, wearing, stocky build, long narrow face"
       ],
       "time_en": "",
-      "emotion_en": "Oberon: stern angry eyes, clenched jaw, furrowed brow; Titania: defiant proud look, raised chin",
+      "emotion_en": "Oberon: angry commanding face, sharp flashing eyes; Titania: fierce protective expression, defiant tilt of chin",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Oberon and Titania",
-       "action": "quarrel fiercely over the changeling boy",
-       "receiver": "each other",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Titania refuses to surrender the Indian boy"
+       "doers": "Oberon",
+       "action": "demands the changeling boy",
+       "receiver": "Titania",
+       "object": "the Indian boy",
+       "place": "Enchanted Forest Glade clearing",
+       "result": "Titania refuses, deepening their bitter quarrel"
       },
       "roles": {
-       "Oberon": "Oberon, pointing an accusing finger forward with a stern demanding look"
+       "Oberon": "pointing sternly at the child while confronting Titania",
+       "Titania": "standing resolutely in front of the Indian boy, holding his hand protectively"
       }
      }
     ]
@@ -669,38 +674,39 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Oberon commands Puck while holding up the magical flower in the dark glade. Foreground: mossy mound, glowing purple flower clusters, dewy grass, wild ferns. Middle ground: massive gnarled oak trees, thick leafy canopy, winding forest path, hanging vines. Background: distant dark woodland undergrowth. Pale moonlight filtering through branches, night season, magical violet glow, scheming mysterious atmosphere. No other person anywhere in the picture.",
-      "event_en": "Oberon commands Puck while holding up the magical flower in the dark glade.",
+      "visual_en": "Side-view medium-wide shot. Oberon stands beside a hollow oak tree instructing Puck, who crouches spritely on a mossy stone, grinning mischievously as he prepares to leap away. In the foreground, glowing wild violets and small purple Cupid's flower blossoms. In the middle ground, gnarled ancient trees, hanging vines, and shimmering silver forest mist. In the background, deep moonlit woodland under a starlit night sky. Pale moonlight reflecting off dewy leaves. No other person anywhere in the picture.",
+      "event_en": "Oberon instructs Puck in the forest glade to retrieve the magical purple love flower.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Oberon"
       ],
       "kind": "event",
       "must_show": [
-       "Oberon with blond hair",
-       "forest green velvet tunic",
-       "silver silk trousers",
-       "purple flower clusters"
+       "Oberon",
+       "Puck",
+       "purple flower juice source",
+       "tall hollow oak"
       ],
-      "people_en": "exactly 1 person: Oberon, nobody else",
+      "people_en": "exactly 2 characters: King Oberon and Puck the sprite, nobody else",
       "others": [
-       "Puck, a nimble sprite with pointed ears and a leaf-red tunic, kneeling, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Puck, a 16-year-old mischievous male sprite with wild messy reddish hair, pointed, gray hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
       ],
       "time_en": "",
-      "emotion_en": "Oberon: cunning scheming expression, sharp focused eyes, confident smirk",
+      "emotion_en": "Oberon: cunning satisfied smirk, sharp eyes; Puck: playful mischievous grin, bright sparkling eyes",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Oberon",
-       "action": "commands Puck to fetch the magic flower",
+       "action": "orders magical flower retrieval",
        "receiver": "Puck",
        "object": "love-in-idleness flower",
-       "place": "enchanted_forest_glade",
-       "result": "Puck sets off on his mission to retrieve the flower juice"
+       "place": "Enchanted Forest Glade near hollow oak",
+       "result": "Puck dispatched to fetch the magic love potion"
       },
       "roles": {
-       "Oberon": "Oberon, holding a glowing purple flower and pointing a finger in instruction"
+       "Oberon": "pointing into the forest distance while giving instructions to Puck",
+       "Puck": "crouching playfully on a rock, listening attentively with a sly grin"
       }
      }
     ]
@@ -726,8 +732,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "side-view medium-wide shot. Puck spies upon Lysander and Hermia sleeping peacefully on the mossy mound. Foreground: mossy soil, scattered fallen leaves, dewy fern fronds, purple flower clusters. Middle ground: massive gnarled oak trees, thick leafy canopy, a mossy grassy mound where the lovers rest, wild ivy. Background: distant rolling hills under moonlight. Pale moonlight filtering down, night season, silver beams, mysterious fateful atmosphere. No other person anywhere in the picture.",
-      "event_en": "Puck spies upon Lysander and Hermia sleeping peacefully on the mossy mound.",
+      "visual_en": "High-angle medium-wide shot. Puck hovers over Lysander, who sleeps soundly on a mossy mound near Hermia, scrutinizing the Athenian youth in the moonlight. In the foreground, wild thyme flowers and crushed leaves around the mossy bank. In the middle ground, gnarled tree trunks, thick foliage canopy, and soft silver mist hovering over the earth. In the background, shadowed forest clearings softly lit by moonlight. Moonlight filtering through leaves creating dappled light patterns. No other person anywhere in the picture.",
+      "event_en": "Puck hovers silently near the sleeping Lysander and Hermia on a mossy mound in the dark forest.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Hermia",
@@ -735,102 +741,109 @@
       ],
       "kind": "event",
       "must_show": [
-       "Hermia with black wavy hair",
-       "Lysander with dark brown short hair",
-       "mossy grassy mound",
-       "gnarled oak tree"
+       "Hermia",
+       "Lysander",
+       "Puck",
+       "mossy sleeping mound"
       ],
-      "people_en": "exactly 2 people: Hermia and Lysander, nobody else",
+      "people_en": "exactly 3 characters: Hermia, Lysander, and Puck the sprite, nobody else",
       "others": [
-       "Puck, a mischievous sprite with pointed ears hiding behind a tree trunk, blond hair, clothes in red and navy blue, slim build, round face, a neat mustache"
+       "Puck, a 16-year-old mischievous sprite with wild hair and leaf tunic, hovering, gray hair, clothes in red and navy blue, slim build, round face, a neat mustache"
       ],
       "time_en": "",
-      "emotion_en": "Hermia: peaceful calm sleeping face, relaxed features; Lysander: serene slumbering face",
+      "emotion_en": "Hermia: serene calm resting face; Lysander: peaceful closed eyes; Puck: curious scrutinizing face",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Puck",
-       "action": "discovers the sleeping lovers",
-       "receiver": "Lysander and Hermia",
-       "object": "none",
-       "place": "enchanted_forest_glade",
+       "action": "locates sleeping lovers",
+       "receiver": "Lysander",
+       "object": "mistaken identity",
+       "place": "Enchanted Forest Glade mossy mound",
        "result": "Puck mistakes Lysander for Demetrius"
       },
       "roles": {
-       "Hermia": "Hermia, lying fast asleep on the mossy grassy mound with closed eyes",
-       "Lysander": "Lysander, lying fast asleep beside Hermia on the mossy mound"
+       "Hermia": "sleeping peacefully on a bed of green moss",
+       "Lysander": "lying asleep a short distance away on the mossy ground",
+       "Puck": "leaning over sleeping Lysander with a curious, searching posture"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Puck mistakes the sleeping Lysander for Demetrius in the glade. Foreground: mossy grassy mound, scattered leaves, dewy wild flowers, twisted roots. Middle ground: massive gnarled oak trees, thick leafy canopy, winding forest path, wild ivy. Background: distant dark woodland silhouettes. Pale moonlight filtering through branches, night season, silver light, mysterious fateful atmosphere. No other person anywhere in the picture.",
-      "event_en": "Puck mistakes the sleeping Lysander for Demetrius in the glade.",
+      "visual_en": "Medium shot from the waist up. Puck kneels beside the sleeping Lysander, holding a radiant purple flower nectar drop right over his closed eyelids while Hermia sleeps nearby. In the foreground, glowing purple blossom petals and dewy forest grass. In the middle ground, smooth mossy earth, gnarled oak roots, and low bushes. In the background, shadowy tree trunks bathed in cool silver moonlight. Soft violet glowing light around the flower juice drop. No other person anywhere in the picture.",
+      "event_en": "Puck peers closely at sleeping Lysander, mistakenly believing him to be Demetrius.",
       "location": "enchanted_forest_glade",
       "characters_present": [
+       "Hermia",
        "Lysander",
        "Demetrius"
       ],
       "kind": "event",
       "must_show": [
-       "Lysander with dark brown short hair",
-       "navy blue silk tunic",
-       "mossy mound",
-       "wild flowers"
+       "Hermia",
+       "Lysander",
+       "Puck",
+       "purple flower stem"
       ],
-      "people_en": "exactly 1 person: Lysander, nobody else",
+      "people_en": "exactly 3 characters: Hermia, Lysander, and Puck, nobody else",
       "others": [
-       "Puck, a small sprite peering closely over the sleeping man with a, black hair, clothes in red and navy blue, slim build, round face, a neat mustache"
+       "Puck, a 16-year-old playful sprite with wild hair and leaf tunic, holding, gray hair, clothes in red and navy blue, slim build, round face, a neat mustache"
       ],
       "time_en": "",
-      "emotion_en": "Lysander: calm relaxed sleeping expression, peaceful face",
+      "emotion_en": "Hermia: tranquil relaxed face; Lysander: deep sleeping posture; Puck: confident mistaken grin",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Puck",
-       "action": "identifies the sleeping man",
+       "action": "confirms target identity error",
        "receiver": "Lysander",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Puck prepares to apply the magic potion to the wrong man"
+       "object": "love potion flower",
+       "place": "Enchanted Forest Glade mossy mound",
+       "result": "Puck prepares to apply potion to wrong Athenian"
       },
       "roles": {
-       "Lysander": "Lysander, lying fast asleep on the mossy mound with closed eyes"
+       "Hermia": "sleeping peacefully with her head resting on her arm",
+       "Lysander": "lying asleep on his back on the moss",
+       "Puck": "kneeling beside Lysander's head holding a small purple flower stem"
       }
      },
      {
-      "visual_en": "over-the-shoulder medium-wide shot showing a mischievous magical sprite leaning down over a sleeping young man resting upon a mossy bank in the enchanted forest glade. Foreground: a thick fallen log covered in pale fungi, scattered acorns, and damp brown oak leaves. Middle ground: the sprite carefully squeezing purple flower juice onto the eyelids of the slumbering young man, surrounded by gnarled oak trunks wrapped in wild ivy and creeping vines. Background: a misty woodland hollow illuminated by soft bluish starlight breaking through the dense leafy canopy overhead. Deep indigo night sky, glowing violet magical aura, mysterious fateful atmosphere. No other person anywhere in the picture.",
-      "event_en": "Puck applies the magical flower juice to the sleeping Lysander's eyelids.",
+      "visual_en": "Over-the-shoulder medium-wide shot. Puck carefully drops glowing purple flower juice onto Lysander's sleeping eyelids, while Hermia lies resting peacefully in the background. In the foreground, Puck's hands holding the crushed purple flower stem above Lysander's face. In the middle ground, Lysander's sleeping head on the mossy mound and Hermia lying asleep nearby under wild rose bushes. In the background, majestic moonlit oak trunks and floating silver mist. Magical purple sparks shimmering where the juice touches Lysander's eyes. No other person anywhere in the picture.",
+      "event_en": "Puck carefully squeezes drops of purple juice from the magic flower onto the eyes of sleeping Lysander.",
       "location": "enchanted_forest_glade",
       "characters_present": [
+       "Hermia",
        "Lysander"
       ],
       "kind": "event",
       "must_show": [
-       "Lysander with dark brown short hair",
-       "navy blue silk tunic",
-       "mossy mound",
-       "glowing flower"
+       "Hermia",
+       "Lysander",
+       "Puck",
+       "glowing purple nectar drop"
       ],
-      "people_en": "exactly 1 person: Lysander, nobody else",
+      "people_en": "exactly 3 characters: Hermia, Lysander, and Puck, nobody else",
       "others": [
-       "Puck, a sprite with pointed ears leaning over and pressing a glowing, black hair, clothes in red and navy blue, slim build, round face, a neat mustache"
+       "Puck, a 16-year-old sprite with leaf tunic, dripping magic juice onto Lysander's, gray hair, clothes in red and navy blue, slim build, round face, a neat mustache"
       ],
       "time_en": "",
-      "emotion_en": "Lysander: peaceful slumbering expression, relaxed features",
+      "emotion_en": "Hermia: serene closed eyes; Lysander: motionless asleep; Puck: gleeful mischievous focus",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Puck",
-       "action": "applies magic juice to Lysander's eyes",
+       "action": "applies love potion",
        "receiver": "Lysander",
-       "object": "love-in-idleness flower juice",
-       "place": "enchanted_forest_glade",
-       "result": "Lysander is enchanted to love the first person he sees"
+       "object": "purple flower juice",
+       "place": "Enchanted Forest Glade moss bank",
+       "result": "Lysander enchanted to fall in love with first person seen"
       },
       "roles": {
-       "Lysander": "Lysander, lying fast asleep on the mossy mound while under the spell"
+       "Hermia": "sleeping soundly a few feet away on the moss bank",
+       "Lysander": "lying asleep with eyes closed as nectar touches his eyelids",
+       "Puck": "leaning over Lysander, squeezing glowing magic juice onto Lysander's eyelids"
       }
      }
     ]
@@ -858,43 +871,44 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Helena arrives in the glade and approaches the sleeping Lysander. Foreground: mossy soil, purple flower clusters, dewy grass, fallen leaves. Middle ground: massive gnarled oak trees, thick leafy canopy, a mossy grassy mound, winding forest path. Background: distant dark woodland undergrowth. Pale moonlight filtering through branches, night season, silver light, mysterious fateful atmosphere. No other person anywhere in the picture.",
-      "event_en": "Helena arrives in the glade and approaches the sleeping Lysander.",
+      "visual_en": "Medium-wide shot from head to knees. Helena stumbles upon Lysander sleeping on the forest floor, stepping closer with a surprised and concerned look to check if he is hurt. In the foreground, tangled ivy, scattered autumn leaves, and low purple wild flowers. In the middle ground, the mossy glade, ancient oak trees, and a silver mist hovering over the grass. In the background, dense forest thickets bathed in soft moonlight. Pale morning dawn light beginning to mingle with night shadows. No other person anywhere in the picture.",
+      "event_en": "Helena wanders through the misty forest clearing and spots sleeping Lysander lying on the ground.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Helena",
+       "Lysander",
        "Demetrius"
       ],
       "kind": "event",
       "must_show": [
-       "Helena with blond braided hair",
-       "red linen chiton top",
-       "Lysander on mossy mound",
-       "gnarled oak tree"
+       "Helena",
+       "Lysander",
+       "mossy ground",
+       "pale moonlight"
       ],
-      "people_en": "exactly 1 person: Helena, nobody else",
+      "people_en": "exactly 2 people: Helena and Lysander, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Helena: surprised wide eyes, raised eyebrows, parted lips; Lysander: calm sleeping expression",
+      "emotion_en": "Helena: surprised puzzled expression, wide blue eyes; Lysander: tranquil sleeping posture",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Helena",
-       "action": "arrives at the glade and finds Lysander",
+       "action": "discovers sleeping youth",
        "receiver": "Lysander",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Helena discovers the sleeping young man"
+       "object": "sleeping body",
+       "place": "Enchanted Forest Glade clearing",
+       "result": "Helena approaches Lysander to awaken him"
       },
       "roles": {
-       "Helena": "Helena, standing beside the mound with a surprised and questioning look",
-       "Lysander": "Lysander, lying asleep on the mossy mound beneath her"
+       "Helena": "stepping forward carefully, looking down at Lysander in surprise",
+       "Lysander": "lying asleep on the mossy forest floor"
       }
      },
      {
-      "visual_en": "low-angle medium-wide shot. A young man wakes up on the damp forest floor and gazes up with intense passion at an astonished young woman who is standing nearby, instantly falling deeply in love with her. Foreground: damp dark soil, tiny white forest blossoms, crushed fern leaves, and smooth grey pebbles scattered along the ground. Middle ground: the young man rising onto his elbow while looking passionately towards the surprised young woman, set against towering gnarled oak trees with thick mossy bark and dense leafy branches. Background: soft morning twilight glowing between shadowy distant tree trunks. Pale dawn mist, shifting early light, confused dramatic atmosphere. No other person anywhere in the picture.",
-      "event_en": "Lysander wakes up and gazes passionately at Helena, immediately falling in love with her.",
+      "visual_en": "Side-view medium-wide shot. Lysander awakens with wide enamored eyes, quickly reaching toward Helena in passionate adoration, while Helena steps back in bewildered confusion, suspecting mockery. In the foreground, dew-drenched violets and crushed moss on the sleeping mound. In the middle ground, ancient forest oak trees, a winding dirt path, and soft glowing purple magic aura dissolving in the air. In the background, early morning dawn breaking through the forest canopy with golden-silver light rays. No other person anywhere in the picture.",
+      "event_en": "Lysander awakens, rises to his knees, and passionately declares his sudden love to a bewildered Helena.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Helena",
@@ -902,34 +916,34 @@
       ],
       "kind": "event",
       "must_show": [
-       "Helena with blond braided hair",
-       "red linen chiton top",
-       "Lysander in navy blue silk tunic",
-       "mossy mound"
+       "Helena",
+       "Lysander",
+       "mossy mound",
+       "purple flower trace"
       ],
       "people_en": "exactly 2 people: Helena and Lysander, nobody else",
       "others": [],
       "time_en": "",
-      "emotion_en": "Helena: shocked wide eyes, open mouth, bewildered face; Lysander: passionate adoring eyes, eager smile",
+      "emotion_en": "Helena: shocked confused face, distrustful eyes; Lysander: rapturous passionate gaze, glowing infatuated smile",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lysander",
-       "action": "wakes up and falls instantly in love with Helena",
+       "action": "awakens passionately in love",
        "receiver": "Helena",
-       "object": "none",
-       "place": "enchanted_forest_glade",
-       "result": "Lysander abandons Hermia and chases after Helena"
+       "object": "enchanted devotion",
+       "place": "Enchanted Forest Glade moss mound",
+       "result": "Lysander abandons Hermia to pursue Helena"
       },
       "roles": {
-       "Helena": "Helena, stepping back in utter astonishment with raised hands",
-       "Lysander": "Lysander, sitting up on the mound with adoring eyes reaching toward Helena"
+       "Helena": "recoiling slightly in utter confusion and disbelief",
+       "Lysander": "kneeling up quickly, reaching his hands out toward Helena with wide enamored eyes"
       }
      },
      {
-      "visual_en": "side-view medium-wide shot. A young man runs frantically through a dense forest glade to pursue a fleeing young woman who is hurrying away through the trees. Foreground: damp green lichen, fallen pine cones, scattered dry oak twigs, and small wild white mushrooms growing near the edge of the winding path. Middle ground: the passionate young man sprinting past thick moss-covered ancient tree trunks with spreading low branches and tangled wild brambles along a curving dirt track. Background: dense dark woodland undergrowth shrouded in cool nighttime shadows under a starry night sky. Cool blue moonlight beams filtering through leaves, energetic tense atmosphere, no other person anywhere in the picture.",
-      "event_en": "Lysander runs through the forest glade to pursue Helena",
+      "visual_en": "Medium-wide shot from head to knees showing Lysander turning quickly in the enchanted forest glade, leaning forward as he reaches toward Helena. In the foreground, glowing purple blossom clusters and wet fern fronds shimmer under pale moonlight. In the middle ground, massive gnarled oak trunks with mossy bark frame the clearing, while silver light cuts through the dense leafy canopy. Helena moves quickly through the background foliage, her body turned away while looking back over her shoulder in confusion. Night time in classical antiquity; pale moonlight streams downward casting long shadows across the dark mossy forest floor. No other person anywhere in the picture.",
+      "event_en": "Lysander frantically runs through the enchanted forest glade pursuing Helena.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Lysander",
@@ -937,69 +951,69 @@
       ],
       "kind": "event",
       "must_show": [
-       "Lysander in a navy blue silk tunic",
-       "Helena in a red linen chiton top",
-       "mossy forest path",
-       "ancient gnarled oak trees"
+       "Lysander turning quickly toward distant Helena",
+       "Helena moving away into dark trees looking back",
+       "gnarled oak trunks bathed in silver moonlight",
+       "dew-covered purple forest flowers"
       ],
-      "people_en": "exactly 2 people: Lysander and Helena, nobody else",
+      "people_en": "exactly 2 characters: Lysander and Helena, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lysander: wide determined eyes, tense parted lips, furrowed brow; Helena: wide frightened eyes, raised eyebrows, trembling mouth",
-      "gentle_en": "",
+      "emotion_en": "Lysander: wide impassioned eyes, parted desperate lips, intense gaze; Helena: wide startled eyes, open breathless mouth, bewildered expression.",
+      "gentle_en": "Lysander runs eagerly along a mossy forest path after Helena, reaching out his hand. Helena hurries ahead among glowing night blossoms under gentle moonlight.",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lysander",
-       "action": "runs to pursue",
+       "action": "runs after and reaches toward",
        "receiver": "Helena",
-       "object": "forest path",
-       "place": "enchanted forest glade",
-       "result": "Helena flees ahead into the dark woods"
+       "object": "glowing purple flower petals on the grass",
+       "place": "Enchanted Forest Glade",
+       "result": "distanced trail of crushed leaves and silver dust"
       },
       "roles": {
-       "Lysander": "running through the forest path to pursue Helena",
-       "Helena": "running ahead through the forest path away from Lysander"
+       "Lysander": "sprinting forward through the undergrowth with extended hands toward Helena",
+       "Helena": "running ahead through the foliage while looking back over her shoulder"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Hermia stands alone in the dark forest looking around with despair. Foreground: dark damp moss, scattered twigs, small forest ferns, a patch of pale white wildflowers. Middle ground: thick gnarled oak trunks, dense hanging ivy, shadowy forest floor, low silver mist, dark leafy branches overhead. Background: pitch black woodland depth. Dim night light, lonely and sorrowful atmosphere, no other person anywhere in the picture.",
-      "event_en": "Hermia stands alone in the dark forest looking around with despair",
+      "visual_en": "Low-angle medium-wide shot of Hermia waking up terrified on a raised mossy mound beneath looming ancient oak trees. In the foreground, an empty flattened bed of grass marks where Lysander was sleeping moments before, next to a dropped woven wool cloak. Hermia sits bolt upright, her hand clutching her chest and her dark wavy hair wild across her shoulders as her eyes search the surrounding darkness. The middle ground reveals thick dark tree trunks wrapped in ivy, surrounded by swirling patches of cool mist. In the background, deep shadow fills the dense forest under a starry night sky. Pale violet moonlight creates harsh eerie highlights on the forest moss. No other person anywhere in the picture.",
+      "event_en": "Hermia awakens terrified and alone on a mossy mound in the dark forest.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Hermia"
       ],
       "kind": "event",
       "must_show": [
-       "Hermia in her burnt orange linen tunic top",
-       "mossy grassy mound",
-       "tall hollow oak tree",
-       "dense leafy canopy"
+       "Hermia sitting up on a mossy mound",
+       "empty trampled grass where Lysander lay",
+       "looming gnarled oak trunks under faint moonlight",
+       "swirling low silver ground mist"
       ],
-      "people_en": "exactly one person: Hermia, nobody else",
+      "people_en": "exactly 1 character: Hermia, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Hermia: wet sad eyes, lowered eyebrow corners, downturned trembling mouth",
+      "emotion_en": "Hermia: wide frightened eyes, raised trembling eyebrows, parted breathless lips, pale terrified face.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Hermia",
-       "action": "stands alone",
+       "action": "awakens and sits up searching",
        "receiver": "herself",
-       "object": "mossy mound",
-       "place": "enchanted forest glade",
-       "result": "Hermia is left completely alone in the dark woods"
+       "object": "dropped woven wool cloak",
+       "place": "Enchanted Forest Glade",
+       "result": "empty bed of crushed moss beside her"
       },
       "roles": {
-       "Hermia": "standing alone in the dark forest and looking around with despair"
+       "Hermia": "sitting up abruptly on the mossy ground with one hand pressed against her chest and searching the dark woods"
       }
      }
     ]
    },
    {
     "part": "story",
-    "narration_fa": "در گوشه‌ای دیگر از جنگل، Bottom که بافنده‌ای ساده و از بازیگرانِ آماتورِ نمایشِ عروسی دوک بود، با سری جادوشده به شکل الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود. چون پادشاه پریان قبلاً معجون عشق را به چشم او مالیده است، ملکه بلافاصله عاشق Bottom با سر الاغی می شود.",
+    "narration_fa": "در گوشه‌ای دیگر از جنگل، Nick Bottom که بافنده‌ای ساده و بازیگر نمایش عروسی دوک بود، با سر الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود. چون پادشاه پریان قبلاً معجون عشق را به چشم او مالیده است، ملکه بلافاصله عاشق Bottom با سر الاغی می شود.",
     "ev_ids": [
      9
     ],
@@ -1010,80 +1024,80 @@
     "setting_en": "Titania's bower in the forest, daytime",
     "action_en": "Titania wakes up and falls in love with Bottom",
     "mood_en": "surreal and whimsical",
-    "spoken_fa": "در گوشه‌ای دیگر از جنگل، Bottom که بافنده‌ای ساده و از بازیگرانِ آماتورِ نمایشِ عروسی دوک بود، با سری جادوشده به شکل الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود. چون پادشاه پریان قبلاً معجون عشق را به چشم او مالیده است، ملکه بلافاصله عاشق Bottom با سر الاغی می شود.",
+    "spoken_fa": "در گوشه‌ای دیگر از جنگل، Nick Bottom که بافنده‌ای ساده و بازیگر نمایش عروسی دوک بود، با سر الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود. چون پادشاه پریان قبلاً معجون عشق را به چشم او مالیده است، ملکه بلافاصله عاشق Bottom با سر الاغی می شود.",
     "beats": [
-     "در گوشه‌ای دیگر از جنگل، Bottom که بافنده‌ای ساده و از بازیگران آماتور نمایش عروسی دوک بود، با سری جادوشده به شکل الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود.",
+     "در گوشه‌ای دیگر از جنگل، Nick Bottom که بافنده‌ای ساده و بازیگر نمایش عروسی دوک بود، با سر الاغ آواز می‌خواند. سپس Titania، ملکه پریان، با شنیدن صدای آواز او از خواب بیدار می‌شود.",
      "چون پادشاه پریان قبلا معجون عشق را به چشم او مالیده است، ملکه بلافاصله عاشق Bottom با سر الاغی می شود."
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Bottom with a donkey head sings while Titania sleeps nearby. Foreground: crushed flower petals, green moss, sweet musk-roses, tangled wild vines. Middle ground: raised floral bed with soft moss, natural rock walls, intertwining branches, bioluminescent violet moonlight glow, dewdrops on leaves. Background: deep dark forest foliage. Soft violet night light, surreal and whimsical atmosphere. No other person anywhere in the picture.",
-      "event_en": "Bottom with a donkey head sings while Titania sleeps nearby",
+      "visual_en": "Medium shot from the waist up featuring Nick Bottom, whose head has been transformed into a brown furry donkey head with tall upright ears and a muzzle, standing near a raised floral bed. Bottom holds his hands near his leather belt, singing merrily into the night air. In the foreground, glowing violets and fragrant thyme blossom on a soft green mossy bank. In the middle ground, Fairy Queen Titania sits up gracefully on her blossom-lined bed, her glowing hands propping her body up as her silver eyes fixate on Bottom. Natural rock walls draped in lush ivy form the surrounding bower under a dense leafy canopy. Bioluminescent violet light radiates softly throughout the hidden clearing. No other person anywhere in the picture.",
+      "event_en": "Donkey-headed Bottom sings loudly near Queen Titania waking from her floral bed.",
       "location": "titanias_bower",
       "characters_present": [
        "Bottom"
       ],
       "kind": "event",
       "must_show": [
-       "Bottom with a donkey head and mustard yellow coarse woven tunic",
-       "Titania waking on a raised floral bed",
-       "fragrant wild thyme and musk-roses",
-       "natural rock walls"
+       "Bottom with a realistic donkey head singing",
+       "Queen Titania sitting up on a bed of wild thyme and violets",
+       "bioluminescent purple flowers illuminating the rock bower",
+       "dewy ivy vines cascading down natural stone walls"
       ],
-      "people_en": "exactly 1 person: Bottom, nobody else",
-      "others": [],
+      "people_en": "exactly 1 character: Bottom, and 1 fairy queen, total 2 people, nobody else.",
+      "others": [
+       "Titania, Queen of the Fairies, a beautiful magical woman of 25 years, blond hair, clothes in red and navy blue, slim build, round face"
+      ],
       "time_en": "",
-      "emotion_en": "Bottom: wide open mouth, wide curious eyes; Titania: wide astonished eyes, raised eyebrows, parted lips",
+      "emotion_en": "Bottom: joyful wide donkey eyes, open singing mouth; Titania: enamored soft eyes, gentle surprised smile, peaceful raised eyebrows.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Bottom and Titania",
-       "action": "sings and wakes up",
-       "receiver": "each other",
-       "object": "floral bed",
-       "place": "Titania's woodland bower",
-       "result": "Titania wakes up and hears Bottom singing"
+       "doers": "Bottom",
+       "action": "sings with donkey head while waking",
+       "receiver": "Titania",
+       "object": "glowing purple violet flowers",
+       "place": "Titania's Woodland Bower",
+       "result": "Titania sits up enchanted on her floral bed"
       },
       "roles": {
-       "Bottom": "standing with a donkey head and singing loudly with open mouth",
-       "Titania": "waking up on a floral bed and raising her head to listen"
+       "Bottom": "standing with his head transformed into a donkey head, mouth open singing heartily with hands on his tunic belt"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Titania gazes in passionate love at Bottom with his donkey head. Foreground: scattered violet flower petals, soft green moss, trailing wild vines, dewdrops on stems. Middle ground: natural rock walls, raised floral bank with oxlips and nodding violets, intertwining leafy branches, bioluminescent violet moonlight. Background: shadowy deep forest thicket. Magical violet night glow, enchanted and romantic atmosphere. No other person anywhere in the picture.",
-      "event_en": "Titania gazes in passionate love at Bottom with his donkey head",
+      "visual_en": "Side-view medium-wide shot of Queen Titania kneeling before Bottom on a bed of fresh moss. Titania extends both hands to gently place a woven wreath of white musk-roses over one of Bottom's tall donkey ears. Bottom sits comfortably on a low stone, his donkey head tilted upward with pleasure. In the foreground, crushed rose petals and sweet-smelling herbs rest on the damp earthy ground. The middle ground showcases the lush floral wall of the bower, with intertwining vines, oxlips, and orchids casting magical violet reflections. In the background, shimmering silver fairy dust hangs suspended in the night air under the moonlit forest roof. No other person anywhere in the picture.",
+      "event_en": "Titania gazes adoringly at donkey-headed Bottom while adorning his ears with flowers.",
       "location": "titanias_bower",
       "characters_present": [
        "Bottom"
       ],
       "kind": "event",
       "must_show": [
-       "Bottom with a donkey head",
-       "Titania in her forest bower",
-       "trailing wild vines",
-       "fragrant musk-roses"
+       "Titania reaching up to place a garland of white flowers on Bottom's donkey ears",
+       "Bottom sitting happily on a mossy stone",
+       "soft velvet cushions made of flower petals",
+       "glowing fairy light mist in the bower"
       ],
-      "people_en": "exactly 1 person: Titania, nobody else",
+      "people_en": "exactly 1 character: Bottom, and 1 fairy queen, total 2 people, nobody else.",
       "others": [
-       "Bottom, a weaver with a donkey head and red navy blue coarse woven, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Titania, Queen of the Fairies, a graceful beautiful woman of 25 years, blond hair, clothes in red and navy blue, slim build, round face"
       ],
       "time_en": "",
-      "emotion_en": "Bottom: bewildered eyes, closed mouth; Titania: bright adoring eyes, wide soft smile, raised cheeks",
+      "emotion_en": "Bottom: contented half-closed donkey eyes, smiling broad muzzle; Titania: deeply enamored wide eyes, radiant tender smile, soft blushing cheeks.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Titania",
-       "action": "gazes in passionate love",
+       "action": "places flower garland onto",
        "receiver": "Bottom",
-       "object": "floral bank",
-       "place": "Titania's woodland bower",
-       "result": "Titania falls completely in love with donkey-headed Bottom"
+       "object": "woven wreath of white musk-roses",
+       "place": "Titania's Woodland Bower",
+       "result": "Bottom adorned with flowers on his donkey ears"
       },
       "roles": {
-       "Bottom": "standing awkwardly with a donkey head and looking confused",
-       "Titania": "gazing adoringly with outstretched hands toward Bottom"
+       "Bottom": "sitting relaxed on a mossy bank with a broad donkey smile as Titania crowns him with flowers"
       }
      }
     ]
@@ -1110,8 +1124,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Oberon applies magic potion to sleeping Demetrius who begins to wake. Foreground: dewy green grass, purple flower clusters, fallen twigs, small glass vial with glowing liquid. Middle ground: mossy grassy mound, massive gnarled oak trunks, wild ivy wrapping around bark, pale silver moonlight beams, silver mist. Background: dark rolling woodland hills. Magical moonlight, mysterious and correcting atmosphere, no other person anywhere in the picture.",
-      "event_en": "Oberon applies magic potion to sleeping Demetrius who begins to wake",
+      "visual_en": "Eye-level shot through hollow tree branches focusing on Oberon as he crouches beside sleeping Demetrius. Oberon carefully squeezes a luminous purple juice drop from a small Cupid's flower directly over Demetrius's left eyelid. Demetrius lies relaxed on his back upon a thick mossy mound, resting his head on a tree root. In the foreground, glowing purple petals and gnarled roots frame the intimate spell-casting scene. In the middle ground, ancient oak trees stand like massive pillars, and Puck peeks mischievously from behind a hollow trunk in the background. Cool night mist swirls softly near the earth under shimmering silver moonlight filtering through the dark foliage. No other person anywhere in the picture.",
+      "event_en": "Oberon squeezes magic flower juice onto sleeping Demetrius's eyelids in the glade.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Oberon",
@@ -1119,34 +1133,36 @@
       ],
       "kind": "event",
       "must_show": [
-       "Oberon in a forest green velvet tunic holding a potion vial",
-       "Demetrius sleeping on a mossy mound",
-       "copper red thick curly hair",
-       "tall gnarled oak trees"
+       "Oberon leaning over sleeping Demetrius holding a purple flower",
+       "Demetrius lying asleep on a mossy mound",
+       "Puck hovering in background foliagewatching",
+       "droplets of purple magical liquid glistening on Demetrius's eyes"
       ],
-      "people_en": "exactly 2 people: Oberon and Demetrius, nobody else",
-      "others": [],
+      "people_en": "exactly 2 characters: Oberon and Demetrius, and 1 magical sprite, total 3 people, nobody else.",
+      "others": [
+       "Puck, a mischievous young fairy sprite of 16 years with pointed ears, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
       "time_en": "",
-      "emotion_en": "Oberon: focused serious eyes, tense lips; Demetrius: relaxed sleeping face with slightly moving eyelids",
+      "emotion_en": "Oberon: focused sharp eyes, intense downturned mouth, stern precise expression; Demetrius: peaceful sleeping face, relaxed eyebrows, closed eyes; Puck: wide gleeful eyes, sly grinning mouth.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Oberon",
-       "action": "applies magic potion to eyes",
+       "action": "squeezes magical flower juice onto",
        "receiver": "Demetrius",
-       "object": "glass vial",
-       "place": "enchanted forest glade",
-       "result": "Demetrius is charmed with the love potion"
+       "object": "purple flower love potion drop",
+       "place": "Enchanted Forest Glade",
+       "result": "glowing purple liquid resting on Demetrius's eyes"
       },
       "roles": {
-       "Oberon": "leaning over Demetrius and applying glowing drops from a vial onto his eyes",
-       "Demetrius": "lying asleep on the mossy mound and starting to stir"
+       "Oberon": "leaning crouched over Demetrius, squeezing purple liquid from a tiny purple flower onto his closed eyes",
+       "Demetrius": "lying motionless on his back in deep sleep upon a bed of forest moss"
       }
      },
      {
-      "visual_en": "high-angle medium-wide shot. A determined young man runs passionately through the enchanted forest glade in energetic pursuit of a fleeing young woman who hurries ahead. Foreground: dark wet soil, scattered yellow beech leaves, broken tree bark, and climbing ivy tendrils trailing across mossy rocks. Middle ground: the young man sprinting down a sloping dirt path surrounded by tall gnarled oak trunks, hanging leafy vines, and broad patches of thick wild bushes. Background: shadowy distant woodland thicket filled with floating light silver mist under night sky. Cold blue moonlight filtering softly down through the dense overhead canopy, breathless chaotic atmosphere, no other person anywhere in the picture.",
-      "event_en": "Demetrius runs passionately after Helena through the forest glade",
+      "visual_en": "Over-the-shoulder medium-wide shot looking past Helena's shoulder as Demetrius awakens and spring forward along a moonlit forest path. Demetrius reaches out both hands eagerly towards Helena, his face illuminated with sudden infatuation. In the foreground, Helena's red linen shoulder tunic and blond braids frame the right side of the view as she pivots around in alarm. The middle ground reveals the winding woodland trail lined with silver-lit ferns and purple forest flowers. Ancient oak foliage forms an arching roof above, through which clear night moonlight streams down, creating bright beams of white light against deep shadows. No other person anywhere in the picture.",
+      "event_en": "Awakened Demetrius rushes passionately towards Helena along a moonlit forest path.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Demetrius",
@@ -1154,29 +1170,29 @@
       ],
       "kind": "event",
       "must_show": [
-       "Demetrius in a teal wool tunic",
-       "Helena running in her red linen chiton top",
-       "winding forest path",
-       "ancient oak trees"
+       "Demetrius leaping forward from his knees with open arms",
+       "Helena turning around in surprise on the forest path",
+       "pale silver moonlight illuminating the pathway",
+       "purple blossom petals glowing underfoot"
       ],
-      "people_en": "exactly 2 people: Demetrius and Helena, nobody else",
+      "people_en": "exactly 2 characters: Demetrius and Helena, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Demetrius: wide adoring eyes, eager parted lips, smiling mouth; Helena: wide confused eyes, raised eyebrows, tense mouth",
+      "emotion_en": "Demetrius: wide passionate eyes, broad adoring smile, eager breathless look; Helena: shocked wide eyes, raised eyebrows, dubious frowning lips.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Demetrius",
-       "action": "runs to pursue",
+       "action": "springs forward and reaches for",
        "receiver": "Helena",
-       "object": "forest path",
-       "place": "enchanted forest glade",
-       "result": "Demetrius chases Helena through the woods"
+       "object": "winding woodland trail",
+       "place": "Enchanted Forest Glade",
+       "result": "disturbed leaves on the pathway floor"
       },
       "roles": {
-       "Demetrius": "running forward with outstretched arms to pursue Helena",
-       "Helena": "running ahead through the forest path looking back in disbelief"
+       "Demetrius": "stretching out his hands as he lunges forward off the ground toward Helena",
+       "Helena": "turning her torso in shock, holding her red chiton skirt away from the ivy"
       }
      }
     ]
@@ -1204,8 +1220,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Helena gestures defensively as Lysander professes his love to her. Foreground: green moss, purple wild flower clusters, damp soil, fallen twigs. Middle ground: wide forest clearing, ancient tree trunks, thick leafy canopy, silver moonlightbeams, hanging vines. Background: dark shadowy woods. Mysterious night light, confused and tense atmosphere, no other person anywhere in the picture.",
-      "event_en": "Helena gestures defensively as Lysander professes his love to her",
+      "visual_en": "High-angle medium-wide shot looking down at Lysander as he kneels dramatically on one knee upon the mossy earth before Helena. Lysander places one hand over his chest while stretching the other open in impassioned appeal. Helena steps back defensively, her tall posture rigid and her arms pulled inward as she glares at him with deep mistrust. In the foreground, large exposed oak tree roots twist across the damp ground amid white forest blossoms. The middle ground shows the moonlit clearing surrounded by dark towering ancient oaks and thick ferns. Silver night light highlights the sharp tension between the two figures. No other person anywhere in the picture.",
+      "event_en": "Lysander kneels fervently professing love to a skeptical and angry Helena.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Helena",
@@ -1213,68 +1229,67 @@
       ],
       "kind": "event",
       "must_show": [
-       "Helena in her red linen chiton top with blond braided hair",
-       "Lysander in his navy blue silk tunic",
-       "mossy forest clearing",
-       "wild bushes"
+       "Lysander on one knee reaching up to Helena",
+       "Helena stepping backward with crossed arms and upset posture",
+       "gnarled oak roots jutting out from mossy soil",
+       "scattered white flower petals on ground"
       ],
-      "people_en": "exactly 2 people: Helena and Lysander, nobody else",
+      "people_en": "exactly 2 characters: Helena and Lysander, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Helena: wide angry eyes, furrowed brow, tight closed mouth; Lysander: wide adoring eyes, eager open lips",
+      "emotion_en": "Helena: furious glaring eyes, downturned hurt mouth, tight angry brow; Lysander: pleading passionate eyes, earnest soft smile, urgent brows.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Lysander",
-       "action": "professes love",
+       "action": "kneels and pleads love to",
        "receiver": "Helena",
-       "object": "forest clearing",
-       "place": "enchanted forest glade",
-       "result": "Helena believes she is being mocked by Lysander"
+       "object": "exposed oak tree roots",
+       "place": "Enchanted Forest Glade",
+       "result": "Helena stepping defensively backward"
       },
       "roles": {
-       "Helena": "holding her hands up defensively and glaring at Lysander",
-       "Lysander": "stepping forward with pleading eyes and gesturing toward Helena"
+       "Helena": "standing tall, stepping backward while holding her hands defensive against her chest",
+       "Lysander": "kneeling on one knee on the mossy ground, placing his hand over his heart towards Helena"
       }
      },
      {
-      "visual_en": "medium-wide shot from head to knees. Hermia angrily charges at Helena while the two men watch. Foreground: trampled moss, scattered leaves, broken twigs, wild purple flowers. Middle ground: forest clearing, thick gnarled oak trunks, silver moonlight beams, dense bushes. Background: Lysander and Demetrius standing as small figures watching the quarrel. Tense night light, fierce and chaotic atmosphere.",
-      "event_en": "Hermia angrily charges at Helena while the two men watch",
+      "visual_en": "Medium-wide shot from head to knees capturing all four Athenian lovers engaged in a intense, chaotic quarrel within the forest clearing. In the center foreground, small Hermia angrily lunges toward tall Helena, who pulls back with defensive hands. Beside them, Lysander and Demetrius stand chest-to-chest, Lysander thrusting an arm out to push Demetrius back while Demetrius glares fiercely. In the foreground, trampled fern leaves and crushed violet blossoms cover the dark earth. The middle ground features massive ancient oak trees whose dark leafy boughs frame the clearing. Bright silver moonlight cuts across the scene, creating dramatic high-contrast light and deep shadows on their angry faces. No other person anywhere in the picture.",
+      "event_en": "A chaotic heated argument erupts among the four lovers in the forest clearing.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Hermia",
        "Helena",
-       "Demetrius"
+       "Lysander"
       ],
       "kind": "event",
       "must_show": [
-       "Hermia in her burnt orange linen tunic top",
-       "Helena in her red linen chiton top",
-       "mossy forest clearing",
-       "ancient oak trees"
+       "Hermia furiously confronting Helena",
+       "Lysander and Demetrius arguing face-to-face",
+       "tangled forest floor with trampled ferns",
+       "moonlit clearing beneath heavy oak branches"
       ],
-      "people_en": "exactly 2 people: Hermia and Helena, with two small figures in the background",
-      "others": [
-       "Lysander, a young man with dark short wavy hair in a navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
-       "Demetrius, a young man with forest green red curly hair and stubble beard, stocky build, long narrow face, a neat mustache"
-      ],
+      "people_en": "exactly 4 characters: Hermia, Helena, Lysander, and Demetrius, nobody else.",
+      "others": [],
       "time_en": "",
-      "emotion_en": "Hermia: angry glaring eyes, furrowed brow, tight lips; Helena: wide frightened eyes, open mouth, raised eyebrows",
-      "gentle_en": "",
+      "emotion_en": "Hermia: furious wide eyes, bared teeth, angry scowl; Helena: overwhelmed distressed eyes, defensive crying mouth; Lysander: angry fierce scowl, narrowed eyes; Demetrius: aggressive glaring eyes, clenched jaw.",
+      "gentle_en": "The four young Athenians stand in a forest glade waving their hands emotionally in a lively argument under moonlight, surrounded by tall oak trees.",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Hermia",
-       "action": "charges angrily",
+       "doers": "Hermia and Lysander and Demetrius",
+       "action": "quarrel and confront heatedly",
        "receiver": "Helena",
-       "object": "forest clearing",
-       "place": "enchanted forest glade",
-       "result": "a severe fight breaks out between all four lovers"
+       "object": "trampled fern leaves",
+       "place": "Enchanted Forest Glade",
+       "result": "chaotic confrontation in the moonlit glade"
       },
       "roles": {
-       "Hermia": "rushing forward with raised arms to confront Helena angrily",
-       "Helena": "stepping back defensively with wide shocked eyes"
+       "Hermia": "lungeing forward furiously toward Helena with clenched fists and angry posture",
+       "Helena": "backing away in frustration while gesturing heatedly at all three",
+       "Lysander": "stepping between Demetrius and Helena, pushing Demetrius back with his arm",
+       "Demetrius": "confronting Lysander angrily with tense shoulders and lowered posture"
       }
      }
     ]
@@ -1303,43 +1318,44 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "over-the-shoulder medium-wide shot. A majestic fairy king commands a mischievous small sprite to lead two exhausted young men apart by mimicking their voices in the dark forest. Foreground: damp fern leaves, a hollow log with glowing green moss, scattered dry twigs, and small blue forest blossoms. Middle ground: the fairy king gesturing authoritatively toward the agile sprite who prepares to leap into the shadows, framed by twisted ancient oak roots and thick leafy branches. Background: foggy woodland glade with the two tired young men collapsing to sleep in separate shadowy recesses. Dim midnight moonlight, ethereal violet mist, mysterious magical atmosphere, no other person anywhere in the picture.",
-      "event_en": "Oberon gestures while Puck in the background mimics voices in the dark",
+      "visual_en": "Wide establishing shot showing the dark misty forest clearing where Puck orchestrates order. In the immediate left foreground, Lysander lies sound asleep on a bed of dark moss, exhausted. In the background right, Demetrius lies collapsed asleep beneath a large hollow tree root. High above the forest floor, Puck hovers upside-down in mid-air surrounded by a swirl of glowing silver sparks, holding his hands to his mouth as he mimics shouting voices to confuse them. Low thick grey fog covers the damp ground. Towering gnarled oak trees loom into the black night sky, lit only by subtle silver moonlight filtering through swirling mist. No other person anywhere in the picture.",
+      "event_en": "Puck mischievous sprite mimics voices, leading exhausted Lysander and Demetrius to separate sleeping spots.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Oberon"
       ],
       "kind": "event",
       "must_show": [
-       "Oberon in a forest green velvet tunic",
-       "tall hollow oak tree",
-       "mossy forest ground",
-       "silver mist"
+       "Puck floating mid-air mimicking voices",
+       "Lysander collapsed asleep on moss in foreground",
+       "Demetrius lying asleep near tree roots in background",
+       "thick night fog rolling across the clearing"
       ],
-      "people_en": "exactly one person in focus: Oberon (with Puck as a small sprite figure in the background)",
+      "people_en": "exactly 2 characters: Lysander and Demetrius, and 1 fairy sprite, total 3 people, nobody else.",
       "others": [
-       "{'description': 'a mischievous sprite with pointed ears and dark red tunic standing, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Puck, a mischievous fairy sprite of 16 years with translucent winged shoulders, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
       ],
       "time_en": "",
-      "emotion_en": "Oberon: commanding serious eyes, firm closed lips, straight brows",
+      "emotion_en": "Lysander: peaceful exhausted face, closed eyes; Demetrius: tired heavy face, closed eyes; Puck: laughing wide eyes, mischievous wide mouth, impish grin.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Oberon and Puck",
-       "action": "directs and separates",
-       "receiver": "the exhausted youths",
-       "object": "hollow oak tree",
-       "place": "enchanted forest glade",
-       "result": "the lovers are separated and fall asleep in the dark forest"
+       "doers": "Puck",
+       "action": "mimics voices and separates into sleep",
+       "receiver": "Lysander and Demetrius",
+       "object": "swirling silver fog",
+       "place": "Enchanted Forest Glade",
+       "result": "both men sleeping peacefully in separate corners"
       },
       "roles": {
-       "Oberon": "standing by a hollow oak tree and pointing authoritatively into the dark forest"
+       "Lysander": "lying fast asleep on his side atop mossy ground with eyes closed",
+       "Demetrius": "lying exhausted asleep under a far tree trunk with arm over face"
       }
      },
      {
-      "visual_en": "medium shot from the waist up with the place clearly visible behind. Puck administers the antidote to sleeping Lysander in the glade. Foreground: damp green moss, small white forest flowers, fallen leaves, small clay herb jar. Middle ground: mossy grassy mound, gnarled tree roots, creeping ivy vines, pale moonlight beams. Background: dark shadowy woodland depth. Soft moonlight, magical and restoring atmosphere.",
-      "event_en": "Puck administers the antidote to sleeping Lysander in the glade",
+      "visual_en": "Medium shot from the head to the hips focusing on sleeping Lysander as Puck applies the magic antidote herb. Puck hovers softly over Lysander, using both hands to press a crushed green leaf so that a bright emerald drop of liquid falls onto Lysander's closed eyelids. Lysander rests on his back on a velvet moss bank in the center foreground. Nearby, Hermia lies fast asleep in peaceful comfort, framed by soft wild grass. In the foreground, glowing green dew drops glisten on surrounding foliage. The background features ancient mossy tree bark and soft pale pre-dawn light breaking through the forest branches. No other person anywhere in the picture.",
+      "event_en": "Puck squeezes the herbal antidote onto sleeping Lysander's eyelids near sleeping Hermia.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Lysander",
@@ -1347,30 +1363,31 @@
       ],
       "kind": "event",
       "must_show": [
-       "Lysander sleeping on a mossy grassy mound",
-       "dark brown short wavy hair",
-       "mossy forest ground",
-       "fern fronds"
+       "Puck hovering low squeezing green juice onto Lysander's eyes",
+       "Lysander lying asleep on a moss bank",
+       "Hermia lying peacefully asleep nearby",
+       "green herbal leaves glowing softly"
       ],
-      "people_en": "exactly 1 person: Lysander, nobody else",
+      "people_en": "exactly 2 characters: Lysander and Hermia, and 1 fairy sprite, total 3 people, nobody else.",
       "others": [
-       "Puck, a mischievous sprite with dark red tunic holding a small herb, slim build, round face, a neat mustache"
+       "Puck, a tiny mischievous sprite of 16 years with leafy hair and, blond hair, clothes in red and navy blue, slim build, round face, a neat mustache"
       ],
       "time_en": "",
-      "emotion_en": "Lysander: peaceful sleeping face, relaxed eyebrows and closed eyes",
+      "emotion_en": "Lysander: serene sleeping eyes, relaxed lips; Hermia: tranquil sleeping face, smooth forehead; Puck: focused smirk, intent curious eyes.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Puck",
-       "action": "administers antidote",
+       "action": "applies herbal antidote onto",
        "receiver": "Lysander",
-       "object": "herb jar",
-       "place": "enchanted forest glade",
-       "result": "Lysander's love is restored to Hermia"
+       "object": "crushed green magical leaf",
+       "place": "Enchanted Forest Glade",
+       "result": "emerald drop resting on Lysander's eyelids"
       },
       "roles": {
-       "Lysander": "lying asleep on the mossy mound with peaceful breathing features"
+       "Lysander": "lying asleep on his back with hands folded over his chest",
+       "Hermia": "sleeping peacefully in the background resting her head on a green moss mound"
       }
      }
     ]
@@ -1395,39 +1412,42 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "medium-wide shot from head to knees. Puck removes the donkey head from Bottom to restore his human form. Foreground: crushed flower petals, green moss, sweet musk-roses, tangled wild vines. Middle ground: raised floral bank, natural rock walls, intertwining leafy branches, bioluminescent violet moonlight fading into morning light. Background: deep forest thicket. Morning light, relief and restoration atmosphere.",
-      "event_en": "Puck removes the donkey head from Bottom to restore his human form",
+      "visual_en": "Side-view medium-wide shot set in Titania's floral bower at golden dawn. In the center, Puck hovers above seated Bottom, pulling the realistic donkey head transformation straight up and off, revealing Bottom's human head and full beard beneath. To the left, King Oberon stands gracefully beside Queen Titania, with the small Indian boy standing close beside her. In the foreground, dew-frosted wild violets and thyme release soft mist in the morning light. Golden sunlight pierces through the dense vine canopy, illuminating the soft mossy floor and surrounding rock walls. No other person anywhere in the picture.",
+      "event_en": "Puck lifts the donkey head off Bottom while Oberon and restored Queen Titania watch.",
       "location": "titanias_bower",
       "characters_present": [
-       "Bottom",
-       "Oberon"
+       "Oberon",
+       "Bottom"
       ],
       "kind": "event",
       "must_show": [
-       "Bottom in his mustard yellow coarse woven tunic",
-       "mossy bank in Titania's bower",
-       "trailing wild vines",
-       "fragrant musk-roses"
+       "Puck lifting the donkey head off Bottom's neck",
+       "Bottom's human face emerging beneath",
+       "Oberon standing beside Titania near the Indian boy",
+       "morning sunlight breaking into the floral bower"
       ],
-      "people_en": "exactly 1 person: Bottom, nobody else",
+      "people_en": "exactly 2 characters: Oberon and Bottom, and 2 fairies and 1 child, total 5 people, nobody else.",
       "others": [
-       "Puck, a mischievous sprite with dark red tunic removing a donkey mask, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+       "Titania, Queen of the Fairies, elegant copper red-haired queen in red dress smiling, slim build, round face",
+       "Puck, small sprite lifting the heavy donkey head mask upward, brown hair, clothes in navy blue and red, stocky build, long narrow face, clean-shaven with a bare smooth upper lip and chin",
+       "Indian changeling boy, a young boy of 6 years with dark skin, clothes in purple and forest green, tall lanky build, square jaw"
       ],
       "time_en": "",
-      "emotion_en": "Bottom: relieved relaxed eyes, wide grateful smile, raised cheeks",
+      "emotion_en": "Bottom: astonished dazed eyes, opening mouth in wonder; Oberon: gentle smiling eyes, calm regal face; Titania: affectionate joyful smile, clear soft eyes; Puck: triumphant wide grin.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
        "doers": "Puck",
-       "action": "removes donkey head",
+       "action": "lifts donkey head off",
        "receiver": "Bottom",
-       "object": "mossy bank",
-       "place": "Titania's woodland bower",
-       "result": "Bottom's human head is fully restored"
+       "object": "donkey head transformation spell",
+       "place": "Titania's Woodland Bower",
+       "result": "Bottom's human face revealed"
       },
       "roles": {
-       "Bottom": "sitting on the mossy bank with a relieved expression as his head is restored"
+       "Oberon": "standing tall holding Titania's hand peacefully",
+       "Bottom": "sitting on a low rock as Puck pulls the donkey head off his neck, revealing his human beard and face"
       }
      }
     ]
@@ -1456,72 +1476,85 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "side-view medium-wide shot. A noble ruler dressed in fine robes and his royal bride discover four sleeping young lovers in a sunlit forest glade and approve their joyful marriages. Foreground: dew-covered grass blades, wild pink blossoms, fallen oak acorns, and a mossy stone ledge along the clearing. Middle ground: the regal leader standing hand in hand with his bride beside ancient mossy oak tree trunks, gesturing approvingly toward the four young lovers as they stir awake on a grassy slope. Background: soft woodland hillside illuminated by bright morning sunlight filtering through shimmering green leaves. Warm golden dawn rays, peaceful festive atmosphere.",
-      "event_en": "Theseus and Hippolyta find the sleeping lovers in the forest glade",
+      "visual_en": "Low-angle medium-wide shot of the early morning forest scene. On a slight rise to the right, Duke Theseus in golden armor plate and Queen Hippolyta stand grandly; Theseus extends a hand in blessing while holding a golden horn. In the center foreground, the four Athenian lovers stand reconciled in happy couples: Lysander standing beside Hermia, while Demetrius stands beside radiant Helena. In the foreground, bright morning grass and wild flowers sparkle with morning dew drops. Soft golden morning rays filter through the tall oak canopy, bathing the scene in warmth and clarity. No other person anywhere in the picture.",
+      "event_en": "Duke Theseus and Hippolyta discover the four lovers standing happily in pairs in the forest glade.",
       "location": "enchanted_forest_glade",
       "characters_present": [
-       "Helena",
        "Demetrius"
       ],
       "kind": "event",
       "must_show": [
-       "mossy forest glade",
-       "ancient gnarled oak trees",
-       "sunlit forest floor",
-       "wild ivy"
+       "Theseus holding a golden hunting horn gesturing approval",
+       "Hippolyta in Amazonian royal gown smiling beside Theseus",
+       "Lysander standing close beside Hermia",
+       "Demetrius standing beside Helena peacefully"
       ],
-      "people_en": "exactly 2 people: Theseus and Hippolyta, with four small sleeping figures in the background",
+      "people_en": "exactly 4 characters: Lysander, Hermia, Demetrius, and Helena, and 2 royals, total 6 people, nobody else.",
       "others": [
-       "Lysander, a young man with dark short wavy hair and navy blue tunic, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
-       "Demetrius, a young man with forest green brown curly hair and stubble in, stocky build, long narrow face, a neat mustache",
-       "Hermia, a young woman with black wavy hair in burnt mustard yellow top, tall lanky build, square jaw"
+       "Theseus, Duke of Athens, a noble man of 40 years with dark, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "Hippolyta, Queen of Amazons, a tall regal woman of 35 years with, blond hair, clothes in navy blue and red, stocky build, long narrow face"
       ],
       "time_en": "",
-      "emotion_en": "Theseus: welcoming benevolent eyes, warm calm smile; Hippolyta: gentle smiling eyes, soft pleased mouth",
+      "emotion_en": "Lysander: beaming relieved smile; Hermia: joyful eyes, happy smile; Demetrius: calm affectionate gaze; Helena: radiant blissful expression; Theseus: authoritative warm smile; Hippolyta: gracious pleased smile.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Theseus and Hippolyta",
-       "action": "find and approve",
-       "receiver": "the four lovers",
-       "object": "forest glade",
-       "place": "enchanted forest glade",
-       "result": "Theseus approves the marriages of both couples"
+       "doers": "Theseus",
+       "action": "approves and blesses marriages of",
+       "receiver": "Lysander and Hermia and Demetrius and Helena",
+       "object": "golden hunting horn",
+       "place": "Enchanted Forest Glade",
+       "result": "four lovers standing united in pairs"
       },
-      "roles": {}
+      "roles": {
+       "Lysander": "standing beside Hermia, holding her hand with relief",
+       "Hermia": "standing close to Lysander looking up happily at Theseus",
+       "Demetrius": "standing with his arm gently around Helena's shoulders",
+       "Helena": "leaning her head happily against Demetrius"
+      }
      },
      {
-      "visual_en": "high-angle medium-wide shot. Royal guests seated inside a grand palace hall watch amateur actors perform a comical play during a festive wedding celebration. Foreground: polished white marble floor, decorative bronze oil lamps, scattered red flower garlands, and carved wooden stools arranged near the entrance. Middle ground: noble wedding guests reclining comfortably on cushioned benches, smiling happily as simple craftsmen in colorful handmade costumes act out a humorous theatrical scene on a raised timber stage framed by soaring fluted stone pillars. Background: tall open arched windows revealing clear blue Mediterranean skies over distant olive orchards. Warm bright daylight, joyful celebratory atmosphere.",
-      "event_en": "Guests in the palace hall watch the mechanicals perform a comical play",
+      "visual_en": "Eye-level shot through a carved marble doorway framing the grand palace hall during the wedding feast. In the middle ground center, Nick Bottom performs enthusiastically on a low wooden stage clad in a theatrical Greek armor costume. To the right, Duke Theseus, Hippolyta, Lysander, Hermia, Demetrius, and Helena sit at high stone dining benches adorned with floral garlands, laughing and enjoying the show. In the foreground, bronze oil braziers burn brightly atop marble pedestals. Soaring fluted marble columns line the palace hall under high coffered stone ceilings. Bright warm light fills the elegant hall from high arched windows. No other person anywhere in the picture.",
+      "event_en": "The wedding guests sit in the palace hall laughing as Bottom performs on stage.",
       "location": "dukes_palace_hall",
-      "characters_present": [],
+      "characters_present": [
+       "Bottom",
+       "Lysander",
+       "Hermia"
+      ],
       "kind": "event",
       "must_show": [
-       "soaring fluted marble columns",
-       "raised wooden dais with thrones",
-       "polished limestone floor",
-       "carved classical reliefs"
+       "Bottom in Pyramus costume acting dramatically on a low wooden stage",
+       "Theseus, Hippolyta, and the two married couples watching from dining couches",
+       "soaring marble columns of the Duke's palace hall",
+       "bronze oil braziers and flower garlands decorating the hall"
       ],
-      "people_en": "exactly 2 people in focus: Theseus and Hippolyta",
+      "people_en": "exactly 5 characters: Bottom, Lysander, Hermia, Demetrius, and Helena, and 2 royals, total 7 people, nobody else.",
       "others": [
-       "Peter Quince, a carpenter in red navy blue tunic acting on stage with, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
-       "Snug, a joiner wearing a coarse wool tunic standing awkwardly on stage, blond hair, clothes in navy blue and red, stocky build, long narrow face, a neat mustache"
+       "Theseus, Duke of Athens, sitting on a raised throne bench wearing a, blond hair, clothes in red and navy blue, slim build, round face, a neat mustache",
+       "Hippolyta, Queen of Amazons, sitting beside Theseus smiling in a golden tunic, copper red hair, clothes in forest green and mustard yellow, stocky build, long narrow face"
       ],
       "time_en": "",
-      "emotion_en": "Theseus: amused smiling eyes, cheerful open mouth; Hippolyta: bright joyful eyes, wide warm smile",
+      "emotion_en": "Bottom: theatrical serious actor expression; Lysander: hearty open laugh; Hermia: bright amused smile; Demetrius: cheerful grinning face; Helena: joyful laughing eyes; Theseus: amused regal smile.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": true,
       "event_card": {
-       "doers": "Theseus and Hippolyta",
-       "action": "watch the performance",
-       "receiver": "the mechanicals",
-       "object": "palace thrones",
+       "doers": "Bottom",
+       "action": "performs comedy play before",
+       "receiver": "Theseus and Hippolyta and lovers",
+       "object": "wooden prop sword",
        "place": "Duke's Palace Hall",
-       "result": "the wedding celebration concludes with laughter and joy"
+       "result": "cheering laughing wedding banquet audience"
       },
-      "roles": {}
+      "roles": {
+       "Bottom": "performing melodramatically on stage in a red tunic, wielding a wooden prop sword",
+       "Lysander": "sitting beside Hermia at a banquet table, laughing and clapping",
+       "Hermia": "sitting next to Lysander, smiling brightly at the performance",
+       "Demetrius": "sitting beside Helena, leaning back with a merry laugh",
+       "Helena": "sitting next to Demetrius, clapping her hands with delight"
+      }
      }
     ]
    },
@@ -1536,8 +1569,8 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "over-the-shoulder medium-wide shot. A united young couple stands happily together in an enchanted forest glade, reflecting peacefully on the power of love and magic. Foreground: damp velvety moss, fragrant purple wildflower blooms, scattered brown oak leaves, and twisted ancient tree roots protruding from the dark soil. Middle ground: the affectionate young couple standing hand in hand, looking out over a quiet sunlit clearing framed by massive gnarled oak trunks wrapped in wild ivy tendrils and dense leafy branches. Background: soft rolling woodland hills bathed in warm golden morning light under a clear sky. Golden daylight, harmonious magical atmosphere, no other person anywhere in the picture.",
-      "event_en": "Hermia and Lysander stand together united in the enchanted forest glade",
+      "visual_en": "Medium-wide shot from head to knees showing Hermia and Lysander standing together in the enchanting woodland glade under bright daytime sun, looking toward each other with affection. In the foreground, lush wild ivy, yellow buttercups, and violet blossoms carpet the forest path. In the middle ground, giant ancient oak trunks frame the peaceful forest trail with vibrant green moss and foliage. Sunlight streams down through the leafy tree canopy in golden dusty rays, creating a warm, magical atmosphere. In the distant background, rolling sunlit green hills extend under a clear blue sky. No other person anywhere in the picture.",
+      "event_en": "Hermia and Lysander walk happily hand-in-hand through the magical sunlit glade.",
       "location": "enchanted_forest_glade",
       "characters_present": [
        "Hermia",
@@ -1545,29 +1578,22 @@
       ],
       "kind": "event",
       "must_show": [
-       "Hermia in her burnt orange linen tunic top",
-       "Lysander in his navy blue silk tunic",
-       "massive gnarled oak trees",
-       "mossy ground"
+       "Hermia standing beside Lysander",
+       "bright sunlight filtering through thick forest canopy",
+       "blooming woodland flowers covering the grassy floor",
+       "ancient green oak trees in full summer foliage"
       ],
-      "people_en": "exactly 2 people: Hermia and Lysander, nobody else",
+      "people_en": "exactly 2 characters: Hermia and Lysander, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Hermia: warm happy eyes, gentle peaceful smile; Lysander: loving bright eyes, soft happy smile",
+      "emotion_en": "Hermia: serene bright smile, radiant happy eyes; Lysander: loving gaze, joyful relaxed smile.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {
-       "doers": "Hermia and Lysander",
-       "action": "stand united",
-       "receiver": "each other",
-       "object": "mossy glade",
-       "place": "enchanted forest glade",
-       "result": "the lovers are happily united after their dreamlike ordeal"
-      },
+      "event_card": {},
       "roles": {
-       "Hermia": "standing beside Lysander with a happy peaceful expression",
-       "Lysander": "standing close to Hermia with warm loving eyes and gentle smile"
+       "Hermia": "walking gracefully beside Lysander, holding his arm while looking forward with joy",
+       "Lysander": "walking alongside Hermia with a tender smile, looking at her with devotion"
       }
      }
     ]
@@ -1587,38 +1613,34 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "low-angle medium-wide shot. Two young men look utterly bewildered in the misty forest glade, embodying the emotional confusion caused by mistaken identities in romantic love. Foreground: damp green moss, small white forest flowers, scattered dry brown leaves, and exposed ancient tree roots clinging to the soil. Middle ground: the two young men standing slightly apart with puzzled, questioning facial expressions amidst swirling low silver ground fog, surrounded by tall gnarled oak trunks wrapped in hanging ivy vines. Background: deep dark woodland thicket under a hazy twilight sky. Cool evening light mixing with magical silver mist, reflective mysterious atmosphere, no other person anywhere in the picture.",
-      "event_en": "Lysander and Demetrius look confused in the forest glade amidst magical mists",
+      "visual_en": "High-angle medium-wide shot looking down at all four Athenian lovers mid-quarrel inside the moonlit forest clearing. In the immediate foreground, gnarled mossy tree roots jut from the damp soil amidst fallen, decaying acorns. In the center, short Hermia angrily gestures toward tall Helena, who steps backward defensively with her hands raised in shock. Beside them, Lysander fiercely shoves against Demetrius, their bodies locked in an intense heated confrontation as they shout at one another. Behind them, a dense thicket of ancient gnarled oaks looms under a dark night sky. Cool indigo moonlight filters downward through the leafy canopy overhead, casting sharp crisscrossing shadows across the chaotic scene. No other person anywhere in the picture.",
+      "event_en": "A chaotic heated argument erupts among the four lovers in the forest clearing.",
       "location": "enchanted_forest_glade",
       "characters_present": [
-       "Lysander",
-       "Demetrius"
+       "Hermia",
+       "Helena",
+       "Lysander"
       ],
       "kind": "event",
       "must_show": [
-       "Lysander in his navy blue silk tunic",
-       "Demetrius in his teal wool tunic",
-       "ancient gnarled oak trees",
-       "mossy ground"
+       "Hermia furiously confronting Helena",
+       "Lysander and Demetrius arguing face-to-face",
+       "tangled forest floor with trampled ferns",
+       "moonlit clearing beneath heavy oak branches"
       ],
-      "people_en": "exactly 2 people: Lysander and Demetrius, nobody else",
+      "people_en": "exactly 4 characters: Hermia, Helena, Lysander, and Demetrius, nobody else.",
       "others": [],
       "time_en": "",
-      "emotion_en": "Lysander: puzzled thoughtful eyes, parted lips; Demetrius: bewildered eyes, furrowed brow, tense mouth",
-      "gentle_en": "",
+      "emotion_en": "Hermia: furious wide eyes, bared teeth, angry scowl; Helena: overwhelmed distressed eyes, defensive crying mouth; Lysander: angry fierce scowl, narrowed eyes; Demetrius: aggressive glaring eyes, clenched jaw.",
+      "gentle_en": "The four young Athenians stand in a forest glade waving their hands emotionally in a lively argument under moonlight, surrounded by tall oak trees.",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {
-       "doers": "Lysander and Demetrius",
-       "action": "ponder in confusion",
-       "receiver": "the forest",
-       "object": "mossy glade",
-       "place": "enchanted forest glade",
-       "result": "the confusion and misidentification of love are highlighted"
-      },
+      "event_card": {},
       "roles": {
-       "Lysander": "standing with a thoughtful puzzled expression and hand on chin",
-       "Demetrius": "standing beside him looking around with bewildered eyes and furrowed brow"
+       "Hermia": "lungeing forward furiously toward Helena with clenched fists and angry posture",
+       "Helena": "backing away in frustration while gesturing heatedly at all three",
+       "Lysander": "stepping between Demetrius and Helena, pushing Demetrius back with his arm",
+       "Demetrius": "confronting Lysander angrily with tense shoulders and lowered posture"
       }
      }
     ]
@@ -1638,38 +1660,33 @@
     ],
     "beat_visuals": [
      {
-      "visual_en": "side-view medium-wide shot. Two slender young women converse thoughtfully and peacefully together in a serene forest glade, reflecting on how emotional misunderstandings can happen in real life. Foreground: rich damp green moss, scattered brown autumn leaves, small purple wildflowers, and twisted ancient tree roots lying across the soil. Middle ground: the two young women sitting side by side on a mossy fallen oak log, talking earnestly under gnarled tree trunks with hanging ivy and dense leafy foliage. Background: quiet forest clearing bathed in soft gentle sunbeams filtering through the upper canopy overhead. Warm morning light, reflective universal atmosphere, no other person anywhere in the picture.",
-      "event_en": "Helena and Hermia converse thoughtfully in the forest glade",
+      "visual_en": "Wide establishing shot showing the dark misty forest clearing where Puck orchestrates order. In the immediate left foreground, Lysander lies sound asleep on a bed of dark moss, exhausted. In the background right, Demetrius lies collapsed asleep beneath a large hollow tree root. High above the forest floor, Puck hovers upside-down in mid-air surrounded by a swirl of glowing silver sparks, holding his hands to his mouth as he mimics shouting voices to confuse them. Low thick grey fog covers the damp ground. Towering gnarled oak trees loom into the black night sky, lit only by subtle silver moonlight filtering through swirling mist. No other person anywhere in the picture.",
+      "event_en": "Puck mischievous sprite mimics voices, leading exhausted Lysander and Demetrius to separate sleeping spots.",
       "location": "enchanted_forest_glade",
       "characters_present": [
-       "Helena",
-       "Hermia"
+       "Lysander",
+       "Demetrius"
       ],
       "kind": "event",
       "must_show": [
-       "Helena in her red linen chiton top",
-       "Hermia in her burnt orange linen tunic top",
-       "ancient gnarled oak trees",
-       "mossy ground"
+       "Puck floating mid-air mimicking voices",
+       "Lysander collapsed asleep on moss in foreground",
+       "Demetrius lying asleep near tree roots in background",
+       "thick night fog rolling across the clearing"
       ],
-      "people_en": "exactly 2 people: Helena and Hermia, nobody else",
-      "others": [],
+      "people_en": "exactly 2 characters: Lysander and Demetrius, and 1 fairy sprite, total 3 people, nobody else.",
+      "others": [
+       "Puck, a mischievous fairy sprite of 16 years with translucent winged shoulders, black hair, clothes in red and navy blue, slim build, round face, a neat mustache"
+      ],
       "time_en": "",
-      "emotion_en": "Helena: thoughtful calm eyes, soft neutral lips; Hermia: contemplative eyes, gentle closed mouth",
+      "emotion_en": "Lysander: peaceful exhausted face, closed eyes; Demetrius: tired heavy face, closed eyes; Puck: laughing wide eyes, mischievous wide mouth, impish grin.",
       "gentle_en": "",
       "creatures_en": [],
       "heart_event": false,
-      "event_card": {
-       "doers": "Helena and Hermia",
-       "action": "converse thoughtfully",
-       "receiver": "each other",
-       "object": "mossy glade",
-       "place": "enchanted forest glade",
-       "result": "the universal misunderstandings of human relationships are reflected upon"
-      },
+      "event_card": {},
       "roles": {
-       "Helena": "standing with a reflective expression and gesturing softly",
-       "Hermia": "listening attentively with a thoughtful expression and folded hands"
+       "Lysander": "lying fast asleep on his side atop mossy ground with eyes closed",
+       "Demetrius": "lying exhausted asleep under a far tree trunk with arm over face"
       }
      }
     ]
@@ -2175,20 +2192,20 @@
   "gate_notes": {
    "round": 2,
    "retelling": [
-    "Duke Theseus of Athens prepares to marry Queen Hippolyta. A father named Egeus demands that his daughter Hermia marry Demetrius, but Hermia loves Lysander. Faced with execution or entering a convent under Athenian law, Hermia and Lysander secretly decide to escape through the forest to get married at Lysander's aunt's home. Helena, who loves Demetrius, reveals their escape plan to him to win his affection, causing Demetrius and Helena to follow them into the forest. Meanwhile, Fairy King Oberon quarrels with Fairy Queen Titania over an Indian boy and sends his servant Puck to fetch a magic flower juice that makes a sleeping person fall in love with the first creature they see upon waking. Puck mistakenly applies the juice to Lysander's eyes instead of Demetrius's; Lysander wakes up, sees Helena, and falls in love with her, abandoning Hermia. Oberon tries to fix the error by putting potion on Demetrius's eyes, causing both men to pursue Helena, which leads to a severe quarrel among the four lovers. Oberon then orders Puck to separate the confused lovers, apply an antidote to Lysander, secure the Indian boy, and release Titania, who had temporarily fallen in love with Bottom the weaver who possessed a donkey's head. Finally, Theseus finds the lovers in the forest, sanctions both marriages, and they all celebrate together by watching the actors' play."
+    "In Athens, Theseus and Hippolyta prepare for their wedding, while Egeus wants his daughter Hermia to marry Demetrius instead of Lysander.",
+    "Lysander and Hermia decide to run away to the forest, and Helena tells Demetrius, causing both Demetrius and Helena to follow them.",
+    "Fairy king Oberon and queen Titania argue over an Indian boy, leading Oberon to order Puck to use a magic flower juice.",
+    "Puck mistakenly applies the juice to Lysander, who wakes up and falls in love with Helena instead of Hermia.",
+    "Oberon uses the potion on Demetrius and fixes Titania with a donkey-headed actor, leading to chaos among the lovers before Oberon and Puck restore order with an antidote.",
+    "Theseus finds the lovers in the forest, approves the marriages, and everyone watches a wedding performance."
    ],
    "confusing": [
-    {
-     "id": "8.0",
-     "problem": "Helena is referred to as looking for her fiance, but sentence 4.0 established that Demetrius had rejected her and they were not engaged."
-    },
     {
      "id": "9.0",
      "problem": "first mention of Bottom: add a few words that tell who this person is (age or job and the relation to the hero)"
     }
    ],
    "irrelevant": [
-    "0.0",
     "0.1",
     "0.2",
     "15.0",
@@ -2218,5 +2235,6 @@
  "attempts": 0,
  "version": 26,
  "date": "2026-12-24",
- "prep_done_date": "2026-12-25"
+ "prep_done_date": "2026-12-25",
+ "defers": 1
 }
