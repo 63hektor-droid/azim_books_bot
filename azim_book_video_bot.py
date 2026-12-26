@@ -136,6 +136,10 @@ class ScriptTooShort(RuntimeError):
     """The narration is too short for the rule "every video is longer than 3 minutes"."""
 
 
+class MainVoiceQuota(RuntimeError):
+    """The free daily quota of the Gemini voice is finished: the video waits for the main voice."""
+
+
 class GeminiBlocked(RuntimeError):
     """Gemini refused the prompt (content/safety block): the same book would fail again."""
 
@@ -2886,6 +2890,20 @@ MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 1080)   # story + anal
 
 
 SHORT_WAITS = 3      # how many times a finished script waits for the Gemini voice before the book is given up
+
+
+VOICE_WAIT_DAYS = 2     # wait on at most 2 quota days; after that the backup voice is used (so the bot can never stop for good)
+
+
+def voice_may_wait(pending):
+    days = set((pending or {}).get("voice_wait_days") or [])
+    return pending is not None and len(days | {pacific_today()}) <= VOICE_WAIT_DAYS
+
+
+def note_voice_wait(pending):
+    pending["voice_wait_days"] = sorted(set(pending.get("voice_wait_days") or []) | {pacific_today()})
+    pending["attempts"] = max(0, int(pending.get("attempts", 0)) - 1)          # waiting is not a failed try
+    return pending
 
 
 def wait_for_main_voice(pending, engine):
@@ -6927,7 +6945,7 @@ def scene_pause(total_talk, n):
     return 0.25 + (gap + 0.5) / n if n and 0 < gap <= MAX_FILL else 0.25
 
 
-def make_voice(scenes, kind, names=None):
+def make_voice(scenes, kind, names=None, wait_for_quota=False):
     """ONE engine and ONE voice for the WHOLE video. If Gemini TTS fails on any paragraph, the whole video is
     read again by Pocket TTS (never one paragraph with one voice and the next with another)."""
     names = apply_fixed_names(names)
@@ -6951,6 +6969,10 @@ def make_voice(scenes, kind, names=None):
                 note(f"Gemini voice model {mdl} could not read the whole video ({str(e)[:100]}): the WHOLE video is "
                      "read again with the next free voice model, or with Pocket TTS, so only one voice is heard.")
         _gtts["dead"] = True
+    if wait_for_quota and TTS_ENGINE == "gemini" and gemini_voice_allowed():
+        need = gemini_group_count(scenes) + 1
+        if all(m in _gtts_dead_models or tts_left(m) < need for m in GEMINI_TTS_MODELS):
+            raise MainVoiceQuota("the free daily quota of the Gemini voice is finished")
     if gemini_tts_ready():
         note("Gemini voice is used for only %d videos a day: this video uses the uploaded voices (Pocket TTS)."
              % GEMINI_VIDEOS_PER_DAY)
@@ -11264,6 +11286,7 @@ KNOWN_ERRORS = (
     ("E127", "دستور تصویر از ۱۹۰۰ حرف بلندتر بود و آخرش بریده می‌شد", "دستور کوتاه و مرتب: اتفاق، آدم‌ها، مکان، قاب، سبک", "دستور تصویر کوتاه"),
     ("E128", "کتاب رد شد چون بلندکردن متن کوتاه همهٔ جمله‌ها را به خاطر اسم‌های انگلیسیِ خود متن دور می‌ریخت", "فقط کلمهٔ انگلیسی یا عدد تازه رد می‌شود؛ کف طول متن ۱۰۸۰ کلمه", "بلندکردن متن با اسم انگلیسی"),
     ("E129", "متنِ بدون تغییر چند بار دوباره خوانده شد و سهمیهٔ صدای Gemini تمام شد", "اگر متن عوض نشد، دوباره خوانده نمی‌شود", "صدای تکراری"),
+    ("E130", "با تمام‌شدن سهمیهٔ صدای اصلی، ویدیو با صدای پشتیبان ساخته شد و اسم‌های انگلیسی با تلفظ فارسی خوانده شد", "ربات تا تازه‌شدن سهمیه صبر می‌کند (حداکثر دو روز)", "صبر برای صدای اصلی"),
 )
 
 
@@ -11559,6 +11582,8 @@ def run_self_tests():
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
         check("بلندکردن متن با اسم انگلیسی", not adds_latin_or_digit("Helena رفت.", "Helena آرام رفت و Puck را دید.", {"Helena", "Puck"})
               and adds_latin_or_digit("او رفت.", "او با Bob رفت.", {"Helena"}) and adds_latin_or_digit("او رفت.", "او 3 بار رفت.", set()))
+        check("صبر برای صدای اصلی", voice_may_wait({}) and not voice_may_wait({"voice_wait_days": ["2000-01-01", "2000-01-02"]})
+              and note_voice_wait({"attempts": 1})["attempts"] == 0 and "MainVoiceQuota" in inspect.getsource(main))
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
@@ -11812,10 +11837,17 @@ def main():
             break                                    # the voice is made on the final day (Gemini voice quota of that day)
         try:
             extra_ = [{"part": "personal", "narration_fa": note_text, "spoken_fa": note_text}] if note_text else []
-            durs = make_voice(scenes + extra_, kind, script.get("names") or {})
+            durs = make_voice(scenes + extra_, kind, script.get("names") or {},
+                              wait_for_quota=voice_may_wait(load_json(PENDING_FILE, None)))
             if extra_:
                 note_ready = (note_text, durs.pop())
             break
+        except MainVoiceQuota as e:
+            save_json(PENDING_FILE, note_voice_wait(load_json(PENDING_FILE, None)))
+            print(f"WAIT: {e}. No video now and no backup voice: the script is kept and a later run (after 11:30 Iran time) "
+                  "reads it with the main voice.", flush=True)
+            set_status("⏳", f"سهمیهٔ رایگان صدای اصلی تمام شده: «{book['title_en']}» ذخیره شد و بعد از تازه‌شدن سهمیه ساخته می‌شود.")
+            sys.exit(0)
         except ScriptTooShort as e:
             if _try < 2:
                 _w = sum(len(x["narration_fa"].split()) for x in scenes)
@@ -11829,6 +11861,7 @@ def main():
                     continue
                 print("Length repair changed nothing: the same text is not read again (no voice request is wasted).", flush=True)
             # no longer text is possible now: only here the book waits or is rejected (every video is longer than 8 minutes)
+            pending = pending or load_json(PENDING_FILE, None)          # a script written in this run is saved only in the file
             if wait_for_main_voice(pending, VOICE_USED.get("engine")):
                 pending["attempts"] = max(0, int(pending.get("attempts", 0)) - 1)    # a wait is not a failed try
                 save_json(PENDING_FILE, pending)
