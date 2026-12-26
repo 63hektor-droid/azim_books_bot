@@ -2882,7 +2882,7 @@ def recheck_story(data, book, src):
             s_["spoken_fa"] = s_["narration_fa"]
     return data
 
-MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 900)   # story + analysis; below this the video is shorter than 8 minutes
+MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 1080)   # story + analysis; below this the video is shorter than 8 minutes
 
 
 SHORT_WAITS = 3      # how many times a finished script waits for the Gemini voice before the book is given up
@@ -2894,6 +2894,13 @@ def wait_for_main_voice(pending, engine):
         return False
     pending["short_waits"] = int(pending.get("short_waits") or 0) + 1
     return True
+
+
+def adds_latin_or_digit(old, new, known):
+    """True when a longer scene brought a NEW English word or a new digit. The English names already in the script stay (the user's rule)."""
+    words = set(re.findall(r"[A-Za-z]+", new)) - set(known)
+    digits = set(re.findall(r"[0-9]+", new)) - set(re.findall(r"[0-9]+", old))
+    return bool(words or digits)
 
 
 def expand_short_script(script, book, src, target_words):
@@ -2911,6 +2918,7 @@ def expand_short_script(script, book, src, target_words):
 the SAME event more fully (who does what, why, and what follows), only with facts of the SOURCE TEXT. Keep every sentence that exists, in its place.
 Do NOT add a new person, a new event, a hint of the ending, an opinion, a repeated sentence, English letters or digits. Natural, flowing Persian
 (complete sentences, verb at the end, connectors between sentences, one tense, simple past, numbers as words).
+The names written in English letters in SCENES stay exactly as they are; "no English letters" means: add no other English word.
 
 SOURCE TEXT:
 {src.get('text_write') or src['text']}
@@ -2918,6 +2926,8 @@ SOURCE TEXT:
 SCENES: {json.dumps(rows, ensure_ascii=False)}
 
 Return JSON exactly: {{"scenes": [{{"i": <same number>, "fa": "the longer Persian text of this scene"}}]}}"""
+    known = {w for x in scenes for w in re.findall(r"[A-Za-z]+", x.get("narration_fa", ""))}
+    changed = False
     for att in range(2):
         try:
             d = gemini_json(prompt, minutes=8, models=WRITE_MODELS)
@@ -2933,14 +2943,16 @@ Return JSON exactly: {{"scenes": [{{"i": <same number>, "fa": "the longer Persia
             except Exception:  # noqa: BLE001
                 continue
             old = scenes[i]["narration_fa"] if i in idx else ""
-            if not (old and len(old.split()) < len(t.split()) <= len(old.split()) * 3) or re.search(r"[A-Za-z0-9]", t):
-                print(f"Length repair: scene {i} not used ({len(old.split())} -> {len(t.split())} words, "
-                      f"Latin or digit: {bool(re.search(r'[A-Za-z0-9]', t))})", flush=True)
-            if old and len(old.split()) < len(t.split()) <= len(old.split()) * 3 and not re.search(r"[A-Za-z0-9]", t):
+            added = adds_latin_or_digit(old, t, known)
+            if old and len(old.split()) < len(t.split()) <= len(old.split()) * 3 and not added:
                 got[i] = t
+            else:
+                print(f"Length repair: scene {i} not used ({len(old.split())} -> {len(t.split())} words, "
+                      f"new English word or digit: {added})", flush=True)
         if not got:
             print(f"Length repair: no longer scene was returned (story scenes: {len(idx)}).", flush=True)
         if got:
+            changed = True
             for i, t in got.items():
                 scenes[i]["narration_fa"] = t
                 scenes[i]["spoken_fa"] = t              # the voice reads the same plain text as the subtitle
@@ -2950,7 +2962,8 @@ Return JSON exactly: {{"scenes": [{{"i": <same number>, "fa": "the longer Persia
             if new >= target_words:
                 break
             cur = new
-    script["visual_version"] = None                     # the sentences changed: the pictures are planned again
+    if changed:
+        script["visual_version"] = None                 # the sentences changed: the pictures are planned again
     return script
 
 
@@ -11249,6 +11262,8 @@ KNOWN_ERRORS = (
     ("E114", "کتاب مشهور (شاه لیر) به‌خاطر کوتاه بودن صدا همان بار اول برای همیشه رد شد", "بار اول دوباره امتحان می‌شود؛ با صدای پشتیبان متن نگه داشته می‌شود تا صدای Gemini بخواند", "صدای کوتاه کتاب را رد نمی‌کند"),
     ("E115", "خلاصه مبهم و بی‌ربط ماند چون اصلاح خودکار آن هر بار رد می‌شد", "اگر کلمهٔ «جمع‌بندی» حذف شده باشد، پیش از اصلاح برگردانده می‌شود", "اصلاح خلاصه رد نمی‌شود"),
     ("E127", "دستور تصویر از ۱۹۰۰ حرف بلندتر بود و آخرش بریده می‌شد", "دستور کوتاه و مرتب: اتفاق، آدم‌ها، مکان، قاب، سبک", "دستور تصویر کوتاه"),
+    ("E128", "کتاب رد شد چون بلندکردن متن کوتاه همهٔ جمله‌ها را به خاطر اسم‌های انگلیسیِ خود متن دور می‌ریخت", "فقط کلمهٔ انگلیسی یا عدد تازه رد می‌شود؛ کف طول متن ۱۰۸۰ کلمه", "بلندکردن متن با اسم انگلیسی"),
+    ("E129", "متنِ بدون تغییر چند بار دوباره خوانده شد و سهمیهٔ صدای Gemini تمام شد", "اگر متن عوض نشد، دوباره خوانده نمی‌شود", "صدای تکراری"),
 )
 
 
@@ -11542,6 +11557,9 @@ def run_self_tests():
         check("سوراخ صدا", voice_hole(_hw) > 2.5 and "voice_hole(" in inspect.getsource(verify_gemini_voice))
         check("سهمیهٔ مانده", "polish_pictures(" in inspect.getsource(check_and_fix_images) and VOICE_FIX_MAX >= 6)
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
+        check("بلندکردن متن با اسم انگلیسی", not adds_latin_or_digit("Helena رفت.", "Helena آرام رفت و Puck را دید.", {"Helena", "Puck"})
+              and adds_latin_or_digit("او رفت.", "او با Bob رفت.", {"Helena"}) and adds_latin_or_digit("او رفت.", "او 3 بار رفت.", set()))
+        check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -11799,24 +11817,28 @@ def main():
                 note_ready = (note_text, durs.pop())
             break
         except ScriptTooShort as e:
-            if _try >= 2:
-                # three length repairs did not help: only now the book is rejected (the rule: every video is longer than 3 minutes)
-                if wait_for_main_voice(pending, VOICE_USED.get("engine")):
-                    pending["attempts"] = max(0, int(pending.get("attempts", 0)) - 1)    # a wait is not a failed try
-                    save_json(PENDING_FILE, pending)
-                    print(f"WAIT: {e} with the backup voice. The script is kept; a later run reads it with the Gemini voice.", flush=True)
-                    sys.exit(0)
-                print(f"STOP: {e}. The book is rejected and the next run takes another book.", flush=True)
-                reject_book(rejected, book, f"too short for an 8-minute video: {e}")
-                save_json(REJECTED_FILE, rejected)
-                PENDING_FILE.unlink(missing_ok=True)
-                sys.exit(1)
-            _w = sum(len(x["narration_fa"].split()) for x in scenes)
-            print(f"Voice too short ({e}): length repair {_try + 1}, now {_w} words.", flush=True)
-            script = expand_short_script(script, book, src, int(_w * 1.3) + 30)
-            if script.get("visual_version") != VISUAL_VERSION:
-                script = align_visuals(script, book, src)
-            scenes = script["scenes"]
+            if _try < 2:
+                _w = sum(len(x["narration_fa"].split()) for x in scenes)
+                print(f"Voice too short ({e}): length repair {_try + 1}, now {_w} words.", flush=True)
+                before = [x["narration_fa"] for x in scenes]
+                script = expand_short_script(script, book, src, int(_w * 1.3) + 30)
+                if script.get("visual_version") != VISUAL_VERSION:
+                    script = align_visuals(script, book, src)
+                scenes = script["scenes"]
+                if [x["narration_fa"] for x in scenes] != before:
+                    continue
+                print("Length repair changed nothing: the same text is not read again (no voice request is wasted).", flush=True)
+            # no longer text is possible now: only here the book waits or is rejected (every video is longer than 8 minutes)
+            if wait_for_main_voice(pending, VOICE_USED.get("engine")):
+                pending["attempts"] = max(0, int(pending.get("attempts", 0)) - 1)    # a wait is not a failed try
+                save_json(PENDING_FILE, pending)
+                print(f"WAIT: {e} with the backup voice. The script is kept; a later run reads it with the Gemini voice.", flush=True)
+                sys.exit(0)
+            print(f"STOP: {e}. The book is rejected and the next run takes another book.", flush=True)
+            reject_book(rejected, book, f"too short for an 8-minute video: {e}")
+            save_json(REJECTED_FILE, rejected)
+            PENDING_FILE.unlink(missing_ok=True)
+            sys.exit(1)
 
     apply_skin(strip_jewelry(script.get("characters", []), str(src.get("text") or "")), str(src.get("text") or ""))
     apply_glasses(script.get("characters", []), str(src.get("text") or ""))     # a saved script of an older version gets its glasses too
