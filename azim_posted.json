@@ -910,5 +910,16 @@
   "wiki": "King Lear",
   "date": "2026-12-23",
   "posted_at": "2026-12-23T15:01+03:30"
+ },
+ {
+  "title_en": "A Midsummer Night's Dream",
+  "title_fa": "رؤیای شب نیمه تابستان",
+  "type": "novel",
+  "voice": "male",
+  "engine": "pocket",
+  "date_pt": "2026-12-26",
+  "wiki": "A Midsummer Night's Dream",
+  "date": "2026-12-26",
+  "posted_at": "2026-12-26T16:53+03:30"
  }
 ]
