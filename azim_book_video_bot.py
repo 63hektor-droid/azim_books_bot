@@ -1,5 +1,6 @@
 import atexit
 import base64
+import hashlib
 import json
 import math
 import os
@@ -138,6 +139,10 @@ class ScriptTooShort(RuntimeError):
 
 class MainVoiceQuota(RuntimeError):
     """The free daily quota of the Gemini voice is finished: the video waits for the main voice."""
+
+
+class TextNotReady(RuntimeError):
+    """No strong model could edit the Persian text now: the video waits (an unedited text is never published)."""
 
 
 class GeminiBlocked(RuntimeError):
@@ -1365,6 +1370,11 @@ def split_open(text):
     return q, " ".join(x for x in (before.strip(), rest) if x)
 
 
+def title_missing(open_text, book):
+    fa = str(book.get("title_fa") or "").strip()
+    return bool(re.search(r"[\u0600-\u06FF]", fa)) and fa not in split_open(open_text)[1]
+
+
 def make_open(question, title_line):
     """The very first words of the video are the question; the name of the book and the author come after it."""
     return " ".join(x for x in (HOOK_INTRO, question.strip(), title_line.strip()) if x)
@@ -1402,11 +1412,63 @@ Return JSON {{"hook": "..."}}""", minutes=3, models=WRITE_MODELS)
     return script
 
 
-def accept_edit(old, new):
+def accept_edit(old, new, known=()):
     """A proofread paragraph is used only when nothing is lost: same length, no digits, no new English name, fixed intro kept."""
     lat = lambda t: set(re.findall(r"[A-Za-z]+", t))
-    return bool(new) and 0.85 <= len(new.split()) / max(len(old.split()), 1) <= 1.15 and lat(new) <= lat(old) \
+    return bool(new) and 0.85 <= len(new.split()) / max(len(old.split()), 1) <= 1.15 and lat(new) <= (lat(old) | set(known)) \
         and not re.search(r"[0-9۰-۹]", new) and (HOOK_INTRO in new) == (HOOK_INTRO in old)
+
+
+STRONG_MODELS = list(dict.fromkeys([GEMINI_MODEL, "gemini-3.6-flash", "gemini-flash-latest"]))
+
+
+def tidy_text(text):
+    """Writing errors that code can fix for sure: a word glued to an English name, a vowel mark hanging on an English name."""
+    t = str(text or "")
+    t = re.sub(r"([\u0621-\u064A\u067E-\u06CC\u06C0\u0654])(?=[A-Z])", r"\1 ", t)
+    t = re.sub(r"([A-Za-z])(?=[\u0621-\u064A\u067E-\u06CC])", r"\1 ", t)
+    return re.sub(r"([A-Za-z])[\u064B-\u0652\u0654]+", r"\1", t)
+
+
+def text_key(scenes):
+    return hashlib.sha1("|".join(str(x.get("narration_fa") or "") for x in scenes).encode("utf-8")).hexdigest()
+
+
+def final_polish(script, book):
+    """Right before the voice: ONE strong-model edit of the whole finished text. No strong model -> TextNotReady (the video waits)."""
+    scenes = script["scenes"]
+    for x in scenes:
+        x["narration_fa"] = x["spoken_fa"] = tidy_text(x.get("narration_fa"))
+    if script.get("polished") == text_key(scenes):
+        return script
+    rows = [{"i": i, "fa": x["narration_fa"]} for i, x in enumerate(scenes)]
+    known = set(re.findall(r"[A-Za-z]+", " ".join(r["fa"] for r in rows)))
+    prompt = f"""You are the chief Persian (Iranian) editor of a narrated video about "{book['title_en']}". This text is read aloud by one
+narrator and shown as subtitles. Rewrite each paragraph into flawless, natural, fluent spoken-literary Persian:
+correct spelling, half-spaces and punctuation; no translated-sounding or childish sentences; no sentence that says again what the
+sentence before it said; do not chain sentences with «چون», «برای همین», «تا ... و» again and again; short clear sentences with commas and
+full stops where a narrator breathes. A person has ONE name, always written the same way, in English letters (never also in Persian
+letters, never half Persian half English); leave a space between a Persian word and an English name.
+Keep every fact and the order; do not add information; keep each paragraph about the same length. No digits.
+Keep «{HOOK_INTRO}» and the question after it at the very start of their paragraph.
+TEXT: {json.dumps(rows, ensure_ascii=False)}
+Return JSON {{"scenes": [{{"i": 0, "fa": "..."}}]}}"""
+    try:
+        d = gemini_json(prompt, minutes=10, models=STRONG_MODELS)
+        got = {int(r["i"]): tidy_text(" ".join(str(r.get("fa") or "").split())) for r in d["scenes"]}
+        if len([i for i in got if 0 <= i < len(rows)]) < 0.8 * len(rows):
+            raise ValueError("the edit is incomplete")
+    except Exception as e:  # noqa: BLE001
+        raise TextNotReady(str(e)[:150]) from e
+    n = 0
+    for i, row in enumerate(rows):
+        new = got.get(i, "")
+        if new and new != row["fa"] and accept_edit(row["fa"], new, known):
+            scenes[i]["narration_fa"] = scenes[i]["spoken_fa"] = new
+            n += 1
+    script["polished"] = text_key(scenes)
+    print(f"Final Persian edit (strong model): {n} of {len(rows)} paragraphs rewritten.", flush=True)
+    return script
 
 
 def persian_edit(script, book):
@@ -2911,14 +2973,6 @@ MIN_OK_WORDS = int(os.environ.get("AZIM_MIN_OK_WORDS") or 1080)   # story + anal
 
 
 SHORT_WAITS = 3      # how many times a finished script waits for the Gemini voice before the book is given up
-
-
-VOICE_WAIT_DAYS = 2     # wait on at most 2 quota days; after that the backup voice is used (so the bot can never stop for good)
-
-
-def voice_may_wait(pending):
-    days = set((pending or {}).get("voice_wait_days") or [])
-    return pending is not None and len(days | {pacific_today()}) <= VOICE_WAIT_DAYS
 
 
 def note_voice_wait(pending):
@@ -6979,8 +7033,8 @@ def scene_pause(total_talk, n):
 
 
 def make_voice(scenes, kind, names=None, wait_for_quota=False):
-    """ONE engine and ONE voice for the WHOLE video. If Gemini TTS fails on any paragraph, the whole video is
-    read again by Pocket TTS (never one paragraph with one voice and the next with another)."""
+    """ONE engine and ONE voice for the WHOLE video. wait_for_quota=True (every published video): if the main Gemini voice cannot
+    read it now, MainVoiceQuota is raised and the video waits; the backup voice (Pocket TTS) is never used for it."""
     names = apply_fixed_names(names)
     _VOICE_NAMES.clear()
     _VOICE_NAMES.update(names)
@@ -7002,10 +7056,8 @@ def make_voice(scenes, kind, names=None, wait_for_quota=False):
                 note(f"Gemini voice model {mdl} could not read the whole video ({str(e)[:100]}): the WHOLE video is "
                      "read again with the next free voice model, or with Pocket TTS, so only one voice is heard.")
         _gtts["dead"] = True
-    if wait_for_quota and TTS_ENGINE == "gemini" and gemini_voice_allowed():
-        need = gemini_group_count(scenes) + 1
-        if all(m in _gtts_dead_models or tts_left(m) < need for m in GEMINI_TTS_MODELS):
-            raise MainVoiceQuota("the free daily quota of the Gemini voice is finished")
+    if wait_for_quota and TTS_ENGINE == "gemini":
+        raise MainVoiceQuota("the main Gemini voice cannot read this video now (free quota or service)")
     if gemini_tts_ready():
         note("Gemini voice is used for only %d videos a day: this video uses the uploaded voices (Pocket TTS)."
              % GEMINI_VIDEOS_PER_DAY)
@@ -11329,7 +11381,9 @@ KNOWN_ERRORS = (
     ("E127", "دستور تصویر از ۱۹۰۰ حرف بلندتر بود و آخرش بریده می‌شد", "دستور کوتاه و مرتب: اتفاق، آدم‌ها، مکان، قاب، سبک", "دستور تصویر کوتاه"),
     ("E128", "کتاب رد شد چون بلندکردن متن کوتاه همهٔ جمله‌ها را به خاطر اسم‌های انگلیسیِ خود متن دور می‌ریخت", "فقط کلمهٔ انگلیسی یا عدد تازه رد می‌شود؛ کف طول متن ۱۰۸۰ کلمه", "بلندکردن متن با اسم انگلیسی"),
     ("E129", "متنِ بدون تغییر چند بار دوباره خوانده شد و سهمیهٔ صدای Gemini تمام شد", "اگر متن عوض نشد، دوباره خوانده نمی‌شود", "صدای تکراری"),
-    ("E130", "با تمام‌شدن سهمیهٔ صدای اصلی، ویدیو با صدای پشتیبان ساخته شد و اسم‌های انگلیسی با تلفظ فارسی خوانده شد", "ربات تا تازه‌شدن سهمیه صبر می‌کند (حداکثر دو روز)", "صبر برای صدای اصلی"),
+    ("E130", "با تمام‌شدن سهمیهٔ صدای اصلی، ویدیو با صدای پشتیبان ساخته شد و اسم‌های انگلیسی با تلفظ فارسی خوانده شد", "ربات تا تازه‌شدن سهمیه صبر می‌کند", "صبر برای صدای اصلی"),
+    ("E131", "صدا قطع و وصل و رباتی بود و تلفظ و مکث‌ها غلط بود (صدای پشتیبان)", "هیچ ویدیویی با صدای پشتیبان منتشر نمی‌شود؛ تا صدای اصلی آماده شود صبر می‌کند", "بدون صدای پشتیبان"),
+    ("E132", "نگارش متن اشتباه بود: کلمهٔ چسبیده به اسم انگلیسی، دو املای یک اسم، جمله‌های ضعیف و تکراری، نبودن نام فارسی کتاب", "ویرایش نهایی کل متن فقط با مدل قوی + اصلاح فاصله با کد + نام فارسی کتاب؛ بدون ویرایش منتشر نمی‌شود", "ویرایش نهایی قوی"),
 )
 
 
@@ -11628,8 +11682,12 @@ def run_self_tests():
         check("نقطه سمت درست", bidi_wrap("او رفت.").startswith("\u2067") and bidi_wrap("او رفت.").endswith("\u2069"))
         check("بلندکردن متن با اسم انگلیسی", not adds_latin_or_digit("Helena رفت.", "Helena آرام رفت و Puck را دید.", {"Helena", "Puck"})
               and adds_latin_or_digit("او رفت.", "او با Bob رفت.", {"Helena"}) and adds_latin_or_digit("او رفت.", "او 3 بار رفت.", set()))
-        check("صبر برای صدای اصلی", voice_may_wait({}) and not voice_may_wait({"voice_wait_days": ["2000-01-01", "2000-01-02"]})
-              and note_voice_wait({"attempts": 1})["attempts"] == 0 and "MainVoiceQuota" in inspect.getsource(main))
+        check("صبر برای صدای اصلی", note_voice_wait({"attempts": 1})["attempts"] == 0 and "MainVoiceQuota" in inspect.getsource(main))
+        check("بدون صدای پشتیبان", "wait_for_quota=True" in inspect.getsource(main) and "raise MainVoiceQuota" in inspect.getsource(make_voice))
+        check("ویرایش نهایی قوی", tidy_text("چشم\u200cهایTitania و Lysander\u0650 را") == "چشم\u200cهای Titania و Lysander را"
+              and "final_polish(" in inspect.getsource(main) and "TextNotReady" in inspect.getsource(main)
+              and not any("lite" in m for m in STRONG_MODELS)
+              and title_missing("رمان «X» را مرور می‌کنیم.", {"title_fa": "رویا"}) and not title_missing("رمان «رویا».", {"title_fa": "رویا"}))
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
@@ -11788,8 +11846,9 @@ def main():
     elif fa_author("", book.get("author_en")):
         book["author_fa"] = fa_author("", book.get("author_en"))
     _o = next((x for x in script["scenes"] if x.get("part") == "open"), None)
-    if _o is not None and "«" in open_line(book) and "«" not in str(_o.get("narration_fa") or ""):
-        _o["narration_fa"] = open_line(book)          # a saved script: the Persian title of the book must be at the very start
+    if _o is not None and title_missing(_o.get("narration_fa"), book):
+        _q = split_open(_o.get("narration_fa"))[0]     # a saved script: the Persian title of the book must be in the title line
+        _o["narration_fa"] = make_open(_q, open_line(book)) if _q else open_line(book)
         _o["spoken_fa"] = _o["narration_fa"]
         print("Opening line: the Persian title of the book was added to the title line.", flush=True)
     if script.get("visual_version") != VISUAL_VERSION:
@@ -11882,9 +11941,14 @@ def main():
         if STAGE["v"] == "prep":
             break                                    # the voice is made on the final day (Gemini voice quota of that day)
         try:
+            script = final_polish(script, book)
+            scenes = script["scenes"]
+            rebeat(scenes)
+            if load_json(PENDING_FILE, None):
+                save_json(PENDING_FILE, dict(load_json(PENDING_FILE, None), script=script))
             extra_ = [{"part": "personal", "narration_fa": note_text, "spoken_fa": note_text}] if note_text else []
             durs = make_voice(scenes + extra_, kind, script.get("names") or {},
-                              wait_for_quota=voice_may_wait(load_json(PENDING_FILE, None)))
+                              wait_for_quota=True)
             if extra_:
                 note_ready = (note_text, durs.pop())
             break
@@ -11893,6 +11957,11 @@ def main():
             print(f"WAIT: {e}. No video now and no backup voice: the script is kept and a later run (after 11:30 Iran time) "
                   "reads it with the main voice.", flush=True)
             set_status("⏳", f"سهمیهٔ رایگان صدای اصلی تمام شده: «{book['title_en']}» ذخیره شد و بعد از تازه‌شدن سهمیه ساخته می‌شود.")
+            sys.exit(0)
+        except TextNotReady as e:
+            save_json(PENDING_FILE, note_voice_wait(load_json(PENDING_FILE, None)))
+            print(f"WAIT: no strong model for the final Persian edit ({e}). No video now; a later run does it.", flush=True)
+            set_status("⏳", f"ویرایش نهایی متن «{book['title_en']}» الان ممکن نشد؛ ذخیره شد و بعداً ساخته می‌شود.")
             sys.exit(0)
         except ScriptTooShort as e:
             if _try < 2:
