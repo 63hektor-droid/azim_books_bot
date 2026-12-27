@@ -1352,8 +1352,26 @@ def trim_closing(script, share=0.10):
     return script
 
 
+def split_open(text):
+    """(first question, title line) of the opening paragraph. Today's order: intro sentence + question + title and author.
+    A script saved in the old order (title line first) is read correctly too."""
+    t = str(text or "")
+    if HOOK_INTRO not in t:
+        return "", t.strip()
+    before, _, after = t.partition(HOOK_INTRO)
+    i = max(after.rfind("؟"), after.rfind("?"))
+    q = after[:i + 1].strip() if i >= 0 else after.strip()
+    rest = after[i + 1:].strip() if i >= 0 else ""
+    return q, " ".join(x for x in (before.strip(), rest) if x)
+
+
+def make_open(question, title_line):
+    """The very first words of the video are the question; the name of the book and the author come after it."""
+    return " ".join(x for x in (HOOK_INTRO, question.strip(), title_line.strip()) if x)
+
+
 def hook_question(text):
-    q = str(text or "").partition(HOOK_INTRO)[2].strip()
+    q = split_open(text)[0]
     return q, len(split_sentences(q)) if q else 0
 
 
@@ -1362,7 +1380,10 @@ def ensure_hook(script, book):
     op = next((x for x in script["scenes"] if x.get("part") == "open"), None)
     if op is None:
         return script
-    q, n = hook_question(op["narration_fa"])
+    q, title_line = split_open(op["narration_fa"])
+    if q:                                           # a saved script in the old order: the question moves to the start
+        op["narration_fa"] = op["spoken_fa"] = make_open(q, title_line)
+    n = len(split_sentences(q)) if q else 0
     if not q or n >= 2:
         return script
     try:
@@ -1372,7 +1393,7 @@ QUESTION: {q}
 Return JSON {{"hook": "..."}}""", minutes=3, models=WRITE_MODELS)
         new = " ".join(str((d or {}).get("hook") or "").split())
         if len(split_sentences(new)) >= 2 and new.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", new):
-            op["narration_fa"] = op["spoken_fa"] = op["narration_fa"].partition(HOOK_INTRO)[0] + HOOK_INTRO + " " + new
+            op["narration_fa"] = op["spoken_fa"] = make_open(new, title_line)
             script["hook"] = new
     except GeminiQuotaExhausted:
         raise
@@ -3417,38 +3438,45 @@ HOOK_PAUSE_END = 1.8       # silence after the question, before the story starts
 
 
 def hook_parts(text):
-    """(before, intro, question) of an opening paragraph that holds the first question of the story, else None."""
-    t = str(text or "")
-    if HOOK_INTRO not in t:
-        return None
-    b, _, q = t.partition(HOOK_INTRO)
-    b, q = b.strip(), q.strip()
-    return (b, HOOK_INTRO, q) if (b and q) else None
+    """(intro, question, title line) of an opening paragraph that holds the first question of the story, else None."""
+    q, title_line = split_open(text)
+    return (HOOK_INTRO, q, title_line) if q else None
 
 
 def add_hook_pause(wav, text):
-    """The voice of the opening paragraph: title line + intro sentence, then a PAUSE, then the question. Returns the path of the voice to use."""
+    """The voice of the opening paragraph: intro sentence, PAUSE, the question, PAUSE, then the title line. Returns the voice to use."""
     parts = hook_parts(text)
     if not parts:
         return wav
     wav = Path(wav)
-    cuts = split_by_silence(wav, [len(parts[0]) + len(parts[1]), len(parts[2])], [0.4, 0.0],
+    pieces = [p for p in parts if p]
+    cuts = split_by_silence(wav, [len(p) for p in pieces], [0.4] * (len(pieces) - 1) + [0.0],
                             min_gap=0.5, min_sil=0.12, window_min=1.0, win_frac=0.15)
-    if len(cuts) != 2:
+    if len(cuts) != len(pieces):
         return wav
-    # cut only inside a REAL silence (never in the middle of a word) and make the whole pause about 2 seconds
-    mid = cuts[0][1]
-    real = [(a_, b_) for a_, b_ in silences(wav, 0.12) if a_ - 0.05 <= mid <= b_ + 0.05]
-    if not real:
+    pauses = (HOOK_PAUSE_MID, HOOK_PAUSE_END)
+    quiet = silences(wav, 0.12)
+    segs, start = [], 0.0
+    for k, (_, mid) in enumerate(cuts[:-1]):
+        # cut only inside a REAL silence (never in the middle of a word) and make the whole pause about 2 seconds
+        real = [(a_, b_) for a_, b_ in quiet if a_ - 0.05 <= mid <= b_ + 0.05]
+        if real:
+            a_, b_ = real[0]
+            segs.append((start, min(a_ + 0.1, mid), pauses[k]))
+            start = max(b_ - 0.1, mid)
+    if not segs:
         return wav
-    a_, b_ = real[0]
-    cuts = [(0.0, min(a_ + 0.1, mid)), (max(b_ - 0.1, mid), cuts[1][1])]
+    segs.append((start, cuts[-1][1], 0.0))
     out = wav.with_name(wav.stem + "_hk.wav")
-    fc = (f"[0:a]atrim=0:{cuts[0][1]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[a];"
-          f"[0:a]atrim=start={cuts[1][0]:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[b];"
-          "[1:a]aformat=channel_layouts=mono[s];[a][s][b]concat=n=3:v=0:a=1[out]")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-f", "lavfi", "-t", f"{HOOK_PAUSE_MID:.2f}",
-        "-i", "anullsrc=r=24000:cl=mono", "-filter_complex", fc, "-map", "[out]", str(out)])
+    fc, labels = [], ""
+    for k, (a_, b_, pause) in enumerate(segs):
+        fc.append(f"[0:a]atrim=start={a_:.3f}:end={b_:.3f},asetpts=PTS-STARTPTS,aresample=24000,aformat=channel_layouts=mono[v{k}]")
+        labels += f"[v{k}]"
+        if pause:
+            fc.append(f"anullsrc=r=24000:cl=mono:d={pause:.2f}[s{k}]")
+            labels += f"[s{k}]"
+    fc.append(f"{labels}concat=n={labels.count('[')}:v=0:a=1[out]")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-filter_complex", ";".join(fc), "-map", "[out]", str(out)])
     return out if out.exists() and probe_duration(out) > 1.0 else wav
 
 
@@ -3458,7 +3486,7 @@ def analysis_shape(title):
 
 def add_analysis(script, book, src):
     """YouTube value: after the story comes ONE analysis part (author background, what the book means, what it teaches), written from the
-    Wikipedia text only (themes, reception, author), plus a curiosity question after the title line (never a hint of the plot).
+    Wikipedia text only (themes, reception, author), plus a curiosity question as the very first words of the video (never a hint of the plot).
     ONE Gemini call. Any failure leaves the script as it is (the video is just a little shorter)."""
     if script.get("analysis_done"):
         return script
@@ -3484,7 +3512,9 @@ Cover these points in THIS order: {order_}:
 At most {ANALYSIS_WORDS} Persian words in 4 to 5 short sentences (this part must stay very short), plain concrete words, simple past or present, numbers as Persian words, no English letters, no digits, no filler,
 no repetition of the story events. Also write "hook": a Persian curiosity question about the idea of the book made of 2 or 3 short sentences (20 to 40 words in all;
 the first sets up the dilemma, the last one ends with «؟») that makes people want to watch, WITHOUT telling any event, name of a hero or the ending. The hook is {hook_kind}.
-Return JSON: {{"analysis": ["sentence", ...], "hook": "..."}}
+Also write "title_q": one very short Persian curiosity question for the YouTube title (4 to 8 words, ends with «؟», no plot event,
+no name, no digits, no English letters).
+Return JSON: {{"analysis": ["sentence", ...], "hook": "...", "title_q": "..."}}
 
 AUTHOR NOTES: {spine.get('author_en') or ''}{extra_}
 SOURCE TEXT:
@@ -3511,9 +3541,12 @@ SOURCE TEXT:
     hook = " ".join(str((d or {}).get("hook") or "").split())
     op = next((x for x in scenes if x.get("part") == "open"), None)
     if op is not None and hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
-        op["narration_fa"] = op["narration_fa"].rstrip() + " " + HOOK_INTRO + " " + hook      # intro sentence + pause + question + pause (the voice adds the pauses)
+        op["narration_fa"] = make_open(hook, op["narration_fa"])      # question first (the voice adds the pauses), then title and author
         op["spoken_fa"] = op["narration_fa"]
     script["analysis_done"] = True
+    title_q = " ".join(str((d or {}).get("title_q") or "").split())
+    if title_q.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9۰-۹]", title_q):
+        script["title_q"] = title_q
     if hook and hook.endswith(("؟", "?")) and not re.search(r"[A-Za-z0-9]", hook):
         script["hook"] = hook
     script["visual_version"] = 0              # the new paragraphs get their pictures planned
@@ -7134,7 +7167,8 @@ def _make_voice(scenes, kind, names, use_gemini):
         mp3 = WORK / f"voice_{i:02d}.mp3"
         f_ = factor * tempos[i]
         af = CLEAN_AF + (f",atempo={f_:.3f}" if abs(f_ - 1.0) > 0.001 else "")
-        if hook_parts(scenes[i].get("narration_fa")):
+        hp_ = hook_parts(scenes[i].get("narration_fa"))
+        if hp_ and not hp_[2]:
             af += f",apad=pad_dur={HOOK_PAUSE_END}"          # the pause after the first question
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-af", af,
                "-ac", "1", "-c:a", "libmp3lame", "-q:a", "4", str(mp3)]
@@ -10160,6 +10194,18 @@ def _hms(t):
     return f"{int(t // 60)}:{int(t % 60):02d}"
 
 
+def youtube_titles(tfa, afa, title_q, hook, minutes):
+    """Three titles, never cut in the middle (YouTube allows 100 characters). The first one (the default) is the name of the book
+    plus a SHORT curiosity question; without a short question it is the plain title."""
+    plain = f"خلاصه و تحلیل رمان «{tfa}» | {afa}"
+    about = f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل"
+    full = f"داستان کامل «{tfa}» در {minutes} دقیقه | {afa}"
+    asked = next((t for q in [title_q] + split_sentences(str(hook or ""))[::-1]
+                  if q and str(q).strip().endswith(("؟", "?"))
+                  for t in [f"رمان «{tfa}» | {str(q).strip()}"] if len(t) <= 100), "")
+    return [t[:100] for t in ([asked, plain, about] if asked else [plain, about, full])]
+
+
 def make_thumbnail(img, out, main_text, small_text, font):
     """A 1280x720 YouTube thumbnail (rules of the YouTube guides): ONE clear picture, a dark band at the bottom for contrast, 1 to 4 big bold words
     (the Persian title of the book) and one small line above. Readable at 160 px wide."""
@@ -10208,7 +10254,7 @@ def short_moments(scenes, starts, total):
 
 
 def make_short(out_path, total, start=0.0):
-    """A vertical YouTube Short (1080x1920, about 40-55 s) made from the START of the finished video (the title, the curiosity question and the first scene;
+    """A vertical YouTube Short (1080x1920, about 40-55 s) made from the START of the finished video (the curiosity question, the title and the first scene;
     no spoiler): the 16:9 picture in the middle of a blurred copy of itself, big subtitles under it, a closing line that points to the full video.
     It costs no Gemini call and no Cloudflare neuron. The link 'Related video' is added by hand in YouTube Studio."""
     ends = [t - start for t in SCENE_STARTS if 38 <= t - start <= 58]
@@ -10278,10 +10324,7 @@ def write_youtube_files(book, src, script, final, total):
                                f"زمان انتشار: {'سه تا چهار' if k == 2 else 'پنج تا شش'} روز بعد از ویدیوی بلند؛ «Related video» را روی ویدیوی کامل بگذار.")
             except Exception as e:  # noqa: BLE001
                 print(f"Short {k} skipped: {str(e)[:120]}", flush=True)
-        titles = [f"خلاصه و تحلیل رمان «{tfa}» | {afa}",
-                  f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل",
-                  (f"{hook} | رمان «{tfa}»" if hook else f"داستان کامل «{tfa}» در {int(total // 60)} دقیقه | {afa}")]
-        titles = [t[:100] for t in titles]
+        titles = youtube_titles(tfa, afa, script.get("title_q"), hook, int(total // 60))
         names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی", "personal": "نظر من"}
         chap, seen = [], set()
         for sc, st in zip(script["scenes"], SCENE_STARTS):
@@ -11248,7 +11291,7 @@ KNOWN_ERRORS = (
     ("E89", "چهرهٔ شخصیت در طول داستان عوض می‌شود (دوباره)", "همان E11/E12: تصویر مرجع + داور چهره", None),
     ("E90", "اتفاق‌های مهم و نقطه‌عطف‌ها تصویر درست ندارند (شخصیت اصلی کنار آدمی بی‌ربط به اتفاق)", "پرچم heart_event تا دستور نقاشی می‌رود + یادداشت «لحظهٔ کلیدی» + قانون ۲۵ بازبینی طرح + داور", "اتفاق مهم تا نقاشی"),
     ("E91", "فونت زیرنویس و نوشتهٔ Samurai Reader گوشهٔ ویدئو یک شماره بزرگ‌تر شود", "زیرنویس ۱۳→۱۴ و نوشتهٔ گوشه ۹→۱۰", "اندازهٔ زیرنویس"),
-    ("E92", "سوال اول داستان: جملهٔ «می‌خواهیم به چرایی این سوال برسیم که:» + مکث + سوال + مکث", "جملهٔ ثابت HOOK_INTRO + مکث وسط و آخر در صدا", "سوال اول با مکث"),
+    ("E92", "سوال اول داستان: جملهٔ «می‌خواهیم به چرایی این سوال برسیم که:» + مکث + سوال + مکث", "سوال اولِ ویدیو است (قبل از نام کتاب)؛ جملهٔ ثابت HOOK_INTRO + مکث وسط و آخر در صدا", "سوال اول با مکث"),
     ("E93", "سه جادوگر در تصویر عیناً شبیه هم بودند", "هر عضو گروه هم‌نوع سن، چهره، مو و لباس جدا می‌گیرد + قانون ۲۶ + داور", "گروه متمایز"),
     ("E94", "متن زیرنویس از راوی عقب می‌ماند و ناگهان تند می‌رود تا برسد", "زمان زیرنویس روی زمان گفتار (بدون مکث‌ها)", "هم‌زمانی زیرنویس"),
     ("E95", "در صحنهٔ مبارزه و جنگ سلاح‌ها درهم و دفرمه‌اند", "دو جنگجوی بزرگ جدا از هم با یک سلاح سالم که هرگز هم را قطع نمی‌کنند، بقیه سایه‌های ریز + واژه‌های جنگ بیشتر", "نبرد بدون سلاح درهم"),
@@ -11517,8 +11560,11 @@ def run_self_tests():
         _o2 = build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Two men argue at a table.", event_en="Paul argues", heart_event=True))
         check("اتفاق مهم تا نقاشی", "Key moment" in _o2 and 'v["heart_event"]' in inspect.getsource(align_visuals) and '"heart_event": bool(v.get("heart_event"))' in inspect.getsource(align_visuals))
         check("اندازهٔ زیرنویس", SUB_FONT_SIZE == 17 and WM_FONT_SIZE == 12 and "{WM_FONT_SIZE}" in inspect.getsource(build_video))
-        check("سوال اول با مکث", hook_parts("الف ب. " + HOOK_INTRO + " چرا؟") == ("الف ب.", HOOK_INTRO, "چرا؟") and hook_parts("بدون سوال") is None
-              and "HOOK_INTRO" in inspect.getsource(add_analysis) and "add_hook_pause" in inspect.getsource(_make_voice) and "apad=pad_dur" in inspect.getsource(_make_voice))
+        check("سوال اول با مکث", hook_parts("الف ب. " + HOOK_INTRO + " چرا؟") == (HOOK_INTRO, "چرا؟", "الف ب.") and hook_parts("بدون سوال") is None
+              and hook_parts(make_open("اگر چنین شود. چه می‌کنی؟", "الف ب.")) == (HOOK_INTRO, "اگر چنین شود. چه می‌کنی؟", "الف ب.")
+              and youtube_titles("الف", "ب", "چرا؟", "", 9)[0] == "رمان «الف» | چرا؟"
+              and all(len(t) <= 100 and "«الف»" in t for t in youtube_titles("الف", "ب", "", "کلمه " * 30 + "چرا؟", 9))
+              and "make_open" in inspect.getsource(add_analysis) and "add_hook_pause" in inspect.getsource(_make_voice) and "apad=pad_dur" in inspect.getsource(_make_voice))
         _gn = group_distinct_note("Three wizards stand in a hall")
         check("گروه متمایز", "clearly different" in _gn and _gn.count("one ") == 3 and group_distinct_note("one man walks") == ""
               and "clearly different" in build_prompt(FIXED_STYLE, chars, dict(_cs, creatures_en=[], visual_en="Medium shot from the waist up. Three wizards stand in a hall.")))
