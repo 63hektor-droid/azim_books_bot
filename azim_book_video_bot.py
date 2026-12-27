@@ -2527,7 +2527,8 @@ def protected_events(spine):
 
 def kind_fa(book):
     """The Persian word for the work: a play is never called «رمان» (E133)."""
-    return "نمایشنامهٔ" if str((book or {}).get("book_type") or "").lower() == "play" else "رمان"
+    kind = str((book or {}).get("book_type") or "").lower()
+    return {"play": "نمایشنامهٔ", "epic": "حماسهٔ", "poem": "منظومهٔ"}.get(kind, "رمان")
 
 
 def open_line(book):
@@ -11389,7 +11390,7 @@ KNOWN_ERRORS = (
     ("E130", "با تمام‌شدن سهمیهٔ صدای اصلی، ویدیو با صدای پشتیبان ساخته شد و اسم‌های انگلیسی با تلفظ فارسی خوانده شد", "ربات تا تازه‌شدن سهمیه صبر می‌کند", "صبر برای صدای اصلی"),
     ("E131", "صدا قطع و وصل و رباتی بود و تلفظ و مکث‌ها غلط بود (صدای پشتیبان)", "هیچ ویدیویی با صدای پشتیبان منتشر نمی‌شود؛ تا صدای اصلی آماده شود صبر می‌کند", "بدون صدای پشتیبان"),
     ("E132", "نگارش متن اشتباه بود: کلمهٔ چسبیده به اسم انگلیسی، دو املای یک اسم، جمله‌های ضعیف و تکراری، نبودن نام فارسی کتاب", "ویرایش نهایی کل متن فقط با مدل قوی + اصلاح فاصله با کد + نام فارسی کتاب؛ بدون ویرایش منتشر نمی‌شود", "ویرایش نهایی قوی"),
-    ("E133", "نمایشنامه «رمان» نامیده شد", "برای نمایشنامه همه‌جا «نمایشنامه» نوشته می‌شود", "نام نوع اثر"),
+    ("E133", "نمایشنامه یا حماسه «رمان» نامیده شد", "نوع اثر (نمایشنامه، حماسه، منظومه) درست نوشته می‌شود", "نام نوع اثر"),
 )
 
 
@@ -11622,6 +11623,7 @@ def run_self_tests():
         check("اندازهٔ زیرنویس", SUB_FONT_SIZE == 17 and WM_FONT_SIZE == 12 and "{WM_FONT_SIZE}" in inspect.getsource(build_video))
         check("سوال اول با مکث", hook_parts("الف ب. " + HOOK_INTRO + " چرا؟") == (HOOK_INTRO, "چرا؟", "الف ب.") and hook_parts("بدون سوال") is None
               and hook_parts(make_open("اگر چنین شود. چه می‌کنی؟", "الف ب.")) == (HOOK_INTRO, "اگر چنین شود. چه می‌کنی؟", "الف ب.")
+              and "حماسهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "epic"})
               and youtube_titles("الف", "ب", "چرا؟", "", 9)[0] == "رمان «الف» | چرا؟"
               and all(len(t) <= 100 and "«الف»" in t for t in youtube_titles("الف", "ب", "", "کلمه " * 30 + "چرا؟", 9))
               and "make_open" in inspect.getsource(add_analysis) and "add_hook_pause" in inspect.getsource(_make_voice) and "apad=pad_dur" in inspect.getsource(_make_voice))
@@ -11695,6 +11697,7 @@ def run_self_tests():
               and not any("lite" in m for m in STRONG_MODELS)
               and title_missing("رمان «X» را مرور می‌کنیم.", {"title_fa": "رویا"}) and not title_missing("رمان «رویا».", {"title_fa": "رویا"}))
         check("نام نوع اثر", "نمایشنامهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "play"})
+              and "حماسهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "epic"})
               and youtube_titles("الف", "ب", "چرا؟", "", 9, "نمایشنامهٔ")[0] == "نمایشنامهٔ «الف» | چرا؟")
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
     except Exception as e:  # noqa: BLE001
