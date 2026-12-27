@@ -2525,13 +2525,18 @@ def protected_events(spine):
     return prot
 
 
+def kind_fa(book):
+    """The Persian word for the work: a play is never called «رمان» (E133)."""
+    return "نمایشنامهٔ" if str((book or {}).get("book_type") or "").lower() == "play" else "رمان"
+
+
 def open_line(book):
     """The opening sentence of EVERY video: the PERSIAN translation of the book title comes first (the viewer must understand the name), then
     the original title in English letters, then the author (user rule, Dec 6, 2026: «اسم کتاب در اول ویدئو حتما ترجمه شود»)."""
     ten, tfa, aen = str(book.get("title_en") or "").strip(), str(book.get("title_fa") or "").strip(), str(book.get("author_en") or "").strip()
     if tfa and tfa.lower() != ten.lower() and re.search(r"[\u0600-\u06FF]", tfa):
-        return f"در این ویدیو، رمان «{tfa}»، با نام اصلی {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
-    return f"در این ویدیو، رمان {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
+        return f"در این ویدیو، {kind_fa(book)} «{tfa}»، با نام اصلی {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
+    return f"در این ویدیو، {kind_fa(book)} {ten}، نوشتهٔ {aen}، را مرور می‌کنیم."
 
 
 def tagged_to_scenes(raw, n_ev, strict=True, max_words=None, open_text="", protected=None):
@@ -10246,15 +10251,15 @@ def _hms(t):
     return f"{int(t // 60)}:{int(t % 60):02d}"
 
 
-def youtube_titles(tfa, afa, title_q, hook, minutes):
+def youtube_titles(tfa, afa, title_q, hook, minutes, kind="رمان"):
     """Three titles, never cut in the middle (YouTube allows 100 characters). The first one (the default) is the name of the book
     plus a SHORT curiosity question; without a short question it is the plain title."""
-    plain = f"خلاصه و تحلیل رمان «{tfa}» | {afa}"
-    about = f"رمان «{tfa}» درباره چیست؟ | داستان کامل و تحلیل"
+    plain = f"خلاصه و تحلیل {kind} «{tfa}» | {afa}"
+    about = f"{kind} «{tfa}» درباره چیست؟ | داستان کامل و تحلیل"
     full = f"داستان کامل «{tfa}» در {minutes} دقیقه | {afa}"
     asked = next((t for q in [title_q] + split_sentences(str(hook or ""))[::-1]
                   if q and str(q).strip().endswith(("؟", "?"))
-                  for t in [f"رمان «{tfa}» | {str(q).strip()}"] if len(t) <= 100), "")
+                  for t in [f"{kind} «{tfa}» | {str(q).strip()}"] if len(t) <= 100), "")
     return [t[:100] for t in ([asked, plain, about] if asked else [plain, about, full])]
 
 
@@ -10356,13 +10361,13 @@ def write_youtube_files(book, src, script, final, total):
             n = len(pics)
             for k, frac in enumerate((0.25, 0.5, 0.75), 1):
                 try:
-                    make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, "خلاصه و تحلیل رمان", font)
+                    make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, f"خلاصه و تحلیل {kind_fa(book)}", font)
                 except Exception as e:  # noqa: BLE001
                     print(f"Thumbnail {k} failed: {str(e)[:100]}", flush=True)
         short_note = ""
         try:
             cut_ = make_short(out / "azim_youtube_short.mp4", total)
-            short_note = (f"\n\nویدیوی کوتاه (Shorts، {int(cut_)} ثانیه، عمودی):\nعنوان: {(hook or 'داستان رمان «' + tfa + '»')[:90]} #Shorts\n"
+            short_note = (f"\n\nویدیوی کوتاه (Shorts، {int(cut_)} ثانیه، عمودی):\nعنوان: {(hook or f'داستان {kind_fa(book)} «{tfa}»')[:90]} #Shorts\n"
                           "توضیح: ادامهٔ داستان در ویدیوی کامل. بعد از آپلود، در Studio ← Content ← این Short ← «Related video» را روی ویدیوی کامل بگذار. "
                           "زمان انتشار: یک تا دو روز بعد از ویدیوی بلند.")
         except Exception as e:  # noqa: BLE001
@@ -10372,11 +10377,11 @@ def write_youtube_files(book, src, script, final, total):
                 cut_ = make_short(out / f"azim_youtube_short_{k}.mp4", total, st_)
                 line_ = re.split(r"(?<=[.!؟])\s+", str(sc_.get("narration_fa") or "").strip())[0]
                 short_note += (f"\n\nShort شمارهٔ {k} (فایل azim_youtube_short_{k}.mp4، {int(cut_)} ثانیه):\n"
-                               f"عنوان: {(line_ or 'داستان رمان «' + tfa + '»')[:90]} #Shorts\n"
+                               f"عنوان: {(line_ or f'داستان {kind_fa(book)} «{tfa}»')[:90]} #Shorts\n"
                                f"زمان انتشار: {'سه تا چهار' if k == 2 else 'پنج تا شش'} روز بعد از ویدیوی بلند؛ «Related video» را روی ویدیوی کامل بگذار.")
             except Exception as e:  # noqa: BLE001
                 print(f"Short {k} skipped: {str(e)[:120]}", flush=True)
-        titles = youtube_titles(tfa, afa, script.get("title_q"), hook, int(total // 60))
+        titles = youtube_titles(tfa, afa, script.get("title_q"), hook, int(total // 60), kind_fa(book))
         names = {"open": "معرفی", "story": "داستان", "analysis": "تحلیل و درس‌ها", "wrap": "جمع‌بندی", "personal": "نظر من"}
         chap, seen = [], set()
         for sc, st in zip(script["scenes"], SCENE_STARTS):
@@ -10384,12 +10389,12 @@ def write_youtube_files(book, src, script, final, total):
             if part in names and part not in seen:
                 seen.add(part)
                 chap.append(f"{_hms(0 if part == 'open' else st)} {names[part]}")
-        first = hook or f"داستان کامل رمان «{tfa}» نوشتهٔ {afa} و تحلیل آن در {int(total // 60)} دقیقه."
+        first = hook or f"داستان کامل {kind_fa(book)} «{tfa}» نوشتهٔ {afa} و تحلیل آن در {int(total // 60)} دقیقه."
         tag_ = lambda t: "#" + re.sub(r"[^\w]+", "_", t).strip("_")
         hashtags = " ".join(["#خلاصه_کتاب", "#رمان", tag_(tfa)])
         mine = str(script.get("personal_text") or "").strip()
         mine_block = f"\n\nنظر من دربارهٔ این کتاب:\n{mine}" if mine else ""
-        desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل رمان «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n"
+        desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل {kind_fa(book)} «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n"
                 f"کانال «{CHANNEL_THEME}».\n\n"
                 + "\n".join(chap) + mine_block + f"\n\n{attribution_text(src)}\n\nتصاویر و صدا با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقعی).\n\n{hashtags}")
         tags = [t for t in ["خلاصه کتاب", "خلاصه رمان", tfa, afa, book["title_en"], book["author_en"], "تحلیل کتاب", "کتاب صوتی", "رمان کلاسیک",
@@ -11384,6 +11389,7 @@ KNOWN_ERRORS = (
     ("E130", "با تمام‌شدن سهمیهٔ صدای اصلی، ویدیو با صدای پشتیبان ساخته شد و اسم‌های انگلیسی با تلفظ فارسی خوانده شد", "ربات تا تازه‌شدن سهمیه صبر می‌کند", "صبر برای صدای اصلی"),
     ("E131", "صدا قطع و وصل و رباتی بود و تلفظ و مکث‌ها غلط بود (صدای پشتیبان)", "هیچ ویدیویی با صدای پشتیبان منتشر نمی‌شود؛ تا صدای اصلی آماده شود صبر می‌کند", "بدون صدای پشتیبان"),
     ("E132", "نگارش متن اشتباه بود: کلمهٔ چسبیده به اسم انگلیسی، دو املای یک اسم، جمله‌های ضعیف و تکراری، نبودن نام فارسی کتاب", "ویرایش نهایی کل متن فقط با مدل قوی + اصلاح فاصله با کد + نام فارسی کتاب؛ بدون ویرایش منتشر نمی‌شود", "ویرایش نهایی قوی"),
+    ("E133", "نمایشنامه «رمان» نامیده شد", "برای نمایشنامه همه‌جا «نمایشنامه» نوشته می‌شود", "نام نوع اثر"),
 )
 
 
@@ -11688,6 +11694,8 @@ def run_self_tests():
               and "final_polish(" in inspect.getsource(main) and "TextNotReady" in inspect.getsource(main)
               and not any("lite" in m for m in STRONG_MODELS)
               and title_missing("رمان «X» را مرور می‌کنیم.", {"title_fa": "رویا"}) and not title_missing("رمان «رویا».", {"title_fa": "رویا"}))
+        check("نام نوع اثر", "نمایشنامهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "play"})
+              and youtube_titles("الف", "ب", "چرا؟", "", 9, "نمایشنامهٔ")[0] == "نمایشنامهٔ «الف» | چرا؟")
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
