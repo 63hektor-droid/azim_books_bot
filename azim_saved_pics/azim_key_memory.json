@@ -1,41 +1,42 @@
 {
  "other": {
-  "ok": 1.12,
+  "ok": 2.45,
   "miss": {
-   "action": 1.64,
-   "place": 1.06
+   "action": 1.79,
+   "place": 0.7,
+   "doers": 0.73
   }
  },
  "discovery": {
-  "ok": 1.12,
+  "ok": 2.38,
   "miss": {
-   "place": 0.2,
-   "action": 3.17
+   "place": 0.12,
+   "action": 3.1
   }
  },
  "death": {
-  "ok": 2.85,
+  "ok": 1.89,
   "miss": {
-   "action": 0.71
+   "action": 1.42
   }
  },
  "chase": {
   "ok": 0.0,
   "miss": {
-   "action": 1.77,
-   "place": 0.85
+   "action": 1.17,
+   "place": 0.57
   }
  },
  "disaster": {
-  "ok": 0.51,
+  "ok": 0.34,
   "miss": {
-   "action": 0.69
+   "action": 0.46
   }
  },
  "fight": {
-  "ok": 0.38,
+  "ok": 0.25,
   "miss": {
-   "place": 0.36
+   "place": 0.24
   }
  }
 }
