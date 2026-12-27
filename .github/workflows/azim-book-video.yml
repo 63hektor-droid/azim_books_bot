@@ -128,5 +128,5 @@ jobs:
             git add -A -- "$f" 2>/dev/null || true
           done
           git diff --cached --quiet || git commit -m "azim: update posted/rejected books, saved script and website"
-          git pull --rebase --autostash origin main || true
-          git push || (git pull --rebase --autostash origin main && git push)
+          git pull --rebase --autostash origin azim-remake || true
+          git push || (git pull --rebase --autostash origin azim-remake && git push)
