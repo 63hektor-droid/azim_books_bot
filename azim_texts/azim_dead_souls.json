@@ -1,0 +1,168 @@
+{
+ "title_en": "Dead Souls",
+ "era": "1840s rural Russia",
+ "characters": [
+  {
+   "name": "Chichikov",
+   "look_en": "plump middle aged man of forty, round smooth face, neat side whiskers, small polite eyes, thinning brown hair, shiny cranberry colored tailcoat"
+  },
+  {
+   "name": "Manilov",
+   "look_en": "fair sugary gentleman of thirty five, light blond hair, pale blue eyes, permanent sweet smile, green frock coat"
+  },
+  {
+   "name": "Sobakevich",
+   "look_en": "huge bear like landowner of fifty, broad red face, heavy jaw, small eyes, big hands, brown thick coat"
+  },
+  {
+   "name": "Nozdryov",
+   "look_en": "loud rosy man of thirty five, black thick hair, unequal side whiskers, flashing eyes, braided hunting jacket"
+  },
+  {
+   "name": "Plyushkin",
+   "look_en": "tiny old man of seventy, sharp chin, quick mouse like eyes, gray stubble, ragged patched dressing gown with keys"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "مردی مؤدب و خوش‌لباس به نام Chichikov با کالسکه‌ای سبک وارد شهرِ کوچکی در روسیه شد. او نه خیلی جوان بود و نه پیر، نه چاق و نه لاغر. در چند روز با فرماندار، رئیسِ پلیس و بزرگانِ شهر آشنا شد و با تعریف و تواضع، دلِ همه را برد. هیچ‌کس نمی‌دانست چرا آمده است. فقط دربارهٔ زمین‌داران و بیماری‌هایی که دهقانان را کشته بود، زیاد می‌پرسید.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "a provincial town street with a small carriage",
+   "action": "a polite plump gentleman steps out of a light carriage",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "در آن روزگار، دهقانان جزوِ داراییِ مالک بودند و دولت بر هر سرِ ثبت‌شده مالیات می‌گرفت. فهرستِ سرشماری سال‌ها یک‌بار نو می‌شد. بنابراین دهقانِ مرده هم تا سرشماریِ بعد، روی کاغذ زنده بود و مالک باید برایش پول می‌داد. Chichikov همین را می‌خواست بخرد: روح‌های مرده. نقشه‌اش این بود که بعدها با همین اسم‌ها از دولت وام بگیرد و خود را ملاکی بزرگ جا بزند.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "a fine dining table with officials",
+   "action": "the guest raises a glass while officials smile around him",
+   "mood": "charming"
+  },
+  {
+   "part": "story",
+   "fa": "اولین مقصدش خانهٔ Manilov بود، مردی بیش از اندازه مهربان و رؤیاپرداز که هیچ کاری را تمام نمی‌کرد. کتابی در اتاقش بود که دو سال بود در صفحهٔ چهاردهم مانده بود. وقتی مهمان پیشنهادِ عجیبش را گفت، پیپ از دهانش افتاد. اما چون نمی‌خواست دلِ دوستِ تازه‌اش را بشکند، مرده‌هایش را بی‌پول به او بخشید.",
+   "who": [
+    "Chichikov",
+    "Manilov"
+   ],
+   "setting": "a garden pavilion with an unfinished pond",
+   "action": "a smiling landowner looks puzzled as the guest leans forward",
+   "mood": "comic"
+  },
+  {
+   "part": "story",
+   "fa": "در راهِ بعدی، باران گرفت و کالسکه چی راه را گم کرد. شب به خانهٔ بیوه‌ای به نام کوروبوچکا رسیدند. او پیرزنی صرفه‌جو و کم‌هوش بود که می‌ترسید ارزان بفروشد و نمی‌دانست مرده‌ها چه قیمتی دارند. مهمان ساعتی با او چانه زد و عرق ریخت تا سرانجام با قولِ خریدِ محصولاتش، معامله را تمام کرد.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "a rainy country road and a cottage door at night",
+   "action": "a traveler in a muddy coat knocks on a door",
+   "mood": "weary"
+  },
+  {
+   "part": "story",
+   "fa": "سپس با Nozdryov روبه‌رو شد، قماربازی پرسروصدا که مدام دروغ می‌گفت. او به جای فروختن، می‌خواست مرده‌ها را در بازی شرط ببندد و همراهِ آن اسب و سگ و سازِ دستی هم قالب کند. وقتی Chichikov دید او در بازی تقلب می‌کند و دست از ادامه کشید، میزبان خدمتکارانش را برای کتک زدنش صدا کرد. تنها رسیدنِ مأمورِ پلیس نجاتش داد.",
+   "who": [
+    "Chichikov",
+    "Nozdryov"
+   ],
+   "setting": "a messy country house with hunting dogs",
+   "action": "a loud man slaps a checkers board while the guest recoils",
+   "mood": "chaotic"
+  },
+  {
+   "part": "story",
+   "fa": "مقصدِ بعدی Sobakevich بود، مردی که به خرس می‌مانست و همهٔ اثاثِ خانه‌اش هم همان‌قدر زمخت بود. او از شنیدنِ پیشنهاد هیچ تعجبی نکرد. برعکس، قیمتِ بالایی خواست و از هنر و مهارتِ هر دهقانِ مرده چنان تعریف کرد که انگار زنده‌اند. بعد از چانه‌زنیِ سخت، معامله انجام شد و نشانیِ مالکِ خسیسی را هم به مهمان داد.",
+   "who": [
+    "Chichikov",
+    "Sobakevich"
+   ],
+   "setting": "a heavy wooden dining room with huge furniture",
+   "action": "two men bargain across a table full of food",
+   "mood": "shrewd"
+  },
+  {
+   "part": "story",
+   "fa": "آن مالک Plyushkin بود. خانه‌اش پر از آشغال و غلهٔ پوسیده بود و خودش لباسی چنان کهنه داشت که Chichikov اول او را زنِ خدمتکار پنداشت. او زمانی مردی سخت‌کوش و پدری مهربان بود، اما تنهایی و خساست ذره‌ذره نابودش کرده بود. دهقانانِ بسیاری از او مرده یا گریخته بودند. فروشِ آن‌ها برایش شادیِ بزرگی بود.",
+   "who": [
+    "Chichikov",
+    "Plyushkin"
+   ],
+   "setting": "a decaying manor full of junk and dust",
+   "action": "a ragged old man clutches keys while the guest looks around",
+   "mood": "pitiful"
+  },
+  {
+   "part": "story",
+   "fa": "Chichikov با کاغذهای صدها روح به شهر برگشت و اسناد را رسمی کرد. کارمندان با گرفتنِ رشوه کارش را راه انداختند. خبر پیچید که او مالکِ دهقانانِ بسیار و مردی بسیار ثروتمند است. بزرگان برایش جشن گرفتند و زنانِ شهر دلباخته‌اش شدند. خودش هم کم‌کم داستانی را که ساخته بود، باور می‌کرد.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "a government office with officials and documents",
+   "action": "the gentleman signs deeds as clerks watch",
+   "mood": "triumphant"
+  },
+  {
+   "part": "story",
+   "fa": "در مهمانیِ بزرگِ فرماندار، وقتی به دخترِ جوانِ فرماندار توجهِ زیادی کرد، زنان رنجیدند. بعد Nozdryov مست سر رسید و جلوی همه فریاد زد که این مرد روح‌های مرده می‌خرد. بیشتر دروغ‌هایش را باور نمی‌کردند، اما کوروبوچکا هم به شهر آمد تا بپرسد مرده‌ها را ارزان فروخته است یا نه. شایعه مثلِ آتش پخش شد.",
+   "who": [
+    "Chichikov",
+    "Nozdryov"
+   ],
+   "setting": "a ballroom with dancing couples",
+   "action": "a loud drunk man points accusingly while guests turn",
+   "mood": "exposed"
+  },
+  {
+   "part": "story",
+   "fa": "مردم هر چیزی می‌گفتند: او می‌خواهد دخترِ فرماندار را بدزدد، بازرسِ مخفیِ دولت است، راهزنِ فراری است، و حتی خودِ ناپلئون است. مقامات که خودشان هزار خلاف داشتند، از ترس دست‌وپایشان را گم کردند. دادستان از شدتِ نگرانی سکته کرد و مرد. تازه آن‌وقت فهمیدند او هم روحی داشته است.",
+   "who": [],
+   "setting": "a town square with whispering townsfolk",
+   "action": "crowds gossip in groups with anxious faces",
+   "mood": "panic"
+  },
+  {
+   "part": "story",
+   "fa": "Chichikov که درهای همهٔ خانه‌ها به رویش بسته شده بود، چمدانش را بست و شتابان شهر را ترک کرد. در راه، گذشته‌اش آشکار می‌شود. پدرش به او یاد داده بود بیش از هر چیز، پول را نگه دارد و با قدرتمندان دوست شود. در مدرسه و ادارهٔ گمرک، با زیرکی و فساد بالا رفت و دو بار همه‌چیزش را از دست داد.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "a carriage leaving a town at dawn",
+   "action": "the gentleman hurries with his trunk into a carriage",
+   "mood": "escape"
+  },
+  {
+   "part": "story",
+   "fa": "با این حال دست برنداشت و نقشهٔ تازه‌اش همین بود. کالسکهٔ سه‌اسبه‌اش در دشتِ بی‌پایان تاخت و نویسنده، کشورش روسیه را به همان کالسکه مانند کرد که می‌تازد و کسی نمی‌داند به کجا. نویسنده قصد داشت دنبالهٔ کتاب را هم بنویسد و قهرمان را به رستگاری برساند، اما بیشترِ نوشته‌های بعدی را سوزاند.",
+   "who": [
+    "Chichikov"
+   ],
+   "setting": "an endless Russian road with a galloping troika",
+   "action": "a three horse carriage races across a vast plain",
+   "mood": "soaring"
+  },
+  {
+   "part": "analysis",
+   "fa": "Gogol با خنده، جامعه‌ای را نشان می‌دهد که آدم در آن عددی روی کاغذ است. روحِ مرده فقط دهقانِ درگذشته نیست. کسانی که جز طمع، خساست یا بیهودگی چیزی ندارند هم مرده‌اند. زنده بودن چیزی بیش از ثبت در دفتر است.",
+   "who": [],
+   "setting": "",
+   "action": "an old ledger with names and a quill",
+   "mood": "a writer's desk by a window"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب آینه‌ای طنزآمیز برای فساد و طمع است. خندیدنِ ما اولین قدمِ دیدن است. روحِ خود را زنده نگه دار.",
+   "who": [],
+   "setting": "",
+   "action": "a candle beside an open ledger",
+   "mood": "a quiet study"
+  }
+ ],
+ "question": "اگر راهی پیدا کنی که با خریدنِ چیزی که وجود ندارد ثروتمند شوی، تا کجا پیش می‌روی؟"
+}

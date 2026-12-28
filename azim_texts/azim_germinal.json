@@ -1,0 +1,181 @@
+{
+ "title_en": "Germinal",
+ "era": "1860s northern France coal mining village",
+ "characters": [
+  {
+   "name": "Etienne",
+   "look_en": "strong young man of twenty one, dark hair, intense dark eyes, coal smudged face, worn gray wool jacket and a red scarf"
+  },
+  {
+   "name": "Catherine",
+   "look_en": "thin girl faced young woman of nineteen, pale skin, green eyes, red hair under a blue cap, miner's trousers and jacket"
+  },
+  {
+   "name": "Maheu",
+   "look_en": "sturdy miner of forty two, short fair hair, honest tired face, black coal dust in the creases, coarse work shirt"
+  },
+  {
+   "name": "Chaval",
+   "look_en": "rough mustached miner of twenty five, red hair, hard eyes, leather vest"
+  },
+  {
+   "name": "Souvarine",
+   "look_en": "quiet fair foreigner of thirty, delicate face, calm cold blue eyes, neat brown coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "شبی سرد و تاریک، Etienne، کارگری بیکار و گرسنه، به معدنِ زغال‌سنگی در شمالِ فرانسه رسید که مثلِ هیولایی در دشت نفس می‌کشید. او را به خاطرِ سیلی زدن به رئیسش اخراج کرده بودند. در آن معدن اتفاقی جای خالی پیدا شد و خانوادهٔ Maheu او را در گروهِ خود پذیرفتند.",
+   "who": [
+    "Etienne"
+   ],
+   "setting": "a flat dark plain at night with a glowing mine tower",
+   "action": "a hungry young man walks toward the fires of a coal mine",
+   "mood": "desolate"
+  },
+  {
+   "part": "story",
+   "fa": "در عمقِ زمین، مردان و زنان و کودکان در گرما و گردوغبار کار می‌کردند. Etienne در آغاز Catherine را پسرکی پنداشت که گاری را هل می‌داد. او دخترِ Maheu بود و همه‌چیز را یادش داد. میانِ آن دو مهری پیدا شد، اما مردی به نام Chaval، که خشن و حسود بود، دختر را از آنِ خود کرد.",
+   "who": [
+    "Etienne",
+    "Catherine",
+    "Maheu"
+   ],
+   "setting": "a narrow dark coal tunnel with lamps",
+   "action": "miners crawl through a low shaft pushing carts",
+   "mood": "exhausting"
+  },
+  {
+   "part": "story",
+   "fa": "در خانهٔ Maheu، ده نفر در چند اتاقِ تنگ زندگی می‌کردند. مادر برای نانِ یک روز نزدِ مغازه‌دارِ حریص می‌رفت و دستِ خالی برمی‌گشت. در حالی که خانوادهٔ سهام‌دارِ معدن در خانه‌ای گرم شیرینی می‌خوردند، کارگران شب‌ها نگرانِ لقمهٔ فردا بودند.",
+   "who": [
+    "Maheu"
+   ],
+   "setting": "a small crowded miner's house in the morning",
+   "action": "a family shares a thin soup around a table",
+   "mood": "poverty"
+  },
+  {
+   "part": "story",
+   "fa": "Etienne کم‌کم کتاب‌ها و نشریه‌های کارگری را خواند. با Souvarine، مهاجرِ آرامِ روس که معتقد بود باید همه‌چیز را ویران کرد، و مهمان‌خانه‌داری که اصلاحِ گام‌به‌گام را می‌خواست، بحث می‌کرد. او صندوقِ همبستگی راه انداخت تا اگر اعتصاب شد، گرسنه نمانند.",
+   "who": [
+    "Etienne",
+    "Souvarine"
+   ],
+   "setting": "a tavern table at night with a candle",
+   "action": "two men talk quietly while a pipe smokes",
+   "mood": "ideas"
+  },
+  {
+   "part": "story",
+   "fa": "شرکت، برای پایین آوردنِ دستمزد، روشِ تازه‌ای در محاسبهٔ پول آورد و چوب‌بستِ تونل‌ها را جدا حساب کرد. این، کاسهٔ صبر را لبریز کرد. معدنچیان دست از کار کشیدند و Maheu، که همیشه آرام و فرمانبردار بود، نمایندهٔ آن‌ها شد. رئیسان اما زیرِ بار نرفتند.",
+   "who": [
+    "Etienne",
+    "Maheu"
+   ],
+   "setting": "an office doorway with a manager behind a desk",
+   "action": "a miner speaks calmly to a company director while others wait outside",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "اعتصاب هفته‌ها ادامه یافت و سرما و گرسنگی همه‌جا را گرفت. شبی در جنگل، Etienne برای هزاران کارگر سخن گفت و از روزی گفت که معدن از آنِ کسانی شود که در آن کار می‌کنند. او از رهبری لذت می‌برد و مردم تشنهٔ امیدش بودند. دختربچه‌ای بیمار در خانهٔ Maheu از گرسنگی مرد.",
+   "who": [
+    "Etienne"
+   ],
+   "setting": "a forest clearing lit by torches at night",
+   "action": "a young leader addresses thousands of workers",
+   "mood": "fervent"
+  },
+  {
+   "part": "story",
+   "fa": "گرسنگی خشم آورد. جمعیت به معدن‌هایی ریخت که هنوز کار می‌کردند، طناب‌ها را برید و تلمبه‌ها را شکست. زنان با سنگ به ساختمان‌ها حمله کردند. مغازه‌دارِ ستمگر از بامِ خانه‌اش افتاد و مرد و جمعیت بی‌رحمانه پیکرش را تحقیر کرد. Etienne دید که دیگر مهارِ آن‌ها را ندارد.",
+   "who": [],
+   "setting": "a snowy road with a furious crowd",
+   "action": "an angry mob of miners and women marches toward the pits",
+   "mood": "fury"
+  },
+  {
+   "part": "story",
+   "fa": "شرکت سربازان و کارگرانِ بیگانه را آورد. جمعیت سنگ پرتاب می‌کرد و سربازان شلیک کردند. چند زن و کودک و مرد بر زمین افتادند. Maheu هم کشته شد. خونِ روی برف، امیدِ اعتصاب را فرو نشاند. شرکت مقداری امتیاز داد و گرسنگی کارگران را به بازگشت واداشت.",
+   "who": [
+    "Etienne",
+    "Maheu"
+   ],
+   "setting": "a mine yard with soldiers and rifles",
+   "action": "soldiers aim at a crowd of workers in the cold",
+   "mood": "massacre"
+  },
+  {
+   "part": "story",
+   "fa": "مردم که دیگر امیدی نداشتند، Etienne را مقصر دانستند و سنگ به سویش انداختند. Catherine برای نانِ خانواده تصمیم گرفت دوباره به معدن برود و Etienne هم همراهش شد. همان شب Souvarine پنهانی دیوارهٔ چوبیِ چاهِ معدن را خراب کرد تا آن را از کار بیندازد.",
+   "who": [
+    "Etienne",
+    "Catherine",
+    "Souvarine"
+   ],
+   "setting": "a dark mine shaft with loosened wooden boards",
+   "action": "a quiet man secretly cuts supports with a saw at night",
+   "mood": "sinister"
+  },
+  {
+   "part": "story",
+   "fa": "آب با خروشی مهیب به معدن ریخت. بسیاری گریختند، اما Etienne، Catherine و Chaval زیرِ زمین ماندند. Chaval دوباره سرِ دختر دعوا راه انداخت و درگیری به مرگِ او انجامید. دو جوان روزها در تاریکی، بی‌غذا و میانِ آبی که بالا می‌آمد، به هم چسبیدند.",
+   "who": [
+    "Etienne",
+    "Catherine",
+    "Chaval"
+   ],
+   "setting": "a flooded dark tunnel with rising water",
+   "action": "two young people cling to a ledge above black water",
+   "mood": "trapped"
+  },
+  {
+   "part": "story",
+   "fa": "در آن تاریکی، سرانجام عشقی که مدت‌ها پنهان مانده بود، آشکار شد. Catherine در آغوشِ او جان داد. بالای زمین، برادرِ دیگرش و کارگران بی‌وقفه زمین را می‌کندند. پس از روزهای طولانی، Etienne را نیمه‌جان و با موهایی سپید بیرون کشیدند.",
+   "who": [
+    "Etienne",
+    "Catherine"
+   ],
+   "setting": "a rock ledge in complete darkness",
+   "action": "a young man holds a weak girl in his arms",
+   "mood": "tender and tragic"
+  },
+  {
+   "part": "story",
+   "fa": "هفته‌ها بعد، بهار رسیده بود. معدنچیان دوباره به کار رفته بودند و مادرِ Catherine هم برای نانِ بچه‌ها به زیرِ زمین می‌رفت. Etienne راهیِ پاریس شد. زیرِ پایش صدای ضربهٔ کلنگ‌ها می‌آمد و او باور داشت بذرِ خشم و امید، روزی جوانه خواهد زد. نامِ کتاب هم یادِ ماهِ رویشِ بذرهاست.",
+   "who": [
+    "Etienne"
+   ],
+   "setting": "a green spring field with mine towers",
+   "action": "a recovered young man walks along a road at sunrise",
+   "mood": "hope"
+  },
+  {
+   "part": "story",
+   "fa": "صبح، ستونِ کارگران باز به سوی معدن می‌رفت. چهره‌ها خسته بود، اما دیگر آن فرمانبرداریِ خاموش در چشم‌هایشان دیده نمی‌شد. شکست خورده بودند، ولی چیزی آموخته بودند: تنها نیستند.",
+   "who": [],
+   "setting": "a village of red brick houses at dawn",
+   "action": "workers walk quietly to the mine in a line",
+   "mood": "resolute"
+  },
+  {
+   "part": "analysis",
+   "fa": "Zola گرسنگی و نابرابری را با جزئیاتی تکان‌دهنده نشان می‌دهد. خشمِ مردمِ بی‌پناه می‌تواند هم عدالت بخواهد و هم ویرانی بیاورد. امید، اگر پرورده شود، دوباره سبز می‌شود.",
+   "who": [],
+   "setting": "",
+   "action": "a miner's lamp beside a sprouting seed",
+   "mood": "a plain at spring"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید کرامتِ کارگر را نمی‌توان زیرِ زمین دفن کرد. عدالت به همبستگی نیاز دارد. بذرِ امید زنده است.",
+   "who": [],
+   "setting": "",
+   "action": "a young green shoot in dark soil",
+   "mood": "a mining landscape at sunrise"
+  }
+ ],
+ "question": "اگر کارِ سخت تو را سیر نکند و اعتراض جانت را به خطر بیندازد، کدام را انتخاب می‌کنی؟"
+}

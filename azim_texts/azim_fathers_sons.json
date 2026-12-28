@@ -1,0 +1,188 @@
+{
+ "title_en": "Fathers and Sons",
+ "era": "1859 rural Russia",
+ "characters": [
+  {
+   "name": "Bazarov",
+   "look_en": "tall strong young man of twenty five, long face, broad forehead, greenish eyes, sandy side whiskers, long loose dusty coat with tassels"
+  },
+  {
+   "name": "Arkady",
+   "look_en": "slim fresh young man of twenty three, soft brown hair, open friendly gray eyes, neat university graduate coat"
+  },
+  {
+   "name": "Nikolai",
+   "look_en": "gentle man of forty four, slightly lame, silver streaked hair, mild kind eyes, plaid trousers and a loose summer jacket"
+  },
+  {
+   "name": "Pavel",
+   "look_en": "elegant aristocrat of forty five, trim gray hair, long nails, refined features, white collar, tailored English suit"
+  },
+  {
+   "name": "Anna",
+   "look_en": "poised widow of twenty nine, rich dark hair, calm clear eyes, gentle smile, black and white silk dress"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در بهارِ سالی در روسیه، Nikolai در ایستگاهِ کنارِ جاده چشم‌به‌راهِ پسرش Arkady بود که درسش را در دانشگاه تمام کرده بود. پسر با دوستش Bazarov آمد، دانشجوی پزشکی‌ای بلندقد و بی‌تعارف. Arkady او را بسیار می‌ستود. پدر از دیدنِ فرزند خوشحال بود، اما حس می‌کرد میانِ خودشان فاصله‌ای افتاده است.",
+   "who": [
+    "Arkady",
+    "Nikolai",
+    "Bazarov"
+   ],
+   "setting": "a dusty coaching inn on a spring road",
+   "action": "a father embraces his returning son while a tall friend watches",
+   "mood": "joyful"
+  },
+  {
+   "part": "story",
+   "fa": "Nikolai در ملکِ خود تلاش می‌کرد با دگرگونیِ روزگار کنار بیاید. او با زنی جوان و فرودست به نام فنچکا زندگی می‌کرد و از او نوزادی داشت. از گفتنِ این به پسرش خجالت می‌کشید. Arkady با گشاده‌رویی برادرِ کوچکش را پذیرفت و حتی به پدر دلداری داد که این چیزِ شرم‌آوری نیست.",
+   "who": [
+    "Nikolai",
+    "Arkady"
+   ],
+   "setting": "a country estate with a garden and a young woman with a baby",
+   "action": "the father speaks shyly to his son beside the house",
+   "mood": "awkward"
+  },
+  {
+   "part": "story",
+   "fa": "عموی Arkady، Pavel، مردی آراسته و اشرافی با عاداتِ انگلیسی، از همان اول از Bazarov بدش آمد. جوان خود را نیهیلیست می‌خواند، یعنی کسی که هیچ مرجع و اصلی را بی‌آزمایش نمی‌پذیرد. او می‌گفت طبیعت معبد نیست، کارگاه است و شعر و هنر فایده‌ای ندارد. Pavel این حرف‌ها را توهین به همهٔ ارزش‌ها می‌دانست.",
+   "who": [
+    "Bazarov",
+    "Pavel"
+   ],
+   "setting": "a breakfast table on a veranda",
+   "action": "an elegant man and a rough young man argue sharply",
+   "mood": "clash"
+  },
+  {
+   "part": "story",
+   "fa": "Bazarov صبح‌ها قورباغه می‌گرفت تا تشریح کند و با دهقانان ساده حرف می‌زد. روزی Arkady کتابِ شعرِ محبوبِ پدرش را از دستش گرفت و به جایش کتابی علمی داد. Nikolai رنجید، اما خاموش ماند. احساس می‌کرد زمانه از او گذشته است، هرچند خیلی سعی کرده بود عقب نماند.",
+   "who": [
+    "Bazarov",
+    "Arkady",
+    "Nikolai"
+   ],
+   "setting": "a pond at dawn with a young man catching frogs",
+   "action": "a father stands quietly watching a young man with a net",
+   "mood": "sad"
+  },
+  {
+   "part": "story",
+   "fa": "دو دوست به شهر رفتند و در مهمانیِ فرماندار با Anna آشنا شدند، بیوه‌ای ثروتمند، باهوش و خویشتن‌دار. او آن‌ها را به ملکش دعوت کرد. Arkady به سوی او کشیده شد، اما کم‌کم بیشترِ وقتش با خواهرِ آرامِ او، کاتیا، می‌گذشت. Bazarov که عشق را خیالی بی‌معنا می‌خواند، خودش گرفتارِ Anna شد.",
+   "who": [
+    "Bazarov",
+    "Arkady",
+    "Anna"
+   ],
+   "setting": "a town ball with chandeliers",
+   "action": "a calm elegant widow speaks with two young men",
+   "mood": "intrigued"
+  },
+  {
+   "part": "story",
+   "fa": "شبی Bazarov با صدایی لرزان به Anna گفت که دیوانه‌وار دوستش دارد. زن، که آرامشِ زندگی‌اش را بیشتر از هر چیز می‌خواست، عقب کشید و گفت اشتباه فهمیده‌ای. این شکست چیزی را در او درهم شکست. مردی که همه‌چیز را با علم می‌سنجید، فهمید در دلِ خودش نیرویی هست که نمی‌تواند تشریحش کند.",
+   "who": [
+    "Bazarov",
+    "Anna"
+   ],
+   "setting": "a drawing room window at night with a garden outside",
+   "action": "the young man confesses intensely as the woman draws back",
+   "mood": "rejected"
+  },
+  {
+   "part": "story",
+   "fa": "پس از آن، دوستان به خانهٔ پدر و مادرِ Bazarov رفتند. پدرش پزشکِ سابقِ ارتش بود و مادرش زنی خداترس و مهربان. آن‌ها سه سال پسرشان را ندیده بودند و او را می‌پرستیدند. اما Bazarov از مهرِ زیادشان کلافه می‌شد و چند روز بعد رفت. پدر و مادر دست در دستِ هم ماندند و اشک‌هایشان را پنهان کردند.",
+   "who": [
+    "Bazarov",
+    "Arkady"
+   ],
+   "setting": "a small humble country house with old parents on the porch",
+   "action": "an old couple rush to embrace their son",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "در راه، دوستیِ دو جوان هم ترک برداشت. Arkady دیگر هر حرفِ دوستش را بی‌چون‌وچرا نمی‌پذیرفت. Bazarov گفت ما هیچیم و جهان به ما بی‌اعتناست. Arkady از این سخن‌ها دلش می‌گرفت و حس می‌کرد زندگیِ خودش را می‌خواهد، زندگی‌ای با خانواده و زمین و کارِ آرام.",
+   "who": [
+    "Bazarov",
+    "Arkady"
+   ],
+   "setting": "a haystack in a sunny field",
+   "action": "two friends lie in the grass and begin to quarrel",
+   "mood": "strained"
+  },
+  {
+   "part": "story",
+   "fa": "دوباره به ملکِ Nikolai برگشتند. روزی Bazarov در باغ فنچکا را بوسید و Pavel این را دید. او که پنهانی به این زن دل داشت، جوان را به دوئل خواند. گلولهٔ Pavel خطا رفت و تیرِ Bazarov رانش را زخمی کرد. جوان خودش بی‌درنگ به مداوای دشمنش پرداخت و سپس آنجا را ترک کرد.",
+   "who": [
+    "Bazarov",
+    "Pavel"
+   ],
+   "setting": "a misty forest clearing at dawn",
+   "action": "two men stand with pistols as an old servant watches",
+   "mood": "duel"
+  },
+  {
+   "part": "story",
+   "fa": "این زخم چیزی را در Pavel نرم کرد. از برادرش خواست با فنچکا رسماً ازدواج کند و رسومِ طبقاتی را کنار بگذارد. Nikolai با شادی پذیرفت. Pavel هم تصمیم گرفت کشور را ترک کند. او دریافت روزگارِ آدم‌هایی مثلِ او رو به پایان است.",
+   "who": [
+    "Pavel",
+    "Nikolai"
+   ],
+   "setting": "a sickroom with morning light",
+   "action": "a wounded man holds his brother's hand",
+   "mood": "reconciled"
+  },
+  {
+   "part": "story",
+   "fa": "Arkady دل به کاتیا سپرد و از او خواستگاری کرد. Bazarov با دیدنِ خوشبختیِ دوستش، با اندوه گفت تو برای زندگیِ تلخ و سختِ ما ساخته نشده‌ای. بعد برای خداحافظی دستش را فشرد و رفت. دوستیِ آن دو، بی‌دعوا، به پایان رسید.",
+   "who": [
+    "Arkady",
+    "Anna"
+   ],
+   "setting": "a sunny garden with two young people on a bench",
+   "action": "a shy young man holds the hand of a gentle girl",
+   "mood": "happy"
+  },
+  {
+   "part": "story",
+   "fa": "او نزدِ پدر و مادرش برگشت و به پدر در کارِ پزشکی کمک می‌کرد. هنگامِ تشریحِ جسدِ بیمارِ تیفوسی، دستش برید و آلوده شد. وقتی فهمید امیدی نیست، خواست Anna را ببیند. زن آمد و بوسه‌ای بر پیشانی‌اش نهاد. او گفت روسیه به من نیاز داشت، یا شاید نه. و خاموش شد.",
+   "who": [
+    "Bazarov",
+    "Anna"
+   ],
+   "setting": "a dim sickroom with a doctor's table",
+   "action": "a feverish young man lies as a woman in a traveling cloak bends over him",
+   "mood": "dying"
+  },
+  {
+   "part": "story",
+   "fa": "چندی بعد، دو عروسی برگزار شد: Arkady با کاتیا و Nikolai با فنچکا. Anna هم بعدها با مردی سنجیده ازدواج کرد. اما در گورستانِ روستایی کوچک، دو پیرِ ناتوان مدام به سرِ خاکِ پسرشان می‌آیند، زانو می‌زنند و می‌گریند. گل‌ها از آرامشی بزرگ‌تر از همهٔ جدال‌ها سخن می‌گویند.",
+   "who": [],
+   "setting": "a small country graveyard with two old people",
+   "action": "an elderly couple kneel by a grave among flowers",
+   "mood": "mourning"
+  },
+  {
+   "part": "analysis",
+   "fa": "Turgenev شکافِ دو نسل را بی‌آنکه یکی را دشمن کند، تصویر می‌کند. جوان می‌خواهد همه‌چیز را از نو بسازد و پیر می‌ترسد که همه‌چیز فرو بریزد. عشق و مرگ، هر دو گروه را فروتن می‌کند.",
+   "who": [],
+   "setting": "",
+   "action": "a microscope beside a book of poems",
+   "mood": "a desk in evening light"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید نسل‌ها به گفت‌وگو نیاز دارند. هیچ نظریه‌ای جای دل را نمی‌گیرد. تا دیر نشده، گوش بده.",
+   "who": [],
+   "setting": "",
+   "action": "two chairs on a veranda at sunset",
+   "mood": "a country garden"
+  }
+ ],
+ "question": "اگر فرزندت به همهٔ آنچه تو مقدس می‌دانی بخندد، با او می‌جنگی یا سعی می‌کنی بفهمی‌اش؟"
+}
