@@ -421,5 +421,14 @@
   "author_en": "William Shakespeare",
   "date": "2026-12-27",
   "cover": true
+ },
+ {
+  "slug": "the-odyssey",
+  "title_fa": "ادیسه",
+  "title_en": "The Odyssey",
+  "author_fa": "هومر",
+  "author_en": "Homer",
+  "date": "2026-12-28",
+  "cover": true
  }
 ]

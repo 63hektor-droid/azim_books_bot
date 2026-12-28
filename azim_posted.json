@@ -921,5 +921,16 @@
   "wiki": "A Midsummer Night's Dream",
   "date": "2026-12-27",
   "posted_at": "2026-12-27T16:03+03:30"
+ },
+ {
+  "title_en": "The Odyssey",
+  "title_fa": "ادیسه",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2026-12-27",
+  "wiki": "Odyssey",
+  "date": "2026-12-28",
+  "posted_at": "2026-12-28T07:29+03:30"
  }
 ]
