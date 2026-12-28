@@ -1,0 +1,174 @@
+{
+ "title_en": "Northanger Abbey",
+ "title_fa": "صومعه نورثنگر",
+ "era": "1798 England, Bath and an old abbey",
+ "characters": [
+  {
+   "name": "Catherine",
+   "look_en": "cheerful naive girl of seventeen, round fresh face, wide curious gray eyes, brown curls, white muslin gown with blue ribbon"
+  },
+  {
+   "name": "Henry",
+   "look_en": "witty young clergyman of twenty five, dark lively eyes, neat brown hair, playful smile, dark coat"
+  },
+  {
+   "name": "Isabella",
+   "look_en": "showy pretty woman of twenty one, black ringlets, bright eyes, pink gown and feathered hat"
+  },
+  {
+   "name": "General",
+   "look_en": "stern tall widower of sixty, gray hair, sharp eyes, military bearing, dark coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Catherine دخترِ یک کشیشِ روستایی با خانواده‌ای پرجمعیت بود. نه زیباییِ خیره‌کننده داشت و نه استعدادی شگفت، اما خوش‌قلب بود و شیفتهٔ رمان‌های ترسناک. همسایگانِ مهربانش او را با خود به شهرِ باث بردند تا برای اولین بار دنیا را ببیند.",
+   "who": [
+    "Catherine"
+   ],
+   "setting": "a lively country rectory garden",
+   "action": "a girl reads a book under a tree while siblings play",
+   "mood": "innocent"
+  },
+  {
+   "part": "story",
+   "fa": "در مجلسِ رقص با Henry آشنا شد، کشیشِ جوان و شوخ‌طبعی که حتی دربارهٔ پارچه هم اطلاع داشت و با شوخی‌هایش او را به فکر وامی‌داشت. دختر خیلی زود دل به او داد. اما مرد چند روزی ناپدید شد و Catherine با نگاه همه‌جا دنبالش می‌گشت.",
+   "who": [
+    "Catherine",
+    "Henry"
+   ],
+   "setting": "an elegant assembly room with dancers",
+   "action": "a witty young man teases a shy girl while dancing",
+   "mood": "charmed"
+  },
+  {
+   "part": "story",
+   "fa": "در همان روزها با Isabella دوست شد که پرحرف و خوش‌نما بود و مدام از وفاداری می‌گفت. برادرِ او، جان، جوانی لاف‌زن بود که خیال می‌کرد Catherine را به دست می‌آورد. او با دروغ، دختر را از قرارِ پیاده‌روی با Henry و خواهرش بازداشت. Catherine رنجید و برای جبران کوشید.",
+   "who": [
+    "Catherine",
+    "Isabella"
+   ],
+   "setting": "a library corner with stacks of novels",
+   "action": "two young women whisper over a book",
+   "mood": "friendship"
+  },
+  {
+   "part": "story",
+   "fa": "Isabella با برادرِ Catherine نامزد شد. وقتی فهمید درآمدِ او اندک است، کم‌کم به برادرِ بزرگِ Henry، افسری خوش‌گذران، روی خوش نشان داد. در این میان General، پدرِ Henry، با مهربانیِ عجیبی Catherine را به خانه‌شان، صومعهٔ قدیمیِ نورثنگر، دعوت کرد.",
+   "who": [
+    "Catherine",
+    "Isabella",
+    "General"
+   ],
+   "setting": "a ballroom with an officer flirting",
+   "action": "a woman laughs with an officer while another girl watches puzzled",
+   "mood": "fickle"
+  },
+  {
+   "part": "story",
+   "fa": "در راه، Henry به شوخی داستانی ترسناک دربارهٔ آن خانه برایش ساخت: اتاق‌های متروک، صندوقِ اسرارآمیز و شبی طوفانی. اما صومعه نوسازی شده و پر از وسایلِ راحت بود. دختر کمی سرخورده شد و با این حال دنبالِ راز می‌گشت.",
+   "who": [
+    "Catherine",
+    "Henry"
+   ],
+   "setting": "a carriage approaching an old abbey",
+   "action": "a girl leans from the window expecting gloomy towers",
+   "mood": "expectant"
+  },
+  {
+   "part": "story",
+   "fa": "شبِ اول، در کمدی سیاه دسته‌ای کاغذ پیدا کرد. درست همان لحظه شمعش خاموش شد. تا صبح از ترس خوابش نبرد. آفتاب که زد، دید آن اسنادِ رازآلود چیزی جز صورت‌حسابِ رخت‌شویی نیست. از خود خجالت کشید.",
+   "who": [
+    "Catherine"
+   ],
+   "setting": "a bedroom at night with an old cabinet",
+   "action": "a girl holds a candle and unrolls a paper from a drawer",
+   "mood": "comic fear"
+  },
+  {
+   "part": "story",
+   "fa": "با این همه، خیالش آرام نشد. General از حرف زدن دربارهٔ همسرِ مرحومش پرهیز می‌کرد و رفتاری خشک داشت. Catherine گمان برد او زنش را زندانی کرده یا کشته است. پنهانی به اتاقِ آن زن رفت، اما فقط اتاقی روشن و مرتب دید.",
+   "who": [
+    "Catherine",
+    "General"
+   ],
+   "setting": "a long dim corridor with a closed door",
+   "action": "a girl tiptoes toward a door while a stern man is absent",
+   "mood": "suspicious"
+  },
+  {
+   "part": "story",
+   "fa": "همان‌جا Henry او را دید و فهمید چه در سر دارد. گفت مادرش بیمار بود و با مراقبتِ خانواده درگذشت و از دختر خواست به روزگار و سرزمینی که در آن زندگی می‌کند، فکر کند. Catherine گریه‌کنان به اتاقش دوید. خیال‌پردازی تمام شد. با این حال مرد با مهربانی رفتارش را ادامه داد.",
+   "who": [
+    "Catherine",
+    "Henry"
+   ],
+   "setting": "a staircase with light from a window",
+   "action": "a young man speaks gravely and the girl lowers her eyes in shame",
+   "mood": "awakening"
+  },
+  {
+   "part": "story",
+   "fa": "نامه‌ای از برادرش رسید: Isabella نامزدی را به هم زده است. افسر هم بعد از سرگرمی، رهایش کرد. زن با نامه‌ای پر از ریا از Catherine خواست دلِ برادرش را دوباره به دست آورد. این بار دختر فریب نخورد و فهمید دوستش چه بوده است.",
+   "who": [
+    "Catherine",
+    "Isabella"
+   ],
+   "setting": "a breakfast table with a letter",
+   "action": "a girl reads a letter with a surprised face",
+   "mood": "disillusion"
+  },
+  {
+   "part": "story",
+   "fa": "ناگهان General دستور داد Catherine فردا صبحِ زود، تنها و بی‌همراه، به خانه برگردد. دلیلی هم نگفت. معلوم شد جان اول به دروغ او را وارثی ثروتمند معرفی کرده و حالا که رنجیده بود، او را دختری بی‌چیز خوانده است. پدرِ طمعکار خشمش را سرِ دختر خالی کرد.",
+   "who": [
+    "Catherine",
+    "General"
+   ],
+   "setting": "a dark hall with a waiting coach at dawn",
+   "action": "a girl leaves alone with her trunk in early light",
+   "mood": "humiliation"
+  },
+  {
+   "part": "story",
+   "fa": "دختر با دلی شکسته به خانه رسید. چند روز بعد Henry آمد. با پدرش دعوا کرده بود و گفت خود را از نظرِ شرافت به او پایبند می‌داند. از او خواستگاری کرد. خانوادهٔ Catherine پذیرفتند، اما گفتند باید پدرش هم رضایت دهد.",
+   "who": [
+    "Catherine",
+    "Henry"
+   ],
+   "setting": "a rectory parlor with a surprised family",
+   "action": "a young man enters and speaks earnestly to a blushing girl",
+   "mood": "love"
+  },
+  {
+   "part": "story",
+   "fa": "مدتی بعد خواهرِ Henry با اشراف‌زاده‌ای ثروتمند ازدواج کرد و General از شادی نرم شد. وقتی هم فهمید Catherine آن‌قدرها که گمان کرده بود بی‌چیز نیست، رضایت داد. آن دو ازدواج کردند و دختر، که حالا بزرگ‌تر شده بود، خیال و واقعیت را بهتر می‌شناخت.",
+   "who": [
+    "General",
+    "Henry",
+    "Catherine"
+   ],
+   "setting": "a small church with spring flowers",
+   "action": "a couple marry while a stern father stands calmly",
+   "mood": "happy"
+  },
+  {
+   "part": "analysis",
+   "fa": "Austen با شوخی، رمان‌های ترسناک را دست می‌اندازد، اما خواندن را تحقیر نمی‌کند. خطرِ واقعی در سیاه‌چال نیست. طمع، دورویی و خودخواهیِ آدم‌های محترم است که می‌رنجاند. دختر حسِ بدش به آن مرد درست بود، فقط جرم را اشتباه حدس زده بود.",
+   "who": [],
+   "setting": "",
+   "action": "a candle beside a laundry list and a novel",
+   "mood": "a writing desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید خیال شیرین است، ولی باید درست دید. دوست را از رفتارش بشناس. ساده‌دل بمان، اما هوشیار.",
+   "who": [],
+   "setting": "",
+   "action": "an open window letting sunlight into an old room",
+   "mood": "a bright morning"
+  }
+ ],
+ "question": "اگر آن‌قدر داستانِ ترسناک بخوانی که همه‌جا راز ببینی، از خیال به واقعیت چطور برمی‌گردی؟"
+}

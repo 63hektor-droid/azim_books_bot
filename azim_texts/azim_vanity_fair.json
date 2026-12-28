@@ -1,0 +1,179 @@
+{
+ "title_en": "Vanity Fair",
+ "title_fa": "بازار خودفروشی",
+ "era": "1810s 1830s England and Belgium",
+ "characters": [
+  {
+   "name": "Becky",
+   "look_en": "small slender young woman of twenty, sandy hair, large clever green eyes, pale skin, quick smile, plain dark green regency gown, later rich silk"
+  },
+  {
+   "name": "Amelia",
+   "look_en": "gentle round faced young woman of nineteen, soft brown curls, tender hazel eyes, white muslin gown"
+  },
+  {
+   "name": "Rawdon",
+   "look_en": "big heavy young officer of thirty, ruddy face, thick dark mustache, red military coat"
+  },
+  {
+   "name": "George",
+   "look_en": "handsome vain officer of twenty four, black curly hair, black whiskers, red uniform with gold braid"
+  },
+  {
+   "name": "Dobbin",
+   "look_en": "tall awkward officer with large hands and feet, sandy hair, honest blue eyes, red uniform"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "دو دختر از مدرسه‌ای شبانه‌روزی بیرون آمدند. Amelia، دخترِ مهربانِ خانواده‌ای مرفه، و Becky، دخترِ یتیمِ یک نقاشِ تهیدست. Becky همین‌که کالسکه راه افتاد، کتابِ لغتِ اهداییِ مدیر را از پنجره بیرون انداخت. او تحقیرهای زیادی دیده بود و حالا تصمیم داشت با هوش و زبانِ شیرینش راهی به دنیای ثروتمندان باز کند. چون خانواده‌ای نداشت که برایش شوهر پیدا کند، خودش باید دست به کار می‌شد.",
+   "who": [
+    "Becky",
+    "Amelia"
+   ],
+   "setting": "the gate of a girls school with a carriage",
+   "action": "a young woman throws a book out of the carriage window",
+   "mood": "defiant"
+  },
+  {
+   "part": "story",
+   "fa": "او مدتی مهمانِ خانهٔ Amelia شد و کوشید دلِ برادرِ ثروتمند و خجالتیِ دوستش، جوزف، را به دست آورد. کار تا آستانهٔ خواستگاری پیش رفت. اما George، نامزدِ مغرورِ Amelia، نمی‌خواست دختری بی‌نام‌ونشان خویشاوندش شود. او جوزف را از این کار منصرف کرد. Becky که شکست خورده بود، رفت تا در خانهٔ اشرافیِ خانوادهٔ کراولی معلمِ بچه‌ها شود.",
+   "who": [
+    "Becky",
+    "Amelia"
+   ],
+   "setting": "a comfortable London drawing room",
+   "action": "a clever young woman plays the piano for a heavy shy man",
+   "mood": "scheming"
+  },
+  {
+   "part": "story",
+   "fa": "در آن خانه، خیلی زود همه را شیفتهٔ خود کرد. عمهٔ پیر و بسیار ثروتمندِ خانواده از حاضرجوابی‌اش لذت می‌برد و همه می‌دانستند ارثِ او بیشتر به Rawdon، برادرزادهٔ قمارباز و محبوبش، می‌رسد. پدرِ Rawdon که همسرش را از دست داده بود، از Becky خواستگاری کرد. آن وقت دختر ناچار اعتراف کرد که پنهانی با پسرِ او ازدواج کرده است. عمه خشمگین شد و آن دو از ارث محروم شدند.",
+   "who": [
+    "Becky",
+    "Rawdon"
+   ],
+   "setting": "an old country mansion hall",
+   "action": "a governess charms an old lady while a young officer watches",
+   "mood": "rising"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان، پدرِ Amelia ورشکست شد. پدرِ George، که ثروتش را مدیونِ همان مرد بود، دستور داد پسرش نامزدی را به هم بزند. Dobbin، دوستِ وفادارِ George، خودش پنهانی Amelia را دوست داشت. با این حال، دوستش را وادار کرد سرِ قولش بماند. George با دختر ازدواج کرد و پدرش او را از خانه و ارث راند.",
+   "who": [
+    "Amelia",
+    "George",
+    "Dobbin"
+   ],
+   "setting": "a poor lodging with an auction notice",
+   "action": "an honest tall officer persuades a hesitant handsome one",
+   "mood": "loyal"
+  },
+  {
+   "part": "story",
+   "fa": "جنگ با ناپلئون از سر گرفته شد و افسران با همسرانشان به بروکسل رفتند. Becky در مجالس می‌درخشید. George، که تنها چند هفته از ازدواجش می‌گذشت، دلباختهٔ او شد و شبِ مجلسِ رقص، نامه‌ای میانِ دسته‌گلش گذاشت که در آن پیشنهادِ فرار داده بود. Amelia گوشه‌ای نشسته بود و با دلی شکسته همه‌چیز را می‌دید. همان شب فرمانِ حرکت به میدانِ جنگ رسید.",
+   "who": [
+    "Becky",
+    "George",
+    "Amelia"
+   ],
+   "setting": "a brilliant ball in Brussels",
+   "action": "a handsome officer slips a note into a bouquet",
+   "mood": "betrayal"
+  },
+  {
+   "part": "story",
+   "fa": "نبردِ واترلو درگرفت. شهر پر از ترس و شایعه شد و بعضی شتابان گریختند. Becky با خونسردی اسب‌هایش را به قیمتِ گزاف به ترسوها فروخت. شب که فرا رسید، Amelia برای شوهرش دعا می‌کرد. او خبر نداشت که George با گلوله‌ای در قلب، در میدان افتاده است. مدتی بعد پسری به دنیا آورد و همهٔ زندگی‌اش را وقفِ او و خاطرهٔ شوهرش کرد.",
+   "who": [
+    "Amelia",
+    "George"
+   ],
+   "setting": "a battlefield at dusk seen from a distance",
+   "action": "a young wife kneels in prayer while cannons smoke far away",
+   "mood": "grief"
+  },
+  {
+   "part": "story",
+   "fa": "Becky و Rawdon در پاریس و سپس لندن زندگیِ پرزرق‌وبرقی داشتند، بی‌آنکه درآمدی درست داشته باشند. قرض می‌گرفتند و پس نمی‌دادند. او با کمکِ لردی پیر و قدرتمند به نامِ استاین تا دربارِ پادشاه هم راه یافت. پسرِ کوچکش اما از مهرِ مادر بی‌بهره بود و تنها پدر دوستش داشت.",
+   "who": [
+    "Becky",
+    "Rawdon"
+   ],
+   "setting": "a fashionable small house in London at night",
+   "action": "a woman entertains noblemen while her husband plays cards",
+   "mood": "glittering"
+  },
+  {
+   "part": "story",
+   "fa": "شبی Rawdon، که به خاطرِ بدهی بازداشت شده بود، زودتر از انتظار آزاد شد و به خانه برگشت. همسرش را تنها با لرد استاین دید، غرق در جواهراتی که آن مرد داده بود. مرد را زد و زیورها را به سویش پرت کرد. پول‌هایی هم پیدا شد که زن از او پنهان کرده بود. Rawdon برای کار به جزیره‌ای دوردست رفت و دیگر هرگز برنگشت. پسرشان را خانوادهٔ برادرش بزرگ کردند.",
+   "who": [
+    "Becky",
+    "Rawdon"
+   ],
+   "setting": "a drawing room with a woman wearing jewels",
+   "action": "a husband bursts through the door and finds his wife with an old lord",
+   "mood": "exposed"
+  },
+  {
+   "part": "story",
+   "fa": "Amelia روزهای سختی داشت. پدر و مادرش در تنگدستی بودند و او سرانجام ناچار شد پسرش را به پدربزرگِ ثروتمندش بسپارد تا آینده‌ای داشته باشد. Dobbin از دور، بی‌نام، کمک می‌کرد و سال‌ها در هند خدمت می‌کرد. او هیچ‌گاه از عشقش دست برنداشت. وقتی پدربزرگ مرد، ارثی به نوه رسید و گرهِ زندگیِ مادر گشوده شد.",
+   "who": [
+    "Amelia"
+   ],
+   "setting": "a small shabby house with a child",
+   "action": "a mother tearfully dresses her son to send him away",
+   "mood": "sacrifice"
+  },
+  {
+   "part": "story",
+   "fa": "Dobbin به انگلستان برگشت و همراهِ Amelia به آلمان سفر کرد. آنجا به Becky برخوردند که حالا آواره و بدنام بود. Amelia از سرِ دلسوزی پناهش داد. Dobbin هشدار داد، اما زن نپذیرفت. مرد که از سال‌ها انتظارِ بی‌پاسخ خسته شده بود، گفت عشقم را بیش از ارزشت خرج کردم و راهش را گرفت که برود.",
+   "who": [
+    "Amelia",
+    "Dobbin",
+    "Becky"
+   ],
+   "setting": "a German resort hotel",
+   "action": "a tall officer says farewell to a gentle widow",
+   "mood": "turning"
+  },
+  {
+   "part": "story",
+   "fa": "اینجا Becky کاری کرد که از او انتظار نمی‌رفت. همان نامهٔ شبِ رقص را نشان داد تا دوستش بداند شوهری که سال‌ها می‌پرستید، به او وفادار نبوده است. بتِ خیالیِ Amelia فرو ریخت. او که پیش‌تر برای Dobbin نامه فرستاده بود، دوباره او را دید و آن دو سرانجام ازدواج کردند.",
+   "who": [
+    "Becky",
+    "Amelia"
+   ],
+   "setting": "a hotel room with an old letter on the table",
+   "action": "one woman shows a letter to another who covers her face",
+   "mood": "truth"
+  },
+  {
+   "part": "story",
+   "fa": "Becky جوزف را دوباره به دامِ خود کشید و بخشِ بزرگی از دارایی‌اش را در دست گرفت. آن مرد با ترس زندگی کرد و اندکی بعد مرد. زن با پولِ بیمه‌اش زندگیِ آبرومندی ساخت و در کارهای خیریه دیده می‌شد. خوانندگان هنوز از خود می‌پرسند که او در مرگِ آن مرد دست داشت یا نه.",
+   "who": [
+    "Becky"
+   ],
+   "setting": "a charity fair stall with ribbons",
+   "action": "an elegant woman smiles behind a table as old friends turn away",
+   "mood": "ironic"
+  },
+  {
+   "part": "analysis",
+   "fa": "Thackeray دنیایی را به بازاری تشبیه می‌کند که همه‌چیز در آن خریدوفروش می‌شود. Becky بی‌رحم است، اما بازاری که او را ساخته هم بی‌رحم است. Amelia خوب است، ولی سال‌ها به خیالی دل می‌بندد. نویسنده هیچ قهرمانِ بی‌عیبی نمی‌سازد و ما را هم تماشاگرِ بی‌گناه نمی‌داند.",
+   "who": [],
+   "setting": "",
+   "action": "a puppet theater box with a closed curtain",
+   "mood": "a writer's desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌پرسد آنچه برایش می‌دویم واقعاً ارزشش را دارد یا نه. مقام و زرق‌وبرق زود رنگ می‌بازند. وفاداری کمیاب و گران‌بهاست. قدرِ آن را بدان.",
+   "who": [],
+   "setting": "",
+   "action": "a gilded mask on a market stall",
+   "mood": "an empty fairground at dusk"
+  }
+ ],
+ "question": "اگر هیچ پشتوانه‌ای نداشته باشی و دنیا فقط به پول و مقام احترام بگذارد، برای بالا رفتن تا کجا پیش می‌روی؟"
+}

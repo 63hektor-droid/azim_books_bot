@@ -1,0 +1,189 @@
+{
+ "title_en": "North and South",
+ "title_fa": "شمال و جنوب",
+ "era": "1850s England, southern village and northern mill town",
+ "characters": [
+  {
+   "name": "Margaret",
+   "look_en": "tall dignified young woman of nineteen, dark eyes, thick black hair, proud calm face, dark blue victorian dress"
+  },
+  {
+   "name": "Thornton",
+   "look_en": "tall strong mill owner of thirty, severe handsome face, gray blue eyes, dark hair, black frock coat"
+  },
+  {
+   "name": "Higgins",
+   "look_en": "wiry weaver of forty, sharp eyes, stubbled chin, rough brown jacket and cap"
+  },
+  {
+   "name": "Bessy",
+   "look_en": "frail sick girl of nineteen, thin pale face, large eyes, gray shawl"
+  },
+  {
+   "name": "Hale",
+   "look_en": "gentle anxious former clergyman of fifty, soft gray hair, mild eyes, worn black coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Margaret در روستایی سرسبز در جنوبِ انگلستان با پدر و مادرش آرام زندگی می‌کرد. روزی پدرش، که کشیش بود، گفت دچارِ تردیدِ دینی شده و نمی‌تواند به کارش ادامه دهد. خانواده ناچار شدند به میلتون، شهرِ صنعتی و دودآلودِ شمال، بروند، جایی که او به تدریسِ خصوصی مشغول شود.",
+   "who": [
+    "Margaret",
+    "Hale"
+   ],
+   "setting": "a rose covered village rectory",
+   "action": "a father speaks with difficulty to his daughter in the garden",
+   "mood": "upheaval"
+  },
+  {
+   "part": "story",
+   "fa": "یکی از شاگردانِ پدر، Thornton بود، صاحبِ کارخانهٔ پنبه که از فقر خود را بالا کشیده بود. Margaret دید که او کارگری را به خاطرِ پیپ کشیدن در انبار کتک زد. او را خشن و پول‌پرست پنداشت. مرد هم دختر را مغرور دانست، هرچند از همان اول نتوانست فراموشش کند.",
+   "who": [
+    "Margaret",
+    "Thornton"
+   ],
+   "setting": "a cotton mill yard full of white fluff",
+   "action": "a proud young woman watches a stern man shout at a worker",
+   "mood": "hostile"
+  },
+  {
+   "part": "story",
+   "fa": "Margaret کم‌کم با کارگری به نام Higgins و دخترِ بیمارش Bessy دوست شد. دختر از سال‌ها نفس کشیدن در غبارِ پنبه، ریه‌هایش ویران شده بود. از خلالِ این دوستی، رنج و غرورِ کارگران را شناخت و دید شهرِ زشت، آدم‌هایی دوست‌داشتنی دارد.",
+   "who": [
+    "Margaret",
+    "Higgins",
+    "Bessy"
+   ],
+   "setting": "a narrow smoky street with brick houses",
+   "action": "a young lady sits beside a sick girl in a poor room",
+   "mood": "compassion"
+  },
+  {
+   "part": "story",
+   "fa": "او بارها با Thornton بحث کرد. مرد می‌گفت کارفرما فقط مزد بدهکار است و زندگیِ کارگر به خودش مربوط است. دختر می‌گفت آدم‌ها به هم وابسته‌اند و نمی‌توانند چشم بر رنجِ یکدیگر ببندند. هیچ‌کدام تسلیم نشدند، اما هر دو به فکر فرو رفتند.",
+   "who": [
+    "Thornton",
+    "Margaret"
+   ],
+   "setting": "a dinner table in a rich mill house",
+   "action": "a young woman argues about workers while a mill owner listens",
+   "mood": "debate"
+  },
+  {
+   "part": "story",
+   "fa": "اعتصابی سخت درگرفت و مالک کارگرانی از ایرلند آورد. جمعیتِ خشمگین جلوی خانه‌اش ریختند. Margaret از او خواست پایین برود و مثلِ مرد با آن‌ها حرف بزند. وقتی خطر بالا گرفت، خود را سپرِ او کرد و سنگی به سرش خورد. سربازان رسیدند و مردم پراکنده شدند.",
+   "who": [
+    "Margaret",
+    "Thornton"
+   ],
+   "setting": "the front steps of a mill house with an angry crowd",
+   "action": "a woman shields a man with her arms as stones fly",
+   "mood": "danger"
+  },
+  {
+   "part": "story",
+   "fa": "مرد گمان کرد این کار از سرِ عشق بوده و روزِ بعد خواستگاری کرد. Margaret با رنجیدگی رد کرد و گفت برای هر انسانی همان کار را می‌کردم. مرد زخمی و دلشکسته رفت، اما گفت دوستت خواهم داشت و از تو چیزی نمی‌خواهم.",
+   "who": [
+    "Thornton",
+    "Margaret"
+   ],
+   "setting": "a parlor with afternoon light",
+   "action": "a man offers his heart and a woman turns coldly away",
+   "mood": "refused"
+  },
+  {
+   "part": "story",
+   "fa": "مادرِ Margaret سخت بیمار شد. برادرش فردریک، که به خاطرِ شورشی در نیروی دریایی تحتِ تعقیب بود، پنهانی برای دیدارِ آخر آمد. اگر دستگیر می‌شد، اعدامش می‌کردند. مادر در آرامش درگذشت و خواهر باید برادر را بی‌صدا بیرون می‌فرستاد.",
+   "who": [
+    "Margaret",
+    "Hale"
+   ],
+   "setting": "a dim sickroom at night",
+   "action": "a daughter cares for her dying mother while a brother arrives secretly",
+   "mood": "secret"
+  },
+  {
+   "part": "story",
+   "fa": "در ایستگاهِ قطار، هنگامِ بدرقه، Thornton آن‌ها را دید و خیال کرد مردِ دیگری دلدارِ اوست. درگیریِ کوچکی هم پیش آمد که بعداً مردی بر اثرِ آن مرد. Margaret برای حفظِ برادر به پلیس دروغ گفت که آنجا نبوده است. Thornton که قاضیِ شهر بود، پرونده را بست تا آبرویش بماند.",
+   "who": [
+    "Margaret",
+    "Thornton"
+   ],
+   "setting": "a railway station at dusk",
+   "action": "a woman embraces a young man while another man watches from the road",
+   "mood": "misunderstood"
+  },
+  {
+   "part": "story",
+   "fa": "او دروغش را می‌دانست و همین Margaret را شرمنده کرد. تازه فهمید نظرِ این مرد چقدر برایش مهم است. اما نمی‌توانست راز را بگوید. میانشان دیواری از سوءتفاهم ماند.",
+   "who": [
+    "Margaret",
+    "Thornton"
+   ],
+   "setting": "a rainy street",
+   "action": "a man passes a woman with a stern face while she lowers her eyes",
+   "mood": "shame"
+  },
+  {
+   "part": "story",
+   "fa": "Bessy مرد و اعتصاب شکست خورد. Higgins برای سیر کردنِ بچه‌های دوستی که جان داده بود، به کار احتیاج داشت. با پافشاریِ Margaret سراغِ همان کارخانه‌دار رفت. مرد پس از تردید استخدامش کرد و کم‌کم با هم ناهارخوریِ مشترکی برای کارگران راه انداختند. کارفرما و کارگر، انسانِ پشتِ چهرهٔ هم را دیدند.",
+   "who": [
+    "Higgins",
+    "Thornton"
+   ],
+   "setting": "a mill doorway with two men talking",
+   "action": "a proud worker removes his cap before a mill owner",
+   "mood": "reconciling"
+  },
+  {
+   "part": "story",
+   "fa": "پدرِ Margaret هم درگذشت و او به لندن نزدِ خویشان برگشت. دوستِ پدر، آقای بل، دارایی‌اش را برای او گذاشت. او که زمانی جنوب را بهشت می‌دانست، دید دلش برای آن شهرِ پردود تنگ شده است.",
+   "who": [
+    "Margaret",
+    "Hale"
+   ],
+   "setting": "a London drawing room by a window",
+   "action": "a lonely woman in black gazes out",
+   "mood": "loss"
+  },
+  {
+   "part": "story",
+   "fa": "بحرانِ بازار، Thornton را به ورشکستگی کشاند. او حاضر نشد با پولِ دیگران قمار کند و کارخانه را از دست داد. در همان حال از Higgins شنید که زن برادری دارد و مردِ آن شبِ ایستگاه، برادرش بوده است.",
+   "who": [
+    "Thornton"
+   ],
+   "setting": "a silent mill with still machines",
+   "action": "a tired man stands alone among stopped looms",
+   "mood": "ruin"
+  },
+  {
+   "part": "story",
+   "fa": "Margaret، که حالا مالکِ زمینِ کارخانه بود، پیشنهاد کرد سرمایه‌ای به او بسپارد تا کارش را از نو آغاز کند، به شکلِ یک قراردادِ تجاری. مرد دستش را گرفت و فهمید دلِ او هم دگرگون شده است. او گل‌هایی را نشان داد که از روستای کودکیِ دختر چیده بود. سرانجام به هم رسیدند.",
+   "who": [
+    "Margaret",
+    "Thornton"
+   ],
+   "setting": "a quiet study with papers on a table",
+   "action": "a woman offers documents and a man takes her hand",
+   "mood": "union"
+  },
+  {
+   "part": "analysis",
+   "fa": "Gaskell نشان می‌دهد که دشمنی بیشتر از ندانستن برمی‌خیزد. کارفرما و کارگر، زن و مرد، شمال و جنوب، وقتی رو در رو حرف بزنند، یکدیگر را دیگرگونه می‌بینند. غرور هر دو طرف را کور می‌کند و همدلی راه باز می‌کند.",
+   "who": [],
+   "setting": "",
+   "action": "a rose beside a tuft of white cotton",
+   "mood": "a window over mill chimneys"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید پیش از داوری، زندگیِ دیگری را ببین. گفت‌وگو دیوارها را کوتاه می‌کند. به هم نیاز داریم.",
+   "who": [],
+   "setting": "",
+   "action": "two hands over a cotton flower",
+   "mood": "a mill town at sunrise"
+  }
+ ],
+ "question": "اگر از دنیایی آرام به شهری پردود پرتاب شوی، دربارهٔ آدم‌هایش چقدر زود داوری می‌کنی؟"
+}

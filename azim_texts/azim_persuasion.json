@@ -1,0 +1,154 @@
+{
+ "title_en": "Persuasion",
+ "title_fa": "ترغیب",
+ "era": "1814 England, Somerset, Lyme and Bath",
+ "characters": [
+  {
+   "name": "Anne",
+   "look_en": "slender woman of twenty seven, soft dark eyes, pale gentle face, brown hair parted and pinned, simple lavender regency gown"
+  },
+  {
+   "name": "Wentworth",
+   "look_en": "handsome naval captain of thirty one, weathered tanned face, bright hazel eyes, dark hair, navy blue naval coat"
+  },
+  {
+   "name": "Walter",
+   "look_en": "vain baronet of fifty four, carefully curled gray hair, smooth face, rich plum coat and white cravat"
+  },
+  {
+   "name": "Louisa",
+   "look_en": "lively girl of nineteen, rosy cheeks, auburn curls, yellow gown"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "آقای Walter، اشراف‌زاده‌ای خودشیفته، بیش از درآمدش خرج می‌کرد و زیرِ بارِ قرض رفته بود. دخترِ دومش، Anne، عاقل و مهربان بود، اما در خانه کسی به حرفش اعتنا نمی‌کرد. سرانجام ناچار شدند عمارتِ خانوادگی را اجاره بدهند و به شهرِ باث بروند. مستأجرِ تازه، دریاسالاری بود که همسرش خواهرِ مردی آشنا بود.",
+   "who": [
+    "Walter",
+    "Anne"
+   ],
+   "setting": "a grand hall with many mirrors",
+   "action": "a vain man admires himself while a quiet daughter holds account books",
+   "mood": "vain"
+  },
+  {
+   "part": "story",
+   "fa": "آن آشنا، Wentworth بود. هشت سال پیش، Anne نوزده‌ساله با او نامزد شده بود. مرد آن زمان نه ثروتی داشت و نه مقامی. بانو راسل، که برای دختر جای مادر بود، او را قانع کرد که این ازدواج نسنجیده است. Anne نامزدی را به هم زد و از آن روز دیگر دلش شکوفا نشد.",
+   "who": [
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "a garden in memory with soft light",
+   "action": "a young woman turns away from a young officer in sorrow",
+   "mood": "regret"
+  },
+  {
+   "part": "story",
+   "fa": "حالا Wentworth ناخدایی ثروتمند و سرشناس بود. Anne برای مدتی پیشِ خواهرِ کوچکش ماند و آنجا دوباره با او روبه‌رو شد. مرد سرد و رسمی رفتار می‌کرد و گفته بود Anne آن‌قدر عوض شده که نشناخته‌اش. او که زنی بااراده می‌خواست، به Louisa، دخترِ پرشورِ همسایه، توجه نشان می‌داد.",
+   "who": [
+    "Anne",
+    "Wentworth",
+    "Louisa"
+   ],
+   "setting": "a country drawing room with a piano",
+   "action": "a captain laughs with lively girls while a quiet woman plays",
+   "mood": "painful"
+  },
+  {
+   "part": "story",
+   "fa": "با این حال، گاهی نشانه‌ای دیده می‌شد. وقتی کودکی از سر و کولِ Anne بالا می‌رفت، ناخدا بی‌صدا او را برداشت. روزی که از پیاده‌روی خسته بود، ترتیبی داد تا سوارِ کالسکه شود. او هنوز نمی‌توانست به رنجِ این زن بی‌اعتنا باشد.",
+   "who": [
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "a country lane with a carriage",
+   "action": "a man silently helps a tired woman into a carriage",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "گروه به شهرِ ساحلیِ لایم رفت. Louisa با اصرار از بالای پله‌ها پرید تا ناخدا او را بگیرد و با سر به سنگ خورد. همه دست‌وپایشان را گم کردند. تنها Anne خونسرد ماند، پزشک خواست و کارها را سامان داد. Wentworth دید قوتِ واقعی چیست و فهمید لجاجت با استواری فرق دارد.",
+   "who": [
+    "Louisa",
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "stone steps on a sea wall in wind",
+   "action": "a girl lies senseless on the stones while a woman takes charge",
+   "mood": "crisis"
+  },
+  {
+   "part": "story",
+   "fa": "Anne به باث نزدِ پدر رفت. آنجا آقای الیوت، وارثِ عنوانِ پدر، که سال‌ها از خانواده بریده بود، دوباره نزدیک شده بود و به او توجه می‌کرد. بانو راسل امیدوار بود این دو ازدواج کنند. اما دوستی قدیمی و بیمار فاش کرد که او مردی بی‌رحم و حسابگر است که فقط نگرانِ از دست دادنِ عنوان است.",
+   "who": [
+    "Anne",
+    "Walter"
+   ],
+   "setting": "a fashionable room in Bath",
+   "action": "a vain father welcomes a smooth gentleman while a daughter watches doubtfully",
+   "mood": "suspicious"
+  },
+  {
+   "part": "story",
+   "fa": "خبر رسید Louisa با افسرِ دیگری که در دورانِ بیماری کنارش بود، نامزد شده است. Wentworth آزاد شد و به باث آمد. در کنسرت خواست با Anne حرف بزند، اما دیدنِ آقای الیوت کنارِ او حسادتش را برانگیخت و با دلخوری رفت. Anne از همین حسادت فهمید هنوز دوستش دارد.",
+   "who": [
+    "Wentworth",
+    "Anne"
+   ],
+   "setting": "a concert hall with chandeliers",
+   "action": "a captain stands stiff and jealous near a woman",
+   "mood": "jealousy"
+  },
+  {
+   "part": "story",
+   "fa": "روزی در مهمانخانه، Anne با دوستی دربارهٔ وفاداری بحث می‌کرد. گفت زنان حتی وقتی امیدی نمانده، دیرتر فراموش می‌کنند. Wentworth که پشتِ میزی نامه می‌نوشت، همه را شنید. قلم از دستش افتاد و بر کاغذِ دیگری نوشت که جانش را شنیده‌هایش شکافته و هشت سال است جز او کسی را نخواسته است.",
+   "who": [
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "a hotel room with a writing desk",
+   "action": "a woman speaks quietly while a man drops his pen",
+   "mood": "confession"
+  },
+  {
+   "part": "story",
+   "fa": "نامه را به دستش داد و بیرون رفت. Anne با دلِ لرزان خواند و کمی بعد در خیابان به او رسید. در کوچه‌ای خلوت، همه‌چیز را گفتند: غرور، رنج و سوءتفاهم. او گفت کاش همان دو سال بعد که وضعم خوب شده بود، دوباره خواستگاری می‌کردم.",
+   "who": [
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "a quiet gravel walk in a town",
+   "action": "two people walk arm in arm talking happily",
+   "mood": "joy"
+  },
+  {
+   "part": "story",
+   "fa": "این بار کسی مخالفت نکرد، چون مرد ثروتمند و محترم بود. بانو راسل هم پذیرفت که اشتباه داوری کرده است. Anne همسرِ دریانورد شد و با افتخار، نگرانیِ جنگ‌های آینده را به جان خرید.",
+   "who": [
+    "Anne",
+    "Wentworth"
+   ],
+   "setting": "a ship seen from a harbor window",
+   "action": "a naval couple stand together watching the sea",
+   "mood": "fulfilled"
+  },
+  {
+   "part": "analysis",
+   "fa": "Austen نشان می‌دهد که گوش دادن به نصیحت خوب است، اما نباید جای دلِ سنجیدهٔ خودِ آدم را بگیرد. وفاداریِ آرام، سال‌ها دوام می‌آورد. ارزشِ آدم به لقب و آینه نیست، به رفتارِ او در روزِ سختی است.",
+   "who": [],
+   "setting": "",
+   "action": "an old letter and a naval button",
+   "mood": "a window by the sea"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید فرصتِ دوباره ممکن است. غرور را کنار بگذار. حرفِ دلت را بزن.",
+   "who": [],
+   "setting": "",
+   "action": "a ribbon tied around old letters",
+   "mood": "a calm harbor"
+  }
+ ],
+ "question": "اگر روزی با حرفِ دیگران عشقت را رد کرده باشی، آیا فرصتِ دوباره را می‌شناسی؟"
+}
