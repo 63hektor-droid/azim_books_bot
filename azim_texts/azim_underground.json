@@ -1,0 +1,177 @@
+{
+ "title_en": "Notes from Underground",
+ "era": "1860s Saint Petersburg",
+ "characters": [
+  {
+   "name": "Narrator",
+   "look_en": "thin man of forty, sallow sickly face, untidy dark hair, bitter narrow eyes, stubbly chin, hunched posture, worn frayed brown dressing gown, when young a shabby green civil service coat"
+  },
+  {
+   "name": "Liza",
+   "look_en": "young woman of twenty, pale oval face, serious gray eyes, straight light brown hair, shy mouth, plain dark brown dress with a knitted shawl"
+  },
+  {
+   "name": "Zverkov",
+   "look_en": "confident officer of twenty four, ruddy handsome face, glossy brown hair, thick mustache, proud chin, bright green officer uniform with gold epaulettes"
+  },
+  {
+   "name": "Apollon",
+   "look_en": "solemn old servant of sixty, gray slicked hair, large nose, pursed lips, long black buttoned servant coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "مردی چهل‌ساله در اتاقی محقر در سن‌پترزبورگ می‌نویسد. او کارمندی بازنشسته است که ارثِ کوچکی به او رسیده و از دنیا کنار کشیده است. خودش را بیمار، بدخواه و ناخوشایند می‌خواند و حتی نزدِ پزشک نمی‌رود، آن هم از سرِ لج. نامش را هیچ‌وقت نمی‌فهمیم. او می‌گوید بیست سال است در همین زیرزمینِ ذهنش زندگی می‌کند. در این زیرزمین، تنها همدمش فکرهای خودش است و با خوانندگانِ خیالی بحث می‌کند.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a dim basement room with a single candle",
+   "action": "a bitter man sits hunched at a small table writing",
+   "mood": "gloomy"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی کارمند بود، با ارباب‌رجوع تندی می‌کرد و از آزارِ کوچکشان لذت می‌برد. اما می‌گوید در دلش بدجنسِ کاملی هم نبود. نه توانست آدمِ خوبی شود، نه آدمِ بد، نه قهرمان، نه حتی یک حشره. به گفتهٔ او، آگاهیِ زیاد خودش یک بیماری است، چون آدمِ پرفکر در هر تصمیمی هزار تردید پیدا می‌کند و دست از عمل می‌کشد. از دندان‌درد هم مثال می‌زند و می‌گوید آدم گاهی از ناله کردنش هم لذت می‌برد.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a government office with tall stacks of papers",
+   "action": "a clerk glares rudely at a visitor across his desk",
+   "mood": "petty"
+  },
+  {
+   "part": "story",
+   "fa": "او با کسانی که می‌گویند عقل و علم روزی انسان را کاملاً خوشبخت می‌کند، سرِ جنگ دارد. اگر همه‌چیز با حساب معلوم شود، آدم دیگر چیزی جز کلیدِ پیانو نیست. انسان گاهی برای اثباتِ آزادی‌اش، به ضررِ خودش عمل می‌کند. دو ضربدر دو می‌شود چهار، اما به نظرِ او، دو ضربدر دو که پنج شود هم گاهی دلپذیر است. او دیوارِ سختِ قوانینِ طبیعت را می‌بیند، اما حاضر نیست سر به آن خم کند.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a room with a brick wall seen through a window",
+   "action": "the man stares at a blank wall with a sneer",
+   "mood": "defiant"
+  },
+  {
+   "part": "story",
+   "fa": "برفِ خیس می‌بارد و همین او را به یادِ خاطره‌ای از شانزده سال پیش می‌اندازد. آن زمان جوانی بیست‌وچند ساله، تنها و مغرور بود. از همکارانش بیزار بود و همزمان در حسرتِ توجهشان می‌سوخت. شب‌ها کتاب می‌خواند و در خیال قهرمان می‌شد، اما روز بعد دوباره از نگاهِ مردم فرار می‌کرد. خودش می‌گوید شاید عقل چیزِ خوبی باشد، اما فقط بخشی از زندگی است و خواستن، همهٔ آن.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "falling wet snow outside a basement window",
+   "action": "the man watches sleet and begins to remember",
+   "mood": "memory"
+  },
+  {
+   "part": "story",
+   "fa": "روزی افسری در قهوه‌خانه‌ای بی‌آنکه نگاهش کند، مثلِ شیئی جابه‌جایش کرد و رد شد. این تحقیر سال‌ها در جانش ماند. بارها نقشه کشید که در خیابان راه ندهد و شانه به شانهٔ او بزند. حتی پول قرض کرد تا یقهٔ بهتری بخرد. سرانجام به افسر تنه زد و خودش را پیروز دانست، هرچند آن مرد حتی متوجه نشد. حتی از چهرهٔ خودش بیزار بود و می‌کوشید هنگامِ حرف زدن باوقار به نظر برسد.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a busy city avenue with carriages and crowds",
+   "action": "a shabby clerk bumps shoulder to shoulder with a tall officer",
+   "mood": "obsessive"
+  },
+  {
+   "part": "story",
+   "fa": "بعد سراغِ هم‌کلاسی‌های قدیمی رفت که برای Zverkov، افسرِ محبوب و خوش‌شانس، مهمانیِ خداحافظی ترتیب می‌دادند. با آنکه از او متنفر بود و کسی هم دعوتش نمی‌کرد، اصرار کرد همراهشان باشد. سرِ میز تحقیرش کردند، او هم با حرفی زهرآلود همه را رنجاند. بعد ساعت‌ها کنارِ میز قدم زد تا کسی نگاهش کند. هر بار در آخرین لحظه عقب می‌کشید و خودش را برای این ترس سرزنش می‌کرد.",
+   "who": [
+    "Narrator",
+    "Zverkov"
+   ],
+   "setting": "a restaurant private dining room",
+   "action": "former schoolmates drink and laugh while one sits apart",
+   "mood": "humiliated"
+  },
+  {
+   "part": "story",
+   "fa": "دوستانش او را جا گذاشتند و رفتند. او مقداری پول از یکی قرض گرفت تا دنبالشان برود، با این خیال که یا آن‌ها به پایش می‌افتند یا سیلی به صورتِ Zverkov می‌زند. در راه، برفِ خیس می‌بارید و خیالاتِ انتقام در سرش می‌چرخید. اما وقتی رسید، آن‌ها رفته بودند و او خود را در خانه‌ای بدنام یافت. او می‌خواست هم بخشی از آن جمع باشد و هم از بالا نگاهشان کند، و هیچ‌کدام نشد.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a snowy night street with a sleigh",
+   "action": "the man urges a sleigh driver through falling snow with clenched fists",
+   "mood": "wild"
+  },
+  {
+   "part": "story",
+   "fa": "آنجا با دختری به نام Liza آشنا شد. برای آنکه بر کسی قدرت پیدا کند، در تاریکی برایش از آیندهٔ تلخِ چنین زندگی، از بیماری و تنهایی و از خانواده‌ای که می‌توانست داشته باشد حرف زد. کلماتش چنان دقیق بود که دختر به گریه افتاد. مرد ناگهان دلسوز شد و نشانیِ خانه‌اش را به او داد. سورچی را به تندی راه می‌برد و انگار با هر ضربهٔ برف، خشمش تیزتر می‌شد.",
+   "who": [
+    "Narrator",
+    "Liza"
+   ],
+   "setting": "a small dim room with a single lamp",
+   "action": "the man speaks earnestly while a young woman listens with lowered eyes",
+   "mood": "intense"
+  },
+  {
+   "part": "story",
+   "fa": "روزهای بعد از آنکه Liza بیاید، وحشت داشت. می‌ترسید خانهٔ فقیرانه و لباسِ کهنه‌اش را ببیند و قهرمانِ آن شب دروغ از آب درآید. با خدمتکارِ پیرش Apollon هم سرِ مزد دعوا راه انداخت و از نگاهِ سردِ او خشمگین شد. گاهی هم در خیال، نجات‌دهندهٔ دختر می‌شد. Liza در سکوت گوش می‌داد و نشانِ آن نامهٔ عاشقانه‌ای را داشت که با شرم نشانش داد.",
+   "who": [
+    "Narrator",
+    "Apollon"
+   ],
+   "setting": "a shabby apartment with a torn sofa",
+   "action": "the master argues with his silent servant over wages",
+   "mood": "anxious"
+  },
+  {
+   "part": "story",
+   "fa": "درست وقتی در حالِ داد زدن سرِ خدمتکار بود، Liza رسید. مرد شرمنده شد، بعد از شرمندگی خشمگین شد و همهٔ زهرِ دلش را بیرون ریخت. گفت آن شب فقط می‌خواسته او را تحقیر کند، چون خودش تحقیر شده بود. گفت دلسوزی‌اش دروغ بوده است. هر صدای پله‌ها دلش را می‌لرزاند و از خودش می‌پرسید آن شب چرا آن‌قدر حرف زده است.",
+   "who": [
+    "Narrator",
+    "Liza"
+   ],
+   "setting": "a shabby apartment doorway",
+   "action": "a young woman steps in as the man stands in his torn dressing gown",
+   "mood": "raw"
+  },
+  {
+   "part": "story",
+   "fa": "Liza به جای رنجیدن، چیزی را فهمید که او پنهان می‌کرد: اینکه خودش هم سخت بدبخت است. او را در آغوش گرفت و مرد به گریه افتاد و گفت نمی‌گذارند خوب باشم. اما همین نزدیکی برایش تحمل‌ناپذیر شد. حس کرد جایشان عوض شده و حالا او ضعیف است. دختر خاموش ایستاده بود و نمی‌دانست با این مردِ لرزان چه کند.",
+   "who": [
+    "Narrator",
+    "Liza"
+   ],
+   "setting": "the same room in twilight",
+   "action": "the woman embraces the crouching man who weeps",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "برای بازپس گرفتنِ برتری، پولی در دستِ دختر گذاشت، بی‌رحمانه‌ترین کاری که می‌توانست. Liza آن را روی میز انداخت و رفت. مرد پشیمان دنبالش دوید و در برف صدایش زد، اما دیگر پیدایش نکرد و هرگز هم ندید. بعد با خود گفت شاید همان رنج برایش بهتر باشد. برای اولین بار کسی او را بی‌نقاب دیده بود و با این حال نرانده بود.",
+   "who": [
+    "Narrator",
+    "Liza"
+   ],
+   "setting": "a snowy stairway and empty street at night",
+   "action": "the man runs out calling while footprints fade in wet snow",
+   "mood": "regret"
+  },
+  {
+   "part": "story",
+   "fa": "سال‌ها گذشته و آن خاطره هنوز آزارش می‌دهد. او اعتراف می‌کند که فقط همان چیزی را تا آخر پیش برده که دیگران جرئتِ نیمه‌کردنش را هم ندارند. می‌گوید ما از زندگیِ واقعی دور افتاده‌ایم و به کتاب‌ها چسبیده‌ایم. و نویسنده می‌گوید یادداشت‌ها هنوز تمام نشده‌اند. آن لحظه می‌توانست آغازِ زندگیِ تازه‌ای باشد، اما او از پذیرفتنش ناتوان بود.",
+   "who": [
+    "Narrator"
+   ],
+   "setting": "a basement room with scattered pages",
+   "action": "the old man lays down his pen and looks away",
+   "mood": "hollow"
+  },
+  {
+   "part": "analysis",
+   "fa": "Dostoevsky آدمی را نشان می‌دهد که آزادی می‌خواهد، اما از محبت می‌ترسد. غرورِ زخمی به آسانی دیگری را زخمی می‌کند. فکرِ بی‌پایان، اگر به مهر و عمل نرسد، به زندان تبدیل می‌شود. حتی نوشتن هم تسکینش نمی‌دهد، ولی انگار راهی جز آن نمی‌شناسد.",
+   "who": [],
+   "setting": "",
+   "action": "a crumpled page and a burnt out candle",
+   "mood": "a basement desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید انسان فقط حسابگر نیست. گاهی خودش دشمنِ خوشبختیِ خویش است. درِ دلت را نبند.",
+   "who": [],
+   "setting": "",
+   "action": "an open door with light into a dark room",
+   "mood": "a basement entrance"
+  }
+ ],
+ "question": "اگر بدانی راهِ خوشبختی کدام است، آیا ممکن است از سرِ لج، راهِ رنج را انتخاب کنی؟"
+}

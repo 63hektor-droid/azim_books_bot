@@ -1,0 +1,182 @@
+{
+ "title_en": "The Idiot",
+ "era": "1860s Russia, Saint Petersburg and Pavlovsk",
+ "characters": [
+  {
+   "name": "Myshkin",
+   "look_en": "slender young man of twenty six, pale thin face, large gentle blue eyes, light fair hair, small pointed fair beard, thin gray traveling cloak with a hood"
+  },
+  {
+   "name": "Rogozhin",
+   "look_en": "sturdy man of twenty seven, curly black hair, small fiery gray eyes, high cheekbones, broad nose, mocking mouth, heavy black fur collared coat"
+  },
+  {
+   "name": "Nastasya",
+   "look_en": "beautiful woman of twenty five, pale skin, deep dark eyes, thick dark brown hair, proud sad mouth, dark plum silk gown"
+  },
+  {
+   "name": "Aglaya",
+   "look_en": "young woman of twenty, fresh rosy face, bright clear eyes, light brown braided hair, firm chin, white summer dress with a blue sash"
+  },
+  {
+   "name": "Ganya",
+   "look_en": "handsome ambitious man of twenty eight, neat blond hair, narrow mustache and goatee, sharp gray eyes, tight smile, smart dark blue frock coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "قطاری مه‌آلود به سن‌پترزبورگ نزدیک می‌شد. شاهزاده Myshkin، جوانی که سال‌ها در سوئیس برای بیماریِ صرع درمان شده بود، با بقچه‌ای کوچک برمی‌گشت. روبه‌رویش Rogozhin، پسرِ تاجری که ارثِ هنگفتی به او رسیده بود، نشسته بود. Rogozhin با شوری دیوانه‌وار از زنی به نام Nastasya گفت که دل از او برده بود. این آشنایی سرنوشتِ هر دو را به هم گره زد. بیرون پنجره هوا سرد و نمناک بود و او جز لبخندی ساده، دارایی‌ای نداشت.",
+   "who": [
+    "Myshkin",
+    "Rogozhin"
+   ],
+   "setting": "a railway carriage on a foggy November morning",
+   "action": "two young men sit facing each other and talk",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "Myshkin به خانهٔ ژنرال اپانچین رفت که همسرش از خویشانِ دورِ او بود. سادگی و راستی‌اش اول همه را به خنده انداخت، اما زود دل‌هایشان را برد. دخترِ کوچک، Aglaya، کنجکاوِ او شد. منشیِ ژنرال، Ganya، قرار بود در برابرِ پولی کلان با Nastasya ازدواج کند، در حالی که دلش جای دیگری بود. او داستانِ مردی محکوم به مرگ را گفت که لحظهٔ آخر بخشیده شد و ارزشِ هر دقیقه را فهمید.",
+   "who": [
+    "Myshkin",
+    "Aglaya",
+    "Ganya"
+   ],
+   "setting": "a general's family dining room",
+   "action": "a simple young man speaks openly while the daughters listen amused",
+   "mood": "warm"
+  },
+  {
+   "part": "story",
+   "fa": "Myshkin عکسِ Nastasya را دید و در آن چهرهٔ زیبا، رنجی عمیق خواند. او از کودکی یتیم شده و مردی ثروتمند از او سوءاستفاده کرده بود. حالا همان مرد می‌خواست با پول دادن به Ganya از دستش خلاص شود. Nastasya خود را گناهکار و بی‌ارزش می‌دانست، هرچند ستمدیده بود. این دردِ پنهان دلِ شاهزاده را لرزاند. شاهزاده گفت در این چهره غرور و رنج با هم دیده می‌شود و زیبایی‌اش می‌تواند دنیا را تکان دهد.",
+   "who": [
+    "Myshkin",
+    "Nastasya"
+   ],
+   "setting": "a desk with a framed portrait in an office",
+   "action": "the young man gazes at a woman's photograph",
+   "mood": "moved"
+  },
+  {
+   "part": "story",
+   "fa": "شبِ تولدِ Nastasya، او قرار بود جوابِ ازدواج با Ganya را بدهد. Rogozhin با بسته‌ای از صد هزار روبل سر رسید تا او را بخرد. Myshkin همان‌جا گفت که زن را پاک می‌داند و حاضر است با او ازدواج کند، و معلوم شد ارثی هم به او رسیده است. Nastasya لحظه‌ای به این مهربانی دل بست، اما خود را لایقِ او ندانست. مهمانان مبهوت مانده بودند و کسی نمی‌دانست بخندد یا بترسد.",
+   "who": [
+    "Myshkin",
+    "Nastasya",
+    "Rogozhin"
+   ],
+   "setting": "a crowded evening party with candles",
+   "action": "a rich man drops a bundle of banknotes before a proud woman",
+   "mood": "chaotic"
+  },
+  {
+   "part": "story",
+   "fa": "او پول‌ها را در آتش انداخت و به Ganya گفت اگر می‌خواهی، با دستِ خالی برشان دار. Ganya از میانِ آتش نگاه کرد، تقلا کرد و بی‌هوش افتاد. سپس زن بسته را بیرون کشید، به او سپرد و همراهِ Rogozhin رفت. گمان می‌کرد با این کار، شاهزاده را از تباه شدن نجات داده است. زن فریاد زد که هیچ‌کس نمی‌تواند او را بخرد، حتی اگر خود را فروخته بداند.",
+   "who": [
+    "Nastasya",
+    "Ganya",
+    "Rogozhin"
+   ],
+   "setting": "a fireplace with a flaming bundle of money",
+   "action": "a woman throws the packet into the fire as a man stares pale",
+   "mood": "dramatic"
+  },
+  {
+   "part": "story",
+   "fa": "ماه‌ها گذشت. Nastasya میانِ دو مرد سرگردان بود و گاه از Rogozhin می‌گریخت. Myshkin به خانهٔ تاریکِ رقیبش رفت. Rogozhin به او گفت زن تو را دوست دارد، نه مرا. آن دو صلیب‌هایشان را عوض کردند و برادر خوانده شدند. اما نگاهِ Rogozhin آرام نبود و چاقویی روی میز، ذهنِ شاهزاده را آشفته کرد. Myshkin با وجودِ ترس، باور داشت در دلِ این مرد هنوز جایی برای مهر هست.",
+   "who": [
+    "Myshkin",
+    "Rogozhin"
+   ],
+   "setting": "a dark gloomy house with heavy curtains",
+   "action": "two men exchange crosses across a table with a knife lying nearby",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "همان شب Rogozhin در راه‌پلهٔ مهمانخانه با چاقو کمین کرده بود. درست وقتی دستش بالا رفت، حملهٔ صرع سراغِ Myshkin آمد. شاهزاده با فریادی غریب بر زمین غلتید و قاتل از ترس گریخت. بیماری‌ای که همه او را به‌خاطرش خوار می‌شمردند، این بار جانش را نجات داد. پس از آن، مدتی از نظرها دور ماند و حالش کم‌کم بهتر شد.",
+   "who": [
+    "Myshkin",
+    "Rogozhin"
+   ],
+   "setting": "a narrow hotel staircase in shadow",
+   "action": "a man raises a knife as another collapses in a seizure",
+   "mood": "terror"
+  },
+  {
+   "part": "story",
+   "fa": "Myshkin برای استراحت به پاولوفسک رفت. آنجا دوستان و سودجویانی دورش جمع شدند، حتی کسانی که می‌خواستند با ادعاهای دروغ پولش را بگیرند. او با همه با گذشت رفتار کرد. Aglaya، که غرور و شور را با هم داشت، کم‌کم عاشقش شد، هرچند گاهی مسخره‌اش می‌کرد. شاهزاده هم دلش به او گرم شد و امیدِ یک زندگیِ آرام پیدا کرد. حتی وقتی او را ساده‌لوح و دیوانه خواندند، رنجیده نشد و دشمنی‌ها را به دل نگرفت.",
+   "who": [
+    "Myshkin",
+    "Aglaya"
+   ],
+   "setting": "a garden terrace in the summer town of Pavlovsk",
+   "action": "a young woman recites with shining eyes while guests sit around",
+   "mood": "blossoming"
+  },
+  {
+   "part": "story",
+   "fa": "Nastasya پنهانی به Aglaya نامه می‌نوشت و او را به ازدواج با شاهزاده تشویق می‌کرد. Aglaya خشمگین شد و خواست رو در رو با او حرف بزند. دیدار به دعوایی تلخ کشید و هر دو از Myshkin خواستند انتخاب کند. او که رنجِ Nastasya را تاب نمی‌آورد، لحظه‌ای درنگ کرد. Aglaya این درنگ را نبخشید و بیرون دوید. او نمی‌توانست هیچ‌کدام را آزار دهد، و همین ناتوانی به هر دو ضربه زد.",
+   "who": [
+    "Myshkin",
+    "Aglaya",
+    "Nastasya"
+   ],
+   "setting": "a small room in evening light",
+   "action": "two women face each other while the young man hesitates between them",
+   "mood": "torn"
+  },
+  {
+   "part": "story",
+   "fa": "شاهزاده حالا قرار بود با Nastasya ازدواج کند، بیشتر از سرِ دلسوزی تا عشق. روزِ عروسی، زن در لباسِ سفید تا درِ کلیسا آمد، اما ناگهان Rogozhin را میانِ جمعیت دید، به سویش دوید و التماس کرد نجاتش دهد. آن دو سوارِ کالسکه و سپس قطار شدند و رفتند. دوستانش هشدار دادند که این ازدواج به جایی نمی‌رسد، اما او دست برنداشت.",
+   "who": [
+    "Myshkin",
+    "Nastasya",
+    "Rogozhin"
+   ],
+   "setting": "a church entrance on a wedding day",
+   "action": "a bride in white runs to a carriage as guests gape",
+   "mood": "shocking"
+  },
+  {
+   "part": "story",
+   "fa": "Myshkin به دنبالشان به شهر رفت. Rogozhin او را بی‌صدا به خانهٔ تاریکش برد. Nastasya بی‌جان روی تخت بود و او خود اعتراف کرد که کشته‌اش. دو مرد تمامِ شب کنارِ هم روی زمین ماندند و Myshkin صورتِ قاتلِ تب‌دار را نوازش می‌کرد. وقتی مردم در را شکستند، عقلِ شاهزاده دیگر از دست رفته بود. Rogozhin آرام و غریب حرف می‌زد، انگار هنوز باور نکرده بود چه کرده است.",
+   "who": [
+    "Myshkin",
+    "Rogozhin"
+   ],
+   "setting": "a silent dark bedroom with a white curtain",
+   "action": "two men sit on the floor beside a bed covered in white",
+   "mood": "horror"
+  },
+  {
+   "part": "story",
+   "fa": "Rogozhin به تبعید و کارِ اجباری فرستاده شد. Myshkin دوباره به آسایشگاهِ سوئیس برگشت، بی‌آنکه کسی را بشناسد. Aglaya هم با مهاجری ازدواج کرد که خود را کنت معرفی کرده بود و دروغگو از آب درآمد. مهربان‌ترین آدمِ داستان، در جهانی که تابش را نداشت، خاموش شد. هیچ پزشکی نتوانست دوباره نوری در چشمانش روشن کند.",
+   "who": [
+    "Myshkin",
+    "Aglaya"
+   ],
+   "setting": "a quiet Swiss clinic by mountains",
+   "action": "a silent young man sits by a window looking at snowy peaks",
+   "mood": "melancholy"
+  },
+  {
+   "part": "analysis",
+   "fa": "Dostoevsky می‌خواست انسانی به‌راستی نیک بیافریند و او را وسطِ دنیای پول و غرور بگذارد. دلسوزیِ بی‌سپر می‌تواند زیبا باشد، اما همه را نجات نمی‌دهد. زخم‌های کهنه، محبت را هم پس می‌زنند.",
+   "who": [],
+   "setting": "",
+   "action": "a small cross and a closed letter on a table",
+   "mood": "a window with winter light"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌پرسد دنیا با نیکیِ خالص چه می‌کند. پاسخ ساده نیست. مهربانی همراهِ خرد، نجات‌بخش‌تر است.",
+   "who": [],
+   "setting": "",
+   "action": "a candle beside a frosted window",
+   "mood": "a quiet room"
+  }
+ ],
+ "question": "اگر در دنیایی پر از حساب‌گری، آدمی پیدا شود که فقط راست بگوید و دل بسوزاند، مردم او را ستایش می‌کنند یا دیوانه می‌خوانند؟"
+}

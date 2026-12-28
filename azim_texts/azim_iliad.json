@@ -1,0 +1,193 @@
+{
+ "title_en": "The Iliad",
+ "era": "ancient Greece and Troy, bronze age",
+ "characters": [
+  {
+   "name": "Achilles",
+   "look_en": "tall powerful warrior of twenty eight, golden bronze skin, long fair hair, piercing gray eyes, sharp cheekbones, bronze breastplate over a short white tunic and a deep red cloak"
+  },
+  {
+   "name": "Hector",
+   "look_en": "strong broad shouldered prince of thirty two, olive skin, dark curly hair, short black beard, warm brown eyes, bronze armor with a tall horsehair crested helmet and a dark blue cloak"
+  },
+  {
+   "name": "Agamemnon",
+   "look_en": "heavy imposing king of forty five, ruddy face, thick dark beard with gray, proud small eyes, golden circlet, purple robe over ornate bronze armor"
+  },
+  {
+   "name": "Patroclus",
+   "look_en": "slender warrior of twenty six, tanned skin, short chestnut hair, gentle hazel eyes, clean shaven, plain bronze armor over an ochre tunic"
+  },
+  {
+   "name": "Priam",
+   "look_en": "old king of seventy, long white hair and white beard, frail shoulders, sad deep eyes, simple gray wool cloak over a gold trimmed robe"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "نه سال بود که یونانیان شهرِ تروا را محاصره کرده بودند. دلیلِ جنگ این بود که پاریس، شاهزادهٔ تروا، هلن، همسرِ پادشاهِ اسپارت، را با خود برده بود. در سالِ دهم، طاعونی در اردوی یونان افتاد، چون Agamemnon، فرماندهٔ سپاه، دخترِ کاهنِ آپولون را به اسارت گرفته بود و او را پس نمی‌داد. سربازان روزها پشتِ سرِ هم می‌مردند و دودِ آتشِ مردگان آسمان را گرفته بود. کاهن برای پس گرفتنِ دخترش هدیه آورده بود، اما با توهین رانده شده بود. برای همین از خدایش کیفر خواسته بود.",
+   "who": [
+    "Achilles",
+    "Agamemnon"
+   ],
+   "setting": "a Greek war camp with black ships on a sandy shore",
+   "action": "two warriors confront each other before an assembly of soldiers",
+   "mood": "furious"
+  },
+  {
+   "part": "story",
+   "fa": "Achilles، دلاورترین جنگجوی یونان، خواست دختر را برگردانند. Agamemnon ناچار پذیرفت، اما در عوض بریسئیس، کنیزی را که سهمِ Achilles بود، از او گرفت. Achilles شمشیرش را تا نیمه کشید، ولی الههٔ آتنا او را بازداشت. او سوگند خورد که دیگر برای چنین فرماندهی نخواهد جنگید. سپس تنها کنارِ دریا نشست و از مادرش، تتیس، الههٔ دریا، کمک خواست. برای یک جنگجو، آن کنیز نشانهٔ احترام بود و گرفتنش جلوی همه، تحقیری بزرگ به حساب می‌آمد.",
+   "who": [
+    "Achilles",
+    "Agamemnon"
+   ],
+   "setting": "the king's tent entrance in the camp",
+   "action": "a king points angrily while a young warrior grips his sword hilt",
+   "mood": "insult"
+  },
+  {
+   "part": "story",
+   "fa": "تتیس نزدِ زئوس، پادشاهِ خدایان، رفت و از او خواست تا وقتی قدرِ پسرش را ندانسته‌اند، پیروزی را به مردمِ تروا بدهد. زئوس پذیرفت. Achilles در خیمه‌اش ماند، چنگ می‌نواخت و سرودِ دلاوران می‌خواند، در حالی که همرزمانش بیرون می‌جنگیدند. غرورِ زخمی‌اش از جانِ دیگران برایش مهم‌تر شده بود. او می‌دانست سرنوشتش دو راه دارد: عمرِ کوتاه با نامِ جاودان، یا زندگیِ درازِ بی‌آوازه.",
+   "who": [
+    "Achilles"
+   ],
+   "setting": "a lonely beach beside the gray sea",
+   "action": "a goddess rises from waves to comfort a seated warrior",
+   "mood": "hurt"
+  },
+  {
+   "part": "story",
+   "fa": "نبرد دوباره آغاز شد. پاریس و شوهرِ هلن قرار گذاشتند تن‌به‌تن بجنگند تا جنگ تمام شود، اما خدایان دخالت کردند و پیمان شکست. Hector، شاهزادهٔ بزرگِ تروا و برادرِ پاریس، سپاهش را رهبری کرد. او برعکسِ برادرش، مردی بود که بارِ دفاع از همهٔ شهر را بر دوش می‌کشید. خدایان هم هر کدام طرفِ گروهی را گرفتند و جنگ خونین‌تر شد. هلن هم از بالای برج این صحنه‌ها را تماشا می‌کرد و خود را مقصرِ آن همه خون می‌دانست.",
+   "who": [
+    "Hector"
+   ],
+   "setting": "the walls of Troy seen from a dusty plain",
+   "action": "armies clash before high stone walls",
+   "mood": "battle"
+  },
+  {
+   "part": "story",
+   "fa": "میانِ نبرد، Hector به شهر برگشت و همسرش آندروماخه را با پسرِ کوچکشان کنارِ دروازه دید. زن التماس کرد که در شهر بماند، چون اگر او کشته شود، کسی برایشان نمی‌ماند. Hector گفت نمی‌تواند مثلِ ترسوها پنهان شود. وقتی خواست پسرش را بغل کند، کودک از کلاه‌خودِ پُردارش ترسید. پدر خندید، کلاه را برداشت و برای آیندهٔ فرزندش دعا کرد. Hector می‌دانست شهر روزی سقوط می‌کند، اما نمی‌خواست آن روز را ببیند و دست روی دست بگذارد.",
+   "who": [
+    "Hector"
+   ],
+   "setting": "a city gate of Troy at evening",
+   "action": "a warrior removes his helmet to smile at a baby held by his wife",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "مردمِ تروا پیش آمدند و تا نزدیکیِ کشتی‌های یونان رسیدند. Agamemnon از کرده پشیمان شد و فرستادگانی با هدیه‌های بسیار نزدِ Achilles فرستاد و قول داد بریسئیس را برگرداند. Achilles با احترام از آن‌ها پذیرایی کرد، اما همه‌چیز را رد کرد. گفت هیچ گنجی به اندازهٔ جان ارزش ندارد و حاضر است به خانه برگردد. دلِ او هنوز نرم نشده بود. گفت اگر زنده بماند، به کشورش برمی‌گردد و زندگیِ آرامی خواهد داشت. فرستادگان ناامید برگشتند.",
+   "who": [
+    "Agamemnon",
+    "Achilles"
+   ],
+   "setting": "a warrior's tent lit by a fire at night",
+   "action": "envoys offer gifts while the young warrior shakes his head",
+   "mood": "refusal"
+  },
+  {
+   "part": "story",
+   "fa": "روزِ بعد، وضعِ یونانیان وخیم‌تر شد. فرماندهانِ بزرگ زخمی شدند و Hector دیوارِ اردو را شکست و به کشتی‌ها رسید. Patroclus، نزدیک‌ترین دوستِ Achilles، با چشمِ گریان از او خواست دست‌کم اجازه دهد زرهِ او را بپوشد و به میدان برود. شاید دشمن خیال کند خودِ Achilles برگشته و بترسد. Achilles پذیرفت، اما گفت فقط دشمن را از کشتی‌ها دور کن و تا دیوارِ شهر پیش نرو. پیرانِ سپاه هم بی‌فایده تلاش کرده بودند و حالا همهٔ امیدشان به همین نقشه بود.",
+   "who": [
+    "Patroclus",
+    "Achilles"
+   ],
+   "setting": "the Greek ships with one hull burning",
+   "action": "a slender warrior pleads with his friend while flames rise behind",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "Patroclus با زرهِ دوستش به میدان تاخت و دشمنان را فراری داد. اما در گرمای پیروزی، هشدار را فراموش کرد و تا دیوارهای تروا پیش رفت. آنجا آپولون او را گیج کرد، جنگجویی از پشت زخمی‌اش زد و سرانجام Hector کارش را تمام کرد. Hector زرهِ مشهورِ Achilles را از تنِ او بیرون آورد و خودش پوشید. بر سرِ پیکرش جنگی سخت درگرفت و یاران به‌زحمت آن را از دست دشمن بیرون کشیدند.",
+   "who": [
+    "Patroclus",
+    "Hector"
+   ],
+   "setting": "a dusty battlefield below the walls of Troy",
+   "action": "a warrior in borrowed armor falls as a crested helmet warrior stands over him",
+   "mood": "tragic"
+  },
+  {
+   "part": "story",
+   "fa": "خبر که رسید، Achilles بر زمین افتاد و خاک بر سر ریخت. فریادِ او چنان بلند بود که مادرش از دلِ دریا بالا آمد. تتیس گفت اگر Hector را بکشی، مرگِ خودت هم نزدیک خواهد شد. Achilles پاسخ داد بگذار بیاید، چون نتوانسته‌ام دوستم را نجات دهم. خشمی که از غرور آغاز شده بود، حالا از داغِ دل زبانه می‌کشید. سپس مادرش زرهی تازه از خدای آهنگران برایش آورد. روی سپرِ تازه، شهرها، مزرعه‌ها و جشن‌ها نقش شده بود، گویی همهٔ زندگی بر آن جای داشت.",
+   "who": [
+    "Achilles"
+   ],
+   "setting": "the shore beside the ships at dusk",
+   "action": "the warrior collapses in grief and throws dust over his head",
+   "mood": "devastated"
+  },
+  {
+   "part": "story",
+   "fa": "Achilles با Agamemnon آشتی کرد و به میدان برگشت. بسیاری از دشمنان را کشت تا آنجا که رودِ کنارِ شهر هم از خشمِ او طغیان کرد. مردمِ تروا پشتِ دیوارها پناه گرفتند، اما Hector بیرونِ دروازه ماند. پدر و مادرش از بالای برج التماس می‌کردند برگردد. وقتی Achilles نزدیک شد، ترس بر او چیره شد و سه بار دورِ شهر دوید. او می‌دانست در داخلِ شهر سرزنشش خواهند کرد که زودتر سپاه را عقب نکشیده است.",
+   "who": [
+    "Achilles",
+    "Hector"
+   ],
+   "setting": "the plain outside the city gate",
+   "action": "two armored warriors face each other while people watch from the walls",
+   "mood": "duel"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام Hector ایستاد و جنگید. پیشنهاد کرد هر کس پیروز شد، پیکرِ دیگری را به خانواده‌اش برگرداند، اما Achilles نپذیرفت. نیزهٔ Achilles به گلویش نشست. Hector در دمِ آخر دوباره خواست پیکرش را به پدرش بدهند و هشدار داد که مرگِ Achilles هم دور نیست. Achilles پیکر را به ارابه بست و پیشِ چشمِ اهلِ شهر روی خاک کشید. فرار و تعقیب تا وقتی ادامه داشت که الهه‌ای در لباسِ برادرش او را فریب داد و به ایستادن واداشت.",
+   "who": [
+    "Achilles",
+    "Hector"
+   ],
+   "setting": "the plain before the walls at sunset",
+   "action": "a fallen warrior in armor lies as the victor stands with spear",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "Achilles برای Patroclus مراسمی باشکوه برگزار کرد و مسابقه‌هایی به یادش ترتیب داد. اما آرام نشد. هر صبح پیکرِ Hector را دورِ گورِ دوستش می‌کشید. خدایان از این بی‌رحمی ناخشنود شدند و تصمیم گرفتند پیکر باید به خانواده برگردد. پدر و مادر و همسرش از بالای دیوار این صحنه را دیدند و شیونشان شهر را پر کرد.",
+   "who": [
+    "Achilles"
+   ],
+   "setting": "a funeral pyre beside the sea at night",
+   "action": "the warrior stands silently before tall flames",
+   "mood": "mourning"
+  },
+  {
+   "part": "story",
+   "fa": "شبی Priam، پادشاهِ سالخوردهٔ تروا، با راهنماییِ خدای هرمس، پنهانی به خیمهٔ Achilles آمد. زانو زد و دست‌هایی را بوسید که پسرانش را کشته بود. گفت پدرِ خودت را به یاد بیاور. Achilles به یادِ پدرِ پیرش گریست و پیرمرد برای پسرش گریه کرد. دو دشمن کنارِ هم سوگوار شدند. Achilles پیکر را داد و برای خاکسپاری مهلتِ آتش‌بس گذاشت. شب‌ها خوابِ دوستش را می‌دید که از او می‌خواست زودتر به خاک سپرده شود.",
+   "who": [
+    "Priam",
+    "Achilles"
+   ],
+   "setting": "inside a warrior's tent by lamplight",
+   "action": "an old king kneels and kisses the hands of the young warrior",
+   "mood": "profound"
+  },
+  {
+   "part": "story",
+   "fa": "Priam پیکر را به تروا برد. آندروماخه، مادرِ Hector و حتی هلن بر او مویه کردند. مردم نُه روز هیزم آوردند و سپس پیکرِ مدافعِ شهرشان را به آتش سپردند و استخوان‌هایش را در خاک نهادند. داستان با این خاکسپاری پایان می‌یابد، در حالی که سایهٔ سقوطِ تروا بر همه سنگینی می‌کند. Priam جانش را در دست گرفته بود، اما عشقِ پدری از ترس بزرگ‌تر بود.",
+   "who": [
+    "Priam"
+   ],
+   "setting": "the city of Troy with a great funeral pyre",
+   "action": "women weep around the bier as the old king looks on",
+   "mood": "solemn"
+  },
+  {
+   "part": "analysis",
+   "fa": "Homer شکوهِ جنگ را در کنارِ بهای تلخش نشان می‌دهد. غرور می‌تواند دوستان را بی‌دفاع بگذارد. و اندوهِ پدری پیر، دلی را نرم می‌کند که هیچ گنجی نرمش نکرد. دشمن هم خانواده‌ای دارد. برای چند روز، جنگ خاموش شد و دو طرف تنها به سوگ نشستند.",
+   "who": [],
+   "setting": "",
+   "action": "an old bronze helmet on a stone table",
+   "mood": "a quiet hall by the sea"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید خشم دیر یا زود از صاحبش تاوان می‌خواهد. دلسوزی بزرگ‌تر از پیروزی است. انسانیت را نباید گم کرد.",
+   "who": [],
+   "setting": "",
+   "action": "two cups on a wooden table by lamplight",
+   "mood": "a tent at dawn"
+  }
+ ],
+ "question": "اگر خشمِ تو از یک بی‌احترامی، جانِ عزیزترین دوستت را بگیرد، آن غرور را چطور خواهی بخشید؟"
+}
