@@ -21,6 +21,14 @@
   {
    "name": "Priam",
    "look_en": "old king of seventy, long white hair and white beard, frail shoulders, sad deep eyes, simple gray wool cloak over a gold trimmed robe"
+  },
+  {
+   "name": "Thetis",
+   "look_en": "graceful sea goddess, ageless woman of about thirty five, very long wavy silver hair, pale skin, large sea gray eyes, flowing layered thin gown with a shell clasp"
+  },
+  {
+   "name": "Andromache",
+   "look_en": "young noble woman of twenty five, oval face, black hair braided under a thin veil, large dark eyes, long cream colored dress with an embroidered border"
   }
  ],
  "paras": [
@@ -33,7 +41,43 @@
    ],
    "setting": "a Greek war camp with black ships on a sandy shore",
    "action": "two warriors confront each other before an assembly of soldiers",
-   "mood": "furious"
+   "mood": "furious",
+   "pics": [
+    {
+     "event_en": "Greek leaders look up at the walls of Troy from their long camp",
+     "location": "Greek war camp with tents and black ships on a sandy shore",
+     "characters_present": [
+      "Agamemnon"
+     ],
+     "roles": {
+      "Agamemnon": "stands at the front and points toward the distant city walls"
+     },
+     "emotion_en": "Agamemnon: hard proud stare",
+     "others": [
+      "two weary Greek soldiers leaning on spears"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Greek leaders look up at the walls of Troy from their long camp. Agamemnon stands at the front and points toward the distant city walls. two weary Greek soldiers leaning on spears. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Agamemnon: hard proud stare."
+    },
+    {
+     "event_en": "sick soldiers lie by their tents while smoke rises and their commander looks away",
+     "location": "Greek war camp with tents and black ships on a sandy shore",
+     "characters_present": [
+      "Agamemnon",
+      "Achilles"
+     ],
+     "roles": {
+      "Agamemnon": "turns his head away with folded arms",
+      "Achilles": "kneels beside a sick soldier offering a cup"
+     },
+     "emotion_en": "Achilles: worried brow; Agamemnon: stubborn frown",
+     "others": [
+      "a sick soldier lying on a blanket under a cloak"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. sick soldiers lie by their tents while smoke rises and their commander looks away. Agamemnon turns his head away with folded arms. Achilles kneels beside a sick soldier offering a cup. a sick soldier lying on a blanket under a cloak. tall columns of dark smoke from fires. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: worried brow; Agamemnon: stubborn frown."
+    }
+   ]
   },
   {
    "part": "story",
@@ -44,7 +88,50 @@
    ],
    "setting": "the king's tent entrance in the camp",
    "action": "a king points angrily while a young warrior grips his sword hilt",
-   "mood": "insult"
+   "mood": "insult",
+   "pics": [
+    {
+     "event_en": "Achilles draws his sword halfway against the king and a goddess stops him",
+     "location": "Greek war camp with tents and black ships on a sandy shore",
+     "characters_present": [
+      "Achilles",
+      "Agamemnon"
+     ],
+     "roles": {
+      "Achilles": "half draws his sword, body leaning forward",
+      "Agamemnon": "stands up from a wooden throne and points angrily"
+     },
+     "emotion_en": "Achilles: furious eyes; Agamemnon: angry open mouth",
+     "others": [
+      "the goddess Athena in a crested helmet holding Achilles by the shoulder from behind"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles draws his sword halfway against the king and a goddess stops him. Achilles half draws his sword, body leaning forward. Agamemnon stands up from a wooden throne and points angrily. the goddess Athena in a crested helmet holding Achilles by the shoulder from behind. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: furious eyes; Agamemnon: angry open mouth.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "half draws his sword",
+      "receiver": "Agamemnon",
+      "object": "bronze sword",
+      "place": "Greek camp assembly",
+      "result": "Athena holds him back"
+     }
+    },
+    {
+     "event_en": "Achilles sits alone by the sea and calls to his mother with raised open hands",
+     "location": "lonely rocky beach beside a gray sea",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "sits on a rock and reaches one hand toward the waves"
+     },
+     "emotion_en": "Achilles: hurt wet eyes, pressed lips",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles sits alone by the sea and calls to his mother with raised open hands. Achilles sits on a rock and reaches one hand toward the waves. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: hurt wet eyes, pressed lips."
+    }
+   ]
   },
   {
    "part": "story",
@@ -54,7 +141,41 @@
    ],
    "setting": "a lonely beach beside the gray sea",
    "action": "a goddess rises from waves to comfort a seated warrior",
-   "mood": "hurt"
+   "mood": "hurt",
+   "pics": [
+    {
+     "event_en": "the sea goddess Thetis kneels before the great god on a high mountain and pleads for her son",
+     "location": "cloudy summit with marble columns",
+     "characters_present": [
+      "Thetis"
+     ],
+     "roles": {
+      "Thetis": "kneels and reaches up pleading"
+     },
+     "emotion_en": "Thetis: anxious pleading face",
+     "others": [
+      "Zeus, an old mighty god with a thick white beard on a stone throne, nodding"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. the sea goddess Thetis kneels before the great god on a high mountain and pleads for her son. Thetis kneels and reaches up pleading. Zeus, an old mighty god with a thick white beard on a stone throne, nodding. Place: cloudy summit with marble columns. Feelings: Thetis: anxious pleading face."
+    },
+    {
+     "event_en": "Achilles plays a lyre in his tent while the battle rages far outside",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "sits and plays a small wooden lyre, glancing toward the open tent door"
+     },
+     "emotion_en": "Achilles: proud sad distant gaze",
+     "others": [
+      "tiny far figures of fighting soldiers seen through the doorway"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles plays a lyre in his tent while the battle rages far outside. Achilles sits and plays a small wooden lyre, glancing toward the open tent door. tiny far figures of fighting soldiers seen through the doorway. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: proud sad distant gaze."
+    }
+   ]
   },
   {
    "part": "story",
@@ -64,7 +185,46 @@
    ],
    "setting": "the walls of Troy seen from a dusty plain",
    "action": "armies clash before high stone walls",
-   "mood": "battle"
+   "mood": "battle",
+   "pics": [
+    {
+     "event_en": "Hector leads the army of Troy out through the great gate",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Hector"
+     ],
+     "roles": {
+      "Hector": "strides forward raising his spear and calling his men"
+     },
+     "emotion_en": "Hector: firm determined eyes",
+     "others": [
+      "rows of Trojan soldiers with round shields behind him"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector leads the army of Troy out through the great gate. Hector strides forward raising his spear and calling his men. rows of Trojan soldiers with round shields behind him. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: firm determined eyes.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Hector",
+      "action": "leads the army out",
+      "receiver": "Trojan soldiers",
+      "object": "raised spear",
+      "place": "city gate",
+      "result": "the army advances"
+     }
+    },
+    {
+     "event_en": "Helen watches the battle from a high tower with her hand on her chest",
+     "location": "stone tower on the walls of Troy",
+     "characters_present": [],
+     "roles": {},
+     "emotion_en": "the woman: guilty sorrowful eyes",
+     "others": [
+      "Helen, a beautiful young woman with golden braided hair and a blue veil, leaning on the stone parapet and looking down"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Helen watches the battle from a high tower with her hand on her chest. Helen, a beautiful young woman with golden braided hair and a blue veil, leaning on the stone parapet and looking down. Place: stone tower on the walls of Troy. Feelings: the woman: guilty sorrowful eyes."
+    }
+   ]
   },
   {
    "part": "story",
@@ -74,7 +234,54 @@
    ],
    "setting": "a city gate of Troy at evening",
    "action": "a warrior removes his helmet to smile at a baby held by his wife",
-   "mood": "tender"
+   "mood": "tender",
+   "pics": [
+    {
+     "event_en": "Andromache holds their baby at the city gate and begs Hector to stay",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Hector",
+      "Andromache"
+     ],
+     "roles": {
+      "Hector": "stands close in armor listening with bowed head",
+      "Andromache": "holds the baby and looks up pleading"
+     },
+     "emotion_en": "Andromache: tearful pleading eyes; Hector: tender troubled face",
+     "others": [
+      "a baby boy wrapped in white cloth"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Andromache holds their baby at the city gate and begs Hector to stay. Hector stands close in armor listening with bowed head. Andromache holds the baby and looks up pleading. a baby boy wrapped in white cloth. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Andromache: tearful pleading eyes; Hector: tender troubled face."
+    },
+    {
+     "event_en": "Hector sets down his crested helmet and smiles gently at his baby son",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Hector",
+      "Andromache"
+     ],
+     "roles": {
+      "Hector": "holds the helmet low and bends toward the child, smiling",
+      "Andromache": "holds the baby toward him"
+     },
+     "emotion_en": "Hector: warm gentle smile; Andromache: sad smile",
+     "others": [
+      "a baby boy reaching out a small hand"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector sets down his crested helmet and smiles gently at his baby son. Hector holds the helmet low and bends toward the child, smiling. Andromache holds the baby toward him. a baby boy reaching out a small hand. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: warm gentle smile; Andromache: sad smile.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Hector",
+      "action": "bends and smiles",
+      "receiver": "his baby son",
+      "object": "crested helmet",
+      "place": "city gate",
+      "result": "the child stops being afraid"
+     }
+    }
+   ]
   },
   {
    "part": "story",
@@ -85,7 +292,42 @@
    ],
    "setting": "a warrior's tent lit by a fire at night",
    "action": "envoys offer gifts while the young warrior shakes his head",
-   "mood": "refusal"
+   "mood": "refusal",
+   "pics": [
+    {
+     "event_en": "envoys bring rich gifts into the tent of Achilles",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "rises politely from his seat and welcomes them"
+     },
+     "emotion_en": "Achilles: calm guarded eyes",
+     "others": [
+      "an old gray bearded Greek envoy carrying a golden bowl",
+      "a second envoy holding folded purple cloth"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. envoys bring rich gifts into the tent of Achilles. Achilles rises politely from his seat and welcomes them. an old gray bearded Greek envoy carrying a golden bowl. a second envoy holding folded purple cloth. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: calm guarded eyes."
+    },
+    {
+     "event_en": "Achilles refuses the gifts with a raised open palm",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "sits upright and turns his face away, palm raised in refusal"
+     },
+     "emotion_en": "Achilles: cold stubborn mouth",
+     "others": [
+      "a disappointed old envoy lowering a golden bowl"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles refuses the gifts with a raised open palm. Achilles sits upright and turns his face away, palm raised in refusal. a disappointed old envoy lowering a golden bowl. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: cold stubborn mouth."
+    }
+   ]
   },
   {
    "part": "story",
@@ -96,7 +338,75 @@
    ],
    "setting": "the Greek ships with one hull burning",
    "action": "a slender warrior pleads with his friend while flames rise behind",
-   "mood": "urgent"
+   "mood": "urgent",
+   "pics": [
+    {
+     "event_en": "Hector breaks through the camp wall and reaches the Greek ships",
+     "location": "broken wooden palisade before black ships",
+     "characters_present": [
+      "Hector"
+     ],
+     "roles": {
+      "Hector": "steps through the broken wall holding a burning torch"
+     },
+     "emotion_en": "Hector: fierce focused eyes",
+     "others": [
+      "Greek soldiers falling back behind shields"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector breaks through the camp wall and reaches the Greek ships. Hector steps through the broken wall holding a burning torch. Greek soldiers falling back behind shields. a black wooden ship with a burning hull. Place: broken wooden palisade before black ships. Feelings: Hector: fierce focused eyes.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Hector",
+      "action": "breaks the wall",
+      "receiver": "Greek ships",
+      "object": "burning torch",
+      "place": "Greek camp",
+      "result": "a ship is on fire"
+     }
+    },
+    {
+     "event_en": "Patroclus comes to Achilles with tears and asks for his armor",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Patroclus",
+      "Achilles"
+     ],
+     "roles": {
+      "Patroclus": "holds out both hands pleading",
+      "Achilles": "looks at his friend with concern"
+     },
+     "emotion_en": "Patroclus: wet pleading eyes; Achilles: troubled brow",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Patroclus comes to Achilles with tears and asks for his armor. Patroclus holds out both hands pleading. Achilles looks at his friend with concern. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Patroclus: wet pleading eyes; Achilles: troubled brow."
+    },
+    {
+     "event_en": "Achilles fastens his bronze breastplate on Patroclus and warns him",
+     "location": "Greek war camp with tents and black ships on a sandy shore",
+     "characters_present": [
+      "Achilles",
+      "Patroclus"
+     ],
+     "roles": {
+      "Achilles": "tightens the strap of the armor and speaks seriously",
+      "Patroclus": "stands straight as the armor is fastened"
+     },
+     "emotion_en": "Achilles: anxious serious eyes; Patroclus: eager determined face",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles fastens his bronze breastplate on Patroclus and warns him. Achilles tightens the strap of the armor and speaks seriously. Patroclus stands straight as the armor is fastened. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: anxious serious eyes; Patroclus: eager determined face.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "fastens the armor",
+      "receiver": "Patroclus",
+      "object": "bronze breastplate",
+      "place": "beside the ships",
+      "result": "Patroclus wears his friend's armor"
+     }
+    }
+   ]
   },
   {
    "part": "story",
@@ -107,7 +417,52 @@
    ],
    "setting": "a dusty battlefield below the walls of Troy",
    "action": "a warrior in borrowed armor falls as a crested helmet warrior stands over him",
-   "mood": "tragic"
+   "mood": "tragic",
+   "pics": [
+    {
+     "event_en": "Patroclus in shining armor rides a chariot and drives the enemy back",
+     "location": "dusty plain before Troy",
+     "characters_present": [
+      "Patroclus"
+     ],
+     "roles": {
+      "Patroclus": "stands in a moving chariot raising a spear"
+     },
+     "emotion_en": "Patroclus: bold shouting face",
+     "others": [
+      "Trojan soldiers running away in the dust"
+     ],
+     "creatures_en": [
+      "two horses with flowing manes pulling the chariot"
+     ],
+     "visual_en": "Medium shot. Patroclus in shining armor rides a chariot and drives the enemy back. Patroclus stands in a moving chariot raising a spear. Trojan soldiers running away in the dust. two horses with flowing manes pulling the chariot. Place: dusty plain before Troy. Feelings: Patroclus: bold shouting face.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Patroclus",
+      "action": "charges in a chariot",
+      "receiver": "Trojan soldiers",
+      "object": "spear and chariot",
+      "place": "plain of Troy",
+      "result": "the enemy flees"
+     }
+    },
+    {
+     "event_en": "Hector stands holding the empty bronze armor while dust settles",
+     "location": "dusty plain below the walls of Troy",
+     "characters_present": [
+      "Hector"
+     ],
+     "roles": {
+      "Hector": "holds the captured breastplate in both arms and looks down"
+     },
+     "emotion_en": "Hector: grave uneasy face",
+     "others": [
+      "a red cloak lying in the dust"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector stands holding the empty bronze armor while dust settles. Hector holds the captured breastplate in both arms and looks down. a red cloak lying in the dust. Place: dusty plain below the walls of Troy. Feelings: Hector: grave uneasy face."
+    }
+   ]
   },
   {
    "part": "story",
@@ -117,7 +472,61 @@
    ],
    "setting": "the shore beside the ships at dusk",
    "action": "the warrior collapses in grief and throws dust over his head",
-   "mood": "devastated"
+   "mood": "devastated",
+   "pics": [
+    {
+     "event_en": "Achilles drops to his knees and throws dust over his head at the news",
+     "location": "Greek war camp with tents and black ships on a sandy shore",
+     "characters_present": [
+      "Achilles",
+      "Thetis"
+     ],
+     "roles": {
+      "Achilles": "kneels and lets sand fall from both hands over his hair",
+      "Thetis": "rises from the waves and reaches toward him"
+     },
+     "emotion_en": "Achilles: mouth open in a cry, tears; Thetis: grieving face",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles drops to his knees and throws dust over his head at the news. Achilles kneels and lets sand fall from both hands over his hair. Thetis rises from the waves and reaches toward him. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: mouth open in a cry, tears; Thetis: grieving face.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "falls to his knees in grief",
+      "receiver": "himself",
+      "object": "sand",
+      "place": "shore by the ships",
+      "result": "his mother rises from the sea"
+     }
+    },
+    {
+     "event_en": "Thetis brings a new shining shield covered with pictures of cities and fields",
+     "location": "lonely rocky beach beside a gray sea",
+     "characters_present": [
+      "Thetis",
+      "Achilles"
+     ],
+     "roles": {
+      "Thetis": "holds up a great round shield",
+      "Achilles": "reaches to take it with a hard resolved look"
+     },
+     "emotion_en": "Achilles: cold burning eyes; Thetis: sorrowful calm",
+     "others": [
+      "a large round bronze shield engraved with tiny cities, fields and dancers"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Thetis brings a new shining shield covered with pictures of cities and fields. Thetis holds up a great round shield. Achilles reaches to take it with a hard resolved look. a large round bronze shield engraved with tiny cities, fields and dancers. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: cold burning eyes; Thetis: sorrowful calm.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Thetis",
+      "action": "gives",
+      "receiver": "Achilles",
+      "object": "engraved round shield",
+      "place": "beach at dawn",
+      "result": "Achilles takes the new armor"
+     }
+    }
+   ]
   },
   {
    "part": "story",
@@ -128,7 +537,66 @@
    ],
    "setting": "the plain outside the city gate",
    "action": "two armored warriors face each other while people watch from the walls",
-   "mood": "duel"
+   "mood": "duel",
+   "pics": [
+    {
+     "event_en": "Achilles storms across a swelling river bank in shining armor",
+     "location": "river bank below Troy with high churning water",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "charges forward with the great shield and spear"
+     },
+     "emotion_en": "Achilles: raging eyes, clenched teeth",
+     "others": [
+      "Trojan soldiers scrambling up the far bank"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles storms across a swelling river bank in shining armor. Achilles charges forward with the great shield and spear. Trojan soldiers scrambling up the far bank. a river rising in huge foaming waves. Place: river bank below Troy with high churning water. Feelings: Achilles: raging eyes, clenched teeth."
+    },
+    {
+     "event_en": "Hector stands alone outside the closed city gate",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Hector"
+     ],
+     "roles": {
+      "Hector": "stands with spear and shield, back to the gate, looking ahead"
+     },
+     "emotion_en": "Hector: fearful but steady eyes",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector stands alone outside the closed city gate. Hector stands with spear and shield, back to the gate, looking ahead. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: fearful but steady eyes."
+    },
+    {
+     "event_en": "Hector runs along the city wall while Achilles chases him and his parents reach down from the tower",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Hector",
+      "Achilles"
+     ],
+     "roles": {
+      "Hector": "runs, looking back over his shoulder",
+      "Achilles": "runs after him with his spear"
+     },
+     "emotion_en": "Hector: fear; Achilles: fury",
+     "others": [
+      "an old king and old queen leaning from the tower with outstretched hands"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector runs along the city wall while Achilles chases him and his parents reach down from the tower. Hector runs, looking back over his shoulder. Achilles runs after him with his spear. an old king and old queen leaning from the tower with outstretched hands. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: fear; Achilles: fury.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "chases",
+      "receiver": "Hector",
+      "object": "spear",
+      "place": "around the walls of Troy",
+      "result": "they circle the city"
+     }
+    }
+   ]
   },
   {
    "part": "story",
@@ -139,7 +607,52 @@
    ],
    "setting": "the plain before the walls at sunset",
    "action": "a fallen warrior in armor lies as the victor stands with spear",
-   "mood": "grim"
+   "mood": "grim",
+   "pics": [
+    {
+     "event_en": "Hector and Achilles face each other with spears before the walls",
+     "location": "plain before the walls at sunset",
+     "characters_present": [
+      "Hector",
+      "Achilles"
+     ],
+     "roles": {
+      "Hector": "raises an open hand as he offers an agreement",
+      "Achilles": "leans forward gripping his spear and shakes his head"
+     },
+     "emotion_en": "Hector: earnest face; Achilles: merciless stare",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Hector and Achilles face each other with spears before the walls. Hector raises an open hand as he offers an agreement. Achilles leans forward gripping his spear and shakes his head. Place: plain before the walls at sunset. Feelings: Hector: earnest face; Achilles: merciless stare.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "refuses the agreement",
+      "receiver": "Hector",
+      "object": "spears",
+      "place": "plain before Troy",
+      "result": "the duel begins"
+     }
+    },
+    {
+     "event_en": "Achilles drives his chariot away past the walls in a cloud of dust while the city watches",
+     "location": "plain before the walls at sunset",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "stands in the chariot holding the reins, looking back coldly"
+     },
+     "emotion_en": "Achilles: hard empty eyes",
+     "others": [
+      "grieving townspeople on top of the far walls"
+     ],
+     "creatures_en": [
+      "two dark horses pulling a war chariot"
+     ],
+     "visual_en": "Medium shot. Achilles drives his chariot away past the walls in a cloud of dust while the city watches. Achilles stands in the chariot holding the reins, looking back coldly. grieving townspeople on top of the far walls. two dark horses pulling a war chariot. Place: plain before the walls at sunset. Feelings: Achilles: hard empty eyes."
+    }
+   ]
   },
   {
    "part": "story",
@@ -149,7 +662,68 @@
    ],
    "setting": "a funeral pyre beside the sea at night",
    "action": "the warrior stands silently before tall flames",
-   "mood": "mourning"
+   "mood": "mourning",
+   "pics": [
+    {
+     "event_en": "a tall funeral fire burns for Patroclus while Achilles stands before it",
+     "location": "lonely rocky beach beside a gray sea",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "stands with a cut lock of hair in his hand, head bowed"
+     },
+     "emotion_en": "Achilles: hollow grieving eyes",
+     "others": [
+      "mourning Greek soldiers holding spears"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. a tall funeral fire burns for Patroclus while Achilles stands before it. Achilles stands with a cut lock of hair in his hand, head bowed. mourning Greek soldiers holding spears. a tall wooden funeral pyre with high flames. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: hollow grieving eyes.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles",
+      "action": "mourns",
+      "receiver": "Patroclus",
+      "object": "lock of hair",
+      "place": "beach at night",
+      "result": "the pyre burns"
+     }
+    },
+    {
+     "event_en": "Achilles stands beside a chariot by a burial mound at dawn",
+     "location": "lonely rocky beach beside a gray sea",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "holds the reins and stares at a stone topped mound"
+     },
+     "emotion_en": "Achilles: bitter sleepless face",
+     "others": [],
+     "creatures_en": [
+      "a war chariot with two horses"
+     ],
+     "visual_en": "Medium shot. Achilles stands beside a chariot by a burial mound at dawn. Achilles holds the reins and stares at a stone topped mound. a war chariot with two horses. a burial mound with a standing stone. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: bitter sleepless face."
+    },
+    {
+     "event_en": "the old parents and the wife of Hector weep on the city wall",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Priam",
+      "Andromache"
+     ],
+     "roles": {
+      "Priam": "grips the parapet and looks into the distance",
+      "Andromache": "covers her mouth with one hand"
+     },
+     "emotion_en": "Priam: broken grief; Andromache: tears",
+     "others": [
+      "an old queen in a dark veil with raised arms"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. the old parents and the wife of Hector weep on the city wall. Priam grips the parapet and looks into the distance. Andromache covers her mouth with one hand. an old queen in a dark veil with raised arms. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: broken grief; Andromache: tears."
+    }
+   ]
   },
   {
    "part": "story",
@@ -160,7 +734,59 @@
    ],
    "setting": "inside a warrior's tent by lamplight",
    "action": "an old king kneels and kisses the hands of the young warrior",
-   "mood": "profound"
+   "mood": "profound",
+   "pics": [
+    {
+     "event_en": "old king Priam kneels and kisses the hand of Achilles by lamplight",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Priam",
+      "Achilles"
+     ],
+     "roles": {
+      "Priam": "kneels and holds the young man's hand to his lips",
+      "Achilles": "sits and looks down, startled"
+     },
+     "emotion_en": "Priam: pleading tearful face; Achilles: moved astonished eyes",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. old king Priam kneels and kisses the hand of Achilles by lamplight. Priam kneels and holds the young man's hand to his lips. Achilles sits and looks down, startled. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Priam: pleading tearful face; Achilles: moved astonished eyes.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Priam",
+      "action": "kneels and kisses the hand",
+      "receiver": "Achilles",
+      "object": "his hand",
+      "place": "tent at night",
+      "result": "Achilles is moved"
+     }
+    },
+    {
+     "event_en": "Achilles and Priam weep side by side",
+     "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+     "characters_present": [
+      "Achilles",
+      "Priam"
+     ],
+     "roles": {
+      "Achilles": "covers his eyes with one hand",
+      "Priam": "bows his head and weeps"
+     },
+     "emotion_en": "Achilles: tears, softened mouth; Priam: deep sorrow",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles and Priam weep side by side. Achilles covers his eyes with one hand. Priam bows his head and weeps. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: tears, softened mouth; Priam: deep sorrow.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Achilles and Priam",
+      "action": "weep together",
+      "receiver": "each other",
+      "object": "oil lamp",
+      "place": "tent",
+      "result": "two enemies share grief"
+     }
+    }
+   ]
   },
   {
    "part": "story",
@@ -170,7 +796,52 @@
    ],
    "setting": "the city of Troy with a great funeral pyre",
    "action": "women weep around the bier as the old king looks on",
-   "mood": "solemn"
+   "mood": "solemn",
+   "pics": [
+    {
+     "event_en": "the people of Troy mourn as the king brings his son home on a wagon",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Priam",
+      "Andromache"
+     ],
+     "roles": {
+      "Priam": "walks beside a covered wagon with his hand on its side",
+      "Andromache": "stands weeping at the gate"
+     },
+     "emotion_en": "Priam: exhausted grief; Andromache: despair",
+     "others": [
+      "townspeople with bowed heads"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. the people of Troy mourn as the king brings his son home on a wagon. Priam walks beside a covered wagon with his hand on its side. Andromache stands weeping at the gate. townspeople with bowed heads. a mule wagon carrying a long shape covered by a fine embroidered cloth. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: exhausted grief; Andromache: despair.",
+     "heart_event": true,
+     "event_card": {
+      "doers": "Priam",
+      "action": "brings home",
+      "receiver": "the people of Troy",
+      "object": "wagon",
+      "place": "city gate",
+      "result": "the city mourns"
+     }
+    },
+    {
+     "event_en": "a great funeral fire burns before the walls while the old king watches",
+     "location": "high stone walls and gate of Troy above a dusty plain",
+     "characters_present": [
+      "Priam"
+     ],
+     "roles": {
+      "Priam": "stands holding a staff and watches the flames"
+     },
+     "emotion_en": "Priam: quiet brave sorrow",
+     "others": [
+      "mourners placing branches on the wood"
+     ],
+     "creatures_en": [],
+     "visual_en": "Medium shot. a great funeral fire burns before the walls while the old king watches. Priam stands holding a staff and watches the flames. mourners placing branches on the wood. a tall funeral pyre with rising smoke. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: quiet brave sorrow."
+    }
+   ]
   },
   {
    "part": "analysis",
@@ -178,7 +849,23 @@
    "who": [],
    "setting": "",
    "action": "an old bronze helmet on a stone table",
-   "mood": "a quiet hall by the sea"
+   "mood": "a quiet hall by the sea",
+   "pics": [
+    {
+     "event_en": "an old bronze helmet rests on a stone table while two families mourn apart",
+     "location": "quiet stone hall open to the sea",
+     "characters_present": [
+      "Priam"
+     ],
+     "roles": {
+      "Priam": "sits with bowed head beside the table"
+     },
+     "emotion_en": "Priam: thoughtful sorrow",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. an old bronze helmet rests on a stone table while two families mourn apart. Priam sits with bowed head beside the table. a dented bronze helmet with a horsehair crest on a stone table. Place: quiet stone hall open to the sea. Feelings: Priam: thoughtful sorrow."
+    }
+   ]
   },
   {
    "part": "wrap",
@@ -186,8 +873,40 @@
    "who": [],
    "setting": "",
    "action": "two cups on a wooden table by lamplight",
-   "mood": "a tent at dawn"
+   "mood": "a tent at dawn",
+   "pics": [
+    {
+     "event_en": "Achilles lays down his spear and sits quietly at dawn",
+     "location": "tent door facing the sea at dawn",
+     "characters_present": [
+      "Achilles"
+     ],
+     "roles": {
+      "Achilles": "sets his spear on the ground and looks at the rising sun"
+     },
+     "emotion_en": "Achilles: calm humbled eyes",
+     "others": [],
+     "creatures_en": [],
+     "visual_en": "Medium shot. Achilles lays down his spear and sits quietly at dawn. Achilles sets his spear on the ground and looks at the rising sun. Place: tent door facing the sea at dawn. Feelings: Achilles: calm humbled eyes."
+    }
+   ]
   }
  ],
- "question": "اگر خشمِ تو از یک بی‌احترامی، جانِ عزیزترین دوستت را بگیرد، آن غرور را چطور خواهی بخشید؟"
+ "question": "یک بی‌احترامی می‌تواند مردی را چنان خشمگین کند که دوستانش را تنها بگذارد. اگر همین غرور جانِ عزیزترین دوستت را بگیرد، خودت را چطور می‌بخشی؟",
+ "open_pics": [
+  {
+   "event_en": "Achilles sits alone holding his friend's helmet and looks at it",
+   "location": "lonely rocky beach beside a gray sea",
+   "characters_present": [
+    "Achilles"
+   ],
+   "roles": {
+    "Achilles": "sits on a rock holding a bronze helmet in both hands"
+   },
+   "emotion_en": "Achilles: grieving eyes, tight lips",
+   "others": [],
+   "creatures_en": [],
+   "visual_en": "Medium shot. Achilles sits alone holding his friend's helmet and looks at it. Achilles sits on a rock holding a bronze helmet in both hands. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: grieving eyes, tight lips."
+  }
+ ]
 }

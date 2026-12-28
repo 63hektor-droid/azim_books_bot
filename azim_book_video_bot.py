@@ -1439,8 +1439,8 @@ def final_polish(script, book):
     scenes = script["scenes"]
     for x in scenes:
         x["narration_fa"] = x["spoken_fa"] = tidy_text(x.get("narration_fa"))
-    if script.get("polished") == text_key(scenes):
-        return script
+    if script.get("manual") or script.get("polished") == text_key(scenes):
+        return script                               # a hand-written text is read exactly as it was written
     rows = [{"i": i, "fa": x["narration_fa"]} for i, x in enumerate(scenes)]
     known = set(re.findall(r"[A-Za-z]+", " ".join(r["fa"] for r in rows)))
     prompt = f"""You are the chief Persian (Iranian) editor of a narrated video about "{book['title_en']}". This text is read aloud by one
@@ -11132,6 +11132,35 @@ def is_for_children(book, src=None):
 AZIM_TEXTS_DIR = ROOT / "azim_texts"      # hand-written scripts: used BEFORE Gemini writes anything
 
 
+def manual_pictures(script, t):
+    """Hand-written pictures ("open_pics" and "pics" of each paragraph): used only when every paragraph has exactly one
+    picture for each of its parts; otherwise the bot plans all pictures itself."""
+    chars = script["characters"]
+    plans = [t.get("open_pics")] + [p_.get("pics") for p_ in t["paras"]]
+    scenes = script["scenes"]
+    if not all(plans) or len(plans) != len(scenes):
+        return script
+    beats = [split_beats_by_names(make_beats(sc["narration_fa"]), chars) for sc in scenes]
+    if any(len(b) != len(p) for b, p in zip(beats, plans)):
+        print("Hand-written pictures do not fit the sentences: the bot plans the pictures.", flush=True)
+        return script
+    for sc, b, plan in zip(scenes, beats, plans):
+        sc["beats"] = b
+        sc["beat_visuals"] = []
+        for v in plan:
+            v = dict(v)
+            v.setdefault("visual_en", f"Medium shot. {v['event_en']}. Place: {v['location']}.")
+            v.setdefault("kind", "event")
+            v.setdefault("characters_present", [])
+            for k, empty in (("roles", {}), ("must_show", []), ("others", []), ("creatures_en", []), ("event_card", {}),
+                             ("people_en", ""), ("emotion_en", ""), ("gentle_en", ""), ("time_en", ""), ("heart_event", False)):
+                v.setdefault(k, empty)
+            sc["beat_visuals"].append(v)
+    script["visual_version"] = VISUAL_VERSION
+    print(f"Hand-written pictures used: {sum(map(len, beats))}.", flush=True)
+    return script
+
+
 def manual_next(posted, rejected):
     """(book, src, script) of the first hand-written text whose book is not posted or rejected yet, else None."""
     listed = load_json(BOOKS_FILE, [])
@@ -11163,7 +11192,11 @@ def manual_next(posted, rejected):
                "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote((b.get("wiki_en") or b["title_en"]).replace(" ", "_")),
                "credit": "", "extra_urls": [], "gutenberg": False, "quotes": [], "angle": ""}
         print(f"Hand-written text used: {b['title_en']} (no Gemini writing).", flush=True)
-        return book, src, {"scenes": scenes, "characters": t["characters"], "era_en": t.get("era", ""), "polished": True}
+        script = {"scenes": scenes, "characters": t["characters"], "era_en": t.get("era", ""), "polished": True,
+                  "manual": True, "second_opinion": True, "analysis_done": True, "proofread": True, "hook": t["question"]}
+        trim_closing(script)                         # before the pictures are attached: they follow the final sentences
+        manual_pictures(script, t)
+        return book, src, script
     return None
 
 
