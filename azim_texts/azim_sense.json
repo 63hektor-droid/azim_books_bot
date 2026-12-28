@@ -1,0 +1,187 @@
+{
+ "title_en": "Sense and Sensibility",
+ "title_fa": "عقل و احساس",
+ "era": "1800s England countryside and London",
+ "characters": [
+  {
+   "name": "Elinor",
+   "look_en": "young woman of nineteen, calm oval face, gray blue eyes, neat brown hair in a simple bun, pale blue regency gown"
+  },
+  {
+   "name": "Marianne",
+   "look_en": "lovely girl of seventeen, bright dark eyes, loose chestnut curls, lively expression, white regency gown with a rose ribbon"
+  },
+  {
+   "name": "Edward",
+   "look_en": "shy young man of twenty four, mild brown eyes, short light brown hair, plain dark blue coat"
+  },
+  {
+   "name": "Willoughby",
+   "look_en": "dashing young man of twenty five, dark wavy hair, confident smile, green riding coat"
+  },
+  {
+   "name": "Brandon",
+   "look_en": "grave man of thirty five, gray touched dark hair, kind serious eyes, brown coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "پس از مرگِ آقای دشوود، خانه و بیشترِ دارایی به پسرِ او از ازدواجِ نخست رسید. همسرِ دومش و سه دخترش با درآمدی اندک ماندند. برادرِ ناتنی قول داده بود کمکشان کند، اما همسرِ طمعکارش او را قانع کرد که چیزی ندهد. Elinor، دخترِ بزرگ، آرام و خویشتن‌دار بود و خواهرش Marianne سراپا احساس.",
+   "who": [
+    "Elinor",
+    "Marianne"
+   ],
+   "setting": "a stately country house with packed trunks",
+   "action": "two sisters in black watch servants load a carriage",
+   "mood": "loss"
+  },
+  {
+   "part": "story",
+   "fa": "در همان روزها Edward، برادرِ همسرِ برادرشان، به آنجا آمد. مردی کم‌رو و مهربان بود و Elinor کم‌کم به او دل بست. Marianne از آرامیِ خواهرش تعجب می‌کرد، چون عشق را بی‌شور و فریاد باور نداشت. خانوادهٔ مرد اما زنی ثروتمند برایش می‌خواستند. خانوادهٔ دشوود ناچار به خانه‌ای کوچک در دوردست رفتند.",
+   "who": [
+    "Elinor",
+    "Edward"
+   ],
+   "setting": "a garden walk with autumn leaves",
+   "action": "a shy young man and a composed young woman stroll together",
+   "mood": "quiet"
+  },
+  {
+   "part": "story",
+   "fa": "در کلبهٔ تازه، روزی Marianne در باران از تپه افتاد و پایش آسیب دید. جوانی خوش‌سیما به نام Willoughby او را بغل کرد و به خانه آورد. هر دو شعر و موسیقی را دوست داشتند و به‌سرعت دلباخته شدند. دختر هیچ پرده‌ای بر احساسش نمی‌کشید و همه خیال می‌کردند نامزدند.",
+   "who": [
+    "Marianne",
+    "Willoughby"
+   ],
+   "setting": "a rainy green hillside",
+   "action": "a young man carries an injured girl down a slope",
+   "mood": "romantic"
+  },
+  {
+   "part": "story",
+   "fa": "سرهنگ Brandon، مردی سی‌وپنج‌ساله و باوقار، هم دل به او داده بود. Marianne او را پیر و کسل می‌دانست. اما Willoughby ناگهان، بی‌توضیحی روشن، به لندن رفت. دختر از غصه بی‌تاب شد و مادرش هم دلِ سؤال کردن نداشت.",
+   "who": [
+    "Brandon",
+    "Marianne"
+   ],
+   "setting": "a drawing room with a piano",
+   "action": "a grave older man listens quietly while a girl plays",
+   "mood": "longing"
+  },
+  {
+   "part": "story",
+   "fa": "همان روزها Elinor با دختری به نام لوسی آشنا شد که در خلوت رازی گفت: چهار سال است پنهانی نامزدِ Edward است. Elinor جا خورد، اما قولِ رازداری داد. دردِ دلش را از همه پنهان کرد، حتی از خواهرش. این، دشوارترین آزمونِ عقلِ او بود.",
+   "who": [
+    "Elinor"
+   ],
+   "setting": "a parlor with teacups",
+   "action": "a sly young woman whispers a secret to a composed listener",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "خواهرها به لندن رفتند. Marianne پی در پی نامه نوشت و پاسخی نگرفت. سرانجام در مهمانیِ بزرگی Willoughby را دید. او سرد و رسمی سلام کرد و کنارِ دخترِ ثروتمندی ایستاد. فردایش نامه‌ای خشک فرستاد و نامزدی‌شان را انکار کرد. Marianne در هم شکست.",
+   "who": [
+    "Marianne",
+    "Willoughby"
+   ],
+   "setting": "a glittering London ballroom",
+   "action": "a young man bows coldly while a pale girl stares",
+   "mood": "heartbreak"
+  },
+  {
+   "part": "story",
+   "fa": "Brandon نزدِ Elinor آمد و رازی گفت: Willoughby پیش‌تر دخترِ جوانی را که تحتِ سرپرستیِ او بود فریب داده و رها کرده است. خاله‌ای که خرجش را می‌داد، ارثش را قطع کرده بود و برای همین با زنی پولدار ازدواج می‌کرد. حقیقت، پردهٔ خیال را کنار زد.",
+   "who": [
+    "Brandon",
+    "Elinor"
+   ],
+   "setting": "a quiet study with a fire",
+   "action": "a serious man tells a painful story to a young woman",
+   "mood": "revelation"
+  },
+  {
+   "part": "story",
+   "fa": "خبرِ نامزدیِ پنهانیِ لوسی و Edward آشکار شد. مادرِ مرد او را از ارث محروم کرد، اما او حاضر نشد قولش را بشکند. تازه آن وقت Marianne فهمید خواهرش ماه‌ها رنج را در سکوت تحمل کرده است. از خودخواهیِ خود شرمنده شد.",
+   "who": [
+    "Elinor",
+    "Marianne"
+   ],
+   "setting": "a small guest room at night",
+   "action": "one sister comforts another who weeps",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "Brandon که جوانِ درستکارِ محروم را دلسوزانه می‌نگریست، کشیشیِ ملکِ خود را به Edward پیشنهاد کرد تا بتواند زندگی بسازد. و از Elinor خواست خبر را به او برساند. این برایش سخت بود، چون با این کار راهِ ازدواج او با دیگری هموار می‌شد.",
+   "who": [
+    "Brandon",
+    "Edward"
+   ],
+   "setting": "a modest parsonage",
+   "action": "a man offers a letter to another with a kind gesture",
+   "mood": "generous"
+  },
+  {
+   "part": "story",
+   "fa": "در راهِ برگشت، Marianne زیرِ باران قدم زد و سخت بیمار شد. تب تا مرزِ مرگ بردش. شبی Willoughby با شتاب آمد و با پشیمانی گفت دوستش داشته، اما فقر او را ترسانده است. Elinor دلش سوخت، ولی گناهش را نبخشید.",
+   "who": [
+    "Marianne"
+   ],
+   "setting": "a stormy garden and a sickbed",
+   "action": "a girl lies feverish while her sister watches by candlelight",
+   "mood": "crisis"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی بهتر شد، Marianne گفت احساسِ بی‌مهار به خودش و خانواده‌اش آسیب زده است. تصمیم گرفت آرام‌تر باشد، کتاب بخواند و قدرِ مهرِ نزدیکان را بداند. این بیماری انگار دختر را بزرگ کرد.",
+   "who": [
+    "Marianne",
+    "Elinor"
+   ],
+   "setting": "a sunny cottage window with birds",
+   "action": "a recovering girl speaks calmly to her sister",
+   "mood": "growth"
+  },
+  {
+   "part": "story",
+   "fa": "خبر رسید که لوسی ازدواج کرده و همه گمان کردند با Edward. اما معلوم شد او برادرِ کوچکِ Edward را، که حالا وارث بود، انتخاب کرده است. Edward آزاد به کلبه آمد و از Elinor خواستگاری کرد. دختری که همیشه خود را نگه می‌داشت، از شادی گریست.",
+   "who": [
+    "Elinor",
+    "Edward"
+   ],
+   "setting": "a cottage parlor with a surprised family",
+   "action": "a shy man stands nervously and then a young woman bursts into tears",
+   "mood": "joy"
+  },
+  {
+   "part": "story",
+   "fa": "دو سال بعد Marianne با Brandon ازدواج کرد. اول از سرِ احترام و قدردانی بود و بعد به عشقی آرام و عمیق رسید. دو خواهر نزدیکِ هم زیستند و عقل و احساس، هر یک از دیگری چیزی آموخت.",
+   "who": [
+    "Marianne",
+    "Brandon"
+   ],
+   "setting": "a church path with blossoms",
+   "action": "a calm couple walk together after a wedding",
+   "mood": "fulfilled"
+  },
+  {
+   "part": "analysis",
+   "fa": "Austen نشان می‌دهد نه احساسِ بی‌مهار راهنماست و نه سردیِ کامل. خویشتن‌داری گاهی نشانِ عمقِ مهر است. و پول، در آن روزگار، سرنوشتِ زنان را سخت می‌بست.",
+   "who": [],
+   "setting": "",
+   "action": "two cups beside an open letter",
+   "mood": "a cottage table"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید دل و خرد را کنارِ هم نگه دار. صبر ضعف نیست. مهرِ آرام ماندگار است.",
+   "who": [],
+   "setting": "",
+   "action": "two ribbons side by side",
+   "mood": "a quiet window"
+  }
+ ],
+ "question": "در عشق، دلِ پرشورت را دنبال می‌کنی یا عقلِ آرامت را؟"
+}

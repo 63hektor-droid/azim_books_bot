@@ -1,0 +1,186 @@
+{
+ "title_en": "Emma",
+ "title_fa": "اِما",
+ "era": "1810s English village Highbury",
+ "characters": [
+  {
+   "name": "Emma",
+   "look_en": "handsome clever young woman of twenty one, hazel eyes, warm chestnut hair curled, confident smile, cream regency gown"
+  },
+  {
+   "name": "Knightley",
+   "look_en": "tall sensible man of thirty seven, firm jaw, steady gray eyes, short dark brown hair, dark green coat"
+  },
+  {
+   "name": "Harriet",
+   "look_en": "pretty shy girl of seventeen, fair skin, blue eyes, blonde hair, simple pink gown"
+  },
+  {
+   "name": "Elton",
+   "look_en": "smooth young clergyman of twenty six, neat brown hair, eager smile, black coat"
+  },
+  {
+   "name": "Frank",
+   "look_en": "charming young man of twenty three, lively eyes, fashionable dark curls, blue coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Emma دختری زیبا، باهوش و ثروتمند بود که پس از ازدواجِ مربیِ عزیزش، با پدرِ پیر و حساسش در دهکده‌ای انگلیسی مانده بود. خود را استادِ جور کردنِ ازدواج‌ها می‌دانست. Knightley، همسایهٔ خردمند و دوستِ قدیمیِ خانواده، تنها کسی بود که بی‌تعارف ایرادهایش را می‌گفت.",
+   "who": [
+    "Emma",
+    "Knightley"
+   ],
+   "setting": "a comfortable drawing room with a fire",
+   "action": "a confident young woman and a sensible man debate over tea",
+   "mood": "playful"
+  },
+  {
+   "part": "story",
+   "fa": "Emma دختری ساده و مهربان به نام Harriet را زیر پر و بال گرفت که پدر و مادرش نامعلوم بودند. می‌خواست او را به مقامی بالا برساند. وقتی کشاورزِ درستکاری از Harriet خواستگاری کرد، با حرف‌های زیرکانه او را از پذیرفتن منصرف کرد، چون کشاورز را پایین‌تر از شأنش می‌دید.",
+   "who": [
+    "Emma",
+    "Harriet"
+   ],
+   "setting": "a garden bench among roses",
+   "action": "a confident young woman arranges a shy girl's ribbon",
+   "mood": "controlling"
+  },
+  {
+   "part": "story",
+   "fa": "Knightley از این کار خشمگین شد و گفت آن جوان مردی شایسته است و دختر را از خوشبختی محروم کرده‌ای. Emma لج کرد و گفت تو زنان را نمی‌شناسی. دلخوری میانشان ماند. او مطمئن بود کشیشِ جوانِ دهکده، Elton، دل به Harriet داده است.",
+   "who": [
+    "Knightley",
+    "Emma"
+   ],
+   "setting": "a garden path at dusk",
+   "action": "a man speaks sternly to a young woman who folds her arms",
+   "mood": "quarrel"
+  },
+  {
+   "part": "story",
+   "fa": "شبی برفی، هنگامِ بازگشت از مهمانی، در کالسکه، Elton ناگهان به خودِ Emma ابرازِ عشق کرد. او Harriet را هرگز در سر نداشت و زن را تنها برای ثروتِ Emma می‌خواست. Emma حیرت‌زده رد کرد. مجبور شد به دوستش حقیقت را بگوید و دلِ دختر را بشکند.",
+   "who": [
+    "Emma",
+    "Elton"
+   ],
+   "setting": "a carriage on a snowy night",
+   "action": "a young clergyman leans too close while a woman recoils",
+   "mood": "embarrassing"
+  },
+  {
+   "part": "story",
+   "fa": "Elton به‌زودی با زنی پرمدعا ازدواج کرد که می‌کوشید سرورِ جامعهٔ دهکده باشد و همه را از بالا نگاه می‌کرد. Emma از او بیزار بود و تازه می‌فهمید خودش هم گاهی همان‌طور با دیگران رفتار می‌کند. Harriet هنوز غمگین بود.",
+   "who": [
+    "Elton"
+   ],
+   "setting": "a church door with a proud bride",
+   "action": "a smug man introduces a showy wife",
+   "mood": "comic"
+  },
+  {
+   "part": "story",
+   "fa": "جوانی که مدت‌ها منتظرش بودند، Frank، پسرِ شوهرِ مربیِ سابق، به دهکده آمد. خوش‌سخن و سرزنده بود و با Emma شوخی و بگو‌مگوی عاشقانه داشت. همه خیال کردند ازدواج در راه است. در همان دهکده، دخترِ فاضل و آرامی به نام جین هم مهمان بود که Emma به او حسودی می‌کرد.",
+   "who": [
+    "Emma",
+    "Frank"
+   ],
+   "setting": "a ballroom with candles",
+   "action": "a charming young man chats and laughs with a young woman",
+   "mood": "flirtation"
+  },
+  {
+   "part": "story",
+   "fa": "در مهمانیِ رقص، Elton عمداً Harriet را جلوی جمع تحقیر کرد و از رقصیدن با او سر باز زد. Knightley، که رقص را دوست نداشت، برخاست و دختر را به رقص دعوت کرد. Emma از این بزرگواری شگفت‌زده شد و نگاهش به او تغییر کرد.",
+   "who": [
+    "Harriet",
+    "Knightley"
+   ],
+   "setting": "a ball floor with a man offering his hand",
+   "action": "a kind man invites a neglected girl to dance",
+   "mood": "gallant"
+  },
+  {
+   "part": "story",
+   "fa": "در گردشی تابستانی، Emma برای خنداندنِ Frank به خانمِ بیتز، پیرزنِ فقیر و پرگو، طعنه‌ای بی‌رحمانه زد. پیرزن رنجید. Knightley بعداً او را سخت سرزنش کرد و گفت از موقعیتِ برترت سوء‌استفاده کردی. Emma تا خانه گریست.",
+   "who": [
+    "Emma"
+   ],
+   "setting": "a summer picnic on a hill",
+   "action": "a young woman makes a careless joke and an older lady lowers her eyes",
+   "mood": "cruel"
+  },
+  {
+   "part": "story",
+   "fa": "روزِ بعد، با شرمساری به دیدنِ خانوادهٔ بیتز رفت و کوشید جبران کند. شنید جین قرار است به کارِ معلمی برود. دلش برای دختری که زمانی حسادتش را می‌کرد، سوخت. اولین بار، خود را از چشمِ دیگران دید.",
+   "who": [
+    "Emma"
+   ],
+   "setting": "a small poor cottage visit",
+   "action": "a chastened young woman brings a basket to an old lady",
+   "mood": "repentant"
+  },
+  {
+   "part": "story",
+   "fa": "خبرِ بزرگی رسید: Frank مدت‌ها پنهانی نامزدِ جین بوده و آن همه شوخی‌اش با Emma برای پوشاندنِ راز. Emma که خیال می‌کرد دلِ همه را می‌خواند، دید هیچ نفهمیده است. خوشبختانه خودش دل به او نبسته بود.",
+   "who": [
+    "Frank",
+    "Emma"
+   ],
+   "setting": "a drawing room with a surprised family",
+   "action": "news is shared and faces change",
+   "mood": "surprise"
+  },
+  {
+   "part": "story",
+   "fa": "Emma برای دلداریِ Harriet رفت، چون گمان می‌کرد دختر Frank را دوست دارد. اما Harriet گفت دلش پیشِ Knightley است و امید دارد او هم دوستش داشته باشد. ناگهان Emma فهمید خودش سال‌هاست دل به Knightley داده است.",
+   "who": [
+    "Emma",
+    "Harriet"
+   ],
+   "setting": "a quiet room by a window",
+   "action": "a shy girl confesses and her friend turns pale",
+   "mood": "jealousy"
+  },
+  {
+   "part": "story",
+   "fa": "در باغ، Knightley با شرم گفت اگر کمتر دوستت داشتم، راحت‌تر می‌توانستم حرف بزنم. Emma که می‌ترسید از Harriet بگوید، دانست دلِ مرد با خودِ اوست و پذیرفت. تنها نگرانی، تنها ماندنِ پدرِ پیرش بود. Knightley پیشنهاد کرد به خانهٔ آن‌ها بیاید.",
+   "who": [
+    "Emma",
+    "Knightley"
+   ],
+   "setting": "a garden after rain with golden light",
+   "action": "a man speaks sincerely as a woman looks up",
+   "mood": "love"
+  },
+  {
+   "part": "story",
+   "fa": "Harriet هم کشاورزِ نخست را دوباره پذیرفت و خوشبخت شد. سه ازدواج برگزار شد. و دختری که می‌خواست دیگران را راه ببرد، یاد گرفت اول در دلِ خود نگاه کند.",
+   "who": [
+    "Harriet",
+    "Emma"
+   ],
+   "setting": "a farm gate in spring",
+   "action": "a happy girl smiles beside a young farmer",
+   "mood": "resolved"
+  },
+  {
+   "part": "analysis",
+   "fa": "Austen با طنزی مهربان نشان می‌دهد که خیالِ دانایی، چشم را می‌بندد. قدرت و ثروت، اگر بی‌توجه باشند، دیگران را می‌رنجانند. بزرگ شدن یعنی پذیرفتنِ خطا.",
+   "who": [],
+   "setting": "",
+   "action": "a letter and a small mirror on a table",
+   "mood": "a drawing room"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید دیگران مهره‌های بازیِ ما نیستند. خطا را بپذیر. مهربان‌تر داوری کن.",
+   "who": [],
+   "setting": "",
+   "action": "a mirror reflecting a garden",
+   "mood": "a window"
+  }
+ ],
+ "question": "اگر خیال کنی دلِ دیگران را خوب می‌شناسی، مطمئنی دلِ خودت را می‌شناسی؟"
+}

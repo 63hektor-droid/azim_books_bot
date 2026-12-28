@@ -1,0 +1,192 @@
+{
+ "title_en": "Middlemarch",
+ "title_fa": "میدل‌مارچ",
+ "era": "1830s English provincial town",
+ "characters": [
+  {
+   "name": "Dorothea",
+   "look_en": "serious young woman of nineteen, large earnest eyes, simple dark hair parted in center, plain gray gown"
+  },
+  {
+   "name": "Casaubon",
+   "look_en": "dry scholar of forty eight, thin sallow face, deep set eyes, sparse gray hair, black coat"
+  },
+  {
+   "name": "Lydgate",
+   "look_en": "ambitious doctor of twenty seven, strong brow, dark eyes, brown hair, neat dark coat"
+  },
+  {
+   "name": "Rosamond",
+   "look_en": "elegant pretty woman of twenty two, fair skin, blue eyes, golden hair, pale green silk gown"
+  },
+  {
+   "name": "Will",
+   "look_en": "lively young man of twenty five, curly light brown hair, bright gray eyes, loose artist coat"
+  },
+  {
+   "name": "Fred",
+   "look_en": "cheerful young man of twenty three, ruddy face, sandy hair, riding coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در شهرکِ میدل‌مارچ، Dorothea، دختری یتیم، مؤمن و آرمان‌خواه، می‌خواست کاری بزرگ برای جهان بکند. او دل به Casaubon، دانشمندی سال‌خورده‌تر، بست که سال‌ها روی کتابی عظیم دربارهٔ کلیدِ همهٔ اسطوره‌ها کار می‌کرد. خیال می‌کرد همسرِ چنین مردی شدن، راهِ دانایی است. خانواده مخالف بودند، اما ازدواج کرد.",
+   "who": [
+    "Dorothea",
+    "Casaubon"
+   ],
+   "setting": "a library with old manuscripts",
+   "action": "an earnest young woman listens with admiration to a thin scholar",
+   "mood": "idealistic"
+  },
+  {
+   "part": "story",
+   "fa": "در سفرِ ماهِ عسل به رم، زن دریافت شوهرش سرد و بدگمان است و کتابش هرگز به جایی نمی‌رسد. آنجا با Will، خویشِ جوانِ Casaubon که زندگی‌اش به کمکِ او می‌گذشت، آشنا شد. Will از حالِ او رنج می‌برد و کم‌کم دل به او می‌داد.",
+   "who": [
+    "Dorothea",
+    "Casaubon",
+    "Will"
+   ],
+   "setting": "a sunny Roman gallery",
+   "action": "a young wife weeps quietly while a young man watches with concern",
+   "mood": "disillusion"
+  },
+  {
+   "part": "story",
+   "fa": "هم‌زمان، پزشکِ جوانی به نام Lydgate به شهر آمد که می‌خواست پزشکی را نو کند و کشف‌های علمی بکند. دل به Rosamond، دخترِ زیبا و نازپروردهٔ شهردار، باخت. دختر او را راهِ رسیدن به مقامی بالاتر می‌دید. بی‌آنکه هم را بشناسند، ازدواج کردند.",
+   "who": [
+    "Lydgate",
+    "Rosamond"
+   ],
+   "setting": "a parlor with a piano",
+   "action": "a young doctor listens enchanted as a beautiful woman plays",
+   "mood": "charmed"
+  },
+  {
+   "part": "story",
+   "fa": "برادرِ Rosamond، Fred، جوانی خوش‌قلب اما بی‌خیال، به امیدِ ارثِ عمویی ثروتمند قرض می‌کرد. بدهی‌اش دامنِ خانوادهٔ دوستِ کودکی‌اش، مری، را گرفت. مری گفت تا مردی مسئول نشوی، با تو ازدواج نمی‌کنم. ارث هم به او نرسید.",
+   "who": [
+    "Fred"
+   ],
+   "setting": "a farmhouse yard with horses",
+   "action": "a cheerful young man sheepishly hands a paper to a plain honest girl",
+   "mood": "irresponsible"
+  },
+  {
+   "part": "story",
+   "fa": "Casaubon که بیمار و حسود شده بود، در وصیت‌نامه نوشت اگر زنش با Will ازدواج کند، ارثش را از دست می‌دهد. از او خواست پیش از مرگش قول دهد خواسته‌هایش را اجرا کند. زن مردد بود، اما پیش از آنکه پاسخ دهد، او در باغ مرد.",
+   "who": [
+    "Dorothea",
+    "Casaubon"
+   ],
+   "setting": "a dim study with a dying fire",
+   "action": "an ill scholar asks his wife for a promise",
+   "mood": "burden"
+  },
+  {
+   "part": "story",
+   "fa": "آن بند، آبروی هر دو را به خطر انداخت و شایعه‌ها بالا گرفت. Dorothea و Will که هم را دوست داشتند، از ترس و غرور فاصله گرفتند. Dorothea داراییِ خود را صرفِ کارهای نیک می‌کرد و از بیمارستانِ تازه حمایت می‌کرد.",
+   "who": [
+    "Dorothea",
+    "Will"
+   ],
+   "setting": "a sunlit drawing room with sad faces",
+   "action": "two people stand apart unable to speak",
+   "mood": "restraint"
+  },
+  {
+   "part": "story",
+   "fa": "زندگیِ Lydgate از هم می‌پاشید. زنش به تجمل عادت داشت و حاضر به صرفه‌جویی نبود. بدهی‌ها انباشته شد و آرزوهای علمی رنگ باخت. هرچه می‌کوشید راستش را بگوید، زن پشتِ سرش کارِ خود را می‌کرد.",
+   "who": [
+    "Lydgate",
+    "Rosamond"
+   ],
+   "setting": "a home with furniture being carried away",
+   "action": "a tired doctor argues with a cold wife",
+   "mood": "debt"
+  },
+  {
+   "part": "story",
+   "fa": "بانکداری پرهیزکار و متنفذ به نام بالسترود، گذشته‌ای پنهان داشت که مردی فرصت‌طلب آن را می‌دانست. وقتی آن مرد بیمار شد، دستورِ پزشک رعایت نشد و او مرد. همان روز بانکدار به Lydgate وام داد. مردم گمان کردند رشوه بوده است.",
+   "who": [
+    "Lydgate"
+   ],
+   "setting": "a banker's office with coins",
+   "action": "a troubled doctor accepts a check from a stern banker",
+   "mood": "suspicion"
+  },
+  {
+   "part": "story",
+   "fa": "شهر پزشک را طرد کرد. Dorothea تنها کسی بود که به بی‌گناهی‌اش باور داشت. با او حرف زد، بدهی را پرداخت و کوشید زنش را هم به همدلی برگرداند. اینجا بزرگیِ او دیده شد، نه در کتاب‌های شوهر.",
+   "who": [
+    "Dorothea",
+    "Lydgate"
+   ],
+   "setting": "a quiet room in a manor",
+   "action": "a widow speaks firmly in defense of an accused doctor",
+   "mood": "loyal"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی Dorothea رفت، دید Will دستِ Rosamond را گرفته است. شب تا صبح از درد گریست. صبح با اراده‌ای تازه برای کمک به زن برگشت. Rosamond، که از این بزرگواری تکان خورده بود، گفت دلِ Will از اولِ کار پیشِ خودِ Dorothea است.",
+   "who": [
+    "Dorothea",
+    "Rosamond",
+    "Will"
+   ],
+   "setting": "a parlor where a woman enters and sees two people",
+   "action": "a woman stops at the door and turns away pale",
+   "mood": "misunderstanding"
+  },
+  {
+   "part": "story",
+   "fa": "در طوفانی، آن دو سرانجام به عشقِ خود اعتراف کردند. Dorothea گفت ثروتِ شوهر را نمی‌خواهد و با مالِ خود زندگی می‌کند. خویشانش ناراحت شدند، اما زن راهِ دلِ خود را رفت. Will بعدها در سیاست برای مردم کار کرد.",
+   "who": [
+    "Dorothea",
+    "Will"
+   ],
+   "setting": "a storm outside a window",
+   "action": "two people hold hands as lightning flashes",
+   "mood": "passion"
+  },
+  {
+   "part": "story",
+   "fa": "Fred زیرِ دستِ پدرِ مری کار یاد گرفت و مردی سخت‌کوش شد. مری با او ازدواج کرد. زندگی‌شان ساده و پربار بود. نشان دادند که آدم می‌تواند عوض شود.",
+   "who": [
+    "Fred"
+   ],
+   "setting": "a green farm with a small house",
+   "action": "a changed young man works the land beside a woman",
+   "mood": "steady"
+  },
+  {
+   "part": "story",
+   "fa": "Lydgate به لندن رفت، پزشکِ ثروتمندانِ بیمار شد و خود را شکست‌خورده می‌دانست. در پنجاه‌سالگی مرد و زنش دوباره با مردی ثروتمند ازدواج کرد. و Dorothea، بی‌آنکه نامی بزرگ شود، زندگیِ بسیاری را بهتر کرد.",
+   "who": [
+    "Lydgate",
+    "Rosamond"
+   ],
+   "setting": "a London medical office",
+   "action": "an aging doctor stares wearily out a window",
+   "mood": "resigned"
+  },
+  {
+   "part": "analysis",
+   "fa": "Eliot آدم‌هایی را نشان می‌دهد که آرزوهای بزرگ دارند و در تارِ پول و شایعه و ازدواجِ شتاب‌زده گرفتار می‌شوند. نیکیِ بی‌نام هم تاریخ می‌سازد. همدلی، دانشی است که از کتاب‌ها به دست نمی‌آید.",
+   "who": [],
+   "setting": "",
+   "action": "an unfinished manuscript beside a seedling",
+   "mood": "a study window"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید نیکیِ کوچک کوچک نیست. شتاب در انتخاب بها دارد. با دیگران همدل باش.",
+   "who": [],
+   "setting": "",
+   "action": "a small lamp by a window at night",
+   "mood": "a quiet town"
+  }
+ ],
+ "question": "اگر با همهٔ آرزوهای بزرگت، زندگیِ معمولی نصیبت شود، آن را شکست می‌دانی یا جورِ دیگری بزرگی؟"
+}
