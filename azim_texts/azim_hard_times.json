@@ -1,0 +1,203 @@
+{
+ "title_en": "Hard Times",
+ "title_fa": "روزگار سخت",
+ "era": "1854 English industrial town",
+ "characters": [
+  {
+   "name": "Gradgrind",
+   "look_en": "square faced stern man of fifty, bald head, heavy brows, black coat buttoned tight"
+  },
+  {
+   "name": "Louisa",
+   "look_en": "reserved young woman of twenty, pale face, dark thoughtful eyes, smooth brown hair, plain gray dress"
+  },
+  {
+   "name": "Sissy",
+   "look_en": "warm dark haired girl, bright dark eyes, rosy cheeks, simple red brown dress"
+  },
+  {
+   "name": "Bounderby",
+   "look_en": "loud heavy man of fifty, puffy red face, thin hair, gold watch chain, showy waistcoat"
+  },
+  {
+   "name": "Tom",
+   "look_en": "sulky young man, narrow eyes, curled brown hair, rumpled jacket"
+  },
+  {
+   "name": "Stephen",
+   "look_en": "honest weary weaver of forty, gray hair, deep lined face, coarse work clothes"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در شهرِ پردودِ کوکتاون، مردی ثروتمند به نام Gradgrind مدرسه‌ای داشت و می‌گفت کودک فقط به واقعیت نیاز دارد. خیال، قصه و دلسوزی را بیهوده می‌دانست. دختری به نام Sissy که پدرش دلقکِ سیرک بود، نتوانست تعریفِ خشک و علمیِ اسب را بگوید و سرزنش شد، هرچند از کودکی با اسب بزرگ شده بود.",
+   "who": [
+    "Gradgrind",
+    "Sissy"
+   ],
+   "setting": "a bare schoolroom with rows of children",
+   "action": "a square faced man points at a frightened girl",
+   "mood": "rigid"
+  },
+  {
+   "part": "story",
+   "fa": "فرزندانِ خودش، Louisa و Tom، با همین روش بزرگ شده بودند. روزی پدر آن‌ها را در حالِ دزدکی تماشا کردنِ سیرک دید و خشمگین شد. دختر گفت فقط می‌خواسته بداند چه شکلی است. در چشمانش خستگیِ کسی بود که هیچ‌گاه اجازهٔ شگفتی نداشته است.",
+   "who": [
+    "Louisa",
+    "Tom",
+    "Gradgrind"
+   ],
+   "setting": "a circus tent with a fence hole",
+   "action": "a father catches two children peeping at the show",
+   "mood": "scolding"
+  },
+  {
+   "part": "story",
+   "fa": "پدرِ Sissy که دیگر نمی‌توانست مردم را بخنداند، از شرم رفت و دخترش را جا گذاشت. Gradgrind او را به خانهٔ خود برد تا درس بخواند، با این شرط که سیرک را فراموش کند. دختر هیچ‌وقت در حساب و آمار خوب نشد، اما مهربانی را خوب می‌فهمید.",
+   "who": [
+    "Sissy",
+    "Gradgrind"
+   ],
+   "setting": "a shabby inn room with an empty chair",
+   "action": "a girl holds a bottle of oil waiting for her father",
+   "mood": "abandoned"
+  },
+  {
+   "part": "story",
+   "fa": "دوستِ خانواده، Bounderby، بانکدار و کارخانه‌داری لاف‌زن بود و مدام می‌گفت در خرابه و بی‌مادر بزرگ شده و خودش خود را ساخته است. او که سی سال از Louisa بزرگ‌تر بود، خواستگاری‌اش کرد. دختر برای کمک به برادرِ عزیزش که می‌خواست در بانکِ او کار کند، پذیرفت و گفت چه فرقی می‌کند.",
+   "who": [
+    "Bounderby",
+    "Louisa"
+   ],
+   "setting": "a grand red brick house with a boastful man",
+   "action": "a heavy man brags while a pale young woman stares at the fire",
+   "mood": "cold"
+  },
+  {
+   "part": "story",
+   "fa": "در همان شهر، بافنده‌ای درستکار به نام Stephen گرفتارِ همسری می‌خواره بود و دلش پیشِ زنی پاک به نامِ ریچل بود. از Bounderby پرسید چطور می‌شود جدا شد. پاسخ شنید که قانون راهی دارد، اما خرجش از توانِ مردی مثلِ او بیرون است. گفت پس همه‌چیز آشفته است.",
+   "who": [
+    "Stephen"
+   ],
+   "setting": "a dim weaver's room with a sleeping woman",
+   "action": "a tired man sits by a candle beside a ruined marriage",
+   "mood": "burdened"
+  },
+  {
+   "part": "story",
+   "fa": "کارگران اتحادیه‌ای ساختند و Stephen، به خاطرِ قولی که به ریچل داده بود، به آن نپیوست. همکارانش او را طرد کردند. ارباب هم خواست دربارهٔ دوستانش خبر بدهد و چون نپذیرفت، اخراجش کرد. مردی که به هیچ طرف خیانت نکرده بود، از هر دو سو رانده شد و ناچار شهر را ترک کرد.",
+   "who": [
+    "Stephen"
+   ],
+   "setting": "a crowded workers meeting hall",
+   "action": "a man stands alone as fellow workers turn their backs",
+   "mood": "outcast"
+  },
+  {
+   "part": "story",
+   "fa": "Tom که در قمار بدهکار شده بود، به Stephen گفت چند شب کنارِ بانک منتظر بماند، شاید کمکی به او برسد. کسی نیامد. چند روز بعد از بانک دزدی شد و همه یادشان آمد آن بافنده شب‌ها آنجا پرسه می‌زده است. گناه به گردنِ او افتاد.",
+   "who": [
+    "Tom",
+    "Stephen"
+   ],
+   "setting": "a bank door at night with a man waiting",
+   "action": "a sulky youth whispers to a worker near the bank",
+   "mood": "trap"
+  },
+  {
+   "part": "story",
+   "fa": "اشراف‌زاده‌ای خوش‌گذران به نام هارتهاوس که به سیاست آمده بود، فهمید دلِ Louisa تنها به برادرش نرم است. از همین راه به او نزدیک شد. زن که هرگز کسی احساسش را نپرسیده بود، کم‌کم خود را بر لبهٔ پرتگاه دید.",
+   "who": [
+    "Louisa"
+   ],
+   "setting": "a garden at dusk with a charming gentleman",
+   "action": "an elegant man leans near a reserved young woman",
+   "mood": "danger"
+  },
+  {
+   "part": "story",
+   "fa": "شبی طوفانی، به جای رفتن با آن مرد، به خانهٔ پدر دوید. گفت تو مرا فقط با واقعیت پروردی و دلم را کشتی، حالا با من چه می‌کنی. سپس پیشِ پایش افتاد. Gradgrind برای نخستین بار دید همهٔ نظامی که به آن می‌بالید، دخترش را ویران کرده است.",
+   "who": [
+    "Louisa",
+    "Gradgrind"
+   ],
+   "setting": "a study on a stormy night",
+   "action": "a soaked young woman collapses at her father's feet",
+   "mood": "crisis"
+  },
+  {
+   "part": "story",
+   "fa": "Sissy که سال‌ها در آن خانه بی‌ادعا مهر ورزیده بود، کنارش ماند. بعد خود نزدِ هارتهاوس رفت و با صراحتی که او را خلعِ سلاح کرد، خواست شهر را ترک کند. مرد رفت. Louisa هم دیگر به خانهٔ شوهر برنگشت و Bounderby با خشم جدایی را اعلام کرد.",
+   "who": [
+    "Sissy",
+    "Louisa"
+   ],
+   "setting": "a quiet bedroom in morning light",
+   "action": "a warm girl sits by the bed holding a hand",
+   "mood": "healing"
+  },
+  {
+   "part": "story",
+   "fa": "در جست‌وجوی دزد، پیرزنی را به خانهٔ کارخانه‌دار آوردند. معلوم شد مادرِ اوست، زنی مهربان که با زحمت بزرگش کرده و درس داده بود. همهٔ قصهٔ کودکیِ بی‌مادر دروغ بود. لافِ خودساختگی در یک لحظه فرو ریخت.",
+   "who": [
+    "Bounderby"
+   ],
+   "setting": "a crowded parlor with an old woman revealing truth",
+   "action": "a heavy man turns purple as a kind old woman speaks",
+   "mood": "exposed"
+  },
+  {
+   "part": "story",
+   "fa": "Stephen که شنید متهم است، راهِ برگشت گرفت تا بی‌گناهی‌اش را ثابت کند. در تاریکی در چاهِ معدنی متروک افتاد. Sissy و ریچل او را پیدا کردند و مردم بیرونش کشیدند. دستِ ریچل در دستش بود که گفت آدم‌ها باید همدیگر را بهتر بفهمند، و جان داد.",
+   "who": [
+    "Stephen",
+    "Sissy"
+   ],
+   "setting": "an old mine shaft in a green field",
+   "action": "people lower a rope into a dark pit while a woman prays",
+   "mood": "tragic"
+  },
+  {
+   "part": "story",
+   "fa": "دزدِ واقعی Tom بود. Sissy او را نزدِ دوستانِ قدیمیِ سیرک پنهان کرده بود و پدر پسرش را با صورتِ رنگ‌شده و لباسِ دلقک پیدا کرد. همان سیرکی که تحقیرش می‌کرد، حالا پناهِ فرزندش شده بود. با کمکِ آن‌ها جوان از کشور گریخت.",
+   "who": [
+    "Tom",
+    "Sissy",
+    "Gradgrind"
+   ],
+   "setting": "a circus ring with a young man in clown makeup",
+   "action": "a father finds his son disguised in a clown costume",
+   "mood": "bitter"
+  },
+  {
+   "part": "story",
+   "fa": "Gradgrind از آن پس کوشید واقعیت‌هایش را در خدمتِ مهر بگذارد و سیاستمدارانِ دیروز مسخره‌اش کردند. Tom در غربت بیمار شد و با حسرتِ دیدنِ خواهر مرد. Sissy خانوادهٔ شاد یافت و Louisa، هرچند فرزندی نداشت، با مهر به کودکانِ او قصه می‌گفت.",
+   "who": [
+    "Gradgrind",
+    "Louisa",
+    "Sissy"
+   ],
+   "setting": "a garden with Sissy and children playing",
+   "action": "a gray haired man watches children laugh while two women sit nearby",
+   "mood": "hope"
+  },
+  {
+   "part": "analysis",
+   "fa": "Dickens آموزشی را به ریشخند می‌گیرد که آدم را عدد می‌بیند. شهرِ کارخانه‌ای همان منطق را بر کارگران هم تحمیل می‌کند. خیال و دلسوزی زینت نیستند، برای زنده ماندنِ روح لازم‌اند.",
+   "who": [],
+   "setting": "",
+   "action": "a child's toy horse beside a ledger",
+   "mood": "a desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید دانستن بدونِ مهر ناقص است. به کودک اجازهٔ خیال بده. آدم عدد نیست.",
+   "who": [],
+   "setting": "",
+   "action": "a colorful kite over gray chimneys",
+   "mood": "an evening sky"
+  }
+ ],
+ "question": "اگر از کودکی فقط عدد و واقعیت یادت داده باشند، وقتی دلت بشکند با آن چه می‌کنی؟"
+}

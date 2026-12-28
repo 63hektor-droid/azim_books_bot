@@ -1,0 +1,200 @@
+{
+ "title_en": "The Mill on the Floss",
+ "title_fa": "آسیاب کنار فلوس",
+ "era": "1830s English river town",
+ "characters": [
+  {
+   "name": "Maggie",
+   "look_en": "clever passionate girl then young woman of nineteen, dark untamed hair, large dark eyes, olive skin, simple dark dress"
+  },
+  {
+   "name": "Tom",
+   "look_en": "sturdy fair young man, straight light brown hair, stern blue gray eyes, firm mouth, plain work coat"
+  },
+  {
+   "name": "Tulliver",
+   "look_en": "hot tempered miller of fifty, stout, ruddy face, flour dusted brown coat"
+  },
+  {
+   "name": "Philip",
+   "look_en": "small slender young man with a curved back, pale sensitive face, wavy brown hair, soft eyes, dark coat"
+  },
+  {
+   "name": "Stephen",
+   "look_en": "tall handsome young man of twenty five, dark hair, confident eyes, elegant blue coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "کنارِ رودِ فلوس، آسیابی بود که خانوادهٔ Tulliver نسل‌ها در آن زندگی کرده بودند. Maggie، دختری باهوش، پرشور و بی‌قرار، برادرش Tom را بیش از هر کس دوست داشت. اما Tom سخت‌گیر و منطقی بود و خطاهای خواهرش را آسان نمی‌بخشید. یک نگاهِ سردِ او کافی بود تا دختر ساعت‌ها گریه کند.",
+   "who": [
+    "Maggie",
+    "Tom"
+   ],
+   "setting": "a water mill beside a wide river",
+   "action": "a dark haired girl runs after her fair brother along the bank",
+   "mood": "childhood"
+  },
+  {
+   "part": "story",
+   "fa": "خاله‌ها و عمه‌ها مدام موی سیاه و سرکش و پوستِ تیرهٔ دختر را سرزنش می‌کردند و دخترخاله‌اش، لوسی، را نمونهٔ خوبی می‌شمردند. Maggie یک بار از خشم موهایش را قیچی کرد و بارِ دیگر لوسی را در گل انداخت. پدرش تنها کسی بود که همیشه طرفش را می‌گرفت.",
+   "who": [
+    "Maggie",
+    "Tom"
+   ],
+   "setting": "a family gathering with stern aunts",
+   "action": "a girl cuts her own hair while relatives stare",
+   "mood": "rebellious"
+  },
+  {
+   "part": "story",
+   "fa": "Tom برای درس نزدِ کشیشی فرستاده شد. هم‌شاگردی‌اش Philip بود، پسرِ وکیل ویکم، با پشتی خمیده و دلی حساس و هنرمند. Tom از او خوشش نمی‌آمد، چون پدرش با پدرِ او دشمن بود. اما Maggie که به دیدنِ برادرش می‌آمد، با Philip دوست شد و او هرگز آن مهربانی را فراموش نکرد.",
+   "who": [
+    "Tom",
+    "Philip",
+    "Maggie"
+   ],
+   "setting": "a schoolroom with books and a drawing desk",
+   "action": "a young man with a curved back shows a drawing to a bright girl",
+   "mood": "friendship"
+  },
+  {
+   "part": "story",
+   "fa": "Tulliver مردی لجوج بود و بر سرِ حقِ آبِ رودخانه به دادگاه رفت. شکست خورد و زیرِ بارِ قرض ماند. وقتی فهمید طلبِ او را همان ویکم خریده است، سکته کرد. اثاثِ خانه و آسیاب به حراج رفت. ویکم ملک را خرید و مردِ شکسته ناچار شد در آسیابِ خودش برای دشمنش کار کند.",
+   "who": [
+    "Tulliver"
+   ],
+   "setting": "a miller shouting in a law office then falling from a horse",
+   "action": "a stout man reads a letter and collapses",
+   "mood": "ruin"
+  },
+  {
+   "part": "story",
+   "fa": "پدر از پسرش خواست در کتابِ مقدسِ خانوادگی بنویسد که هرگز ویکم و خاندانش را نبخشد. Tom نوشت. از همان روز کودکی‌اش تمام شد. در انبارِ شرکتِ داییِ خود کاری گرفت و با سخت‌کوشی و صرفه‌جویی کوشید قرض‌ها را بپردازد و آبروی خانه را برگرداند.",
+   "who": [
+    "Tulliver",
+    "Tom"
+   ],
+   "setting": "a candle lit kitchen with a family bible",
+   "action": "a sick father orders his son to write an oath",
+   "mood": "vengeance"
+  },
+  {
+   "part": "story",
+   "fa": "Maggie که از غم و فقر به زهد پناه برده بود و خود را از هر شادی محروم می‌کرد، روزی در بیشه‌ای به Philip برخورد. مدتی پنهانی همدیگر را دیدند. او کتاب و گفت‌وگو و زندگی را دوباره برایش آورد. مرد عشقش را ابراز کرد و دختر گفت اگر خانواده نبود، با او ازدواج می‌کرد.",
+   "who": [
+    "Maggie",
+    "Philip"
+   ],
+   "setting": "a shady red pine hollow with fallen needles",
+   "action": "a young woman walks with a small man under tall trees",
+   "mood": "secret"
+  },
+  {
+   "part": "story",
+   "fa": "Tom راز را فهمید. Philip را با حرف‌های بی‌رحمانه دربارهٔ بدنش تحقیر کرد و خواهرش را وادار کرد سوگند بخورد دیگر او را نبیند. Maggie از خشم گفت تو مردی سخت‌دل هستی، اما باز هم تسلیم شد، چون نمی‌توانست برادرش را از دست بدهد.",
+   "who": [
+    "Tom",
+    "Maggie",
+    "Philip"
+   ],
+   "setting": "a bedroom then a forest confrontation",
+   "action": "a stern brother shouts at a pale young man while the sister weeps",
+   "mood": "harsh"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام Tom همهٔ قرض‌ها را پرداخت. پدرش با غرور سر بلند کرد، اما همان شب ویکم را در حیاط دید و با شلاق به جانش افتاد. هیجان او را از پا انداخت و درگذشت. در دمِ آخر گفت هنوز دشمنش را نبخشیده است.",
+   "who": [
+    "Tom",
+    "Tulliver"
+   ],
+   "setting": "a stable yard with a whip",
+   "action": "a son stands between his furious father and an injured man",
+   "mood": "violent"
+  },
+  {
+   "part": "story",
+   "fa": "دو سال بعد Maggie که معلمی می‌کرد، مهمانِ خانهٔ لوسی شد. Stephen، نامزدِ غیررسمیِ لوسی، جوانی خوش‌سیما و آوازخوان، دلباختهٔ او شد. دختر هم بی‌اختیار به او کشیده شد. Philip، که دوباره اجازهٔ دیدنش را یافته بود، آن نگاه‌ها را دید و دلش لرزید.",
+   "who": [
+    "Maggie",
+    "Stephen"
+   ],
+   "setting": "a drawing room with a piano and singing",
+   "action": "a handsome man sings while a dark haired woman listens with lowered eyes",
+   "mood": "attraction"
+  },
+  {
+   "part": "story",
+   "fa": "روزی Philip بیمار شد و Stephen به جایش با او قایق‌سواری کرد. قایق از جایی که باید برمی‌گشتند، گذشت و آب آن‌ها را دور برد. مرد التماس کرد بروند و ازدواج کنند. دختر پس از شبی در کشتی، بیدار شد و گفت نمی‌تواند خوشبختی‌اش را بر ویرانیِ دلِ دیگران بسازد.",
+   "who": [
+    "Maggie",
+    "Stephen"
+   ],
+   "setting": "a small boat drifting down a wide river",
+   "action": "two people sit silent as the boat passes the last houses",
+   "mood": "temptation"
+  },
+  {
+   "part": "story",
+   "fa": "او تنها برگشت. شهر او را رسوا کرد و زنان رو برمی‌گرداندند. Tom درِ خانه را به رویش بست و گفت دیگر خواهرِ من نیستی. تنها مادرش همراهش رفت. کشیشِ مهربانی به او کاری داد، اما مردم آن‌قدر سخن ساختند که او هم ناچار شد عذرش را بخواهد.",
+   "who": [
+    "Maggie",
+    "Tom"
+   ],
+   "setting": "the mill door with a stern man barring the way",
+   "action": "a brother refuses to let his sister enter",
+   "mood": "rejected"
+  },
+  {
+   "part": "story",
+   "fa": "لوسی او را بخشید و Philip هم برایش نوشت که هنوز باورش دارد. سپس نامه‌ای از Stephen رسید که دوباره از او خواهش می‌کرد بازگردد. شبی طوفانی، Maggie نامه را سوزاند. در دل گفت باید این بار را تا آخرِ عمر تحمل کند، اما به دیگران خیانت نمی‌کند.",
+   "who": [
+    "Maggie"
+   ],
+   "setting": "a small lodging room with rain at the window",
+   "action": "a woman holds a letter and prays by candlelight",
+   "mood": "struggle"
+  },
+  {
+   "part": "story",
+   "fa": "همان شب رود طغیان کرد و آب به خانه‌ها ریخت. Maggie سوارِ قایقی شد و در تاریکی پارو زد تا خود را به آسیاب و برادرش برساند. Tom او را از پنجره دید و سوار شد. وقتی فهمید خواهرش برای نجاتش جان به خطر انداخته، برای نخستین بار او را با نامِ کودکی‌اش صدا زد.",
+   "who": [
+    "Maggie",
+    "Tom"
+   ],
+   "setting": "a flooded town with a boat in dark water",
+   "action": "a young woman rows alone through floodwater toward a mill",
+   "mood": "heroic"
+  },
+  {
+   "part": "story",
+   "fa": "تکه‌های بزرگِ ماشین‌آلاتی که آب با خود آورده بود، به سویشان آمد. قایق زیرِ آن‌ها فرو رفت و خواهر و برادر در آغوشِ هم غرق شدند. بر گورشان نوشتند که در مرگ هم از هم جدا نشدند. سال‌ها بعد Philip و Stephen هر کدام تنها به آن گور سر می‌زدند.",
+   "who": [
+    "Maggie",
+    "Tom"
+   ],
+   "setting": "an old gravestone beside a calm river",
+   "action": "two clasped names carved on a stone with spring grass",
+   "mood": "mourning"
+  },
+  {
+   "part": "analysis",
+   "fa": "Eliot زنی را نشان می‌دهد که ذهن و دلش از دنیای تنگِ اطرافش بزرگ‌تر است. او میانِ خواستن و وظیفه گیر می‌افتد و جامعه زن را سخت‌تر از مرد داوری می‌کند. عشقِ کودکی، با همهٔ تلخی، ریشه‌ای است که نمی‌خشکد.",
+   "who": [],
+   "setting": "",
+   "action": "a paper boat on rippling water",
+   "mood": "a riverside"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید سخت‌دلی فرصت‌ها را می‌سوزاند. پیش از طوفان آشتی کن. خانواده را با مهر داوری کن.",
+   "who": [],
+   "setting": "",
+   "action": "a calm river under morning light",
+   "mood": "an old mill"
+  }
+ ],
+ "question": "اگر دلت چیزی بخواهد و وفاداری به خانواده چیزِ دیگر، کدام را قربانی می‌کنی؟"
+}
