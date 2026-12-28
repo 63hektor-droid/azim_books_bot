@@ -1,0 +1,200 @@
+{
+ "title_en": "The Scarlet Letter",
+ "title_fa": "داغ ننگ",
+ "era": "1640s Puritan Boston",
+ "characters": [
+  {
+   "name": "Hester",
+   "look_en": "tall dignified young woman of twenty five, rich dark glossy hair, deep black eyes, pale skin, gray puritan dress with a large embroidered red letter A on the chest"
+  },
+  {
+   "name": "Dimmesdale",
+   "look_en": "young minister of thirty, pale thin face, large brown melancholy eyes, trembling mouth, black clerical coat with white collar"
+  },
+  {
+   "name": "Chillingworth",
+   "look_en": "old scholar of sixty, small frame, one shoulder higher than the other, thin gray beard, penetrating eyes, dark fur trimmed robe"
+  },
+  {
+   "name": "Pearl",
+   "look_en": "little girl of seven, bright black eyes, curly dark hair, lively face, crimson velvet dress"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در شهرِ سخت‌گیرِ بوستون، زنی جوان به نام Hester از زندان بیرون آمد، کودکی سه‌ماهه در آغوش و حرفی سرخ و زردوزی‌شده بر سینه. او را بر سکویی در میدان ایستاندند تا همه تماشایش کنند. جرمش زنا بود. شوهرش سال‌ها پیش او را تنها به آمریکا فرستاده و خبری از او نرسیده بود.",
+   "who": [
+    "Hester",
+    "Pearl"
+   ],
+   "setting": "a wooden scaffold in a crowded market square",
+   "action": "a woman with a baby stands on a platform wearing a red letter",
+   "mood": "shame"
+  },
+  {
+   "part": "story",
+   "fa": "کشیشِ جوان و محبوبِ شهر، Dimmesdale، از او خواست نامِ پدرِ کودک را بگوید. Hester نپذیرفت. در همان لحظه، در میانِ جمعیت، چشمش به پیرمردی افتاد که شانه‌اش کج بود: شوهرِ گمشده‌اش، که تازه از اسارت آزاد شده بود. مرد انگشت بر لب گذاشت.",
+   "who": [
+    "Hester",
+    "Chillingworth",
+    "Dimmesdale"
+   ],
+   "setting": "the same square with ministers on a balcony",
+   "action": "a young minister speaks trembling while a hunched old man watches from the crowd",
+   "mood": "tension"
+  },
+  {
+   "part": "story",
+   "fa": "شب در زندان، پیرمرد به نامِ Chillingworth و در لباسِ پزشک نزدش آمد. گفت خود را مقصر می‌داند که زنی جوان را به همسریِ مردی پیر کشانده است. اما سوگند خورد پدرِ کودک را پیدا کند و از Hester قول گرفت هویتِ او را پنهان نگه دارد.",
+   "who": [
+    "Hester",
+    "Chillingworth"
+   ],
+   "setting": "a dim prison cell with a candle",
+   "action": "an old man mixes medicine while a woman clutches her child",
+   "mood": "threat"
+  },
+  {
+   "part": "story",
+   "fa": "Hester در کلبه‌ای دور از شهر ماند و با سوزن‌دوزیِ ماهرانه خرجِ خود و دخترش را درآورد. حتی بزرگانِ شهر لباسِ دوختِ او را می‌خریدند. به تهیدستان کمک می‌کرد، هرچند همان‌ها گاه ناسزایش می‌گفتند. دخترش Pearl، پرشور و سرکش، مانندِ همان حرفِ سرخ به چشم می‌آمد.",
+   "who": [
+    "Hester",
+    "Pearl"
+   ],
+   "setting": "a small cottage by the sea at the edge of town",
+   "action": "a woman embroiders by a window while a child plays",
+   "mood": "isolation"
+  },
+  {
+   "part": "story",
+   "fa": "مقاماتِ شهر خواستند دختر را از مادر بگیرند. Hester با فریاد گفت این کودک همهٔ دارایی و کیفرِ من است. از Dimmesdale خواست سخن بگوید. کشیشِ رنگ‌پریده از حقِ مادر دفاع کرد و آن‌ها با هم ماندند.",
+   "who": [
+    "Hester",
+    "Dimmesdale",
+    "Pearl"
+   ],
+   "setting": "the governor's hall with portraits",
+   "action": "a woman pleads passionately while a minister steps forward",
+   "mood": "motherly"
+  },
+  {
+   "part": "story",
+   "fa": "سلامتِ Dimmesdale روزبه‌روز تحلیل می‌رفت و دستش را مدام روی سینه می‌گذاشت. مردم از Chillingworth خواستند با او هم‌خانه شود تا درمانش کند. پیرمرد بو برد که بیماریِ جان دارد. با پرسش‌های زیرکانه زخمِ دلش را می‌کاوید.",
+   "who": [
+    "Dimmesdale",
+    "Chillingworth"
+   ],
+   "setting": "a study with shelves of old books at night",
+   "action": "a sick young minister rests while an old physician watches him intently",
+   "mood": "sinister"
+  },
+  {
+   "part": "story",
+   "fa": "روزی که کشیش در خواب بود، پیرمرد پیراهنش را کنار زد و چیزی دید که از شادیِ شیطانی به وجد آمد. از آن پس شکنجه‌ای پنهان آغاز شد. کشیش از او بیزار بود، اما دلیلش را نمی‌دانست. شب‌ها خود را تازیانه می‌زد و روزه می‌گرفت.",
+   "who": [
+    "Chillingworth",
+    "Dimmesdale"
+   ],
+   "setting": "a sleeping man in an armchair",
+   "action": "an old man pulls back a shirt and raises his hands in wild joy",
+   "mood": "discovery"
+  },
+  {
+   "part": "story",
+   "fa": "شبی Dimmesdale بر همان سکو رفت و از سرِ درد فریاد کشید. Hester و Pearl، که از بالینِ مردی محتضر برمی‌گشتند، کنارش ایستادند. شهابی آسمان را روشن کرد و پیرمرد از تاریکی آن‌ها را تماشا می‌کرد. دختر پرسید فردا هم دستم را می‌گیری؟ کشیش گفت نه.",
+   "who": [
+    "Dimmesdale",
+    "Hester",
+    "Pearl"
+   ],
+   "setting": "the dark scaffold at midnight under a strange sky",
+   "action": "a man, woman and child hold hands on the platform as a light streaks the sky",
+   "mood": "haunting"
+  },
+  {
+   "part": "story",
+   "fa": "Hester دید شوهرِ سابقش کشیش را تا مرزِ جنون کشانده است. از او خواست رهایش کند. پیرمرد گفت خودش هم به شیطانی بدل شده، اما دست‌بردار نیست. زن تصمیم گرفت حقیقتِ هویتِ او را به Dimmesdale بگوید.",
+   "who": [
+    "Hester",
+    "Chillingworth"
+   ],
+   "setting": "a seashore with rocks",
+   "action": "a woman confronts an old man gathering herbs",
+   "mood": "resolve"
+  },
+  {
+   "part": "story",
+   "fa": "در جنگل، رازِ پیرمرد را گفت. کشیش اول خشمگین شد و بعد بخشید. Hester نقشه کشید با کشتی به اروپا بگریزند. حرفِ سرخ را از سینه کند و موهایش را گشود و آفتاب رویش تابید. اما Pearl از آن سوی نهر، مادرِ بی‌حرف را نشناخت و تا نشان را دوباره نزد، نیامد.",
+   "who": [
+    "Hester",
+    "Dimmesdale",
+    "Pearl"
+   ],
+   "setting": "a forest path with sunlight and a brook",
+   "action": "a woman removes her red letter and lets down her hair as a minister watches",
+   "mood": "hope"
+  },
+  {
+   "part": "story",
+   "fa": "کشیش با شوری عجیب به شهر برگشت و وسوسه‌های غریبی در ذهنش می‌دوید. شب، موعظه‌ای را که باید روزِ جشنِ انتخابات می‌خواند، از نو و با حرارت نوشت. آن را بزرگ‌ترین سخنرانیِ عمرش می‌دانستند. اما خبرِ بدی هم رسید: Chillingworth در همان کشتی جا گرفته بود.",
+   "who": [
+    "Dimmesdale"
+   ],
+   "setting": "a study with scattered papers",
+   "action": "a minister writes feverishly by candlelight",
+   "mood": "frenzy"
+  },
+  {
+   "part": "story",
+   "fa": "پس از موعظه، کشیشِ رنگ‌پریده دستِ Hester و دخترش را گرفت و بر سکو رفت. پیرمرد کوشید مانعش شود. او جلوی همه اعتراف کرد و سینه‌اش را گشود تا نشانی را که بر آن بود، ببینند. مردم مبهوت ماندند.",
+   "who": [
+    "Dimmesdale",
+    "Hester",
+    "Pearl",
+    "Chillingworth"
+   ],
+   "setting": "a crowded square after a sermon",
+   "action": "a weak minister climbs the scaffold with a woman and child",
+   "mood": "confession"
+  },
+  {
+   "part": "story",
+   "fa": "Pearl او را بوسید و انگار طلسمی شکست و گریست. کشیش گفت شاید خدا مهربان بوده که این رنج را داد تا سرانجام راست بگوید. سپس در آغوشِ Hester جان داد. هر کس از آن صحنه روایتی ساخت.",
+   "who": [
+    "Dimmesdale",
+    "Pearl"
+   ],
+   "setting": "the scaffold with a dying man cradled by a woman",
+   "action": "a child kisses a dying man on the lips",
+   "mood": "release"
+  },
+  {
+   "part": "story",
+   "fa": "Chillingworth که دیگر انتقامی نداشت، طولی نکشید که مرد و ارثِ بزرگی برای Pearl گذاشت. مادر و دختر به اروپا رفتند. سال‌ها بعد Hester تنها بازگشت و حرف را خود دوباره بر سینه زد. زنانِ دردمند برای مشورت نزدش می‌آمدند. سرانجام کنارِ او به خاک سپرده شد و سنگی مشترک یافتند.",
+   "who": [
+    "Hester"
+   ],
+   "setting": "a simple old cottage by the sea",
+   "action": "an aging woman with gray hair wears the red letter and comforts visitors",
+   "mood": "dignity"
+  },
+  {
+   "part": "analysis",
+   "fa": "Hawthorne نشان می‌دهد که گناهِ پنهان، درون را می‌خورد. جامعه‌ای که بی‌رحمانه داوری می‌کند، خودش هم کاستی دارد. راستی، هرچند دیر، رهایی می‌آورد.",
+   "who": [],
+   "setting": "",
+   "action": "a faded red thread on a gray cloth",
+   "mood": "a candlelit room"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید شرم می‌تواند به کرامت تبدیل شود. داوری آسان است. راست بگو.",
+   "who": [],
+   "setting": "",
+   "action": "an old gravestone with a single red rose",
+   "mood": "a quiet churchyard"
+  }
+ ],
+ "question": "اگر خطای تو را جلوی همه فریاد بزنند و همدستت خاموش بماند، کدام‌یک سنگین‌تر رنج می‌کشد؟"
+}

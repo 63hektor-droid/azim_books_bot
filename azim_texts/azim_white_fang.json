@@ -1,0 +1,188 @@
+{
+ "title_en": "White Fang",
+ "title_fa": "سپیددندان",
+ "era": "1890s Yukon Canada and California",
+ "characters": [
+  {
+   "name": "WhiteFang",
+   "look_en": "large gray wolf dog with thick silver gray coat, sharp white fangs, pale yellow eyes, lean strong body, a normal real animal"
+  },
+  {
+   "name": "Weedon",
+   "look_en": "tall clean shaven man of thirty, warm brown eyes, neat brown hair, gentle face, khaki mining coat"
+  },
+  {
+   "name": "Beauty",
+   "look_en": "small ugly man of forty, pointed head, yellow uneven teeth, muddy eyes, greasy dark clothes"
+  },
+  {
+   "name": "Beaver",
+   "look_en": "stern older man of the north with long black hair, deep lined face, fur trimmed hide coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در سرمای بی‌پایانِ شمال، دو مرد سورتمه‌ای را می‌بردند و گلهٔ گرگ‌های گرسنه دنبالشان بود. سگ‌ها یکی‌یکی ناپدید می‌شدند. ماده‌گرگی سرخ‌فام که با سگ‌ها آشنا بود، آن‌ها را فریب می‌داد. یکی از مردان کشته شد و دیگری را به‌موقع نجات دادند.",
+   "who": [],
+   "setting": "a frozen wilderness with a sled and starving wolves",
+   "action": "two men with a sled are watched by glowing eyes at night",
+   "mood": "menace"
+  },
+  {
+   "part": "story",
+   "fa": "آن ماده‌گرگ، که نیمه‌سگ بود، با گرگی یک‌چشم جفت شد و در غاری توله آورد. قحطی آمد و تنها یک توله زنده ماند، خاکستری و سرسخت. او کم‌کم از دهانهٔ روشنِ غار بیرون خزید و آموخت قانونِ طبیعت ساده است: بخور یا خورده شو.",
+   "who": [
+    "WhiteFang"
+   ],
+   "setting": "a dark cave with a mother wolf and a small pup",
+   "action": "a gray pup peeks out of a cave toward bright light",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "روزی به اردوی مردمانِ بومی رسیدند. مادر، که روزگاری سگِ آن‌ها بود، با شنیدنِ صدا رام شد. مردی به نام Beaver هر دو را گرفت و توله را WhiteFang نام داد. برای او آدم‌ها مثلِ خدایانی بودند که آتش می‌ساختند و فرمان می‌راندند.",
+   "who": [
+    "WhiteFang",
+    "Beaver"
+   ],
+   "setting": "a camp of hide tents by a river",
+   "action": "an older man calls a wolf mother who comes obediently as a pup watches",
+   "mood": "submission"
+  },
+  {
+   "part": "story",
+   "fa": "سگ‌های جوان، به رهبریِ سگی به نام لیپ‌لیپ، او را آزار می‌دادند. مادرش را هم به مردِ دیگری دادند. تنها که ماند، سخت و بی‌رحم شد، زیرک و تیزپا. همه از او می‌ترسیدند و خودش هیچ‌کس را دوست نداشت، اما به صاحبش وفادار بود.",
+   "who": [
+    "WhiteFang"
+   ],
+   "setting": "a snowy camp with young dogs surrounding one",
+   "action": "a gray young animal snarls against a group of dogs",
+   "mood": "lonely"
+  },
+  {
+   "part": "story",
+   "fa": "در زمانِ تب طلا، Beaver به شهرِ مرزی رفت. مردی زشت و ترسو به نام Beauty چشمش به گرگ‌سگ افتاد و صاحبش را با مشروب آلوده کرد. بدهی که انباشته شد، Beaver او را فروخت. WhiteFang چند بار گریخت و هر بار با کتک برگشت.",
+   "who": [
+    "WhiteFang",
+    "Beaver"
+   ],
+   "setting": "a frontier town with a saloon",
+   "action": "a man accepts bottles of liquor from a sly small man",
+   "mood": "betrayal"
+  },
+  {
+   "part": "story",
+   "fa": "Beauty او را در قفس می‌آزرد تا درنده‌تر شود و سپس به جنگِ سگ‌ها می‌فرستاد. مردم برای تماشا پول می‌دادند. هیچ سگی حریفش نبود و نفرت، تنها احساسی شده بود که می‌شناخت.",
+   "who": [
+    "WhiteFang",
+    "Beauty"
+   ],
+   "setting": "a fighting pit ringed by shouting men",
+   "action": "a chained wolf dog in a ring while men bet",
+   "mood": "cruelty"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام بولداگی سمج به گلویش چسبید و داشت خفه‌اش می‌کرد. مهندسِ جوانی به نام Weedon واردِ میدان شد، آن دو را جدا کرد و با پرداختِ پولی، با اصرار او را از Beauty گرفت. حیوان زخمی و خشمگین، هنوز کسی را باور نمی‌کرد.",
+   "who": [
+    "WhiteFang",
+    "Weedon"
+   ],
+   "setting": "a snowy ring with a bulldog clamped on a wolf dog",
+   "action": "a tall man strides into the ring and pulls the animals apart",
+   "mood": "rescue"
+  },
+  {
+   "part": "story",
+   "fa": "Weedon هر روز آرام کنارش می‌نشست و حرف می‌زد. وقتی دست دراز کرد، WhiteFang گازش گرفت، اما مرد تلافی نکرد. کم‌کم ترس به اعتماد و اعتماد به عشقی تازه بدل شد. برای نخستین بار، دستی که نزدیک می‌شد نوازشش می‌کرد.",
+   "who": [
+    "WhiteFang",
+    "Weedon"
+   ],
+   "setting": "a wooden cabin porch in winter",
+   "action": "a man sits calmly and holds out meat to a wary animal",
+   "mood": "patient"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی صاحبش خواست به کالیفرنیا برگردد، تصمیم گرفت او را جا بگذارد، چون هوای گرم به او نمی‌ساخت. اما گرگ‌سگ از پنجره شکست و خود را به کشتی رساند. Weedon دیگر دلش نیامد و او را با خود برد.",
+   "who": [
+    "WhiteFang",
+    "Weedon"
+   ],
+   "setting": "a dock with a steamship and luggage",
+   "action": "a wolf dog leaps aboard after his master",
+   "mood": "devotion"
+  },
+  {
+   "part": "story",
+   "fa": "دنیای تازه پر از قاعده بود: کودکان را نباید ترساند، مرغ‌ها را نباید شکار کرد. او با زحمت همه را آموخت. سگِ ماده‌ای در مزرعه اول با دشمنی و بعد با دوستی پذیرایش شد. تنها صدای خندهٔ آدم‌ها هنوز آزارش می‌داد، تا اینکه آن را هم تحمل کرد.",
+   "who": [
+    "WhiteFang",
+    "Weedon"
+   ],
+   "setting": "a sunny California ranch with a porch and children",
+   "action": "a wolf dog sits uneasily among flowers and children",
+   "mood": "learning"
+  },
+  {
+   "part": "story",
+   "fa": "روزی اربابش از اسب افتاد و پایش شکست. WhiteFang به خانه دوید و با پارس و کشیدنِ لباس، خانواده را خبر کرد. از آن روز همه او را دوست داشتند و دیگر کسی در وفاداری‌اش تردید نکرد.",
+   "who": [
+    "WhiteFang",
+    "Weedon"
+   ],
+   "setting": "a country road with a horse and a fallen rider",
+   "action": "a wolf dog barks loudly outside a house calling for help",
+   "mood": "loyalty"
+  },
+  {
+   "part": "story",
+   "fa": "زندانیِ خطرناکی گریخته بود که قصدِ انتقام از پدرِ Weedon، قاضیِ پیر، داشت. شبی پنهانی واردِ خانه شد. WhiteFang بی‌صدا به او حمله کرد و مرد تیر انداخت. خانواده نجات یافت، اما حیوان سخت زخمی شد.",
+   "who": [
+    "WhiteFang"
+   ],
+   "setting": "a dark hall of a house at night",
+   "action": "a wolf dog springs at an intruder in the darkness",
+   "mood": "heroic"
+  },
+  {
+   "part": "story",
+   "fa": "پزشک امیدِ کمی داشت، اما آن بدنِ سخت‌کوشِ پرورده در شمال تسلیم نشد. اعضای خانواده او را «گرگِ مبارک» نامیدند. هفته‌ها بعد توانست لرزان بلند شود.",
+   "who": [
+    "WhiteFang"
+   ],
+   "setting": "a quiet room with a bandaged animal on a rug",
+   "action": "a family gathers around a recovering wolf dog",
+   "mood": "hope"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی به حیاط رفت، توله‌هایش از سر و کولش بالا رفتند. او چشم‌هایش را بست و در آفتاب دراز کشید. حیوانی که جز دندان و نفرت نشناخته بود، سرانجام خانه داشت.",
+   "who": [
+    "WhiteFang"
+   ],
+   "setting": "a sunlit barn yard with playful puppies",
+   "action": "a wolf dog lies in warm sun while puppies climb on him",
+   "mood": "peace"
+  },
+  {
+   "part": "analysis",
+   "fa": "London نشان می‌دهد که خلق‌وخو را فقط سرشت نمی‌سازد، محیط هم می‌سازد. خشونت، وحشی می‌پرورد. صبر و مهر می‌توانند دلِ بسته را باز کنند.",
+   "who": [],
+   "setting": "",
+   "action": "a broken chain beside a warm blanket",
+   "mood": "a sunny porch"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید هیچ‌کس برای مهر دیر نیست. بی‌رحمی را تکرار نکن. اعتماد آرام‌آرام ساخته می‌شود.",
+   "who": [],
+   "setting": "",
+   "action": "an open hand reaching in sunlight",
+   "mood": "a garden"
+  }
+ ],
+ "question": "اگر از کودکی جز خشونت ندیده باشی، آیا مهربانی هنوز می‌تواند تو را عوض کند؟"
+}

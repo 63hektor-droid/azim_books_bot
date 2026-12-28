@@ -1,0 +1,192 @@
+{
+ "title_en": "Siddhartha",
+ "title_fa": "سیذارتا",
+ "era": "ancient India in the time of the Buddha",
+ "characters": [
+  {
+   "name": "Siddhartha",
+   "look_en": "handsome young Indian man of twenty, warm brown skin, deep calm dark eyes, long black hair tied up, slim build, simple white cotton cloth, later gray hair and a ragged ochre wrap"
+  },
+  {
+   "name": "Govinda",
+   "look_en": "young Indian man of twenty, round gentle face, brown skin, shaved head later, soft eyes, saffron monk robe"
+  },
+  {
+   "name": "Kamala",
+   "look_en": "beautiful Indian woman of twenty five, golden brown skin, large almond eyes, black hair with jasmine flowers, red and gold sari"
+  },
+  {
+   "name": "Vasudeva",
+   "look_en": "old Indian ferryman, white hair and beard, kind wrinkled smiling face, broad shoulders, plain brown loincloth, bamboo pole"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در هندِ کهن، Siddhartha، پسرِ یک برهمن، همه‌چیز داشت: زیبایی، دانش و محبتِ خانواده. پدرش به او می‌بالید و دوستش Govinda سایه‌به‌سایه دنبالش بود. با این همه، دلش آرام نبود. می‌دید دعاها و قربانی‌ها و کتاب‌های مقدس، تشنگیِ جانش را فرو نمی‌نشانند. می‌خواست به آن حقیقتی برسد که در ژرفای خودِ انسان پنهان است.",
+   "who": [
+    "Siddhartha",
+    "Govinda"
+   ],
+   "setting": "a riverside village under banyan trees",
+   "action": "a thoughtful young man sits in meditation beside his friend",
+   "mood": "restless"
+  },
+  {
+   "part": "story",
+   "fa": "روزی تصمیم گرفت به مرتاضانِ دوره‌گرد بپیوندد. پدر مخالفت کرد و با خشم به بستر رفت. Siddhartha تمامِ شب، بی‌حرکت همان‌جا ایستاد. سپیده که زد، پدر فهمید پسر پیشاپیش از خانه رفته است، هرچند تنش هنوز آنجاست. با اندوه اجازه داد. Govinda هم دنبالِ دوستش راه افتاد.",
+   "who": [
+    "Siddhartha"
+   ],
+   "setting": "a humble house courtyard at dawn",
+   "action": "a young man stands motionless all night before his father",
+   "mood": "determined"
+  },
+  {
+   "part": "story",
+   "fa": "سه سال با مرتاضان زیست. روزه گرفت، نفسش را نگه داشت و تن را رنج داد تا خود را فراموش کند. اما هر بار، لحظه‌ای بعد دوباره به خود برمی‌گشت. به Govinda گفت این راه‌ها گریزی کوتاه از خود است، مثلِ خوابی که مستی می‌آورد. آموختن از دیگران گرهِ او را باز نمی‌کرد.",
+   "who": [
+    "Siddhartha",
+    "Govinda"
+   ],
+   "setting": "a dry forest with thin ascetics",
+   "action": "two emaciated young men fast under the burning sun",
+   "mood": "severe"
+  },
+  {
+   "part": "story",
+   "fa": "خبرِ ظهورِ گوتاما، بودای روشن‌شده، همه‌جا پیچیده بود. دو دوست به دیدارش رفتند. Govinda دل سپرد و راهب شد. Siddhartha حرمتِ بسیار برای بودا داشت، اما به او گفت روشن‌شدگیِ تو با آموزه منتقل نمی‌شود، چون آن را خودت زیسته‌ای. دو دوست با چشمِ اشک از هم جدا شدند.",
+   "who": [
+    "Siddhartha",
+    "Govinda"
+   ],
+   "setting": "a peaceful grove with a calm teacher in yellow robe",
+   "action": "a young man bows and speaks to a serene teacher",
+   "mood": "respectful"
+  },
+  {
+   "part": "story",
+   "fa": "تنها که شد، برای نخستین بار جهان را واقعی دید: رنگِ آب، آبیِ آسمان، آوازِ پرنده. فهمید تا حالا از خودش می‌گریخته و حالا باید خود را بشناسد. تصمیم گرفت دیگر دنبالِ استاد نرود و از زندگی بیاموزد. از رودی گذشت که قایق‌رانی مهربان او را بی‌مزد به آن سو برد و گفت روزی بازمی‌گردی.",
+   "who": [
+    "Siddhartha"
+   ],
+   "setting": "a sunny path by a wide river",
+   "action": "a young man looks around at trees and sky with new eyes",
+   "mood": "awakening"
+  },
+  {
+   "part": "story",
+   "fa": "در شهر، زنی زیبا و آزاد به نام Kamala را دید و خواست از او هنرِ عشق را بیاموزد. زن پرسید چه داری. گفت می‌توانم فکر کنم، صبر کنم و روزه بگیرم. Kamala خندید و گفت اول باید لباسِ خوب و پول داشته باشی. با کمکِ او نزدِ تاجری ثروتمند کار گرفت.",
+   "who": [
+    "Siddhartha",
+    "Kamala"
+   ],
+   "setting": "a garden gate of a city with a palanquin",
+   "action": "a ragged young man watches an elegant woman arrive",
+   "mood": "attraction"
+  },
+  {
+   "part": "story",
+   "fa": "اول کارِ تجارت برایش بازی بود. از سود و زیان نمی‌ترسید و مردم را با شگفتی تماشا می‌کرد. اما سال‌ها گذشت و آن بازی او را بلعید. به قمار، شراب و خشم خو گرفت. موهایش سفید می‌شد و صدای درونی‌اش خاموش. دیگر خود را از آن مردمِ عادی جدا نمی‌دانست.",
+   "who": [
+    "Siddhartha"
+   ],
+   "setting": "a rich merchant house with scales and coins",
+   "action": "a young trader calmly weighs silver while others argue",
+   "mood": "detached"
+  },
+  {
+   "part": "story",
+   "fa": "شبی از زندگیِ خود بیزار شد. خانه، باغ و معشوقه را ترک کرد و بی‌خبر رفت. Kamala، که فهمیده بود او هرگز بازنمی‌گردد، پرنده‌اش را از قفس آزاد کرد و درِ باغش را به روی دیگران بست. او بعدها دانست از Siddhartha فرزندی در راه دارد.",
+   "who": [
+    "Siddhartha",
+    "Kamala"
+   ],
+   "setting": "a luxurious bedroom at dawn",
+   "action": "a tired man sits on the edge of a bed staring at his hands",
+   "mood": "disgust"
+  },
+  {
+   "part": "story",
+   "fa": "به همان رود رسید و از فرطِ ناامیدی خواست خود را به آب بسپارد. ناگهان کلمهٔ مقدسِ «اُم» از ژرفای وجودش برخاست و او را بازداشت. خسته به خوابی عمیق رفت. وقتی بیدار شد، راهبی را دید که بر خوابش نگهبانی داده بود: Govinda. دوستش او را نشناخت. Siddhartha سرحال بود، گویی دوباره متولد شده است.",
+   "who": [
+    "Siddhartha",
+    "Govinda"
+   ],
+   "setting": "a river bank under a coconut tree",
+   "action": "a despairing man leans over the water then sleeps while a monk watches",
+   "mood": "despair"
+  },
+  {
+   "part": "story",
+   "fa": "پیشِ قایق‌ران، Vasudeva، ماند و با او زندگی کرد. پیرمرد کم حرف می‌زد و خوب گوش می‌داد. او گفت من همه‌چیز را از رود آموخته‌ام. Siddhartha فهمید رود در همان لحظه همه‌جا هست، در سرچشمه و دریا، پس زمان آن‌قدر که گمان می‌کنیم واقعی نیست.",
+   "who": [
+    "Siddhartha",
+    "Vasudeva"
+   ],
+   "setting": "a small wooden ferry hut by the river",
+   "action": "an old ferryman and a man sit quietly listening to the water",
+   "mood": "peace"
+  },
+  {
+   "part": "story",
+   "fa": "سال‌ها بعد، Kamala با پسرش برای دیدنِ بودایِ رو به مرگ از آنجا می‌گذشت که ماری او را گزید. Siddhartha او را شناخت و کنارش نشست. زن در آرامش جان داد و پسر، که پدرش را نمی‌شناخت، نزدِ او ماند.",
+   "who": [
+    "Siddhartha",
+    "Kamala"
+   ],
+   "setting": "a forest path where a woman lies bitten by a snake",
+   "action": "a ferryman kneels beside a dying woman while a boy cries",
+   "mood": "sorrow"
+  },
+  {
+   "part": "story",
+   "fa": "پسر، که در ناز بزرگ شده بود، از آن زندگیِ ساده بیزار بود. پدر با مهر و صبر کوشید دلش را به دست آورد، اما پسر گستاخی کرد، پول برداشت و گریخت. Siddhartha دنبالش رفت و زخمی در دلش ماند. حالا می‌فهمید پدرِ خودش هم روزی چه کشیده است. و دیگر مردمِ عادی را با عشق می‌دید.",
+   "who": [
+    "Siddhartha"
+   ],
+   "setting": "a river hut with an angry boy",
+   "action": "a father reaches out while a spoiled boy turns away",
+   "mood": "longing"
+  },
+  {
+   "part": "story",
+   "fa": "Vasudeva او را کنارِ آب نشاند و گفت گوش کن. در صدای رود، هزاران صدا شنید: شادی و گریه، آرزو و اندوه، همه در یک آوا که «اُم» بود. زخمش آرام شد و دیگر با سرنوشت نجنگید. پیرمرد که کارش تمام شده بود، با لبخندی درخشان به جنگل رفت.",
+   "who": [
+    "Siddhartha",
+    "Vasudeva"
+   ],
+   "setting": "the river at evening with golden reflections",
+   "action": "a man listens intently to the water while the old ferryman smiles",
+   "mood": "unity"
+  },
+  {
+   "part": "story",
+   "fa": "در پیری، Govinda، که هنوز جویای حقیقت بود، به قایق‌ران برخورد. Siddhartha گفت دانش را می‌توان آموخت، اما خرد را نه. گفت مهم‌تر از فهمیدنِ جهان، دوست داشتنِ آن است. وقتی Govinda پیشانی‌اش را بوسید، در چهرهٔ دوستش جریانی از همهٔ چهره‌ها و همان لبخندِ بودا را دید و با اشک سر فرود آورد.",
+   "who": [
+    "Siddhartha",
+    "Govinda"
+   ],
+   "setting": "a river bank where an old monk bows",
+   "action": "an old monk kisses the forehead of a serene old ferryman",
+   "mood": "transcendent"
+  },
+  {
+   "part": "analysis",
+   "fa": "Hesse راهی را نشان می‌دهد که نه فقط از ریاضت می‌گذرد و نه فقط از لذت. خطا و رنج هم بخشی از آموختن‌اند. آرامش وقتی می‌آید که جهان را همان‌طور که هست بپذیری و دوست بداری.",
+   "who": [],
+   "setting": "",
+   "action": "a smooth river stone on a wooden table",
+   "mood": "a quiet hut by water"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید حقیقت را باید زندگی کرد. گوش دادن، نیمی از خرد است. با جهان مهربان باش.",
+   "who": [],
+   "setting": "",
+   "action": "a calm river at sunrise",
+   "mood": "a small ferry"
+  }
+ ],
+ "question": "اگر همهٔ استادانِ دنیا هم راه را نشانت بدهند، آیا می‌توانی بدونِ تجربهٔ خودت به آرامش برسی؟"
+}

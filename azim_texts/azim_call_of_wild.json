@@ -1,0 +1,190 @@
+{
+ "title_en": "The Call of the Wild",
+ "title_fa": "آوای وحش",
+ "era": "1897 gold rush California and Yukon Canada",
+ "characters": [
+  {
+   "name": "Buck",
+   "look_en": "very large powerful dog, mix of Saint Bernard and Scotch shepherd, thick dark brown and black coat, white splash on chest, intelligent amber eyes, a normal real dog"
+  },
+  {
+   "name": "Thornton",
+   "look_en": "rugged man of thirty five, sandy beard, kind blue eyes, weathered face, fur collar coat and brimmed hat"
+  },
+  {
+   "name": "Francois",
+   "look_en": "lean dark haired French Canadian man of forty, thin mustache, red wool cap, heavy sheepskin coat"
+  },
+  {
+   "name": "Hal",
+   "look_en": "young man of nineteen, pale face, weak chin, new clean parka, big knife and revolver on belt"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Buck سگی بزرگ و نیرومند بود که در خانهٔ آفتابیِ قاضی میلر در کالیفرنیا مثلِ پادشاهی زندگی می‌کرد. با پسرهای خانواده شنا می‌کرد و کنارِ بخاری می‌خوابید. در همان روزها در شمالِ یخ‌زده طلا کشف شده بود و مردان برای کشیدنِ سورتمه‌هایشان به سگ‌های قوی نیاز داشتند. او از هیچ‌کدام از این‌ها خبر نداشت.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a sunny California ranch with orchards",
+   "action": "a big dog trots proudly among fruit trees beside a large house",
+   "mood": "content"
+  },
+  {
+   "part": "story",
+   "fa": "باغبانِ قمارباز و بدهکارِ خانه، پنهانی او را فروخت. طنابی دورِ گردنش افتاد و در قفسی چوبی، روزها بی‌آب و غذا راه پیمود. سپس مردی با چماق چنان کتکش زد که فهمید در برابرِ چوب راهی ندارد. اما روحش نشکست. آموخت کی باید سر خم کند و کی صبر.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a dark railway car with a wooden crate",
+   "action": "a dog snarls inside a crate while a man holds a rope",
+   "mood": "betrayal"
+  },
+  {
+   "part": "story",
+   "fa": "به شمال که رسید، برای نخستین بار برف دید. سگِ مهربانی از همان کشتی، در چشم‌برهم‌زدنی زیرِ دندانِ سگ‌های دیگر از پا درآمد. Buck دریافت اینجا هر که بیفتد، تمام است. صاحبانِ تازه‌اش، پیک‌های پست به نامِ Francois و همکارش، او را به سورتمه بستند.",
+   "who": [
+    "Buck",
+    "Francois"
+   ],
+   "setting": "a snowy beach of Alaska with dog teams",
+   "action": "a dog stands stunned in deep snow among sled dogs",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "خیلی زود درس‌های سرزمینِ تازه را آموخت. زیرِ برف گودال می‌کند تا گرم بخوابد. غذایش را تند می‌خورد تا کسی نقاپد و حتی دزدی هم یاد گرفت. پاهایش سخت شد و حسِ شکار که از نیاکانش در خونش خفته بود، کم‌کم بیدار شد.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a frozen trail at night with sleeping dogs in snow holes",
+   "action": "a dog curls into a snow hole under falling snow",
+   "mood": "adapting"
+  },
+  {
+   "part": "story",
+   "fa": "سردستهٔ گروه، سگی سفید به نام اسپیتز، با او دشمن بود. Buck با صبر و زیرکی در برابرش سرکشی کرد و دیگر سگ‌ها را به نافرمانی کشاند. سرانجام زیرِ نورِ ماه، نبردی مرگ‌بار درگرفت و Buck پیروز شد. خودش سردسته شد و گروه را بهتر از قبل راند.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "two big dogs fighting in moonlight surrounded by others",
+   "action": "a dark dog and a white spitz circle each other on snow",
+   "mood": "rivalry"
+  },
+  {
+   "part": "story",
+   "fa": "با رهبریِ او، پیک‌ها مسیر را با سرعتی بی‌سابقه پیمودند. اما Francois و همکارش دستورِ کارِ دیگری گرفتند و سگ‌ها به مردِ دیگری سپرده شدند. بارِ پست سنگین بود و راه‌ها طولانی. سگ‌ها از خستگی از پا درمی‌آمدند و یکی از بهترین‌هایشان تا آخرین نفس نمی‌خواست از مهارِ خود جدا شود.",
+   "who": [
+    "Buck",
+    "Francois"
+   ],
+   "setting": "a mail station with sleds and frozen river",
+   "action": "a lead dog pulls at the head of a team as men wave",
+   "mood": "pride"
+  },
+  {
+   "part": "story",
+   "fa": "گروهِ فرسوده را به سه تازه‌وارد فروختند: Hal، خواهرش و شوهرِ خواهر. آن‌ها هیچ از شمال نمی‌دانستند. سورتمه را بیش از اندازه بار زدند، غذا را بد تقسیم کردند و با هم دعوا کردند. سگ‌ها یکی پس از دیگری از گرسنگی مردند.",
+   "who": [
+    "Buck",
+    "Hal"
+   ],
+   "setting": "an overloaded sled with tents and pans",
+   "action": "inexperienced travelers argue beside a huge pile of goods",
+   "mood": "foolish"
+  },
+  {
+   "part": "story",
+   "fa": "بهار رسیده و یخِ رودخانه نازک شده بود. به اردوی مردی به نام Thornton رسیدند. او هشدار داد از روی یخ نروند. Buck هم که خطر را حس می‌کرد، برنخاست. Hal بی‌رحمانه کتکش زد تا Thornton جلو آمد، چماق را گرفت و مهارش را برید. کمی بعد، یخ شکست و آن سه نفر با سگ‌ها در آب فرو رفتند.",
+   "who": [
+    "Buck",
+    "Thornton",
+    "Hal"
+   ],
+   "setting": "a riverbank camp with melting ice",
+   "action": "a man cuts the harness of a fallen dog while another raises a club",
+   "mood": "rescue"
+  },
+  {
+   "part": "story",
+   "fa": "کنارِ Thornton، Buck برای نخستین بار عشقی واقعی شناخت. زخم‌هایش خوب شد. ساعت‌ها به صورتِ مرد خیره می‌ماند و با دندان دستش را آرام می‌گرفت. برای او حاضر بود از پرتگاه بپرد. با این حال شب‌ها صدایی از دلِ جنگل او را می‌خواند.",
+   "who": [
+    "Buck",
+    "Thornton"
+   ],
+   "setting": "a summer riverside camp with green trees",
+   "action": "a dog rests his head on a man's knee by a fire",
+   "mood": "love"
+  },
+  {
+   "part": "story",
+   "fa": "Buck بارها وفاداری‌اش را ثابت کرد. یک بار در میخانه‌ای به مردی که می‌خواست به Thornton آسیب بزند حمله کرد. بارِ دیگر، وقتی صاحبش در تندابِ رود گیر افتاده بود، با طناب به سویش شنا کرد و نجاتش داد، هرچند خودش تا پای مرگ رفت.",
+   "who": [
+    "Buck",
+    "Thornton"
+   ],
+   "setting": "a rushing river with rapids",
+   "action": "a dog swims hard toward a man clinging to a rock",
+   "mood": "courage"
+  },
+  {
+   "part": "story",
+   "fa": "مردی لاف زد که هیچ سگی نمی‌تواند سورتمه‌ای با هزار پوند بار را بکشد. Thornton، بی‌آنکه بخواهد، شرط بست. Buck با همهٔ توان کشید، یخِ زیرِ سورتمه شکست و آن را صد متر جلو برد. با پولِ برد، Thornton و دوستانش راهیِ جست‌وجوی معدنی افسانه‌ای شدند.",
+   "who": [
+    "Buck",
+    "Thornton"
+   ],
+   "setting": "a town street with a heavy loaded sled",
+   "action": "a great dog strains against a huge sled while a crowd cheers",
+   "mood": "triumph"
+  },
+  {
+   "part": "story",
+   "fa": "در دره‌ای دورافتاده طلا یافتند. مردان مشغولِ کار بودند و Buck روزها در جنگل پرسه می‌زد. با گرگی لاغر دوست شد و کنارش دوید. شکار می‌کرد و نیرومندتر از همیشه بود. اما هر بار، مهرِ Thornton او را به اردو برمی‌گرداند.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a deep forest valley with a wild gray wolf",
+   "action": "a large dog runs beside a lean wolf among pines",
+   "mood": "wild call"
+  },
+  {
+   "part": "story",
+   "fa": "روزی از شکارِ گوزنی بزرگ برگشت و دید اردو ویران شده است. مردمانی از قبیلهٔ ییهت به آن حمله کرده و Thornton و همراهانش را کشته بودند. Buck دیوانه از خشم به آن‌ها تاخت و همه را تارومار کرد. بعد کنارِ آبی که صاحبش در آن افتاده بود، غمی ناشناخته حس کرد.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a destroyed camp by the river at dusk",
+   "action": "a dog stands grieving over an empty camp",
+   "mood": "vengeance"
+  },
+  {
+   "part": "story",
+   "fa": "حالا دیگر هیچ بندی او را به انسان‌ها پیوند نمی‌داد. گلهٔ گرگ‌ها رسید. Buck با آن‌ها جنگید تا احترامشان را به دست آورد و به جمعشان پیوست. ییهت‌ها از سگی شبح‌وار سخن می‌گفتند که پیشاپیشِ گله می‌دود. اما هر تابستان، به درهٔ Thornton می‌آید و زوزه‌ای بلند و اندوهگین می‌کشد.",
+   "who": [
+    "Buck"
+   ],
+   "setting": "a moonlit snowy ridge with a wolf pack",
+   "action": "a great dog howls at the head of a wolf pack",
+   "mood": "freedom"
+  },
+  {
+   "part": "analysis",
+   "fa": "London نشان می‌دهد که زیرِ پوستِ تربیت، غریزه‌ای کهن بیدار می‌ماند. بی‌رحمی می‌تواند آدم و حیوان را سخت کند. اما مهر، تنها رشته‌ای است که وحشی را هم نگه می‌دارد.",
+   "who": [],
+   "setting": "",
+   "action": "a broken leather collar on snow",
+   "mood": "a silent winter forest"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب دعوتی است به شناختنِ نیروی درون. آزادی بهایی دارد. مهربانی را دست‌کم نگیر.",
+   "who": [],
+   "setting": "",
+   "action": "footprints of a dog leading into pine forest",
+   "mood": "a winter dawn"
+  }
+ ],
+ "question": "اگر ناگهان از زندگیِ راحتت کنده شوی و به دنیایی بی‌رحم پرتاب شوی، چه چیزی در وجودت بیدار می‌شود؟"
+}

@@ -11146,7 +11146,7 @@ def manual_next(posted, rejected):
         t = texts.get(norm(b.get("title_en", "")))
         if not t or norm(b["title_en"]) in used:
             continue
-        book = {"title_en": b["title_en"], "title_fa": b.get("title_fa", ""), "author_en": b["author_en"],
+        book = {"title_en": b["title_en"], "title_fa": b.get("title_fa") or t.get("title_fa", ""), "author_en": b["author_en"],
                 "author_fa": b.get("author_fa", ""), "wikipedia_title_en": b.get("wiki_en", ""),
                 "wikipedia_title_fa": b.get("wiki_fa", ""), "book_type": b.get("book_type") or "novel"}
         scenes = [{"part": "open", "narration_fa": make_open(t["question"], open_line(book))}]
