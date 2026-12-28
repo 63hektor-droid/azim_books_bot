@@ -1,0 +1,177 @@
+{
+ "title_en": "Père Goriot",
+ "era": "1819 Paris",
+ "characters": [
+  {
+   "name": "Goriot",
+   "look_en": "heavy man of sixty nine grown thin, white powdered hair, kind watery blue eyes, soft round chin, deeply lined face, worn brown wool frock coat and a faded yellow waistcoat"
+  },
+  {
+   "name": "Eugene",
+   "look_en": "slim young man of twenty two, fair skin, black wavy hair, bright blue eyes, straight nose, neat but modest black student coat with a white cravat"
+  },
+  {
+   "name": "Vautrin",
+   "look_en": "broad powerful man of forty, red brown side whiskers, dark piercing eyes, thick neck, wide confident smile, dark green coat with brass buttons"
+  },
+  {
+   "name": "Delphine",
+   "look_en": "graceful woman of twenty six, golden blonde curled hair, blue eyes, small mouth, pale blue silk empire gown with pearls"
+  },
+  {
+   "name": "Anastasie",
+   "look_en": "tall proud woman of twenty eight, raven black hair, dark eyes, long neck, crimson silk gown with diamond necklace"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در پاریس، پانسیونی کهنه و ارزان بود که زنی به نام مادام ووکه آن را اداره می‌کرد. در آنجا پیرمردی به نام Goriot زندگی می‌کرد که همه مسخره‌اش می‌کردند. او زمانی تاجرِ ثروتمندِ رشته‌فرنگی بود، اما سال به سال به اتاق‌های ارزان‌تر رفته بود. گاهی زنانی شیک‌پوش سراغش می‌آمدند و مستأجران خیال می‌کردند معشوقه‌های او هستند. لباس‌هایش کهنه‌تر و صورتش لاغرتر می‌شد. صاحبخانه هم که زمانی به او طمع داشت، حالا با تحقیر رفتار می‌کرد.",
+   "who": [
+    "Goriot",
+    "Eugene",
+    "Vautrin"
+   ],
+   "setting": "a shabby boarding house dining room in Paris",
+   "action": "boarders at a long table laugh at a quiet old man",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "در همان خانه Eugene، دانشجوی فقیرِ حقوق، از شهرستان آمده بود و آرزو داشت به محافلِ اشرافی راه پیدا کند. خویشاوندش، ویکنتس دو بوسئان، درِ این دنیا را به رویش گشود. مستأجرِ دیگر، Vautrin، مردی زیرک و مرموز، جوان را زیر نظر داشت. Eugene برای لباسِ مناسب، از مادر و خواهرانش پولِ پس‌اندازشان را خواست. او می‌دانست این پول با فداکاری جمع شده است.",
+   "who": [
+    "Eugene",
+    "Vautrin"
+   ],
+   "setting": "the same boarding house staircase at evening",
+   "action": "a young student looks ambitiously out of a window while a stout man watches him",
+   "mood": "ambitious"
+  },
+  {
+   "part": "story",
+   "fa": "Eugene به دیدنِ کنتس Anastasie رفت و با شگفتی دید Goriot از درِ پشتیِ خانهٔ او بیرون می‌رود. وقتی از سرِ سادگی نامِ پیرمرد را برد، رفتارِ میزبانان سرد شد و دیگر راهش ندادند. ویکنتس راز را گفت: Anastasie و Delphine دخترانِ Goriot هستند. پدر همهٔ ثروتش را جهیزیهٔ آن‌ها کرده بود تا با یک کنت و یک بانکدار ازدواج کنند. ویکنتس به او یاد داد که در این جامعه باید بی‌احساس حساب کرد و از زنان به عنوانِ نردبانِ پیشرفت استفاده کرد.",
+   "who": [
+    "Eugene",
+    "Anastasie"
+   ],
+   "setting": "an aristocratic drawing room with chandeliers",
+   "action": "a young man speaks and a proud woman suddenly turns cold",
+   "mood": "awkward"
+  },
+  {
+   "part": "story",
+   "fa": "دامادها از پدرزنِ تاجرشان خجالت می‌کشیدند و کم‌کم دخترها هم او را از خانه دور نگه داشتند. با این حال Goriot همچنان خرجِ بدهی‌هایشان را می‌داد. شبی Eugene دید که پیرمرد ظرف‌های نقره‌اش را در هم می‌پیچد تا بفروشد. تنها شادی‌اش این بود که از دور عبورِ کالسکهٔ دخترانش را تماشا کند. Goriot هنوز باور داشت دخترانش دوستش دارند و هر بی‌مهری را تقصیرِ دامادها می‌دانست.",
+   "who": [
+    "Goriot"
+   ],
+   "setting": "a small cold attic room by candlelight",
+   "action": "the old man twists silver plate into a lump",
+   "mood": "sacrifice"
+  },
+  {
+   "part": "story",
+   "fa": "Vautrin بی‌پرده به Eugene گفت که در این شهر با کار و درستی کسی بالا نمی‌رود. او نقشه‌ای پیشنهاد کرد: جوان دلِ ویکتورین، دخترِ طردشدهٔ مردی ثروتمند که در پانسیون می‌زیست، را به دست آورد. Vautrin هم کاری می‌کرد برادرِ او در دوئل کشته شود تا دختر وارث شود. Eugene از این پیشنهاد ترسید، اما ذهنش درگیرش ماند. او می‌گفت یک ثروتِ بزرگ می‌تواند هر گناهی را بپوشاند. Eugene شب‌ها با این حرف‌ها می‌جنگید و خوابش نمی‌برد.",
+   "who": [
+    "Vautrin",
+    "Eugene"
+   ],
+   "setting": "a small garden behind the boarding house with a bench",
+   "action": "the stout man leans close and offers a dark bargain",
+   "mood": "tempting"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان Eugene با Delphine آشنا شد که از شوهرِ سرد و حسابگرش رنج می‌برد و راهی به محافلِ بالا می‌خواست. دلباختگیِ آن دو برای Goriot امیدی تازه بود. پیرمرد با آخرین پس‌اندازش خانه‌ای کوچک برای Eugene آماده کرد تا دخترش را بیشتر ببیند و خودش هم طبقهٔ بالای آن زندگی کند. او بیشتر از هر چیز می‌خواست دخترش خوشبخت باشد، حتی اگر این خوشبختی بیرون از ازدواجش پیدا شود.",
+   "who": [
+    "Eugene",
+    "Delphine"
+   ],
+   "setting": "a theater box with red velvet",
+   "action": "a young man sits beside an elegant woman who smiles sadly",
+   "mood": "hope"
+  },
+  {
+   "part": "story",
+   "fa": "Vautrin نقشه‌اش را پیش برد و برادرِ ویکتورین در دوئل کشته شد. اما همان روز پلیس، که با کمکِ دو مستأجر هویتش را فهمیده بود، او را دستگیر کرد. معلوم شد Vautrin محکومِ فراریِ مشهوری است. او با غرور گفت جامعه‌ای که محاکمه‌اش می‌کند، از خودش فاسدتر است. بعضی از مستأجران آن دو خبرچین را طرد کردند و پانسیون کم‌کم خالی شد.",
+   "who": [
+    "Vautrin",
+    "Eugene"
+   ],
+   "setting": "the boarding house dining room, police at the door",
+   "action": "officers seize the broad man while boarders stare",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "کمی بعد هر دو دختر در حالِ درماندگی سراغِ پدر آمدند. Delphine نمی‌توانست به پولِ خودش دست بزند و Anastasie برای نجاتِ معشوقِ قمارباز و بدهکارش، جواهراتِ خانوادگیِ شوهر را فروخته بود. آن‌ها پیشِ چشمِ پدر به هم توهین کردند. Goriot که دیگر چیزی برای دادن نداشت، از غصه سکته کرد. پیرمرد فریاد می‌زد که حاضر است دزدی کند تا آن‌ها در امان باشند. اما دیگر توانی در تنش نمانده بود. سال‌ها پیش، در روزگارِ قحطی، با خرید و فروشِ غله ثروتمند شده بود و همهٔ آن را برای دخترانش می‌خواست.",
+   "who": [
+    "Goriot",
+    "Delphine",
+    "Anastasie"
+   ],
+   "setting": "the small attic with a table of unpaid bills",
+   "action": "two daughters quarrel bitterly while the father clutches his head",
+   "mood": "anguish"
+  },
+  {
+   "part": "story",
+   "fa": "همان روزها ویکنتس، که معشوقش ترکش کرده بود، آخرین مهمانیِ باشکوهش را برگزار می‌کرد. Delphine با وجودِ بیماریِ پدر، حاضر نشد این فرصتِ ورود به محافلِ اشرافی را از دست بدهد. Eugene با اندوه دید که پشتِ آن همه درخشش، چه دل‌های سردی پنهان است. پدرشان در اتاقی سرد می‌مرد و آن‌ها به فکرِ لباس و نگاهِ مردم بودند.",
+   "who": [
+    "Delphine",
+    "Anastasie",
+    "Eugene"
+   ],
+   "setting": "a grand lit ballroom at night",
+   "action": "the daughters in ball gowns arrive while carriages line the street",
+   "mood": "hollow"
+  },
+  {
+   "part": "story",
+   "fa": "کنارِ بسترِ پیرمرد فقط Eugene و دوستش بیانشون، دانشجوی پزشکی، ماندند. Goriot در تب، گاه دخترانش را دعا می‌کرد و گاه فریاد می‌زد که رهایش کرده‌اند و پول همه‌چیز است. با این همه، تا آخرین نفس منتظرشان بود. Anastasie وقتی رسید که پدر دیگر کسی را نمی‌شناخت. Eugene ساعتش را گرو گذاشت تا هزینهٔ دارو را بدهد. پیرمرد هنوز می‌گفت دخترانم در راه‌اند.",
+   "who": [
+    "Goriot",
+    "Eugene"
+   ],
+   "setting": "the attic sickbed in dim light",
+   "action": "the young man and a medical student tend the dying old man",
+   "mood": "grief"
+  },
+  {
+   "part": "story",
+   "fa": "هیچ‌کدام از دامادها خرجِ کفن و دفن را نداد. Eugene و بیانشون با پولِ اندکِ خودشان او را به خاک سپردند. تنها دو کالسکهٔ خالی با نشانِ خانوادگی از طرفِ دامادها در پیِ تابوت آمد. جوان آخرین اشکِ سادگی‌اش را همان‌جا ریخت. مراسم کوتاه و ارزان بود و جز آن دو جوان، تقریباً کسی برای او اشک نریخت.",
+   "who": [
+    "Eugene"
+   ],
+   "setting": "a poor cemetery at twilight",
+   "action": "a lone young man stands by a grave while two empty carriages wait",
+   "mood": "somber"
+  },
+  {
+   "part": "story",
+   "fa": "سپس از بلندیِ گورستان به چراغ‌های محله‌های اعیانی نگاه کرد و گفت حالا نوبتِ من و توست. و نخستین قدمِ این نبرد این بود که برای شام به خانهٔ Delphine رفت. آرزوی بالا رفتن در او زنده مانده بود، اما دیگر دنیا را ساده نمی‌دید. او فهمیده بود این شهر به آدمِ دلسوز رحم نمی‌کند. در لحظه‌ای از هوشیاری فهمید سال‌ها خودش را فریب داده است. اما باز هم دلش نیامد نفرینشان کند و دوباره برایشان دعا کرد.",
+   "who": [
+    "Eugene"
+   ],
+   "setting": "a hill above Paris with city lights",
+   "action": "the young man looks down at the glittering city with a determined face",
+   "mood": "defiant"
+  },
+  {
+   "part": "analysis",
+   "fa": "Balzac جامعه‌ای را نشان می‌دهد که پول در آن حتی مهرِ خانوادگی را اندازه می‌گیرد. فداکاریِ بی‌مرز، اگر احترامی نخواهد، ممکن است به ناسپاسی برسد. هر جوانی هم باید انتخاب کند چه بهایی برای موفقیت می‌دهد.",
+   "who": [],
+   "setting": "",
+   "action": "an empty purse beside old family miniatures",
+   "mood": "a writer's desk by a Paris window"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب آینه‌ای پیشِ روی خانواده و ثروت می‌گذارد. محبت را نمی‌توان خرید. قدرش را پیش از دیر شدن بدان. باران‌ریز و تاریکیِ غروب، آن خداحافظی را غم‌انگیزتر می‌کرد. دخترانی که برایشان همه‌چیز داده بود، کنارِ مزارش نبودند.",
+   "who": [],
+   "setting": "",
+   "action": "a single candle beside a few coins",
+   "mood": "a quiet room"
+  }
+ ],
+ "question": "اگر همهٔ داراییِ خود را پای عزیزانت بریزی و آن‌ها فقط وقتِ نیاز سراغت را بگیرند، باز هم می‌بخشی؟"
+}

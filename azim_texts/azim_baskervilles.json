@@ -1,0 +1,188 @@
+{
+ "title_en": "The Hound of the Baskervilles",
+ "era": "1889 England, London and Dartmoor moorland",
+ "characters": [
+  {
+   "name": "Holmes",
+   "look_en": "tall lean man of thirty five, sharp hawk nose, keen gray eyes, high forehead, black hair combed back, clean shaven, long charcoal tweed coat and a gray cloth travelling cap"
+  },
+  {
+   "name": "Watson",
+   "look_en": "sturdy man of thirty seven, square friendly face, warm brown eyes, neat brown mustache, short brown hair, brown tweed suit with waistcoat and a bowler hat"
+  },
+  {
+   "name": "Henry",
+   "look_en": "short athletic man of thirty, tanned skin, dark eyes, thick black eyebrows, strong jaw, wavy dark brown hair, rust red tweed suit"
+  },
+  {
+   "name": "Stapleton",
+   "look_en": "small slim man of thirty five, pale lean jaw, flaxen blond hair, gray eyes, clean shaven, light gray summer suit, straw hat, carrying a butterfly net"
+  },
+  {
+   "name": "Beryl",
+   "look_en": "tall elegant woman of twenty eight, olive skin, large black eyes, glossy black hair in a loose bun, cream white dress with a dark green shawl"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در لندن، پزشکی به نام دکتر مورتیمر سراغِ Holmes، کارآگاهِ مشهور، و دوستش دکتر Watson رفت. او دست‌نوشته‌ای قدیمی آورده بود. در آن آمده بود که یکی از نیاکانِ خاندانِ باسکرویل، مردی ستمگر، دختری روستایی را دنبال کرد و سگی غول‌پیکر و شیطانی گلویش را درید. از آن پس می‌گفتند این سگ نفرینِ خاندان است و مرگ‌های ناگهانی سراغِ وارثانش می‌آید. Holmes با دقت گوش داد، هرچند خودِ افسانه را جدی نگرفت. برای او مهم این بود که چرا کسی امروز چنین قصه‌ای را جدی می‌گیرد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a London sitting room with a fireplace",
+   "action": "a visitor in a dark coat unrolls an old manuscript before the detective and the doctor",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "اما آنچه مورتیمر را ترسانده بود، اتفاقی تازه بود. سر چارلز باسکرویل، صاحبِ ثروتمندِ عمارت، شبی در کوچه‌باغِ خانه‌اش مرده پیدا شد. بدنش زخمی نداشت و قلبِ ضعیفش از کار افتاده بود. با این حال، صورتش از وحشت در هم رفته بود. مورتیمر کنارِ جسد، با فاصله‌ای کوتاه، ردِ پای یک سگِ بسیار بزرگ دیده بود. پلیس مرگ را طبیعی دانسته بود. اما مورتیمر می‌دانست دوستش از همان نفرین می‌ترسیده و مدت‌ها آرام و قرار نداشته است.",
+   "who": [],
+   "setting": "a dark yew alley at night beside a wooden gate",
+   "action": "an old gentleman stands by the gate looking fearfully into the fog",
+   "mood": "eerie"
+  },
+  {
+   "part": "story",
+   "fa": "حالا وارثِ تازه، Henry، از کانادا به انگلستان می‌رسید. در لندن نامه‌ای ناشناس به دستش دادند که با حروفِ بریدهٔ روزنامه به او هشدار می‌داد از خلنگزار دور بماند. بعد یکی از پوتین‌هایش در هتل گم شد و کمی بعد، پوتینِ کهنهٔ دیگری. Holmes هم فهمید مردی ریش‌دار با درشکه آن‌ها را تعقیب می‌کند، اما آن مرد پیش از شناخته شدن ناپدید شد. Henry مردی پرانرژی و یک‌دنده بود و نمی‌خواست از خانهٔ پدرانش فرار کند. او تصمیم گرفت هر خطری هم که باشد، در عمارت زندگی کند.",
+   "who": [
+    "Henry",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a London hotel corridor",
+   "action": "a young man holds up a single boot and a letter made of cut newspaper words",
+   "mood": "puzzled"
+  },
+  {
+   "part": "story",
+   "fa": "Holmes گفت کارهایی در لندن دارد و Watson را همراهِ Henry به عمارت فرستاد. قرار شد Watson او را تنها نگذارد و هرچه دید، گزارش دهد. در راه شنیدند که یک زندانیِ خطرناک به نام سلدن از زندانِ نزدیک گریخته و در خلنگزار پنهان است. عمارتِ قدیمی، تاریک و خاموش، میانِ دشتی پر از مه و سنگ قرار داشت. سربازانی هم روی تپه‌ها دنبالِ فراری می‌گشتند. Watson تصمیم گرفت هر اتفاقِ کوچکی را بنویسد و برای Holmes بفرستد.",
+   "who": [
+    "Watson",
+    "Henry"
+   ],
+   "setting": "a horse carriage on a gray rolling moor",
+   "action": "the young heir and the doctor ride toward a gloomy stone hall while soldiers watch from a hill",
+   "mood": "ominous"
+  },
+  {
+   "part": "story",
+   "fa": "Watson در آنجا با همسایه‌ای به نام Stapleton آشنا شد که پروانه جمع می‌کرد و مردابِ خطرناکِ دشت را خوب می‌شناخت. او Watson را متوجهِ ناله‌ای بلند و ترسناک کرد که مردم آن را صدای سگِ باسکرویل می‌دانستند. مردابی که قدم گذاشتن در آن مرگ بود، تنها برای او رازی نداشت. او ماجرای اسبی را تعریف کرد که در مرداب فرو رفته و دیگر بیرون نیامده بود. با این حال خودش از راه‌های پنهانِ آن خبر داشت.",
+   "who": [
+    "Watson",
+    "Stapleton"
+   ],
+   "setting": "a wide misty moor with a green bog",
+   "action": "the slim naturalist points across the deadly marsh with his butterfly net",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "زنی به نام Beryl، که خواهرِ Stapleton معرفی شده بود، Watson را به جای Henry گرفت و پنهانی التماس کرد به لندن برگردد. چندی بعد Henry دلباختهٔ او شد. اما Stapleton با دیدنِ آن دو کنارِ هم چنان خشمگین شد که رفتارش همه را به تعجب انداخت، هرچند بعداً عذر خواست. این هشدارِ عجیب ذهنِ Watson را درگیر کرد. اگر زن از خطر خبر داشت، چرا آن را آشکار نمی‌گفت؟",
+   "who": [
+    "Beryl",
+    "Watson",
+    "Henry"
+   ],
+   "setting": "a garden path near a small house on the moor",
+   "action": "a worried woman whispers a warning then the young man walks beside her",
+   "mood": "romantic, tense"
+  },
+  {
+   "part": "story",
+   "fa": "در خودِ عمارت هم رازی بود. باریمور، پیشخدمتِ خانه، نیمه‌شب با شمعی کنارِ پنجره علامت می‌داد. معلوم شد زنِ او خواهرِ سلدنِ فراری است و آن دو برایش غذا می‌فرستند. Henry و Watson به دنبالِ زندانی به دشت زدند، اما او گریخت. همان شب Watson هیبتِ مردِ بلندقدِ دیگری را بالای تپه زیرِ نورِ ماه دید. باریمور با شرمندگی همه‌چیز را اعتراف کرد. Henry دلش به رحم آمد و قول داد رازشان را نگه دارد.",
+   "who": [
+    "Watson",
+    "Henry"
+   ],
+   "setting": "a dark mansion corridor at night with a candle by a window",
+   "action": "a butler holds a candle to the window while two men watch from the shadow",
+   "mood": "suspense"
+  },
+  {
+   "part": "story",
+   "fa": "باریمور بعدتر گفت سر چارلز شبِ مرگ منتظرِ زنی بوده که نامه‌اش را با حروفِ ال‌ال امضا کرده بود. Watson او را پیدا کرد. لورا لاینز اعتراف کرد که از سر چارلز کمک خواسته، اما سرِ قرار نرفته است. سپس Watson ردِ مردِ ناشناس را تا کلبه‌ای سنگی گرفت و با تپانچه منتظرش ماند. آن مرد کسی نبود جز Holmes. لورا زنی تنها بود که می‌خواست از شوهرِ بدرفتارش جدا شود و امیدوار بود دوباره ازدواج کند. گفته‌هایش نشان می‌داد کسی او را بازی داده است.",
+   "who": [
+    "Watson"
+   ],
+   "setting": "an ancient stone hut on the moor at sunset",
+   "action": "the doctor waits with a revolver inside the hut as a shadow approaches",
+   "mood": "suspense"
+  },
+  {
+   "part": "story",
+   "fa": "Holmes از همان ابتدا پنهانی در دشت زندگی می‌کرد تا بی‌آنکه کسی بداند تحقیق کند. او فاش کرد که Beryl خواهرِ Stapleton نیست، بلکه همسرِ اوست. Stapleton با وعدهٔ ازدواج، لورا لاینز را هم فریب داده بود تا آن نامه را بنویسد. حالا انگیزه پیدا بود، اما مدرکی محکم نداشتند. او می‌خواست دشمن خیال کند Watson تنها مراقبِ وارث است. گزارش‌های دوستش هم دقیقاً به دستِ خودش می‌رسید.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "an ancient stone hut at dusk",
+   "action": "the detective explains quietly to the astonished doctor",
+   "mood": "revelation"
+  },
+  {
+   "part": "story",
+   "fa": "ناگهان فریادی هولناک و غرشِ سگی بلند شد. دویدند و مردی را دیدند که از صخره افتاده و مرده است. لباسش مالِ Henry بود، اما خودِ مرد سلدن بود. باریمورها لباس‌های کهنهٔ اربابِ جوان را به او داده بودند و سگ، که بوی Henry را از روی پوتینِ دزدیده‌شده می‌شناخت، دنبالش کرده بود. Holmes گفت باید صبر کنند و دام بگذارند، وگرنه مرد از چنگِ قانون می‌گریزد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a rocky moor cliff in evening light",
+   "action": "two men kneel beside a fallen figure in a gentleman's suit",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "آن شب Holmes در تالارِ عمارت به تصویرِ نیای ستمگر خیره شد و با پوشاندنِ کلاه و موهایش، چهرهٔ Stapleton را در آن دید. او هم از خاندانِ باسکرویل بود و با از میان برداشتنِ وارثان، می‌توانست صاحبِ همهٔ ثروت شود. Holmes وانمود کرد به لندن برمی‌گردد و از Henry خواست شب تنها از خانهٔ Stapleton پیاده برگردد. Stapleton خود را به محل رساند و وقتی فهمید مرده Henry نیست، به‌سختی ناامیدی‌اش را پنهان کرد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "an old portrait gallery by candlelight",
+   "action": "the detective covers part of an old portrait with his hand",
+   "mood": "insight"
+  },
+  {
+   "part": "story",
+   "fa": "کارآگاه و دوستانش در مه کمین کردند. سگی عظیم و سیاه بیرون جهید که از دهان و چشمانش نوری آتشین می‌تابید. حیوان روی Henry پرید و Holmes با چند گلوله آن را کشت. آن نورِ شیطانی چیزی جز فسفر نبود که بر پوزه‌اش مالیده بودند. وحشتِ قدیمی، حیله‌ای انسانی بود. حالا حلقه‌ها به هم وصل شده بودند. فقط باید او را هنگامِ جنایت گیر می‌انداختند.",
+   "who": [
+    "Holmes",
+    "Watson",
+    "Henry"
+   ],
+   "setting": "a thick white fog on the moor at night",
+   "action": "a huge dark hound with glowing jaws leaps through fog as men raise revolvers",
+   "mood": "climax"
+  },
+  {
+   "part": "story",
+   "fa": "در خانهٔ Stapleton، Beryl را بسته و کتک‌خورده یافتند. او نخواسته بود در این جنایت همراه شود. زن مسیرِ پنهانیِ شوهرش در مرداب را نشان داد. آنجا پوتینِ گمشدهٔ Henry پیدا شد، اما از Stapleton خبری نبود. به احتمالِ زیاد مرداب او را در خود فرو برده بود. مه هر لحظه غلیظ‌تر می‌شد و نزدیک بود نقشه را خراب کند. Henry بی‌خبر از همه‌چیز، تنها در راه پیش می‌آمد.",
+   "who": [
+    "Beryl",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a locked upper room of a small house",
+   "action": "men untie a bruised woman who points toward the marsh",
+   "mood": "urgent"
+  },
+  {
+   "part": "analysis",
+   "fa": "Conan Doyle ترس را روبه‌روی عقل می‌نشاند. افسانه تا وقتی قدرت دارد که کسی آن را دقیق نگاه نکند. شواهدِ کوچک، از یک پوتین تا یک تابلو، حقیقت را آشکار می‌کنند. خطرِ واقعی از طمعِ انسان برمی‌خیزد. او گفت شوهرش سگ را در جزیره‌ای وسطِ مرداب نگه می‌داشت و گرسنه‌اش می‌گذاشت.",
+   "who": [],
+   "setting": "",
+   "action": "an old magnifying glass on a manuscript",
+   "mood": "a desk by a foggy window"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید پیش از ترسیدن، باید خوب دید. خرافه پناهگاهِ فریب است. چراغِ عقل، مه را کنار می‌زند.",
+   "who": [],
+   "setting": "",
+   "action": "a lantern lighting a foggy path",
+   "mood": "a moor at dawn"
+  }
+ ],
+ "question": "اگر همه بگویند نفرینی قدیمی جانِ خاندانِ تو را می‌گیرد، به افسانه باور می‌کنی یا دنبالِ دستِ یک انسان می‌گردی؟"
+}
