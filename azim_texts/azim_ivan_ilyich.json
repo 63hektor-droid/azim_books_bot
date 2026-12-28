@@ -1,0 +1,190 @@
+{
+ "title_en": "The Death of Ivan Ilyich",
+ "era": "1880s Russian Empire",
+ "question": "اگر روزی بفهمی که فرصتت رو به پایان است و تمام عمر برای تأییدِ دیگران زندگی کرده‌ای، چه احساسی خواهی داشت؟",
+ "characters": [
+  {
+   "name": "Ivan",
+   "look_en": "man of forty five, medium build, pale skin, high forehead, neat brown hair parted at side, trimmed brown beard with gray streaks, tired hazel eyes, dark blue Russian civil service uniform coat, later a gray dressing gown"
+  },
+  {
+   "name": "Praskovya",
+   "look_en": "woman of forty, plump, fair skin, sharp dark eyes, thin lips, dark hair in a high tight bun, small pearl earrings, deep purple high collared dress of the 1880s with black lace"
+  },
+  {
+   "name": "Gerasim",
+   "look_en": "young peasant man of twenty, broad shoulders, healthy rosy face, clean shaven, clear blue eyes, thick straw blond hair, kind wide smile, simple red linen Russian shirt with rope belt and a canvas apron"
+  },
+  {
+   "name": "Vasya",
+   "look_en": "boy of thirteen, thin, pale, large gray eyes with dark shadows, short sandy hair, freckled nose, gray school uniform jacket with brass buttons"
+  },
+  {
+   "name": "Pyotr",
+   "look_en": "man of forty six, tall and slim, long face, clean chin with black sideburns, round gold spectacles, sleek black hair, black formal frock coat with a gray cravat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "خبرِ مرگِ Ivan، قاضیِ دادگاه، به همکارانش رسید. اولین فکرِ بیشترِ آن‌ها این بود که حالا چه کسی جای او را می‌گیرد و چه کسی ترفیع پیدا می‌کند. هر کدام در دل خوشحال بودند که مرگ سراغِ دیگری رفته است، نه خودشان. در ظاهر همه متأسف بودند و جمله‌های همیشگی را تکرار می‌کردند. اما حسابِ جابه‌جایی‌ها و حقوقِ تازه از همان لحظه شروع شده بود.",
+   "who": [
+    "Pyotr"
+   ],
+   "setting": "a judges' office with tall windows and a newspaper on the table",
+   "action": "colleagues in frock coats read a death notice and exchange careful glances",
+   "mood": "cold"
+  },
+  {
+   "part": "story",
+   "fa": "دوستِ قدیمی‌اش Pyotr برای تسلیت به خانهٔ او رفت. آنجا Praskovya، همسرِ Ivan، بیشتر از غمِ شوهرش نگرانِ مقدارِ مقرری‌ای بود که از دولت می‌گرفت. Pyotr هم عجله داشت زودتر برود و به بازیِ ورق برسد. تنها خدمتکارِ جوان، Gerasim، ساده گفت که مرگ سراغِ همه می‌آید. Pyotr کنارِ پیکرِ دوستش ایستاد و در چهرهٔ آرامِ او چیزی شبیهِ سرزنش دید. این حس ناراحتش کرد و خواست هرچه زودتر فراموشش کند. Praskovya هم از رنجِ روزهای آخر گفت، اما بیشتر از رنجِ خودش حرف می‌زد.",
+   "who": [
+    "Pyotr",
+    "Praskovya",
+    "Gerasim"
+   ],
+   "setting": "a dim drawing room with candles and mirrors covered",
+   "action": "the widow in dark dress speaks about money to the guest while a young servant holds his coat",
+   "mood": "hollow"
+  },
+  {
+   "part": "story",
+   "fa": "سال‌ها قبل از آن، Ivan جوانی باهوش و خوش‌برخورد بود. او همیشه همان کاری را می‌کرد که آدم‌های بالادست درست می‌دانستند. حقوق خواند، کارمند شد و پله‌پله بالا رفت. با Praskovya هم ازدواج کرد، چون انتخابی آبرومند به نظر می‌رسید. معیارِ او ساده بود: زندگی باید راحت، خوشایند و آبرومند باشد. هر چیزی که این آرامش را به هم می‌زد، از نظرش مزاحم بود. حتی دوستانش را هم بر اساسِ مقامشان انتخاب می‌کرد.",
+   "who": [
+    "Ivan",
+    "Praskovya"
+   ],
+   "setting": "a bright ballroom of a provincial town",
+   "action": "a confident young official bows and offers his hand to a young lady",
+   "mood": "ambitious"
+  },
+  {
+   "part": "story",
+   "fa": "اما زندگیِ زناشویی خیلی زود پر از غرغر و دعوا شد. Ivan برای فرار از خانه، خودش را بیشتر و بیشتر در کار غرق کرد. او از قدرتی که در دادگاه بر مردم داشت لذت می‌برد و شب‌ها دلش را به بازیِ ورق خوش می‌کرد. وقتی بچه‌ها به دنیا آمدند، فاصله‌ها بیشتر هم شد و برخی از آن‌ها در کودکی مردند. آنچه از خانواده برایش مانده بود، شامِ سرِ وقت و لبخندهای از سرِ عادت بود.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a courtroom with a high wooden bench",
+   "action": "the judge sits upright behind the bench while a petitioner stands below",
+   "mood": "distant"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام مقامی بهتر با حقوقی بیشتر نصیبش شد و خانهٔ تازه‌ای گرفت. با شوق مشغولِ چیدنِ خانه شد تا شبیهِ خانهٔ ثروتمندان به نظر برسد. روزی که روی نردبان پرده آویزان می‌کرد، پایش لغزید و پهلویش به دستگیرهٔ پنجره خورد. درد کم بود و او به آن خندید. فرش و مبل و ظرف‌های قدیمی خرید و به سلیقهٔ خود می‌بالید. در حقیقت، خانه‌اش درست شبیهِ خانهٔ همهٔ کسانی شد که می‌خواهند ثروتمند به نظر برسند.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a new apartment with a tall window and heavy curtains",
+   "action": "the man slips on a step ladder while hanging a curtain and bumps his side on the window handle",
+   "mood": "cheerful then startled"
+  },
+  {
+   "part": "story",
+   "fa": "ولی چند وقت بعد، مزهٔ بدی در دهانش احساس کرد و دردِ پهلویش زیاد شد. پزشک‌ها با لحنی سرد و رسمی، همان‌طور که او با متهمان حرف می‌زد، دربارهٔ کلیه و روده بحث می‌کردند. هیچ‌کدام به تنها سؤالش جواب نمی‌دادند: آیا بیماری‌اش خطرناک است؟ در راهِ برگشت، هر کلمهٔ پزشک را بارها در ذهنش سبک‌وسنگین می‌کرد. دارو خورد، رژیم گرفت و پیشِ پزشکانِ دیگر رفت، اما هر کدام حرفِ تازه‌ای می‌زدند.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a doctor's study with books and instruments",
+   "action": "a doctor speaks without looking up while the patient leans forward anxiously",
+   "mood": "anxious"
+  },
+  {
+   "part": "story",
+   "fa": "درد هر روز بیشتر شد و Ivan بدخلق و رنگ‌پریده شد. Praskovya بیماری را تقصیرِ خودِ او می‌دانست و دوستانش طوری رفتار می‌کردند که انگار چیزِ مهمی نیست. یک شب فهمید که مسئله کلیه یا روده نیست. او داشت می‌مرد. حتی بازیِ ورق که همیشه آرامش می‌کرد، دیگر برایش لذتی نداشت. در دادگاه هم حواسش پرت می‌شد و وسطِ پرونده‌ها به دردِ پهلویش گوش می‌داد.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a dark study at night with one candle",
+   "action": "the sick man sits alone holding his side and staring into darkness",
+   "mood": "dread"
+  },
+  {
+   "part": "story",
+   "fa": "Ivan نمی‌توانست این را بپذیرد. در کتابِ منطق خوانده بود که همهٔ انسان‌ها می‌میرند، اما همیشه خیال کرده بود این دربارهٔ دیگران است. بدترین عذابش دروغِ اطرافیان بود: همه وانمود می‌کردند که او فقط بیمار است و با دارو خوب می‌شود. با خودش می‌گفت من Ivan هستم، با آن همه خاطره و احساس، مگر ممکن است من هم مثلِ دیگران تمام شوم؟ هرچه خود را سرگرمِ کار می‌کرد، فکرِ مرگ دوباره برمی‌گشت.",
+   "who": [
+    "Ivan",
+    "Praskovya"
+   ],
+   "setting": "a bedroom with medicine bottles on a table",
+   "action": "the wife smiles stiffly and offers medicine while the husband turns his face away",
+   "mood": "bitter"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان فقط Gerasim دروغ نمی‌گفت. او با مهربانی تنِ ناتوانِ اربابش را تمیز می‌کرد و پاهایش را روی شانه‌های خود می‌گذاشت تا دردش کمتر شود. گاهی تمامِ شب همان‌طور می‌نشست. می‌گفت همهٔ ما می‌میریم، پس چرا زحمتی نکشم؟ Ivan کنارِ او آرام می‌گرفت، چون این جوان دلش برایش می‌سوخت و از گفتنِ حقیقت نمی‌ترسید. او دلش می‌خواست کسی مثلِ یک کودکِ بیمار نوازشش کند، و فقط Gerasim این را می‌فهمید.",
+   "who": [
+    "Ivan",
+    "Gerasim"
+   ],
+   "setting": "a warm bedroom lit by a lamp at night",
+   "action": "the young servant sits on a stool with the sick man's feet resting on his shoulders",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "Ivan شب‌ها به گذشته‌اش فکر می‌کرد. تنها روزهایی که واقعاً شیرین بودند، روزهای کودکی بودند. هر چه جلوتر آمده بود، شادی‌هایش توخالی‌تر شده بود. سؤالی هولناک در ذهنش جان گرفت: نکند تمامِ زندگی‌ام را اشتباه زندگی کرده باشم؟ مدرسه، دوستی‌های جوانی و اولین عشق هنوز کمی گرما داشتند. اما مقام، پول و مهمانی‌ها حالا به چشمش پوچ می‌آمدند. انگار همان وقتی که خیال می‌کرد بالا می‌رود، زندگی از زیرِ پایش پایین می‌رفت.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a bedroom at dawn with faint memory of a sunny childhood garden",
+   "action": "the sick man lies with open eyes remembering",
+   "mood": "regret"
+  },
+  {
+   "part": "story",
+   "fa": "او این فکر را پس می‌زد، چون همیشه طبقِ قاعده و آبرومندانه رفتار کرده بود. وقتی Praskovya از او خواست با کشیش دعا کند، لحظه‌ای آرام شد. اما همین که به صورتِ همسرش نگاه کرد، دوباره همان دروغ را دید و با خشم فریاد زد که برود. از همه‌چیز بیزار شده بود: از مهمانی رفتنِ خانواده، از حالِ خوبِ دیگران و از تظاهرِ آن‌ها به نگرانی. رو به دیوار دراز می‌کشید و تنها با سؤال‌هایش می‌ماند.",
+   "who": [
+    "Ivan",
+    "Praskovya"
+   ],
+   "setting": "a bedroom with an icon lamp",
+   "action": "the sick man raises his hand angrily as the wife steps back toward the door",
+   "mood": "rage"
+  },
+  {
+   "part": "story",
+   "fa": "از آن لحظه، سه روز پی‌درپی فریاد کشید. احساس می‌کرد او را در کیسه‌ای سیاه و تنگ فرو می‌کنند. آنچه نمی‌گذاشت از آن بگذرد، اصرارش بر این بود که زندگی‌اش خوب بوده است.",
+   "who": [
+    "Ivan"
+   ],
+   "setting": "a dark bedroom with deep shadows",
+   "action": "the man grips the blanket and cries out",
+   "mood": "agony"
+  },
+  {
+   "part": "story",
+   "fa": "ساعتی پیش از مرگ، پسرِ کوچکش Vasya آرام کنارِ تخت آمد. دستِ پدر روی سرِ او افتاد و پسر آن را بوسید و گریه کرد. در همان لحظه Ivan فهمید که زندگی‌اش آن‌طور که باید نبوده، اما هنوز می‌تواند کاری درست انجام دهد.",
+   "who": [
+    "Ivan",
+    "Vasya"
+   ],
+   "setting": "a bedside in soft morning light",
+   "action": "the boy kneels and kisses his father's hand",
+   "mood": "gentle"
+  },
+  {
+   "part": "story",
+   "fa": "برای اولین بار دلش برای پسر و همسرش سوخت. خواست از Praskovya طلبِ بخشش کند و آن‌ها را از رنجِ خود رها سازد. ناگهان ترس از میان رفت و به جای مرگ، روشنایی دید. با خود گفت مرگ تمام شد، دیگر نیست. و آرام جان داد.",
+   "who": [
+    "Ivan",
+    "Praskovya",
+    "Vasya"
+   ],
+   "setting": "a quiet room filled with pale light",
+   "action": "the man rests peacefully with a calm face while his wife and son stand close",
+   "mood": "release"
+  },
+  {
+   "part": "analysis",
+   "fa": "Tolstoy نشان می‌دهد که زندگیِ آبرومند لزوماً زندگیِ درست نیست. وقتی همه‌چیز برای ظاهر باشد، آدم حتی در میانِ خانواده تنها می‌ماند. راستی و دلسوزی، چیزی است که ترس را کم می‌کند.",
+   "action": "an old pocket watch beside a candle and a closed book",
+   "setting": "a writer's desk in winter"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب دعوتی است به نگاه کردن در آینه پیش از آن‌که دیر شود. معنای زندگی در مهربانیِ واقعی است. امروز همان فرصت است.",
+   "action": "a candle flame near a frosted window at sunrise",
+   "setting": "a quiet room"
+  }
+ ]
+}

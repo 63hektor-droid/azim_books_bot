@@ -11129,6 +11129,44 @@ def is_for_children(book, src=None):
                           r"written for children", head))
 
 
+AZIM_TEXTS_DIR = ROOT / "azim_texts"      # hand-written scripts: used BEFORE Gemini writes anything
+
+
+def manual_next(posted, rejected):
+    """(book, src, script) of the first hand-written text whose book is not posted or rejected yet, else None."""
+    listed = load_json(BOOKS_FILE, [])
+    listed = listed.get("books", []) if isinstance(listed, dict) else listed
+    used = {norm(p["title_en"]) for p in posted} | {norm(x) for x in rejected_titles(rejected)}
+    texts = {}
+    for f in sorted(AZIM_TEXTS_DIR.glob("azim_*.json")):
+        t = load_json(f, None)
+        if t and t.get("title_en"):
+            texts[norm(t["title_en"])] = t
+    for b in listed:                                  # the order of the book list (fame)
+        t = texts.get(norm(b.get("title_en", "")))
+        if not t or norm(b["title_en"]) in used:
+            continue
+        book = {"title_en": b["title_en"], "title_fa": b.get("title_fa", ""), "author_en": b["author_en"],
+                "author_fa": b.get("author_fa", ""), "wikipedia_title_en": b.get("wiki_en", ""),
+                "wikipedia_title_fa": b.get("wiki_fa", ""), "book_type": b.get("book_type") or "novel"}
+        scenes = [{"part": "open", "narration_fa": make_open(t["question"], open_line(book))}]
+        for p_ in t["paras"]:
+            scenes.append({"part": p_["part"], "narration_fa": p_["fa"], "setting_en": p_.get("setting", ""),
+                           "action_en": p_.get("action", ""), "mood_en": p_.get("mood", ""),
+                           "source_en": p_.get("action", ""), "characters_present": p_.get("who", [])})
+        for sc in scenes:
+            sc["spoken_fa"] = sc["narration_fa"]
+            for k in ("characters_present", "setting_en", "action_en", "mood_en", "source_en"):
+                sc.setdefault(k, [] if k == "characters_present" else "")
+        text = "\n".join(p_.get("action", "") for p_ in t["paras"])
+        src = {"text": text, "text_write": text, "en_words": len(text.split()), "title": b["title_en"],
+               "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote((b.get("wiki_en") or b["title_en"]).replace(" ", "_")),
+               "credit": "", "extra_urls": [], "gutenberg": False, "quotes": [], "angle": ""}
+        print(f"Hand-written text used: {b['title_en']} (no Gemini writing).", flush=True)
+        return book, src, {"scenes": scenes, "characters": t["characters"], "era_en": t.get("era", ""), "polished": True}
+    return None
+
+
 def get_book_and_source(posted, rejected):
     """Next novel that has a usable Plot section on Wikipedia. A novel without one is rejected (never summarized from memory) and
     NEVER offered again in this run. When Wikipedia itself does not answer (rate limit, network) the book is NOT rejected: the
@@ -11831,7 +11869,12 @@ def main():
         if not pending:
             PENDING_FILE.unlink(missing_ok=True)
 
-    if not pending:
+    manual = None if pending else manual_next(posted, rejected)
+    if manual:
+        book, src, script = manual
+        save_json(PENDING_FILE, {"book": book, "src": src, "script": script, "attempts": 0, "version": SCRIPT_VERSION,
+                                 "date": date.today().isoformat()})
+    if not pending and not manual:
         for _ in range(4):
             book, src = get_book_and_source(posted, rejected)
             print("Book:", book["title_en"], "| source:", src["url"].replace("\n", " + "), flush=True)

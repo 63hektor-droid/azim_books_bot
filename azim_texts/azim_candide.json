@@ -1,0 +1,201 @@
+{
+ "title_en": "Candide",
+ "era": "18th century, around 1756, Europe, South America and Ottoman lands",
+ "question": "اگر کسی به تو یاد داده باشد که همه‌چیز در این دنیا به بهترین شکل است، وقتی پشت سر هم بلا بر سرت می‌آید، چه می‌کنی؟",
+ "characters": [
+  {
+   "name": "Candide",
+   "look_en": "young man of twenty, slim, fair skin, round innocent face, wide light brown eyes, short curly chestnut hair, small dimple in chin, plain blue eighteenth century coat, cream shirt, brown knee breeches"
+  },
+  {
+   "name": "Cunegonde",
+   "look_en": "young woman of seventeen, rosy cheeks, oval face, large green eyes, long golden hair tied loosely with a red ribbon, small beauty mark on left cheek, rose pink eighteenth century gown with white lace"
+  },
+  {
+   "name": "Pangloss",
+   "look_en": "thin old scholar of sixty, long narrow face, pointed nose, small round spectacles, bald crown with gray tufts, raised forefinger habit, long worn black academic robe with a white collar"
+  },
+  {
+   "name": "Martin",
+   "look_en": "stout man of fifty, weathered olive skin, heavy tired eyelids, thick gray eyebrows, short gray beard, deep forehead lines, dark green wool coat and a flat black cap"
+  },
+  {
+   "name": "Cacambo",
+   "look_en": "sturdy man of thirty, warm brown skin, square jaw, bright black eyes, straight black hair in a short tail, wide brimmed straw hat, orange scarf, leather vest over a white shirt"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Candide جوانی ساده‌دل بود که در قصر یک بارون در وستفالی بزرگ می‌شد. معلم قصر، فیلسوفی به نام Pangloss، هر روز به او می‌گفت که ما در بهترینِ دنیاهای ممکن زندگی می‌کنیم و هر اتفاقی به خیرِ ماست. Candide این حرف را بی‌چون‌وچرا باور داشت. او دلباختهٔ Cunegonde، دختر زیبای بارون، هم بود. قصر برایش تمامِ دنیا بود. بارون را بزرگ‌ترین اربابِ روی زمین می‌دانست و خیال می‌کرد بیرون از آن دیوارها هم همه‌چیز همین‌قدر مرتب است.",
+   "who": [
+    "Candide",
+    "Pangloss",
+    "Cunegonde"
+   ],
+   "setting": "a bright hall of a German castle in the morning",
+   "action": "the old teacher lectures with raised finger while the young man listens and glances at the baron's daughter",
+   "mood": "innocent, warm"
+  },
+  {
+   "part": "story",
+   "fa": "یک روز بارون دید که Candide و دخترش پشت یک پرده همدیگر را بوسیده‌اند. برای همین با لگد او را از قصر بیرون انداخت. Candide گرسنه و بی‌پول در سرما آواره شد تا دو سرباز بلغار با مهربانیِ دروغین او را به ارتش خودشان بردند. آنجا زیر مشق و تنبیهِ سخت، جانش به لب رسید و پس از یک جنگِ خونین فرار کرد و به هلند رفت. این اولین بار بود که دنیا روی دیگرش را به او نشان می‌داد. در میدانِ جنگ، هزاران نفر کشته شدند و دهکده‌ها در آتش سوختند.",
+   "who": [
+    "Candide"
+   ],
+   "setting": "a snowy road outside the castle, later a military camp",
+   "action": "the young man walks alone and hungry, then two soldiers in uniform invite him to join them",
+   "mood": "cold, lonely"
+  },
+  {
+   "part": "story",
+   "fa": "در هلند، مردی نیکوکار به نام ژاک به او پناه داد. همان‌جا Candide به گدایی بیمار و ژنده‌پوش برخورد و با حیرت فهمید که او همان معلمش Pangloss است. Pangloss خبر داد که سربازان بلغار قصر بارون را ویران کرده‌اند و خانوادهٔ او، حتی Cunegonde، کشته شده‌اند. با این همه، Pangloss هنوز اصرار داشت که همه‌چیز به بهترین شکل است. شنیدنِ این خبر Candide را از پا انداخت. ژاک هزینهٔ درمانِ معلم را داد و Pangloss کم‌کم سلامتش را به دست آورد، هرچند یک چشم و یک گوشش را از دست داد.",
+   "who": [
+    "Candide",
+    "Pangloss"
+   ],
+   "setting": "a canal side street in a Dutch town",
+   "action": "the young man recognizes his old teacher, now ragged and sick, and listens in shock",
+   "mood": "grief"
+  },
+  {
+   "part": "story",
+   "fa": "سپس آن‌ها با ژاک راهیِ لیسبون شدند. نزدیک بندر، توفان کشتی را شکست و ژاک که داشت به ملوانی کمک می‌کرد، غرق شد. همین که Candide و Pangloss پا به شهر گذاشتند، زلزله‌ای هولناک لیسبون را ویران کرد و هزاران نفر جان دادند. کنارِ ویرانه‌ها، Pangloss برای مردمِ وحشت‌زده سخنرانی کرد که این فاجعه هم لازم و درست بوده است. همین حرف‌ها گوشِ مأمورانِ خطرناکی را تیز کرد.",
+   "who": [
+    "Candide",
+    "Pangloss"
+   ],
+   "setting": "Lisbon harbor, buildings collapsing, dust and smoke",
+   "action": "the two travelers cling to each other as the city shakes and walls fall",
+   "mood": "terror"
+  },
+  {
+   "part": "story",
+   "fa": "دادگاهِ تفتیشِ عقاید برای آن‌که زلزلهٔ دیگری نیاید، تصمیم گرفت چند نفر را مجازات کند. Pangloss را به خاطر حرف‌هایش به دار آویختند و Candide را هم شلاق زدند. وقتی Candide نیمه‌جان مانده بود، پیرزنی او را با خود برد و مداوایش کرد. بعد او را پیش زنی نقاب‌دار برد که کسی نبود جز Cunegonde، زنده و سالم.",
+   "who": [
+    "Candide",
+    "Cunegonde"
+   ],
+   "setting": "a quiet candlelit room in a house in Lisbon",
+   "action": "a veiled woman lifts her veil and the wounded young man stares in amazement",
+   "mood": "wonder, relief"
+  },
+  {
+   "part": "story",
+   "fa": "Cunegonde تعریف کرد که زخمی شده اما زنده مانده و حالا دو مردِ قدرتمند، یکی تاجری ثروتمند و دیگری رئیسِ دادگاهِ تفتیش، او را در اسارتِ خود نگه داشته‌اند. وقتی آن دو مرد سر رسیدند، Candide از ترسِ جان هر دو را کشت. برای همین او، Cunegonde و پیرزن شبانه گریختند و با کشتی به آمریکای جنوبی رفتند.",
+   "who": [
+    "Candide",
+    "Cunegonde"
+   ],
+   "setting": "night, a Lisbon stable yard with horses",
+   "action": "the young couple and an old woman ride away quickly in the dark",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "در بوینوس‌آیرس، فرماندار شهر عاشق Cunegonde شد و مأموران هم دنبالِ قاتلِ آن دو مرد بودند. Candide ناچار Cunegonde را همان‌جا گذاشت و با خدمتکارِ وفادارش Cacambo فرار کرد. آن‌ها به اردوگاهی رسیدند که فرمانده‌اش برادرِ Cunegonde بود و همه خیال می‌کردند مرده است. اما وقتی Candide گفت می‌خواهد با خواهرش ازدواج کند، دعوا بالا گرفت و Candide او را با شمشیر زخمی کرد و دوباره گریخت. دنیا انگار هر بار که راهی باز می‌شد، در دیگری را به رویش می‌بست.",
+   "who": [
+    "Candide",
+    "Cacambo"
+   ],
+   "setting": "a jungle camp in South America",
+   "action": "the young man and his servant in a disguise ride away from a wooden camp through dense green forest",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "Candide و Cacambo پس از راهی سخت، به سرزمینی پنهان میان کوه‌ها به نام الدورادو رسیدند. آنجا سنگ‌ریزه‌ها طلا و جواهر بودند، مردم در آرامش زندگی می‌کردند و خبری از زندان و دادگاه نبود. با این حال، Candide بدون Cunegonde آرام نداشت. برای همین با گوسفندانی سرخ که بارشان طلا و جواهر بود، از آن بهشت بیرون آمدند. پادشاهِ آنجا با مهربانی از آن‌ها پذیرایی کرد و گفت آدم باید جایی بماند که در آن خوشبخت است. اما آن‌ها خیال می‌کردند با این ثروت می‌توانند در دنیای بیرون از همه برتر باشند.",
+   "who": [
+    "Candide",
+    "Cacambo"
+   ],
+   "setting": "a golden hidden valley among high mountains",
+   "action": "two travelers lead red llama-like sheep loaded with gems past bright houses",
+   "mood": "awe"
+  },
+  {
+   "part": "story",
+   "fa": "در راه، بیشترِ گوسفندها و طلاها از دست رفت. Candide مقداری از دارایی‌اش را به Cacambo داد تا Cunegonde را از فرماندار بخرد و در ونیز به او برساند. خودش هم با تاجری راهی شد، اما آن تاجر پول‌ها و بارش را دزدید. Candide دلشکسته، پیرمردی بدبین به نام Martin را به همراهی برگزید، مردی که می‌گفت شر بر دنیا حکومت می‌کند.",
+   "who": [
+    "Candide",
+    "Martin"
+   ],
+   "setting": "a wooden ship deck at sea under gray sky",
+   "action": "the sad young man talks with a gloomy older man by the rail",
+   "mood": "disappointed"
+  },
+  {
+   "part": "story",
+   "fa": "آن‌ها در فرانسه و انگلستان هم جز فریب و خشونت ندیدند و سرانجام به ونیز رسیدند. Candide ماه‌ها منتظر ماند و خبری از Cunegonde نشد. بالاخره Cacambo پیدا شد، اما حالا خودش برده بود. او گفت Cunegonde در قسطنطنیه کنیز شده و بسیار تغییر کرده است. Martin همه‌چیزِ خود را در زندگی از دست داده بود و به هیچ وعده‌ای دل نمی‌بست. در طولِ سفر، آن دو مدام بر سرِ خوبی و بدیِ دنیا بحث می‌کردند.",
+   "who": [
+    "Candide",
+    "Martin",
+    "Cacambo"
+   ],
+   "setting": "a Venice inn by the canal in the evening",
+   "action": "the servant in poor clothes leans close and whispers news to the young man",
+   "mood": "worried"
+  },
+  {
+   "part": "story",
+   "fa": "Candide فوراً راهِ قسطنطنیه را پیش گرفت. در میانِ پاروزنانِ زنجیرشدهٔ کشتی، با حیرت Pangloss و برادرِ Cunegonde را دید. معلوم شد طنابِ دارِ Pangloss خوب کار نکرده و او زنده مانده است. Candide با جواهرهایی که برایش مانده بود، آن دو و Cacambo را آزاد کرد.",
+   "who": [
+    "Candide",
+    "Pangloss",
+    "Cacambo",
+    "Martin"
+   ],
+   "setting": "the rowing deck of a galley ship",
+   "action": "the young man hands jewels to a captain while chained rowers look up",
+   "mood": "surprise, hope"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی به Cunegonde رسیدند، دیدند رنج و کارِ سخت زیبایی‌اش را گرفته و بدخلق شده است. Candide دیگر مثل قبل عاشقش نبود، اما سرِ قولِ خود ماند. برادرِ مغرورِ Cunegonde باز هم با ازدواج مخالفت کرد، پس او را دوباره به کشتی برگرداندند و Candide با Cunegonde ازدواج کرد.",
+   "who": [
+    "Candide",
+    "Cunegonde"
+   ],
+   "setting": "a riverside yard near Constantinople with hanging laundry",
+   "action": "a tired woman with weathered face stops her washing as the young man takes her hand",
+   "mood": "bittersweet"
+  },
+  {
+   "part": "story",
+   "fa": "آن‌ها با آخرین پولشان مزرعهٔ کوچکی خریدند. اما بیکاری و بحث‌های بی‌پایان همه را کلافه کرده بود. روزی به پیرمردی کشاورز برخوردند که با آرامش روی زمینِ کوچکش کار می‌کرد. او گفت کار سه بلا را از انسان دور می‌کند: ملال، فساد و نیاز.",
+   "who": [
+    "Candide",
+    "Martin",
+    "Pangloss"
+   ],
+   "setting": "a small orchard near Constantinople at golden hour",
+   "action": "an old farmer offers fruit to the travelers beside his garden",
+   "mood": "calm"
+  },
+  {
+   "part": "story",
+   "fa": "Candide این حرف را به دل گرفت. هر کس در مزرعه کاری را به دست گرفت: Cunegonde شیرینی پخت، دیگران دوختند و ساختند و کاشتند. Pangloss باز هم می‌خواست ثابت کند که همهٔ آن بلاها به خیرشان تمام شده است. Candide در جواب گفت حرفت قشنگ است، اما باید باغِ خودمان را بکاریم.",
+   "who": [
+    "Candide",
+    "Cunegonde",
+    "Pangloss",
+    "Martin"
+   ],
+   "setting": "a small farm garden in warm sunlight",
+   "action": "the young man digs the soil with a spade while the teacher talks and the woman carries bread",
+   "mood": "peaceful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Voltaire با خنده و اغراق، خوش‌بینیِ کورکورانه را به محاکمه می‌کشد. وقتی رنج واقعی است، توجیهِ آن فقط دست‌ها را می‌بندد. بدبینیِ کامل هم چیزی را درست نمی‌کند. راهِ کتاب میانِ این دو است: کمتر فلسفه ببافیم و کاری مفید انجام دهیم.",
+   "action": "an open old book and a spade beside a garden",
+   "setting": "a writer's desk facing a garden"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید امید بدونِ عمل، فقط حرف است. هر انسان می‌تواند گوشه‌ای از جهان را بهتر کند. باغِ خودت را بکار.",
+   "action": "young green plants growing in turned soil at sunrise",
+   "setting": "a quiet garden"
+  }
+ ]
+}
