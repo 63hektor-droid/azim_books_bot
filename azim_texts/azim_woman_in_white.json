@@ -1,0 +1,203 @@
+{
+ "title_en": "The Woman in White",
+ "title_fa": "زن سفیدپوش",
+ "era": "1850s England, London and country estates",
+ "characters": [
+  {
+   "name": "Walter",
+   "look_en": "young drawing teacher of twenty eight, dark hair, honest brown eyes, plain brown coat"
+  },
+  {
+   "name": "Laura",
+   "look_en": "gentle fair young woman of twenty, pale blonde hair, soft blue eyes, lilac dress"
+  },
+  {
+   "name": "Marian",
+   "look_en": "strong intelligent woman of twenty five, dark complexion, thick black hair, firm jaw, dark green dress"
+  },
+  {
+   "name": "Anne",
+   "look_en": "thin pale young woman, fair hair, frightened blue eyes, plain white dress and shawl"
+  },
+  {
+   "name": "Percival",
+   "look_en": "nervous aristocrat of forty five, bald front, sharp grey eyes, riding coat"
+  },
+  {
+   "name": "Fosco",
+   "look_en": "very fat Italian count of sixty, smooth round face, shrewd grey eyes, bright embroidered waistcoat, white mice on his shoulder"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Walter، معلمِ جوانِ نقاشی، شبی دیروقت در جاده‌ای خلوت به سوی لندن می‌رفت که دستی بر شانه‌اش نشست. زنی سراپا سفیدپوش راهِ شهر را پرسید. پریشان بود و از مردی اشرافی با ترس حرف می‌زد. مرد کمکش کرد سوارِ درشکه شود. کمی بعد دو نفر را دید که دنبالِ زنی گریخته از آسایشگاهِ روانی بودند.",
+   "who": [
+    "Walter",
+    "Anne"
+   ],
+   "setting": "a moonlit London road at night",
+   "action": "a woman all in white touches a young man's shoulder",
+   "mood": "uncanny"
+  },
+  {
+   "part": "story",
+   "fa": "او برای آموزشِ نقاشی به عمارتی در شمال رفت. آنجا دو خواهرِ ناتنی را دید: Marian، زنی باهوش و دلیر، و Laura، وارثی زیبا و نرم‌خو. با شگفتی دید Laura بسیار شبیهِ همان زنِ سفیدپوش است. معلوم شد آن زن، Anne، در کودکی مدتی در آن دهکده بوده و از همان وقت سفید می‌پوشیده است.",
+   "who": [
+    "Walter",
+    "Laura",
+    "Marian"
+   ],
+   "setting": "a sunny country house drawing room",
+   "action": "a teacher shows sketches to two sisters",
+   "mood": "warm"
+  },
+  {
+   "part": "story",
+   "fa": "میانِ معلم و شاگرد عشقی خاموش پیدا شد. اما Laura، به خواستِ پدرِ مرحومش، نامزدِ Percival بود. Marian با دلسوزی از Walter خواست برود. نامه‌ای بی‌نام هم رسید که دختر را از آن ازدواج برحذر می‌داشت. مرد Anne را یافت که می‌خواست هشدار دهد، سپس دل‌شکسته به سفری دور رفت.",
+   "who": [
+    "Walter",
+    "Laura",
+    "Marian"
+   ],
+   "setting": "a garden summer house at dusk",
+   "action": "two young people stand apart with sorrow",
+   "mood": "parting"
+  },
+  {
+   "part": "story",
+   "fa": "Laura سرِ قولِ خود ماند و ازدواج کرد. پس از ماه‌ها سفر، با شوهر به عمارتِ تاریکِ او برگشتند. مهربانیِ ساختگیِ مرد رنگ باخته بود. غرقِ بدهی بود و می‌خواست زنش سندی را نخوانده امضا کند. دوستش، کنت Fosco، مردی بسیار چاق، خوش‌زبان و خطرناک، هم مهمانشان بود.",
+   "who": [
+    "Laura",
+    "Percival"
+   ],
+   "setting": "a dark wedding chapel then a grim mansion",
+   "action": "a pale bride stands beside a stern man",
+   "mood": "oppressive"
+  },
+  {
+   "part": "story",
+   "fa": "Marian شبی زیرِ باران روی بامِ ایوان خزید و حرف‌های دو مرد را شنید. فهمید برای پولِ خواهرش نقشه‌ای شوم دارند. اما سرما تبِ سختی به جانش انداخت. کنت دفترِ خاطراتِ او را خواند و با گستاخی زیرِ آن نوشت که نویسنده‌اش را ستوده است.",
+   "who": [
+    "Marian"
+   ],
+   "setting": "a rainy verandah roof at night",
+   "action": "a woman crouches on a roof listening to two men below",
+   "mood": "brave"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی Marian از پا افتاده بود، کنت و زنش Laura را به بهانهٔ دیدنِ خواهر به لندن کشاندند. Anne را که بیمارِ قلبی بود، به نامِ Laura در خانهٔ خود نگه داشتند و او مرد. سپس Laura را بی‌هوش کرده، به نامِ Anne به آسایشگاه سپردند. روی سنگِ گور نامِ بانوی زنده نوشته شد.",
+   "who": [
+    "Laura",
+    "Fosco"
+   ],
+   "setting": "a railway carriage and a London house",
+   "action": "a fainting young woman is led by a smiling fat man",
+   "mood": "deception"
+  },
+  {
+   "part": "story",
+   "fa": "Marian پس از بهبودی خبرِ مرگِ خواهر را باور نکرد. به آسایشگاه رفت تا با Anne حرف بزند و با حیرت خودِ Laura را دید. ذهنش آشفته و چهره‌اش تکیده بود. او پرستاری را راضی کرد و خواهرش را بیرون آورد. اما دایی و همه می‌گفتند این زن دیوانه‌ای است که شبیهِ وارث است.",
+   "who": [
+    "Marian",
+    "Laura"
+   ],
+   "setting": "an asylum garden with high walls",
+   "action": "a woman leads another through a gate",
+   "mood": "rescue"
+  },
+  {
+   "part": "story",
+   "fa": "Walter که از سفر برگشته بود، به سرِ آن گور رفت تا سوگواری کند. زنی نقاب‌دار نزدیک شد و نقاب را کنار زد: Laura بود. سه نفر در خانه‌ای فقیرانه در لندن پنهان شدند. مرد سوگند خورد هویتِ او را پس بگیرد و دشمنانش را رسوا کند.",
+   "who": [
+    "Walter",
+    "Laura",
+    "Marian"
+   ],
+   "setting": "a churchyard with a marble cross",
+   "action": "a young man sees a veiled woman lift her veil beside a grave",
+   "mood": "astonishing"
+  },
+  {
+   "part": "story",
+   "fa": "برای این کار دنبالِ رازی رفت که Anne از آن سخن می‌گفت. در دفترِ عقدِ کلیسا و نسخهٔ دومِ آن فهمید پدر و مادرِ Percival هیچ‌گاه ازدواج نکرده‌اند و او عنوان و املاک را با جعلِ یک سطر به دست آورده است. مادرِ Anne از این جعل خبر داشت.",
+   "who": [
+    "Walter"
+   ],
+   "setting": "a small village vestry with old registers",
+   "action": "a man compares two church books by lamplight",
+   "mood": "discovery"
+  },
+  {
+   "part": "story",
+   "fa": "Percival فهمید رازش در خطر است و شبانه رفت تا دفتر را نابود کند. قفلِ در گیر کرد و آتشی که افروخته بود، به جانش افتاد. Walter کوشید نجاتش دهد، اما دیر شده بود. مردی که همه‌چیز را بر دروغ ساخته بود، در همان اتاقِ اسناد سوخت.",
+   "who": [
+    "Percival"
+   ],
+   "setting": "a burning church vestry at night",
+   "action": "flames pour from a small door as men try to break in",
+   "mood": "fiery"
+  },
+  {
+   "part": "story",
+   "fa": "کنت هنوز آزاد بود و تنها او می‌توانست تاریخِ سفرِ Laura را روشن کند. Walter دریافت که او در جوانی به انجمنی مخفی در ایتالیا خیانت کرده است. با این برگ، وادارش کرد شرحِ کاملِ توطئه را بنویسد. مدرک نشان داد Laura روزی به لندن رفته که گواهی می‌گفت پیشتر مرده است.",
+   "who": [
+    "Walter",
+    "Fosco"
+   ],
+   "setting": "a study late at night with a pistol on the table",
+   "action": "a young man confronts a fat smiling count",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "Walter او را جلوی اهلِ ده بردش و حقیقت را اعلام کرد. همه او را شناختند و نامِ دروغین از سنگِ گور پاک شد. او که حالا بیوه بود، با Walter ازدواج کرد. کنت که به پاریس گریخته بود، به دستِ همان انجمن کشته شد.",
+   "who": [
+    "Laura",
+    "Walter",
+    "Marian"
+   ],
+   "setting": "a village hall with crowd",
+   "action": "a man presents a woman before her former tenants",
+   "mood": "vindicated"
+  },
+  {
+   "part": "story",
+   "fa": "پس از مرگِ دایی، پسرِ آن دو وارثِ عمارت شد. Marian که هیچ‌گاه ازدواج نکرد، در کنارشان ماند. Walter می‌گوید او فرشتهٔ نگهبانِ زندگی‌شان بوده است و داستان با نامِ او پایان می‌یابد.",
+   "who": [
+    "Laura",
+    "Marian",
+    "Walter"
+   ],
+   "setting": "a bright nursery with a baby",
+   "action": "a woman holds up a child to a smiling man",
+   "mood": "happy"
+  },
+  {
+   "part": "story",
+   "fa": "این ماجرا از زبانِ چند نفر روایت می‌شود، مانندِ شاهدانِ دادگاه. هر کس آنچه خود دیده، می‌نویسد و خواننده تکه‌ها را کنارِ هم می‌گذارد. همین شیوه کتاب را به یکی از نخستین داستان‌های معماییِ بزرگ بدل کرد.",
+   "who": [],
+   "setting": "an old bundle of letters tied with string",
+   "action": "a desk with documents from many writers",
+   "mood": "careful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Collins نشان می‌دهد قانون در آن روزگار زن را بی‌دفاع می‌گذاشت. ازدواج می‌توانست دارایی و حتی نامش را از او بگیرد. دلیریِ Marian و پشتکارِ Walter، آنجا که قانون خاموش بود، حقیقت را زنده کرد.",
+   "who": [],
+   "setting": "",
+   "action": "a white glove on a dark table",
+   "mood": "a candlelit desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید حقیقت را می‌توان دفن کرد، اما نه برای همیشه. هشدارِ درمانده را بشنو. برای حقِ عزیزانت بایست.",
+   "who": [],
+   "setting": "",
+   "action": "a single lantern on a dark road",
+   "mood": "a quiet night road"
+  }
+ ],
+ "question": "اگر بگویند زنی که می‌شناسی مرده است، ولی خودش روبه‌رویت ایستاده باشد، چطور ثابتش می‌کنی؟"
+}

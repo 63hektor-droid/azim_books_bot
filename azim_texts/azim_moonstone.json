@@ -1,0 +1,194 @@
+{
+ "title_en": "The Moonstone",
+ "title_fa": "ماه‌الماس",
+ "era": "1848 England, Yorkshire country house and London",
+ "characters": [
+  {
+   "name": "Rachel",
+   "look_en": "proud young woman of eighteen, dark hair, black eyes, small graceful figure, yellow evening dress"
+  },
+  {
+   "name": "Franklin",
+   "look_en": "lively young gentleman, brown hair, short beard, travelling coat"
+  },
+  {
+   "name": "Betteredge",
+   "look_en": "kind old house steward of seventy, white hair, round face, black waistcoat"
+  },
+  {
+   "name": "Cuff",
+   "look_en": "thin elderly detective, sharp chin, dry yellow face, steel gray eyes, black suit"
+  },
+  {
+   "name": "Godfrey",
+   "look_en": "smooth handsome man, flaxen hair, large frame, charity worker in fine coat"
+  },
+  {
+   "name": "Jennings",
+   "look_en": "strange looking physician assistant, hair half black half white, deep lined face"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در جنگی در هند، افسری انگلیسی به نام هرنکاسل الماسی زردِ مقدس را که بر پیشانیِ خدای ماه بود، با خون‌ریزی ربود. گفته می‌شد نفرینی دنبالِ رباینده است و سه برهمن سوگند خورده‌اند آن را بازگردانند. او سال‌ها با ترس زیست و در وصیت‌نامه الماس را برای خواهرزاده‌اش گذاشت.",
+   "who": [],
+   "setting": "an Indian temple under siege with a great yellow diamond",
+   "action": "a soldier holds a gleaming gem in a smoky temple",
+   "mood": "violent"
+  },
+  {
+   "part": "story",
+   "fa": "Franklin مأمور شد سنگ را در جشنِ هجده‌سالگیِ دخترخاله‌اش، Rachel، به او برساند. Betteredge، پیشکارِ پیر و وفادارِ خانه، نخستین راویِ داستان است و برای هر مشکلی سراغِ کتابِ محبوبش می‌رود. همان روزها سه شعبده‌بازِ هندی دور و برِ عمارت دیده شدند.",
+   "who": [
+    "Franklin",
+    "Betteredge"
+   ],
+   "setting": "a seaside country house with a sandy shore",
+   "action": "a young man talks with an old steward in a garden chair",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "دختر الماس را بر سینه زد و همه خیره ماندند. پسرخالهٔ دیگرش، Godfrey، مردی خیّر و خوش‌سخن، هم همان شب از او خواستگاری کرد و جواب نه شنید. شب، سنگ را در کمدِ اتاقش گذاشت. صبح که شد، جایش خالی بود.",
+   "who": [
+    "Rachel",
+    "Franklin",
+    "Godfrey"
+   ],
+   "setting": "a dinner party with a glowing gem on a dress",
+   "action": "a young woman wears a huge diamond as guests stare",
+   "mood": "dazzling"
+  },
+  {
+   "part": "story",
+   "fa": "همه به هندی‌ها بدگمان شدند، اما آن‌ها شب را نزدیک نیامده بودند. رفتارِ Rachel عجیب‌تر از همه بود. نمی‌گذاشت اتاقش را بگردند و با Franklin، که پیشتر دوستش داشت، ناگهان دشمن شد و حاضر نبود او را ببیند.",
+   "who": [
+    "Rachel",
+    "Franklin"
+   ],
+   "setting": "a bedroom doorway in the morning",
+   "action": "an angry young woman refuses to speak and turns away",
+   "mood": "strange"
+  },
+  {
+   "part": "story",
+   "fa": "کارآگاه Cuff، مردی لاغر که عاشقِ گلِ سرخ بود، از لکه‌ای بر رنگِ تازهٔ درِ اتاق فهمید لباسی آن شب به آن ساییده است. گمان برد خودِ دختر سنگ را پنهان کرده و خدمتکاری به نام روزانا، که پیشینهٔ دزدی داشت، کمکش کرده است. مادرِ دختر خشمگین شد و او را مرخص کرد.",
+   "who": [
+    "Cuff"
+   ],
+   "setting": "a rose garden with a thin detective",
+   "action": "a thin man examines a smeared painted door and roses",
+   "mood": "clever"
+  },
+  {
+   "part": "story",
+   "fa": "روزانا که پنهانی Franklin را دوست داشت و از بی‌اعتنایی‌اش رنج می‌برد، خود را در شن‌زارِ روان فرو برد. نامه‌ای و صندوقی پنهان به جا گذاشت که ماه‌ها کسی سراغشان نرفت. راز با او زیرِ شن رفت.",
+   "who": [],
+   "setting": "a quicksand shore under a gray sky",
+   "action": "a young maid walks alone toward shifting sands",
+   "mood": "tragic"
+  },
+  {
+   "part": "story",
+   "fa": "خانواده به لندن رفت. مادرِ Rachel که بیماریِ قلبی داشت، درگذشت. دختر مدتی نامزدِ Godfrey شد، اما وقتی فهمید او دربارهٔ وصیت‌نامه پرس‌وجو کرده و دنبالِ پول است، نامزدی را به هم زد.",
+   "who": [
+    "Godfrey",
+    "Rachel"
+   ],
+   "setting": "a London drawing room",
+   "action": "a charming man kneels before a sad young woman",
+   "mood": "hollow"
+  },
+  {
+   "part": "story",
+   "fa": "Franklin که از سفر برگشت، نامهٔ روزانا را یافت و صندوق را از شن بیرون کشید. درونش لباسِ خوابی با همان لکهٔ رنگ بود. به یقه‌اش نگاه کرد و نامِ خودش را دید. دزدی که دنبالش بود، ظاهراً خودِ او بود، بی‌آنکه چیزی به یاد داشته باشد.",
+   "who": [
+    "Franklin"
+   ],
+   "setting": "a windy shore where a man pulls a box from sand",
+   "action": "a man opens a tin box and stares at a stained nightgown",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "به دیدنِ Rachel رفت. دختر گفت با چشمِ خودم دیدم که الماس را از کمد برداشتی. تمامِ آن سکوت و خشم برای همین بود: نمی‌خواست رسوایش کند و نمی‌توانست ببخشدش. مرد درمانده ماند، چون از آن شب هیچ خاطره‌ای نداشت.",
+   "who": [
+    "Franklin",
+    "Rachel"
+   ],
+   "setting": "a quiet room in London",
+   "action": "a young woman speaks bitterly while a man stands stunned",
+   "mood": "painful"
+  },
+  {
+   "part": "story",
+   "fa": "Jennings، دستیارِ پزشکِ محلی، راز را گشود. پزشک شبِ مهمانی پنهانی افیون به او خورانده بود تا ثابت کند می‌تواند بی‌خوابی‌اش را درمان کند. او که نگرانِ امنیتِ سنگ بود، در خواب‌گردی آن را برداشته بود تا جای امنی بگذارد.",
+   "who": [
+    "Jennings",
+    "Franklin"
+   ],
+   "setting": "a doctor's study with notebooks and vials",
+   "action": "a strange looking man reads notes to an astonished listener",
+   "mood": "insight"
+  },
+  {
+   "part": "story",
+   "fa": "برای اثبات، همان شب را بازساختند. Franklin دوباره دارو خورد، برخاست و سنگی شیشه‌ای را از کمد برداشت. Rachel دید و اشک ریخت و آشتی کردند. اما او سنگ را بر زمین انداخت و خوابید، پس هنوز معلوم نبود الماسِ اصلی کجا رفته است.",
+   "who": [
+    "Franklin",
+    "Rachel",
+    "Jennings"
+   ],
+   "setting": "a recreated bedroom at night with a candle",
+   "action": "a sleepwalking man takes a glass stone while others watch",
+   "mood": "experiment"
+  },
+  {
+   "part": "story",
+   "fa": "الماس سرانجام از بانکی در لندن بیرون آمد. مردی ریشو آن را گرفت و شب در مهمانخانه‌ای کشته شد. ریشِ ساختگی را که برداشتند، Godfrey بود. او که زندگیِ دوگانه و بدهیِ سنگین داشت، آن شب سنگ را از دستِ Franklin گیجِ خواب گرفته بود.",
+   "who": [
+    "Godfrey"
+   ],
+   "setting": "a dingy inn room by the docks",
+   "action": "a dead man with a false beard lies on a bed",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "Rachel و Franklin ازدواج کردند. کارآگاهِ پیر که حدسِ نخستش نادرست بود، اشتباهش را پذیرفت و سرانجام ردِ دزدِ واقعی را درست نشان داد.",
+   "who": [
+    "Rachel",
+    "Franklin"
+   ],
+   "setting": "a small church wedding",
+   "action": "a couple smile in spring light",
+   "mood": "peaceful"
+  },
+  {
+   "part": "story",
+   "fa": "سال بعد، جهانگردی در هند جمعیتی بزرگ را دید که جشنِ خدای ماه گرفته بودند. بر پیشانیِ تندیس، همان الماسِ زرد می‌درخشید. سه برهمن که سال‌ها همه‌چیزشان را داده بودند، پس از آن برای کفاره از هم جدا شدند.",
+   "who": [],
+   "setting": "a vast Indian crowd before a moon god statue at night",
+   "action": "a golden gem shines on the forehead of a statue",
+   "mood": "sacred"
+  },
+  {
+   "part": "analysis",
+   "fa": "Collins معمای دزدی را از زبانِ راویانِ گوناگون می‌چیند و هر کدام فقط گوشه‌ای را می‌بینند. چشم هم می‌تواند گمراه کند. و پشتِ معما، غارتِ استعماری ایستاده که انگلیسی‌ها نمی‌خواستند ببینند.",
+   "who": [],
+   "setting": "",
+   "action": "a yellow crystal on an old map",
+   "mood": "a desk"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید دیده‌ها همیشه همهٔ حقیقت نیستند. پیش از داوری، بپرس. مالِ غارت‌شده آرامش نمی‌آورد.",
+   "who": [],
+   "setting": "",
+   "action": "moonlight on a calm temple pool",
+   "mood": "a night sky"
+  }
+ ],
+ "question": "اگر گنجی که به تو رسیده از دلِ یک غارت آمده باشد، آیا واقعاً مالِ توست؟"
+}

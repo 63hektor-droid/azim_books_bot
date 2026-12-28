@@ -1,0 +1,204 @@
+{
+ "title_en": "Ivanhoe",
+ "title_fa": "آیوانهو",
+ "era": "1194 medieval England",
+ "characters": [
+  {
+   "name": "Ivanhoe",
+   "look_en": "young knight of twenty five, fair hair, firm face, chain mail and a plain surcoat"
+  },
+  {
+   "name": "Rowena",
+   "look_en": "fair noble lady, golden hair, blue eyes, sea green silk gown"
+  },
+  {
+   "name": "Rebecca",
+   "look_en": "beautiful Jewish healer, black hair, dark eyes, yellow turban and rich eastern dress"
+  },
+  {
+   "name": "Guilbert",
+   "look_en": "fierce Templar knight of forty, sun darkened face, black beard, white mantle with red cross"
+  },
+  {
+   "name": "Richard",
+   "look_en": "very tall powerful king, reddish gold hair and beard, black armor"
+  },
+  {
+   "name": "Robin",
+   "look_en": "cheerful outlaw archer, green tunic and hood, longbow"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در انگلستانِ زیرِ حکمِ نورمن‌ها، سدریک، اشراف‌زاده‌ای ساکسون، آرزوی بازگشتِ فرمانرواییِ قومِ خود را داشت. او می‌خواست دخترخواندهٔ زیبایش، Rowena، را به همسریِ یکی از بازماندگانِ شاهانِ کهن درآورد. چون پسرش Ivanhoe دل به آن دختر بسته و همراهِ شاهِ نورمن به جنگِ صلیبی رفته بود، او را از ارث محروم کرده بود.",
+   "who": [
+    "Rowena"
+   ],
+   "setting": "a great wooden saxon hall with a fire",
+   "action": "a stern lord welcomes travelers on a stormy night",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "شبی طوفانی مهمانانی به تالار آمدند: شوالیهٔ مغرورِ معبد به نام Guilbert، پیرمردی یهودی به نامِ آیزاک و زائری ناشناس. زائر شنید که شوالیه می‌خواهد پیرمرد را برباید و پنهانی او را فراری داد. آن زائر خودِ Ivanhoe بود که بی‌نام به وطن برگشته بود.",
+   "who": [
+    "Ivanhoe",
+    "Rebecca"
+   ],
+   "setting": "a hall at night with a pilgrim by the fire",
+   "action": "a hooded pilgrim warns an old moneylender",
+   "mood": "secret"
+  },
+  {
+   "part": "story",
+   "fa": "در مسابقهٔ بزرگِ نیزه‌بازی، شاهزاده جان، که در غیبتِ برادرش چشم به تخت داشت، تماشاگر بود. شوالیه‌ای ناشناس که خود را محروم‌شده می‌خواند، دلاوران را یکی پس از دیگری از اسب انداخت. آیزاک به پاسِ آن شبِ نجات، اسب و زره در اختیارش گذاشته بود.",
+   "who": [
+    "Ivanhoe"
+   ],
+   "setting": "a colorful tournament field with pavilions",
+   "action": "a knight with no crest strikes champions from their horses",
+   "mood": "glorious"
+  },
+  {
+   "part": "story",
+   "fa": "روزِ دوم گروه‌ها با هم جنگیدند و او در تنگنا افتاد تا شوالیه‌ای سیاه‌پوش و غول‌پیکر به یاری‌اش آمد و سپس ناپدید شد. برنده که تاجِ افتخار را از دستِ Rowena می‌گرفت، کلاه‌خودش را برداشتند. Ivanhoe بود، رنگ‌پریده و زخمی، که پیشِ پایش از هوش رفت.",
+   "who": [
+    "Ivanhoe",
+    "Rowena",
+    "Richard"
+   ],
+   "setting": "the tournament stands as a helmet is removed",
+   "action": "a wounded knight kneels before a lady and faints",
+   "mood": "revealed"
+  },
+  {
+   "part": "story",
+   "fa": "Rebecca، دخترِ آیزاک که در پزشکی ماهر بود، مرد را با خود برد تا درمان کند. او کم‌کم دل به شوالیه داد، اما می‌دانست دیوارِ دین و رسم میانشان بلند است و مرد دلش پیشِ دیگری است.",
+   "who": [
+    "Rebecca",
+    "Ivanhoe"
+   ],
+   "setting": "a simple chamber with herbs and bandages",
+   "action": "a young woman gently dresses a knight's wound",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "در راهِ بازگشت، مزدورانِ نورمن با لباسِ راهزنان به کاروان تاختند. سدریک، Rowena، آیزاک، دخترش و بیمارِ زخمی را به دژی مستحکم بردند. یکی می‌خواست با Rowena ازدواج کند، دیگری از پیرمرد زر بگیرد و Guilbert چشم به Rebecca داشت.",
+   "who": [
+    "Rowena",
+    "Rebecca",
+    "Ivanhoe"
+   ],
+   "setting": "a forest road with armed men in disguise",
+   "action": "riders seize a traveling party among the trees",
+   "mood": "ambush"
+  },
+  {
+   "part": "story",
+   "fa": "Guilbert در برجی تنها با دختر روبه‌رو شد. Rebecca بر لبهٔ پنجره ایستاد و گفت اگر یک گام جلو بیایی، خود را پایین می‌اندازم. شوالیه که هیچ زنی را چنین دلیر ندیده بود، عقب رفت و از آن لحظه دلش گرفتارش شد.",
+   "who": [
+    "Rebecca",
+    "Guilbert"
+   ],
+   "setting": "a high turret window",
+   "action": "a young woman stands on a ledge ready to leap as a knight draws back",
+   "mood": "defiant"
+  },
+  {
+   "part": "story",
+   "fa": "راهزنانِ جنگل به رهبریِ Robin همراهِ شوالیهٔ سیاه به دژ هجوم بردند. Rebecca از پشتِ پنجره نبرد را برای بیمارِ بسته به بستر گزارش می‌داد. دژ آتش گرفت و اسیران آزاد شدند. اما Guilbert دختر را بر اسب نهاد و با خود برد.",
+   "who": [
+    "Richard",
+    "Robin"
+   ],
+   "setting": "a castle wall under attack with archers",
+   "action": "outlaws and a black knight storm a burning gate",
+   "mood": "fierce"
+  },
+  {
+   "part": "story",
+   "fa": "او دختر را به مقرِ شوالیه‌های معبد برد. رئیسِ بزرگِ آنان گمان کرد فرمانده‌اش جادو شده است و Rebecca را به جادوگری متهم کرد. شاهدانِ دروغین سخن گفتند و حکمِ سوزاندن دادند. دختر حقِ نبردِ داوری خواست تا پهلوانی از سوی او بجنگد.",
+   "who": [
+    "Rebecca",
+    "Guilbert"
+   ],
+   "setting": "a gloomy templar hall with judges",
+   "action": "a young woman stands before white robed men",
+   "mood": "unjust"
+  },
+  {
+   "part": "story",
+   "fa": "روزِ داوری کسی نیامد و هیزم آماده بود. ناگاه Ivanhoe، هنوز رنجور و بر اسبی خسته، رسید. Guilbert که خود باید حریف می‌بود، در حمله از اسب افتاد و بی‌زخمی کاری، از کشمکشِ درونیِ خود جان داد. دختر آزاد شد.",
+   "who": [
+    "Ivanhoe",
+    "Rebecca",
+    "Guilbert"
+   ],
+   "setting": "a lists with a stake and an arriving knight on a weary horse",
+   "action": "a pale knight charges toward a stern Templar",
+   "mood": "climax"
+  },
+  {
+   "part": "story",
+   "fa": "شوالیهٔ سیاه خود را شناساند: او شاه Richard بود که پنهانی برگشته بود. توطئهٔ برادرش فرو ریخت. پادشاه میانِ سدریک و پسرش آشتی داد. مردِ پیر پس از مرگِ امیدِ تاج برای وارثِ ساکسون، سرانجام پذیرفت.",
+   "who": [
+    "Richard",
+    "Ivanhoe"
+   ],
+   "setting": "a banquet hall with the king unveiling",
+   "action": "a tall knight throws back his hood and men kneel",
+   "mood": "majestic"
+  },
+  {
+   "part": "story",
+   "fa": "Ivanhoe و Rowena ازدواج کردند و حضورِ نورمن و ساکسون در آن جشن، نشانِ امیدی تازه برای یک ملت بود.",
+   "who": [
+    "Ivanhoe",
+    "Rowena"
+   ],
+   "setting": "a great church wedding",
+   "action": "a knight and a fair lady marry amid banners",
+   "mood": "joyful"
+  },
+  {
+   "part": "story",
+   "fa": "چند روز بعد Rebecca به دیدنِ عروس آمد و صندوقچه‌ای جواهر هدیه داد. گفت همراهِ پدر به سرزمینی دور می‌رود و زندگی‌اش را وقفِ درمانِ بیماران می‌کند. از احساسش چیزی نگفت و آرام رفت.",
+   "who": [
+    "Rebecca",
+    "Rowena"
+   ],
+   "setting": "a quiet parlor with a casket of jewels",
+   "action": "a dark haired woman hands a gift to a fair bride",
+   "mood": "farewell"
+  },
+  {
+   "part": "story",
+   "fa": "Ivanhoe سال‌ها با افتخار خدمت کرد. اما نویسنده می‌گوید شاید گاهی یادِ دلیری و مهربانیِ آن دخترِ درمانگر، بیش از آنچه همسرش می‌پسندید، به سراغش می‌آمد.",
+   "who": [
+    "Ivanhoe"
+   ],
+   "setting": "an old stone castle at evening",
+   "action": "a knight stands by a window thinking",
+   "mood": "wistful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Scott جامعه‌ای را تصویر می‌کند که با دشمنیِ قومی و دینی پاره‌پاره است. Rebecca که بیشترین ستم را می‌بیند، شریف‌ترین رفتار را دارد. شجاعت فقط در شمشیر نیست، در حفظِ کرامت هم هست.",
+   "who": [],
+   "setting": "",
+   "action": "a broken lance beside healing herbs",
+   "mood": "a stone table"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید تعصب بزرگ‌منشی را نمی‌بیند. پیمان را نگه دار. با غریبه منصف باش.",
+   "who": [],
+   "setting": "",
+   "action": "a banner fluttering over green hills",
+   "mood": "a morning landscape"
+  }
+ ],
+ "question": "اگر وفاداری‌ات به پادشاه، تو را از خانهٔ پدر براند، باز هم سرِ پیمانت می‌مانی؟"
+}
