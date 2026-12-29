@@ -1,0 +1,1265 @@
+{
+ "book": {
+  "title_en": "The Iliad",
+  "title_fa": "ایلیاد",
+  "author_en": "Homer",
+  "author_fa": "هومر",
+  "wikipedia_title_en": "Iliad",
+  "wikipedia_title_fa": "",
+  "book_type": "epic"
+ },
+ "src": {
+  "text": "two warriors confront each other before an assembly of soldiers\na king points angrily while a young warrior grips his sword hilt\na goddess rises from waves to comfort a seated warrior\narmies clash before high stone walls\na warrior removes his helmet to smile at a baby held by his wife\nenvoys offer gifts while the young warrior shakes his head\na slender warrior pleads with his friend while flames rise behind\na warrior in borrowed armor falls as a crested helmet warrior stands over him\nthe warrior collapses in grief and throws dust over his head\ntwo armored warriors face each other while people watch from the walls\na fallen warrior in armor lies as the victor stands with spear\nthe warrior stands silently before tall flames\nan old king kneels and kisses the hands of the young warrior\nwomen weep around the bier as the old king looks on\nan old bronze helmet on a stone table\ntwo cups on a wooden table by lamplight",
+  "text_write": "two warriors confront each other before an assembly of soldiers\na king points angrily while a young warrior grips his sword hilt\na goddess rises from waves to comfort a seated warrior\narmies clash before high stone walls\na warrior removes his helmet to smile at a baby held by his wife\nenvoys offer gifts while the young warrior shakes his head\na slender warrior pleads with his friend while flames rise behind\na warrior in borrowed armor falls as a crested helmet warrior stands over him\nthe warrior collapses in grief and throws dust over his head\ntwo armored warriors face each other while people watch from the walls\na fallen warrior in armor lies as the victor stands with spear\nthe warrior stands silently before tall flames\nan old king kneels and kisses the hands of the young warrior\nwomen weep around the bier as the old king looks on\nan old bronze helmet on a stone table\ntwo cups on a wooden table by lamplight",
+  "en_words": 168,
+  "title": "The Iliad",
+  "url": "https://en.wikipedia.org/wiki/Iliad",
+  "credit": "",
+  "extra_urls": [],
+  "gutenberg": false,
+  "quotes": [],
+  "angle": ""
+ },
+ "script": {
+  "scenes": [
+   {
+    "part": "open",
+    "narration_fa": "می‌خواهیم به چرایی این سوال برسیم که: یک بی‌احترامی می‌تواند مردی را چنان خشمگین کند که دوستانش را تنها بگذارد. اگر همین غرور جانِ عزیزترین دوستت را بگیرد، خودت را چطور می‌بخشی؟ در این ویدیو، حماسهٔ «ایلیاد»، با نام اصلی The Iliad، نوشتهٔ Homer، را مرور می‌کنیم.",
+    "spoken_fa": "می‌خواهیم به چرایی این سوال برسیم که: یک بی‌احترامی می‌تواند مردی را چنان خشمگین کند که دوستانش را تنها بگذارد. اگر همین غرور جانِ عزیزترین دوستت را بگیرد، خودت را چطور می‌بخشی؟ در این ویدیو، حماسهٔ «ایلیاد»، با نام اصلی The Iliad، نوشتهٔ Homer، را مرور می‌کنیم.",
+    "characters_present": [],
+    "setting_en": "",
+    "action_en": "",
+    "mood_en": "",
+    "source_en": "",
+    "beats": [
+     "می‌خواهیم به چرایی این سوال برسیم که: یک بی‌احترامی می‌تواند مردی را چنان خشمگین کند که دوستانش را تنها بگذارد. اگر همین غرور جانِ عزیزترین دوستت را بگیرد، خودت را چطور می‌بخشی؟ در این ویدیو، حماسهٔ «ایلیاد»، با نام اصلی The Iliad، نوشتهٔ Homer، را مرور می‌کنیم."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Achilles sits alone holding his friend's helmet and looks at it",
+      "location": "lonely rocky beach beside a gray sea",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "sits on a rock holding a bronze helmet in both hands"
+      },
+      "emotion_en": "Achilles: grieving eyes, tight lips",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles sits alone holding his friend's helmet and looks at it. Achilles sits on a rock holding a bronze helmet in both hands. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: grieving eyes, tight lips.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "نه سال بود که یونانیان شهرِ تروا را محاصره کرده بودند. دلیلِ جنگ این بود که پاریس، شاهزادهٔ تروا، هلن، همسرِ پادشاهِ اسپارت، را با خود برده بود. در سالِ دهم، طاعونی در اردوی یونان افتاد، چون Agamemnon، فرماندهٔ سپاه، دخترِ کاهنِ آپولون را به اسارت گرفته بود و او را پس نمی‌داد. سربازان روزها پشتِ سرِ هم می‌مردند و دودِ آتشِ مردگان آسمان را گرفته بود. کاهن برای پس گرفتنِ دخترش هدیه آورده بود، اما با توهین رانده شده بود. برای همین از خدایش کیفر خواسته بود.",
+    "setting_en": "a Greek war camp with black ships on a sandy shore",
+    "action_en": "two warriors confront each other before an assembly of soldiers",
+    "mood_en": "furious",
+    "source_en": "two warriors confront each other before an assembly of soldiers",
+    "characters_present": [
+     "Achilles",
+     "Agamemnon"
+    ],
+    "spoken_fa": "نه سال بود که یونانیان شهرِ تروا را محاصره کرده بودند. دلیلِ جنگ این بود که پاریس، شاهزادهٔ تروا، هلن، همسرِ پادشاهِ اسپارت، را با خود برده بود. در سالِ دهم، طاعونی در اردوی یونان افتاد، چون Agamemnon، فرماندهٔ سپاه، دخترِ کاهنِ آپولون را به اسارت گرفته بود و او را پس نمی‌داد. سربازان روزها پشتِ سرِ هم می‌مردند و دودِ آتشِ مردگان آسمان را گرفته بود. کاهن برای پس گرفتنِ دخترش هدیه آورده بود، اما با توهین رانده شده بود. برای همین از خدایش کیفر خواسته بود.",
+    "beats": [
+     "نه سال بود که یونانیان شهرِ تروا را محاصره کرده بودند. دلیلِ جنگ این بود که پاریس، شاهزادهٔ تروا، هلن، همسرِ پادشاهِ اسپارت، را با خود برده بود. در سالِ دهم، طاعونی در اردوی یونان افتاد، چون Agamemnon، فرماندهٔ سپاه، دخترِ کاهنِ آپولون را به اسارت گرفته بود و او را پس نمی‌داد.",
+     "سربازان روزها پشتِ سرِ هم می‌مردند و دودِ آتشِ مردگان آسمان را گرفته بود. کاهن برای پس گرفتنِ دخترش هدیه آورده بود، اما با توهین رانده شده بود. برای همین از خدایش کیفر خواسته بود."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Greek leaders look up at the walls of Troy from their long camp",
+      "location": "Greek war camp with tents and black ships on a sandy shore",
+      "characters_present": [
+       "Agamemnon"
+      ],
+      "roles": {
+       "Agamemnon": "stands at the front and points toward the distant city walls"
+      },
+      "emotion_en": "Agamemnon: hard proud stare",
+      "others": [
+       "two weary Greek soldiers leaning on spears"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Greek leaders look up at the walls of Troy from their long camp. Agamemnon stands at the front and points toward the distant city walls. two weary Greek soldiers leaning on spears. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Agamemnon: hard proud stare.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "sick soldiers lie by their tents while smoke rises and their commander looks away",
+      "location": "Greek war camp with tents and black ships on a sandy shore",
+      "characters_present": [
+       "Agamemnon",
+       "Achilles"
+      ],
+      "roles": {
+       "Agamemnon": "turns his head away with folded arms",
+       "Achilles": "kneels beside a sick soldier offering a cup"
+      },
+      "emotion_en": "Achilles: worried brow; Agamemnon: stubborn frown",
+      "others": [
+       "a sick soldier lying on a blanket under a cloak"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. sick soldiers lie by their tents while smoke rises and their commander looks away. Agamemnon turns his head away with folded arms. Achilles kneels beside a sick soldier offering a cup. a sick soldier lying on a blanket under a cloak. tall columns of dark smoke from fires. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: worried brow; Agamemnon: stubborn frown.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Achilles، دلاورترین جنگجوی یونان، خواست دختر را برگردانند. Agamemnon ناچار پذیرفت، اما در عوض بریسئیس، کنیزی را که سهمِ Achilles بود، از او گرفت. Achilles شمشیرش را تا نیمه کشید، ولی الههٔ آتنا او را بازداشت. او سوگند خورد که دیگر برای چنین فرماندهی نخواهد جنگید. سپس تنها کنارِ دریا نشست و از مادرش، تتیس، الههٔ دریا، کمک خواست. برای یک جنگجو، آن کنیز نشانهٔ احترام بود و گرفتنش جلوی همه، تحقیری بزرگ به حساب می‌آمد.",
+    "setting_en": "the king's tent entrance in the camp",
+    "action_en": "a king points angrily while a young warrior grips his sword hilt",
+    "mood_en": "insult",
+    "source_en": "a king points angrily while a young warrior grips his sword hilt",
+    "characters_present": [
+     "Achilles",
+     "Agamemnon"
+    ],
+    "spoken_fa": "Achilles، دلاورترین جنگجوی یونان، خواست دختر را برگردانند. Agamemnon ناچار پذیرفت، اما در عوض بریسئیس، کنیزی را که سهمِ Achilles بود، از او گرفت. Achilles شمشیرش را تا نیمه کشید، ولی الههٔ آتنا او را بازداشت. او سوگند خورد که دیگر برای چنین فرماندهی نخواهد جنگید. سپس تنها کنارِ دریا نشست و از مادرش، تتیس، الههٔ دریا، کمک خواست. برای یک جنگجو، آن کنیز نشانهٔ احترام بود و گرفتنش جلوی همه، تحقیری بزرگ به حساب می‌آمد.",
+    "beats": [
+     "Achilles، دلاورترین جنگجوی یونان، خواست دختر را برگردانند. Agamemnon ناچار پذیرفت، اما در عوض بریسئیس، کنیزی را که سهمِ Achilles بود، از او گرفت. Achilles شمشیرش را تا نیمه کشید، ولی الههٔ آتنا او را بازداشت.",
+     "او سوگند خورد که دیگر برای چنین فرماندهی نخواهد جنگید. سپس تنها کنارِ دریا نشست و از مادرش، تتیس، الههٔ دریا، کمک خواست. برای یک جنگجو، آن کنیز نشانهٔ احترام بود و گرفتنش جلوی همه، تحقیری بزرگ به حساب می‌آمد."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Achilles draws his sword halfway against the king and a goddess stops him",
+      "location": "Greek war camp with tents and black ships on a sandy shore",
+      "characters_present": [
+       "Achilles",
+       "Agamemnon"
+      ],
+      "roles": {
+       "Achilles": "half draws his sword, body leaning forward",
+       "Agamemnon": "stands up from a wooden throne and points angrily"
+      },
+      "emotion_en": "Achilles: furious eyes; Agamemnon: angry open mouth",
+      "others": [
+       "the goddess Athena in a crested helmet holding Achilles by the shoulder from behind"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles draws his sword halfway against the king and a goddess stops him. Achilles half draws his sword, body leaning forward. Agamemnon stands up from a wooden throne and points angrily. the goddess Athena in a crested helmet holding Achilles by the shoulder from behind. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: furious eyes; Agamemnon: angry open mouth.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "half draws his sword",
+       "receiver": "Agamemnon",
+       "object": "bronze sword",
+       "place": "Greek camp assembly",
+       "result": "Athena holds him back"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Achilles sits alone by the sea and calls to his mother with raised open hands",
+      "location": "lonely rocky beach beside a gray sea",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "sits on a rock and reaches one hand toward the waves"
+      },
+      "emotion_en": "Achilles: hurt wet eyes, pressed lips",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles sits alone by the sea and calls to his mother with raised open hands. Achilles sits on a rock and reaches one hand toward the waves. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: hurt wet eyes, pressed lips.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "تتیس نزدِ زئوس، پادشاهِ خدایان، رفت و از او خواست تا وقتی قدرِ پسرش را ندانسته‌اند، پیروزی را به مردمِ تروا بدهد. زئوس پذیرفت. Achilles در خیمه‌اش ماند، چنگ می‌نواخت و سرودِ دلاوران می‌خواند، در حالی که همرزمانش بیرون می‌جنگیدند. غرورِ زخمی‌اش از جانِ دیگران برایش مهم‌تر شده بود. او می‌دانست سرنوشتش دو راه دارد: عمرِ کوتاه با نامِ جاودان، یا زندگیِ درازِ بی‌آوازه.",
+    "setting_en": "a lonely beach beside the gray sea",
+    "action_en": "a goddess rises from waves to comfort a seated warrior",
+    "mood_en": "hurt",
+    "source_en": "a goddess rises from waves to comfort a seated warrior",
+    "characters_present": [
+     "Achilles"
+    ],
+    "spoken_fa": "تتیس نزدِ زئوس، پادشاهِ خدایان، رفت و از او خواست تا وقتی قدرِ پسرش را ندانسته‌اند، پیروزی را به مردمِ تروا بدهد. زئوس پذیرفت. Achilles در خیمه‌اش ماند، چنگ می‌نواخت و سرودِ دلاوران می‌خواند، در حالی که همرزمانش بیرون می‌جنگیدند. غرورِ زخمی‌اش از جانِ دیگران برایش مهم‌تر شده بود. او می‌دانست سرنوشتش دو راه دارد: عمرِ کوتاه با نامِ جاودان، یا زندگیِ درازِ بی‌آوازه.",
+    "beats": [
+     "تتیس نزدِ زئوس، پادشاهِ خدایان، رفت و از او خواست تا وقتی قدرِ پسرش را ندانسته‌اند، پیروزی را به مردمِ تروا بدهد. زئوس پذیرفت. Achilles در خیمه‌اش ماند، چنگ می‌نواخت و سرودِ دلاوران می‌خواند، در حالی که همرزمانش بیرون می‌جنگیدند.",
+     "غرورِ زخمی‌اش از جانِ دیگران برایش مهم‌تر شده بود. او می‌دانست سرنوشتش دو راه دارد: عمرِ کوتاه با نامِ جاودان، یا زندگیِ درازِ بی‌آوازه."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "the sea goddess Thetis kneels before the great god on a high mountain and pleads for her son",
+      "location": "cloudy summit with marble columns",
+      "characters_present": [
+       "Thetis"
+      ],
+      "roles": {
+       "Thetis": "kneels and reaches up pleading"
+      },
+      "emotion_en": "Thetis: anxious pleading face",
+      "others": [
+       "Zeus, an old mighty god with a thick white beard on a stone throne, nodding"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. the sea goddess Thetis kneels before the great god on a high mountain and pleads for her son. Thetis kneels and reaches up pleading. Zeus, an old mighty god with a thick white beard on a stone throne, nodding. Place: cloudy summit with marble columns. Feelings: Thetis: anxious pleading face.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Achilles plays a lyre in his tent while the battle rages far outside",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "sits and plays a small wooden lyre, glancing toward the open tent door"
+      },
+      "emotion_en": "Achilles: proud sad distant gaze",
+      "others": [
+       "tiny far figures of fighting soldiers seen through the doorway"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles plays a lyre in his tent while the battle rages far outside. Achilles sits and plays a small wooden lyre, glancing toward the open tent door. tiny far figures of fighting soldiers seen through the doorway. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: proud sad distant gaze.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "نبرد دوباره آغاز شد. پاریس و شوهرِ هلن قرار گذاشتند تن‌به‌تن بجنگند تا جنگ تمام شود، اما خدایان دخالت کردند و پیمان شکست. Hector، شاهزادهٔ بزرگِ تروا و برادرِ پاریس، سپاهش را رهبری کرد. او برعکسِ برادرش، مردی بود که بارِ دفاع از همهٔ شهر را بر دوش می‌کشید. خدایان هم هر کدام طرفِ گروهی را گرفتند و جنگ خونین‌تر شد. هلن هم از بالای برج این صحنه‌ها را تماشا می‌کرد و خود را مقصرِ آن همه خون می‌دانست.",
+    "setting_en": "the walls of Troy seen from a dusty plain",
+    "action_en": "armies clash before high stone walls",
+    "mood_en": "battle",
+    "source_en": "armies clash before high stone walls",
+    "characters_present": [
+     "Hector"
+    ],
+    "spoken_fa": "نبرد دوباره آغاز شد. پاریس و شوهرِ هلن قرار گذاشتند تن‌به‌تن بجنگند تا جنگ تمام شود، اما خدایان دخالت کردند و پیمان شکست. Hector، شاهزادهٔ بزرگِ تروا و برادرِ پاریس، سپاهش را رهبری کرد. او برعکسِ برادرش، مردی بود که بارِ دفاع از همهٔ شهر را بر دوش می‌کشید. خدایان هم هر کدام طرفِ گروهی را گرفتند و جنگ خونین‌تر شد. هلن هم از بالای برج این صحنه‌ها را تماشا می‌کرد و خود را مقصرِ آن همه خون می‌دانست.",
+    "beats": [
+     "نبرد دوباره آغاز شد. پاریس و شوهرِ هلن قرار گذاشتند تن‌به‌تن بجنگند تا جنگ تمام شود، اما خدایان دخالت کردند و پیمان شکست. Hector، شاهزادهٔ بزرگِ تروا و برادرِ پاریس، سپاهش را رهبری کرد. او برعکسِ برادرش،",
+     "مردی بود که بارِ دفاع از همهٔ شهر را بر دوش می‌کشید. خدایان هم هر کدام طرفِ گروهی را گرفتند و جنگ خونین‌تر شد. هلن هم از بالای برج این صحنه‌ها را تماشا می‌کرد و خود را مقصرِ آن همه خون می‌دانست."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Hector leads the army of Troy out through the great gate",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Hector"
+      ],
+      "roles": {
+       "Hector": "strides forward raising his spear and calling his men"
+      },
+      "emotion_en": "Hector: firm determined eyes",
+      "others": [
+       "rows of Trojan soldiers with round shields behind him"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector leads the army of Troy out through the great gate. Hector strides forward raising his spear and calling his men. rows of Trojan soldiers with round shields behind him. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: firm determined eyes.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Hector",
+       "action": "leads the army out",
+       "receiver": "Trojan soldiers",
+       "object": "raised spear",
+       "place": "city gate",
+       "result": "the army advances"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Helen watches the battle from a high tower with her hand on her chest",
+      "location": "stone tower on the walls of Troy",
+      "characters_present": [],
+      "roles": {},
+      "emotion_en": "the woman: guilty sorrowful eyes",
+      "others": [
+       "Helen, a beautiful young woman with golden braided hair and a blue veil, leaning on the stone parapet and looking down"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Helen watches the battle from a high tower with her hand on her chest. Helen, a beautiful young woman with golden braided hair and a blue veil, leaning on the stone parapet and looking down. Place: stone tower on the walls of Troy. Feelings: the woman: guilty sorrowful eyes.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "میانِ نبرد، Hector به شهر برگشت و همسرش آندروماخه را با پسرِ کوچکشان کنارِ دروازه دید. زن التماس کرد که در شهر بماند، چون اگر او کشته شود، کسی برایشان نمی‌ماند. Hector گفت نمی‌تواند مثلِ ترسوها پنهان شود. وقتی خواست پسرش را بغل کند، کودک از کلاه‌خودِ پُردارش ترسید. پدر خندید، کلاه را برداشت و برای آیندهٔ فرزندش دعا کرد. Hector می‌دانست شهر روزی سقوط می‌کند، اما نمی‌خواست آن روز را ببیند و دست روی دست بگذارد.",
+    "setting_en": "a city gate of Troy at evening",
+    "action_en": "a warrior removes his helmet to smile at a baby held by his wife",
+    "mood_en": "tender",
+    "source_en": "a warrior removes his helmet to smile at a baby held by his wife",
+    "characters_present": [
+     "Hector"
+    ],
+    "spoken_fa": "میانِ نبرد، Hector به شهر برگشت و همسرش آندروماخه را با پسرِ کوچکشان کنارِ دروازه دید. زن التماس کرد که در شهر بماند، چون اگر او کشته شود، کسی برایشان نمی‌ماند. Hector گفت نمی‌تواند مثلِ ترسوها پنهان شود. وقتی خواست پسرش را بغل کند، کودک از کلاه‌خودِ پُردارش ترسید. پدر خندید، کلاه را برداشت و برای آیندهٔ فرزندش دعا کرد. Hector می‌دانست شهر روزی سقوط می‌کند، اما نمی‌خواست آن روز را ببیند و دست روی دست بگذارد.",
+    "beats": [
+     "میانِ نبرد، Hector به شهر برگشت و همسرش آندروماخه را با پسرِ کوچکشان کنارِ دروازه دید. زن التماس کرد که در شهر بماند، چون اگر او کشته شود، کسی برایشان نمی‌ماند. Hector گفت نمی‌تواند مثلِ ترسوها پنهان شود.",
+     "وقتی خواست پسرش را بغل کند، کودک از کلاه‌خودِ پُردارش ترسید. پدر خندید، کلاه را برداشت و برای آیندهٔ فرزندش دعا کرد. Hector می‌دانست شهر روزی سقوط می‌کند، اما نمی‌خواست آن روز را ببیند و دست روی دست بگذارد."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Andromache holds their baby at the city gate and begs Hector to stay",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Hector",
+       "Andromache"
+      ],
+      "roles": {
+       "Hector": "stands close in armor listening with bowed head",
+       "Andromache": "holds the baby and looks up pleading"
+      },
+      "emotion_en": "Andromache: tearful pleading eyes; Hector: tender troubled face",
+      "others": [
+       "a baby boy wrapped in white cloth"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Andromache holds their baby at the city gate and begs Hector to stay. Hector stands close in armor listening with bowed head. Andromache holds the baby and looks up pleading. a baby boy wrapped in white cloth. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Andromache: tearful pleading eyes; Hector: tender troubled face.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Hector sets down his crested helmet and smiles gently at his baby son",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Hector",
+       "Andromache"
+      ],
+      "roles": {
+       "Hector": "holds the helmet low and bends toward the child, smiling",
+       "Andromache": "holds the baby toward him"
+      },
+      "emotion_en": "Hector: warm gentle smile; Andromache: sad smile",
+      "others": [
+       "a baby boy reaching out a small hand"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector sets down his crested helmet and smiles gently at his baby son. Hector holds the helmet low and bends toward the child, smiling. Andromache holds the baby toward him. a baby boy reaching out a small hand. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: warm gentle smile; Andromache: sad smile.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Hector",
+       "action": "bends and smiles",
+       "receiver": "his baby son",
+       "object": "crested helmet",
+       "place": "city gate",
+       "result": "the child stops being afraid"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "مردمِ تروا پیش آمدند و تا نزدیکیِ کشتی‌های یونان رسیدند. Agamemnon از کرده پشیمان شد و فرستادگانی با هدیه‌های بسیار نزدِ Achilles فرستاد و قول داد بریسئیس را برگرداند. Achilles با احترام از آن‌ها پذیرایی کرد، اما همه‌چیز را رد کرد. گفت هیچ گنجی به اندازهٔ جان ارزش ندارد و حاضر است به خانه برگردد. دلِ او هنوز نرم نشده بود. گفت اگر زنده بماند، به کشورش برمی‌گردد و زندگیِ آرامی خواهد داشت. فرستادگان ناامید برگشتند.",
+    "setting_en": "a warrior's tent lit by a fire at night",
+    "action_en": "envoys offer gifts while the young warrior shakes his head",
+    "mood_en": "refusal",
+    "source_en": "envoys offer gifts while the young warrior shakes his head",
+    "characters_present": [
+     "Agamemnon",
+     "Achilles"
+    ],
+    "spoken_fa": "مردمِ تروا پیش آمدند و تا نزدیکیِ کشتی‌های یونان رسیدند. Agamemnon از کرده پشیمان شد و فرستادگانی با هدیه‌های بسیار نزدِ Achilles فرستاد و قول داد بریسئیس را برگرداند. Achilles با احترام از آن‌ها پذیرایی کرد، اما همه‌چیز را رد کرد. گفت هیچ گنجی به اندازهٔ جان ارزش ندارد و حاضر است به خانه برگردد. دلِ او هنوز نرم نشده بود. گفت اگر زنده بماند، به کشورش برمی‌گردد و زندگیِ آرامی خواهد داشت. فرستادگان ناامید برگشتند.",
+    "beats": [
+     "مردمِ تروا پیش آمدند و تا نزدیکیِ کشتی‌های یونان رسیدند. Agamemnon از کرده پشیمان شد و فرستادگانی با هدیه‌های بسیار نزدِ Achilles فرستاد و قول داد بریسئیس را برگرداند. Achilles با احترام از آن‌ها پذیرایی کرد، اما همه‌چیز را رد کرد.",
+     "گفت هیچ گنجی به اندازهٔ جان ارزش ندارد و حاضر است به خانه برگردد. دلِ او هنوز نرم نشده بود. گفت اگر زنده بماند، به کشورش برمی‌گردد و زندگیِ آرامی خواهد داشت. فرستادگان ناامید برگشتند."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "envoys bring rich gifts into the tent of Achilles",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "rises politely from his seat and welcomes them"
+      },
+      "emotion_en": "Achilles: calm guarded eyes",
+      "others": [
+       "an old gray bearded Greek envoy carrying a golden bowl",
+       "a second envoy holding folded purple cloth"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. envoys bring rich gifts into the tent of Achilles. Achilles rises politely from his seat and welcomes them. an old gray bearded Greek envoy carrying a golden bowl. a second envoy holding folded purple cloth. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: calm guarded eyes.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Achilles refuses the gifts with a raised open palm",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "sits upright and turns his face away, palm raised in refusal"
+      },
+      "emotion_en": "Achilles: cold stubborn mouth",
+      "others": [
+       "a disappointed old envoy lowering a golden bowl"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles refuses the gifts with a raised open palm. Achilles sits upright and turns his face away, palm raised in refusal. a disappointed old envoy lowering a golden bowl. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: cold stubborn mouth.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "روزِ بعد، وضعِ یونانیان وخیم‌تر شد. فرماندهانِ بزرگ زخمی شدند و Hector دیوارِ اردو را شکست و به کشتی‌ها رسید. Patroclus، نزدیک‌ترین دوستِ Achilles، با چشمِ گریان از او خواست دست‌کم اجازه دهد زرهِ او را بپوشد و به میدان برود. شاید دشمن خیال کند خودِ Achilles برگشته و بترسد. Achilles پذیرفت، اما گفت فقط دشمن را از کشتی‌ها دور کن و تا دیوارِ شهر پیش نرو. پیرانِ سپاه هم بی‌فایده تلاش کرده بودند و حالا همهٔ امیدشان به همین نقشه بود.",
+    "setting_en": "the Greek ships with one hull burning",
+    "action_en": "a slender warrior pleads with his friend while flames rise behind",
+    "mood_en": "urgent",
+    "source_en": "a slender warrior pleads with his friend while flames rise behind",
+    "characters_present": [
+     "Patroclus",
+     "Achilles"
+    ],
+    "spoken_fa": "روزِ بعد، وضعِ یونانیان وخیم‌تر شد. فرماندهانِ بزرگ زخمی شدند و Hector دیوارِ اردو را شکست و به کشتی‌ها رسید. Patroclus، نزدیک‌ترین دوستِ Achilles، با چشمِ گریان از او خواست دست‌کم اجازه دهد زرهِ او را بپوشد و به میدان برود. شاید دشمن خیال کند خودِ Achilles برگشته و بترسد. Achilles پذیرفت، اما گفت فقط دشمن را از کشتی‌ها دور کن و تا دیوارِ شهر پیش نرو. پیرانِ سپاه هم بی‌فایده تلاش کرده بودند و حالا همهٔ امیدشان به همین نقشه بود.",
+    "beats": [
+     "روزِ بعد، وضعِ یونانیان وخیم‌تر شد. فرماندهانِ بزرگ زخمی شدند و Hector دیوارِ اردو را شکست و به کشتی‌ها رسید. Patroclus، نزدیک‌ترین دوستِ Achilles،",
+     "با چشمِ گریان از او خواست دست‌کم اجازه دهد زرهِ او را بپوشد و به میدان برود.",
+     "شاید دشمن خیال کند خودِ Achilles برگشته و بترسد. Achilles پذیرفت، اما گفت فقط دشمن را از کشتی‌ها دور کن و تا دیوارِ شهر پیش نرو. پیرانِ سپاه هم بی‌فایده تلاش کرده بودند و حالا همهٔ امیدشان به همین نقشه بود."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Hector breaks through the camp wall and reaches the Greek ships",
+      "location": "broken wooden palisade before black ships",
+      "characters_present": [
+       "Hector"
+      ],
+      "roles": {
+       "Hector": "steps through the broken wall holding a burning torch"
+      },
+      "emotion_en": "Hector: fierce focused eyes",
+      "others": [
+       "Greek soldiers falling back behind shields"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector breaks through the camp wall and reaches the Greek ships. Hector steps through the broken wall holding a burning torch. Greek soldiers falling back behind shields. a black wooden ship with a burning hull. Place: broken wooden palisade before black ships. Feelings: Hector: fierce focused eyes.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Hector",
+       "action": "breaks the wall",
+       "receiver": "Greek ships",
+       "object": "burning torch",
+       "place": "Greek camp",
+       "result": "a ship is on fire"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Patroclus comes to Achilles with tears and asks for his armor",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Patroclus",
+       "Achilles"
+      ],
+      "roles": {
+       "Patroclus": "holds out both hands pleading",
+       "Achilles": "looks at his friend with concern"
+      },
+      "emotion_en": "Patroclus: wet pleading eyes; Achilles: troubled brow",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Patroclus comes to Achilles with tears and asks for his armor. Patroclus holds out both hands pleading. Achilles looks at his friend with concern. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Patroclus: wet pleading eyes; Achilles: troubled brow.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Achilles fastens his bronze breastplate on Patroclus and warns him",
+      "location": "Greek war camp with tents and black ships on a sandy shore",
+      "characters_present": [
+       "Achilles",
+       "Patroclus"
+      ],
+      "roles": {
+       "Achilles": "tightens the strap of the armor and speaks seriously",
+       "Patroclus": "stands straight as the armor is fastened"
+      },
+      "emotion_en": "Achilles: anxious serious eyes; Patroclus: eager determined face",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles fastens his bronze breastplate on Patroclus and warns him. Achilles tightens the strap of the armor and speaks seriously. Patroclus stands straight as the armor is fastened. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: anxious serious eyes; Patroclus: eager determined face.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "fastens the armor",
+       "receiver": "Patroclus",
+       "object": "bronze breastplate",
+       "place": "beside the ships",
+       "result": "Patroclus wears his friend's armor"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Patroclus با زرهِ دوستش به میدان تاخت و دشمنان را فراری داد. اما در گرمای پیروزی، هشدار را فراموش کرد و تا دیوارهای تروا پیش رفت. آنجا آپولون او را گیج کرد، جنگجویی از پشت زخمی‌اش زد و سرانجام Hector کارش را تمام کرد. Hector زرهِ مشهورِ Achilles را از تنِ او بیرون آورد و خودش پوشید. بر سرِ پیکرش جنگی سخت درگرفت و یاران به‌زحمت آن را از دست دشمن بیرون کشیدند.",
+    "setting_en": "a dusty battlefield below the walls of Troy",
+    "action_en": "a warrior in borrowed armor falls as a crested helmet warrior stands over him",
+    "mood_en": "tragic",
+    "source_en": "a warrior in borrowed armor falls as a crested helmet warrior stands over him",
+    "characters_present": [
+     "Patroclus",
+     "Hector"
+    ],
+    "spoken_fa": "Patroclus با زرهِ دوستش به میدان تاخت و دشمنان را فراری داد. اما در گرمای پیروزی، هشدار را فراموش کرد و تا دیوارهای تروا پیش رفت. آنجا آپولون او را گیج کرد، جنگجویی از پشت زخمی‌اش زد و سرانجام Hector کارش را تمام کرد. Hector زرهِ مشهورِ Achilles را از تنِ او بیرون آورد و خودش پوشید. بر سرِ پیکرش جنگی سخت درگرفت و یاران به‌زحمت آن را از دست دشمن بیرون کشیدند.",
+    "beats": [
+     "Patroclus با زرهِ دوستش به میدان تاخت و دشمنان را فراری داد. اما در گرمای پیروزی، هشدار را فراموش کرد و تا دیوارهای تروا پیش رفت. آنجا آپولون او را گیج کرد، جنگجویی از پشت زخمی‌اش زد و سرانجام Hector کارش را تمام کرد.",
+     "Hector زرهِ مشهورِ Achilles را از تنِ او بیرون آورد و خودش پوشید. بر سرِ پیکرش جنگی سخت درگرفت و یاران به‌زحمت آن را از دست دشمن بیرون کشیدند."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Patroclus in shining armor rides a chariot and drives the enemy back",
+      "location": "dusty plain before Troy",
+      "characters_present": [
+       "Patroclus"
+      ],
+      "roles": {
+       "Patroclus": "stands in a moving chariot raising a spear"
+      },
+      "emotion_en": "Patroclus: bold shouting face",
+      "others": [
+       "Trojan soldiers running away in the dust"
+      ],
+      "creatures_en": [
+       "two horses with flowing manes pulling the chariot"
+      ],
+      "visual_en": "Medium shot. Patroclus in shining armor rides a chariot and drives the enemy back. Patroclus stands in a moving chariot raising a spear. Trojan soldiers running away in the dust. two horses with flowing manes pulling the chariot. Place: dusty plain before Troy. Feelings: Patroclus: bold shouting face.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Patroclus",
+       "action": "charges in a chariot",
+       "receiver": "Trojan soldiers",
+       "object": "spear and chariot",
+       "place": "plain of Troy",
+       "result": "the enemy flees"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Hector stands holding the empty bronze armor while dust settles",
+      "location": "dusty plain below the walls of Troy",
+      "characters_present": [
+       "Hector"
+      ],
+      "roles": {
+       "Hector": "holds the captured breastplate in both arms and looks down"
+      },
+      "emotion_en": "Hector: grave uneasy face",
+      "others": [
+       "a red cloak lying in the dust"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector stands holding the empty bronze armor while dust settles. Hector holds the captured breastplate in both arms and looks down. a red cloak lying in the dust. Place: dusty plain below the walls of Troy. Feelings: Hector: grave uneasy face.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "خبر که رسید، Achilles بر زمین افتاد و خاک بر سر ریخت. فریادِ او چنان بلند بود که مادرش از دلِ دریا بالا آمد. تتیس گفت اگر Hector را بکشی، مرگِ خودت هم نزدیک خواهد شد. Achilles پاسخ داد بگذار بیاید، چون نتوانسته‌ام دوستم را نجات دهم. خشمی که از غرور آغاز شده بود، حالا از داغِ دل زبانه می‌کشید. سپس مادرش زرهی تازه از خدای آهنگران برایش آورد. روی سپرِ تازه، شهرها، مزرعه‌ها و جشن‌ها نقش شده بود، گویی همهٔ زندگی بر آن جای داشت.",
+    "setting_en": "the shore beside the ships at dusk",
+    "action_en": "the warrior collapses in grief and throws dust over his head",
+    "mood_en": "devastated",
+    "source_en": "the warrior collapses in grief and throws dust over his head",
+    "characters_present": [
+     "Achilles"
+    ],
+    "spoken_fa": "خبر که رسید، Achilles بر زمین افتاد و خاک بر سر ریخت. فریادِ او چنان بلند بود که مادرش از دلِ دریا بالا آمد. تتیس گفت اگر Hector را بکشی، مرگِ خودت هم نزدیک خواهد شد. Achilles پاسخ داد بگذار بیاید، چون نتوانسته‌ام دوستم را نجات دهم. خشمی که از غرور آغاز شده بود، حالا از داغِ دل زبانه می‌کشید. سپس مادرش زرهی تازه از خدای آهنگران برایش آورد. روی سپرِ تازه، شهرها، مزرعه‌ها و جشن‌ها نقش شده بود، گویی همهٔ زندگی بر آن جای داشت.",
+    "beats": [
+     "خبر که رسید، Achilles بر زمین افتاد و خاک بر سر ریخت. فریادِ او چنان بلند بود که مادرش از دلِ دریا بالا آمد. تتیس گفت اگر Hector را بکشی،",
+     "مرگِ خودت هم نزدیک خواهد شد. Achilles پاسخ داد بگذار بیاید، چون نتوانسته‌ام دوستم را نجات دهم. خشمی که از غرور آغاز شده بود، حالا از داغِ دل زبانه می‌کشید. سپس مادرش زرهی تازه از خدای آهنگران برایش آورد. روی سپرِ تازه، شهرها، مزرعه‌ها و جشن‌ها نقش شده بود، گویی همهٔ زندگی بر آن جای داشت."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Achilles drops to his knees and throws dust over his head at the news",
+      "location": "Greek war camp with tents and black ships on a sandy shore",
+      "characters_present": [
+       "Achilles",
+       "Thetis"
+      ],
+      "roles": {
+       "Achilles": "kneels and lets sand fall from both hands over his hair",
+       "Thetis": "rises from the waves and reaches toward him"
+      },
+      "emotion_en": "Achilles: mouth open in a cry, tears; Thetis: grieving face",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles drops to his knees and throws dust over his head at the news. Achilles kneels and lets sand fall from both hands over his hair. Thetis rises from the waves and reaches toward him. Place: Greek war camp with tents and black ships on a sandy shore. Feelings: Achilles: mouth open in a cry, tears; Thetis: grieving face.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "falls to his knees in grief",
+       "receiver": "himself",
+       "object": "sand",
+       "place": "shore by the ships",
+       "result": "his mother rises from the sea"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Thetis brings a new shining shield covered with pictures of cities and fields",
+      "location": "lonely rocky beach beside a gray sea",
+      "characters_present": [
+       "Thetis",
+       "Achilles"
+      ],
+      "roles": {
+       "Thetis": "holds up a great round shield",
+       "Achilles": "reaches to take it with a hard resolved look"
+      },
+      "emotion_en": "Achilles: cold burning eyes; Thetis: sorrowful calm",
+      "others": [
+       "a large round bronze shield engraved with tiny cities, fields and dancers"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Thetis brings a new shining shield covered with pictures of cities and fields. Thetis holds up a great round shield. Achilles reaches to take it with a hard resolved look. a large round bronze shield engraved with tiny cities, fields and dancers. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: cold burning eyes; Thetis: sorrowful calm.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Thetis",
+       "action": "gives",
+       "receiver": "Achilles",
+       "object": "engraved round shield",
+       "place": "beach at dawn",
+       "result": "Achilles takes the new armor"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Achilles با Agamemnon آشتی کرد و به میدان برگشت. بسیاری از دشمنان را کشت تا آنجا که رودِ کنارِ شهر هم از خشمِ او طغیان کرد. مردمِ تروا پشتِ دیوارها پناه گرفتند، اما Hector بیرونِ دروازه ماند. پدر و مادرش از بالای برج التماس می‌کردند برگردد. وقتی Achilles نزدیک شد، ترس بر او چیره شد و سه بار دورِ شهر دوید. او می‌دانست در داخلِ شهر سرزنشش خواهند کرد که زودتر سپاه را عقب نکشیده است.",
+    "setting_en": "the plain outside the city gate",
+    "action_en": "two armored warriors face each other while people watch from the walls",
+    "mood_en": "duel",
+    "source_en": "two armored warriors face each other while people watch from the walls",
+    "characters_present": [
+     "Achilles",
+     "Hector"
+    ],
+    "spoken_fa": "Achilles با Agamemnon آشتی کرد و به میدان برگشت. بسیاری از دشمنان را کشت تا آنجا که رودِ کنارِ شهر هم از خشمِ او طغیان کرد. مردمِ تروا پشتِ دیوارها پناه گرفتند، اما Hector بیرونِ دروازه ماند. پدر و مادرش از بالای برج التماس می‌کردند برگردد. وقتی Achilles نزدیک شد، ترس بر او چیره شد و سه بار دورِ شهر دوید. او می‌دانست در داخلِ شهر سرزنشش خواهند کرد که زودتر سپاه را عقب نکشیده است.",
+    "beats": [
+     "Achilles با Agamemnon آشتی کرد و به میدان برگشت. بسیاری از دشمنان را کشت تا آنجا که رودِ کنارِ شهر هم از خشمِ او طغیان کرد. مردمِ تروا پشتِ دیوارها پناه گرفتند،",
+     "اما Hector بیرونِ دروازه ماند.",
+     "پدر و مادرش از بالای برج التماس می‌کردند برگردد. وقتی Achilles نزدیک شد، ترس بر او چیره شد و سه بار دورِ شهر دوید. او می‌دانست در داخلِ شهر سرزنشش خواهند کرد که زودتر سپاه را عقب نکشیده است."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Achilles storms across a swelling river bank in shining armor",
+      "location": "river bank below Troy with high churning water",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "charges forward with the great shield and spear"
+      },
+      "emotion_en": "Achilles: raging eyes, clenched teeth",
+      "others": [
+       "Trojan soldiers scrambling up the far bank"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles storms across a swelling river bank in shining armor. Achilles charges forward with the great shield and spear. Trojan soldiers scrambling up the far bank. a river rising in huge foaming waves. Place: river bank below Troy with high churning water. Feelings: Achilles: raging eyes, clenched teeth.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Hector stands alone outside the closed city gate",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Hector"
+      ],
+      "roles": {
+       "Hector": "stands with spear and shield, back to the gate, looking ahead"
+      },
+      "emotion_en": "Hector: fearful but steady eyes",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector stands alone outside the closed city gate. Hector stands with spear and shield, back to the gate, looking ahead. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: fearful but steady eyes.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "Hector runs along the city wall while Achilles chases him and his parents reach down from the tower",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Hector",
+       "Achilles"
+      ],
+      "roles": {
+       "Hector": "runs, looking back over his shoulder",
+       "Achilles": "runs after him with his spear"
+      },
+      "emotion_en": "Hector: fear; Achilles: fury",
+      "others": [
+       "an old king and old queen leaning from the tower with outstretched hands"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector runs along the city wall while Achilles chases him and his parents reach down from the tower. Hector runs, looking back over his shoulder. Achilles runs after him with his spear. an old king and old queen leaning from the tower with outstretched hands. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Hector: fear; Achilles: fury.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "chases",
+       "receiver": "Hector",
+       "object": "spear",
+       "place": "around the walls of Troy",
+       "result": "they circle the city"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "سرانجام Hector ایستاد و جنگید. پیشنهاد کرد هر کس پیروز شد، پیکرِ دیگری را به خانواده‌اش برگرداند، اما Achilles نپذیرفت. نیزهٔ Achilles به گلویش نشست. Hector در دمِ آخر دوباره خواست پیکرش را به پدرش بدهند و هشدار داد که مرگِ Achilles هم دور نیست. Achilles پیکر را به ارابه بست و پیشِ چشمِ اهلِ شهر روی خاک کشید. فرار و تعقیب تا وقتی ادامه داشت که الهه‌ای در لباسِ برادرش او را فریب داد و به ایستادن واداشت.",
+    "setting_en": "the plain before the walls at sunset",
+    "action_en": "a fallen warrior in armor lies as the victor stands with spear",
+    "mood_en": "grim",
+    "source_en": "a fallen warrior in armor lies as the victor stands with spear",
+    "characters_present": [
+     "Achilles",
+     "Hector"
+    ],
+    "spoken_fa": "سرانجام Hector ایستاد و جنگید. پیشنهاد کرد هر کس پیروز شد، پیکرِ دیگری را به خانواده‌اش برگرداند، اما Achilles نپذیرفت. نیزهٔ Achilles به گلویش نشست. Hector در دمِ آخر دوباره خواست پیکرش را به پدرش بدهند و هشدار داد که مرگِ Achilles هم دور نیست. Achilles پیکر را به ارابه بست و پیشِ چشمِ اهلِ شهر روی خاک کشید. فرار و تعقیب تا وقتی ادامه داشت که الهه‌ای در لباسِ برادرش او را فریب داد و به ایستادن واداشت.",
+    "beats": [
+     "سرانجام Hector ایستاد و جنگید. پیشنهاد کرد هر کس پیروز شد، پیکرِ دیگری را به خانواده‌اش برگرداند، اما Achilles نپذیرفت. نیزهٔ Achilles به گلویش نشست.",
+     "Hector در دمِ آخر دوباره خواست پیکرش را به پدرش بدهند و هشدار داد که مرگِ Achilles هم دور نیست. Achilles پیکر را به ارابه بست و پیشِ چشمِ اهلِ شهر روی خاک کشید. فرار و تعقیب تا وقتی ادامه داشت که الهه‌ای در لباسِ برادرش او را فریب داد و به ایستادن واداشت."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Hector and Achilles face each other with spears before the walls",
+      "location": "plain before the walls at sunset",
+      "characters_present": [
+       "Hector",
+       "Achilles"
+      ],
+      "roles": {
+       "Hector": "raises an open hand as he offers an agreement",
+       "Achilles": "leans forward gripping his spear and shakes his head"
+      },
+      "emotion_en": "Hector: earnest face; Achilles: merciless stare",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Hector and Achilles face each other with spears before the walls. Hector raises an open hand as he offers an agreement. Achilles leans forward gripping his spear and shakes his head. Place: plain before the walls at sunset. Feelings: Hector: earnest face; Achilles: merciless stare.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "refuses the agreement",
+       "receiver": "Hector",
+       "object": "spears",
+       "place": "plain before Troy",
+       "result": "the duel begins"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Achilles drives his chariot away past the walls in a cloud of dust while the city watches",
+      "location": "plain before the walls at sunset",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "stands in the chariot holding the reins, looking back coldly"
+      },
+      "emotion_en": "Achilles: hard empty eyes",
+      "others": [
+       "grieving townspeople on top of the far walls"
+      ],
+      "creatures_en": [
+       "two dark horses pulling a war chariot"
+      ],
+      "visual_en": "Medium shot. Achilles drives his chariot away past the walls in a cloud of dust while the city watches. Achilles stands in the chariot holding the reins, looking back coldly. grieving townspeople on top of the far walls. two dark horses pulling a war chariot. Place: plain before the walls at sunset. Feelings: Achilles: hard empty eyes.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Achilles برای Patroclus مراسمی باشکوه برگزار کرد و مسابقه‌هایی به یادش ترتیب داد. اما آرام نشد. هر صبح پیکرِ Hector را دورِ گورِ دوستش می‌کشید. خدایان از این بی‌رحمی ناخشنود شدند و تصمیم گرفتند پیکر باید به خانواده برگردد. پدر و مادر و همسرش از بالای دیوار این صحنه را دیدند و شیونشان شهر را پر کرد.",
+    "setting_en": "a funeral pyre beside the sea at night",
+    "action_en": "the warrior stands silently before tall flames",
+    "mood_en": "mourning",
+    "source_en": "the warrior stands silently before tall flames",
+    "characters_present": [
+     "Achilles"
+    ],
+    "spoken_fa": "Achilles برای Patroclus مراسمی باشکوه برگزار کرد و مسابقه‌هایی به یادش ترتیب داد. اما آرام نشد. هر صبح پیکرِ Hector را دورِ گورِ دوستش می‌کشید. خدایان از این بی‌رحمی ناخشنود شدند و تصمیم گرفتند پیکر باید به خانواده برگردد. پدر و مادر و همسرش از بالای دیوار این صحنه را دیدند و شیونشان شهر را پر کرد.",
+    "beats": [
+     "Achilles برای Patroclus مراسمی باشکوه برگزار کرد و مسابقه‌هایی به یادش ترتیب داد. اما آرام نشد. هر صبح پیکرِ Hector را دورِ گورِ دوستش می‌کشید.",
+     "خدایان از",
+     "این بی‌رحمی ناخشنود شدند و تصمیم گرفتند پیکر باید به خانواده برگردد. پدر و مادر و همسرش از بالای دیوار این صحنه را دیدند و شیونشان شهر را پر کرد."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "a tall funeral fire burns for Patroclus while Achilles stands before it",
+      "location": "lonely rocky beach beside a gray sea",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "stands with a cut lock of hair in his hand, head bowed"
+      },
+      "emotion_en": "Achilles: hollow grieving eyes",
+      "others": [
+       "mourning Greek soldiers holding spears"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. a tall funeral fire burns for Patroclus while Achilles stands before it. Achilles stands with a cut lock of hair in his hand, head bowed. mourning Greek soldiers holding spears. a tall wooden funeral pyre with high flames. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: hollow grieving eyes.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles",
+       "action": "mourns",
+       "receiver": "Patroclus",
+       "object": "lock of hair",
+       "place": "beach at night",
+       "result": "the pyre burns"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Achilles stands beside a chariot by a burial mound at dawn",
+      "location": "lonely rocky beach beside a gray sea",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "holds the reins and stares at a stone topped mound"
+      },
+      "emotion_en": "Achilles: bitter sleepless face",
+      "others": [],
+      "creatures_en": [
+       "a war chariot with two horses"
+      ],
+      "visual_en": "Medium shot. Achilles stands beside a chariot by a burial mound at dawn. Achilles holds the reins and stares at a stone topped mound. a war chariot with two horses. a burial mound with a standing stone. Place: lonely rocky beach beside a gray sea. Feelings: Achilles: bitter sleepless face.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     },
+     {
+      "event_en": "the old parents and the wife of Hector weep on the city wall",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Priam",
+       "Andromache"
+      ],
+      "roles": {
+       "Priam": "grips the parapet and looks into the distance",
+       "Andromache": "covers her mouth with one hand"
+      },
+      "emotion_en": "Priam: broken grief; Andromache: tears",
+      "others": [
+       "an old queen in a dark veil with raised arms"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. the old parents and the wife of Hector weep on the city wall. Priam grips the parapet and looks into the distance. Andromache covers her mouth with one hand. an old queen in a dark veil with raised arms. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: broken grief; Andromache: tears.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "شبی Priam، پادشاهِ سالخوردهٔ تروا، با راهنماییِ خدای هرمس، پنهانی به خیمهٔ Achilles آمد. زانو زد و دست‌هایی را بوسید که پسرانش را کشته بود. گفت پدرِ خودت را به یاد بیاور. Achilles به یادِ پدرِ پیرش گریست و پیرمرد برای پسرش گریه کرد. دو دشمن کنارِ هم سوگوار شدند. Achilles پیکر را داد و برای خاکسپاری مهلتِ آتش‌بس گذاشت. شب‌ها خوابِ دوستش را می‌دید که از او می‌خواست زودتر به خاک سپرده شود.",
+    "setting_en": "inside a warrior's tent by lamplight",
+    "action_en": "an old king kneels and kisses the hands of the young warrior",
+    "mood_en": "profound",
+    "source_en": "an old king kneels and kisses the hands of the young warrior",
+    "characters_present": [
+     "Priam",
+     "Achilles"
+    ],
+    "spoken_fa": "شبی Priam، پادشاهِ سالخوردهٔ تروا، با راهنماییِ خدای هرمس، پنهانی به خیمهٔ Achilles آمد. زانو زد و دست‌هایی را بوسید که پسرانش را کشته بود. گفت پدرِ خودت را به یاد بیاور. Achilles به یادِ پدرِ پیرش گریست و پیرمرد برای پسرش گریه کرد. دو دشمن کنارِ هم سوگوار شدند. Achilles پیکر را داد و برای خاکسپاری مهلتِ آتش‌بس گذاشت. شب‌ها خوابِ دوستش را می‌دید که از او می‌خواست زودتر به خاک سپرده شود.",
+    "beats": [
+     "شبی Priam، پادشاهِ سالخوردهٔ تروا، با راهنماییِ خدای هرمس، پنهانی به خیمهٔ Achilles آمد. زانو زد و دست‌هایی را بوسید که پسرانش را کشته بود. گفت پدرِ خودت را به یاد بیاور.",
+     "Achilles به یادِ پدرِ پیرش گریست و پیرمرد برای پسرش گریه کرد. دو دشمن کنارِ هم سوگوار شدند. Achilles پیکر را داد و برای خاکسپاری مهلتِ آتش‌بس گذاشت. شب‌ها خوابِ دوستش را می‌دید که از او می‌خواست زودتر به خاک سپرده شود."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "old king Priam kneels and kisses the hand of Achilles by lamplight",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Priam",
+       "Achilles"
+      ],
+      "roles": {
+       "Priam": "kneels and holds the young man's hand to his lips",
+       "Achilles": "sits and looks down, startled"
+      },
+      "emotion_en": "Priam: pleading tearful face; Achilles: moved astonished eyes",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. old king Priam kneels and kisses the hand of Achilles by lamplight. Priam kneels and holds the young man's hand to his lips. Achilles sits and looks down, startled. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Priam: pleading tearful face; Achilles: moved astonished eyes.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Priam",
+       "action": "kneels and kisses the hand",
+       "receiver": "Achilles",
+       "object": "his hand",
+       "place": "tent at night",
+       "result": "Achilles is moved"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "Achilles and Priam weep side by side",
+      "location": "inside a large warrior tent with a bronze oil lamp and fur rugs",
+      "characters_present": [
+       "Achilles",
+       "Priam"
+      ],
+      "roles": {
+       "Achilles": "covers his eyes with one hand",
+       "Priam": "bows his head and weeps"
+      },
+      "emotion_en": "Achilles: tears, softened mouth; Priam: deep sorrow",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles and Priam weep side by side. Achilles covers his eyes with one hand. Priam bows his head and weeps. Place: inside a large warrior tent with a bronze oil lamp and fur rugs. Feelings: Achilles: tears, softened mouth; Priam: deep sorrow.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Achilles and Priam",
+       "action": "weep together",
+       "receiver": "each other",
+       "object": "oil lamp",
+       "place": "tent",
+       "result": "two enemies share grief"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Priam پیکر را به تروا برد. آندروماخه، مادرِ Hector و حتی هلن بر او مویه کردند. مردم نُه روز هیزم آوردند و سپس پیکرِ مدافعِ شهرشان را به آتش سپردند و استخوان‌هایش را در خاک نهادند. داستان با این خاکسپاری پایان می‌یابد، در حالی که سایهٔ سقوطِ تروا بر همه سنگینی می‌کند. Priam جانش را در دست گرفته بود، اما عشقِ پدری از ترس بزرگ‌تر بود.",
+    "setting_en": "the city of Troy with a great funeral pyre",
+    "action_en": "women weep around the bier as the old king looks on",
+    "mood_en": "solemn",
+    "source_en": "women weep around the bier as the old king looks on",
+    "characters_present": [
+     "Priam"
+    ],
+    "spoken_fa": "Priam پیکر را به تروا برد. آندروماخه، مادرِ Hector و حتی هلن بر او مویه کردند. مردم نُه روز هیزم آوردند و سپس پیکرِ مدافعِ شهرشان را به آتش سپردند و استخوان‌هایش را در خاک نهادند. داستان با این خاکسپاری پایان می‌یابد، در حالی که سایهٔ سقوطِ تروا بر همه سنگینی می‌کند. Priam جانش را در دست گرفته بود، اما عشقِ پدری از ترس بزرگ‌تر بود.",
+    "beats": [
+     "Priam پیکر را به تروا برد. آندروماخه، مادرِ Hector و حتی هلن بر او مویه کردند. مردم نُه روز هیزم آوردند و سپس پیکرِ مدافعِ شهرشان را به آتش سپردند و استخوان‌هایش را در خاک نهادند.",
+     "داستان با این خاکسپاری پایان می‌یابد، در حالی که سایهٔ سقوطِ تروا بر همه سنگینی می‌کند. Priam جانش را در دست گرفته بود، اما عشقِ پدری از ترس بزرگ‌تر بود."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "the people of Troy mourn as the king brings his son home on a wagon",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Priam",
+       "Andromache"
+      ],
+      "roles": {
+       "Priam": "walks beside a covered wagon with his hand on its side",
+       "Andromache": "stands weeping at the gate"
+      },
+      "emotion_en": "Priam: exhausted grief; Andromache: despair",
+      "others": [
+       "townspeople with bowed heads"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. the people of Troy mourn as the king brings his son home on a wagon. Priam walks beside a covered wagon with his hand on its side. Andromache stands weeping at the gate. townspeople with bowed heads. a mule wagon carrying a long shape covered by a fine embroidered cloth. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: exhausted grief; Andromache: despair.",
+      "heart_event": true,
+      "event_card": {
+       "doers": "Priam",
+       "action": "brings home",
+       "receiver": "the people of Troy",
+       "object": "wagon",
+       "place": "city gate",
+       "result": "the city mourns"
+      },
+      "kind": "event",
+      "must_show": [],
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": ""
+     },
+     {
+      "event_en": "a great funeral fire burns before the walls while the old king watches",
+      "location": "high stone walls and gate of Troy above a dusty plain",
+      "characters_present": [
+       "Priam"
+      ],
+      "roles": {
+       "Priam": "stands holding a staff and watches the flames"
+      },
+      "emotion_en": "Priam: quiet brave sorrow",
+      "others": [
+       "mourners placing branches on the wood"
+      ],
+      "creatures_en": [],
+      "visual_en": "Medium shot. a great funeral fire burns before the walls while the old king watches. Priam stands holding a staff and watches the flames. mourners placing branches on the wood. a tall funeral pyre with rising smoke. Place: high stone walls and gate of Troy above a dusty plain. Feelings: Priam: quiet brave sorrow.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "analysis",
+    "narration_fa": "Homer شکوهِ جنگ را در کنارِ بهای تلخش نشان می‌دهد. غرور می‌تواند دوستان را بی‌دفاع بگذارد. و اندوهِ پدری پیر، دلی را نرم می‌کند که هیچ گنجی نرمش نکرد. دشمن هم خانواده‌ای دارد. برای چند روز، جنگ خاموش شد و دو طرف تنها به سوگ نشستند.",
+    "setting_en": "",
+    "action_en": "an old bronze helmet on a stone table",
+    "mood_en": "a quiet hall by the sea",
+    "source_en": "an old bronze helmet on a stone table",
+    "characters_present": [],
+    "spoken_fa": "Homer شکوهِ جنگ را در کنارِ بهای تلخش نشان می‌دهد. غرور می‌تواند دوستان را بی‌دفاع بگذارد. و اندوهِ پدری پیر، دلی را نرم می‌کند که هیچ گنجی نرمش نکرد. دشمن هم خانواده‌ای دارد. برای چند روز، جنگ خاموش شد و دو طرف تنها به سوگ نشستند.",
+    "beats": [
+     "Homer شکوهِ جنگ را در کنارِ بهای تلخش نشان می‌دهد. غرور می‌تواند دوستان را بی‌دفاع بگذارد. و اندوهِ پدری پیر، دلی را نرم می‌کند که هیچ گنجی نرمش نکرد. دشمن هم خانواده‌ای دارد. برای چند روز، جنگ خاموش شد و دو طرف تنها به سوگ نشستند."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "an old bronze helmet rests on a stone table while two families mourn apart",
+      "location": "quiet stone hall open to the sea",
+      "characters_present": [
+       "Priam"
+      ],
+      "roles": {
+       "Priam": "sits with bowed head beside the table"
+      },
+      "emotion_en": "Priam: thoughtful sorrow",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. an old bronze helmet rests on a stone table while two families mourn apart. Priam sits with bowed head beside the table. a dented bronze helmet with a horsehair crest on a stone table. Place: quiet stone hall open to the sea. Feelings: Priam: thoughtful sorrow.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   },
+   {
+    "part": "wrap",
+    "narration_fa": "در جمع‌بندی، این کتاب می‌گوید خشم دیر یا زود از صاحبش تاوان می‌خواهد. دلسوزی بزرگ‌تر از پیروزی است. انسانیت را نباید گم کرد.",
+    "setting_en": "",
+    "action_en": "two cups on a wooden table by lamplight",
+    "mood_en": "a tent at dawn",
+    "source_en": "two cups on a wooden table by lamplight",
+    "characters_present": [],
+    "spoken_fa": "در جمع‌بندی، این کتاب می‌گوید خشم دیر یا زود از صاحبش تاوان می‌خواهد. دلسوزی بزرگ‌تر از پیروزی است. انسانیت را نباید گم کرد.",
+    "beats": [
+     "در جمع‌بندی، این کتاب می‌گوید خشم دیر یا زود از صاحبش تاوان می‌خواهد. دلسوزی بزرگ‌تر از پیروزی است. انسانیت را نباید گم کرد."
+    ],
+    "beat_visuals": [
+     {
+      "event_en": "Achilles lays down his spear and sits quietly at dawn",
+      "location": "tent door facing the sea at dawn",
+      "characters_present": [
+       "Achilles"
+      ],
+      "roles": {
+       "Achilles": "sets his spear on the ground and looks at the rising sun"
+      },
+      "emotion_en": "Achilles: calm humbled eyes",
+      "others": [],
+      "creatures_en": [],
+      "visual_en": "Medium shot. Achilles lays down his spear and sits quietly at dawn. Achilles sets his spear on the ground and looks at the rising sun. Place: tent door facing the sea at dawn. Feelings: Achilles: calm humbled eyes.",
+      "kind": "event",
+      "must_show": [],
+      "event_card": {},
+      "people_en": "",
+      "gentle_en": "",
+      "time_en": "",
+      "heart_event": false
+     }
+    ]
+   }
+  ],
+  "characters": [
+   {
+    "name": "Achilles",
+    "look_en": "tall powerful warrior of twenty eight, golden bronze skin, long fair hair, piercing gray eyes, sharp cheekbones, bronze breastplate over a short white tunic and a deep red cloak"
+   },
+   {
+    "name": "Hector",
+    "look_en": "strong broad shouldered prince of thirty two, olive skin, dark curly hair, short black beard, warm brown eyes, bronze armor with a tall horsehair crested helmet and a dark blue cloak"
+   },
+   {
+    "name": "Agamemnon",
+    "look_en": "heavy imposing king of forty five, ruddy face, thick dark beard with gray, proud small eyes, golden circlet, purple robe over ornate bronze armor"
+   },
+   {
+    "name": "Patroclus",
+    "look_en": "slender warrior of twenty six, tanned skin, short chestnut hair, gentle hazel eyes, clean shaven, plain bronze armor over an ochre tunic"
+   },
+   {
+    "name": "Priam",
+    "look_en": "old king of seventy, long white hair and white beard, frail shoulders, sad deep eyes, simple gray wool cloak over a gold trimmed robe"
+   },
+   {
+    "name": "Thetis",
+    "look_en": "graceful sea goddess, ageless woman of about thirty five, very long wavy silver hair, pale skin, large sea gray eyes, flowing layered thin gown with a shell clasp"
+   },
+   {
+    "name": "Andromache",
+    "look_en": "young noble woman of twenty five, oval face, black hair braided under a thin veil, large dark eyes, long cream colored dress with an embroidered border"
+   }
+  ],
+  "era_en": "ancient Greece and Troy, bronze age",
+  "polished": true,
+  "manual": true,
+  "second_opinion": true,
+  "analysis_done": true,
+  "proofread": true,
+  "hook": "یک بی‌احترامی می‌تواند مردی را چنان خشمگین کند که دوستانش را تنها بگذارد. اگر همین غرور جانِ عزیزترین دوستت را بگیرد، خودت را چطور می‌بخشی؟",
+  "visual_version": 32,
+  "story_defers": 0
+ },
+ "attempts": 0,
+ "version": 26,
+ "date": "2026-12-29",
+ "prep_done_date": "2026-12-29"
+}
