@@ -1,0 +1,179 @@
+{
+ "title_en": "Sanditon",
+ "era": "English seaside, eighteen tens",
+ "question": "مردی همهٔ دارایی و امیدش را پای روستایی ساحلی ریخته تا آن را به شهری پررونق تبدیل کند. آیا شور و خیال برای ساختنِ آینده کافی است، یا عقل هم لازم است؟",
+ "characters": [
+  {
+   "name": "Charlotte",
+   "look_en": "sensible young woman of twenty two, brown hair under a straw bonnet, calm observant eyes, simple white muslin dress"
+  },
+  {
+   "name": "Parker",
+   "look_en": "cheerful eager gentleman of thirty five, fair hair, bright restless eyes, blue tailcoat"
+  },
+  {
+   "name": "Lady Denham",
+   "look_en": "stout rich widow of seventy, sharp eyes, lace cap, heavy dark silk gown"
+  },
+  {
+   "name": "Sidney",
+   "look_en": "confident young man of twenty seven, dark hair, amused smile, fashionable green coat"
+  },
+  {
+   "name": "Sir Edward",
+   "look_en": "handsome self satisfied young man of twenty five, curled hair, theatrical gestures, fine waistcoat"
+  },
+  {
+   "name": "Clara",
+   "look_en": "beautiful quiet young woman of twenty, pale gold hair, downcast blue eyes, modest gray dress"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "کالسکهٔ Parker و همسرش در جاده‌ای ناهموار واژگون شد و پای مرد پیچ خورد. آن‌ها دنبالِ پزشکی می‌گشتند که فکر می‌کردند در آن دهکده زندگی می‌کند، اما نشانی را اشتباه آمده بودند. خانوادهٔ Heywood که همان نزدیکی مزرعه داشتند، به کمکشان آمدند و دو هفته از آنان پذیرایی کردند. Parker در این مدت از چیزی جز دهکدهٔ ساحلیِ خود، سندیتون، حرف نمی‌زد. به چشمِ او آنجا بهترین هوای انگلستان را داشت و به‌زودی مشهور می‌شد. او چنان با شور از آنجا می‌گفت که شنونده خیال می‌کرد سخن از شهری بزرگ و پرآوازه است. همسرش آرام و خوش‌خلق بود و هر چه او می‌گفت، بی‌چون‌وچرا تأیید می‌کرد.",
+   "who": [
+    "Parker"
+   ],
+   "setting": "a rough country lane with an overturned carriage",
+   "action": "a gentleman limps from a tipped carriage",
+   "mood": "surprise"
+  },
+  {
+   "part": "story",
+   "fa": "هنگامِ رفتن، Parker برای قدردانی خواست یکی از دخترانِ خانواده را مهمان کند. Charlotte، دخترِ بزرگِ خانه، دختری بیست‌ودوساله، آرام و تیزبین، همراهشان شد. او تا آن روز از خانهٔ پدری دور نرفته بود و کنجکاو بود دنیا را ببیند. در راه، Parker از دو شریکِ بزرگِ طرحش گفت: خودش و Lady Denham، بیوه‌ای ثروتمند. او از خانهٔ قدیمیِ خود در درّه‌ای پناه‌دار دل کنده و عمارتی تازه روی تپه‌ای بادگیر ساخته بود، و با افتخار آن را پیشرفت می‌نامید. پدرش به او سفارش کرد مراقبِ خرج‌هایش باشد و هر زرق‌وبرقی را باور نکند. خواهرها و برادرهای کوچک‌ترش جلوی در ایستاده بودند و برایش دست تکان می‌دادند.",
+   "who": [
+    "Parker",
+    "Charlotte"
+   ],
+   "setting": "a farmhouse door with a repaired carriage",
+   "action": "a young woman climbs into a carriage waving to her family",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "سندیتون دهکده‌ای کوچک بود با چند خانهٔ نو، مغازه‌هایی که هنوز مشتری نداشتند و تابلوهای اجاره بر پنجره‌ها. Parker هر نشانهٔ کوچکی را مژدهٔ رونق می‌دانست؛ حتی دیدنِ یک کالسکهٔ غریبه او را به وجد می‌آورد. Charlotte از پنجره‌اش دریا را تماشا می‌کرد و از تازگیِ آنجا لذت می‌برد. با این حال می‌دید که خیالِ میزبان بسیار بزرگ‌تر از چیزی است که جلوی چشم است و نگران بود سرمایه‌اش بر باد رود. مغازه‌دارها هم مثلِ او چشم‌به‌راهِ تابستان و مسافرانِ تازه بودند. صدای موج‌ها و بوی نمک برای دختری که همیشه در مزرعه بوده، تازه و دل‌انگیز بود.",
+   "who": [
+    "Charlotte"
+   ],
+   "setting": "a small seaside village with new houses and bathing machines",
+   "action": "a young woman looks over a bay from a window",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "Lady Denham دو بار ازدواج کرده بود؛ از شوهرِ اول ثروت و از دومی لقب داشت. خویشاوندانِ هر دو شوهر چشم به ارثش دوخته بودند. او زنی خسیس و زیرک بود که حتی از فکرِ آمدنِ مهمانان به خانه‌اش بیم داشت. رونقِ دهکده را می‌خواست، اما فقط اگر سودش به جیبِ خودش برود و قیمت‌ها بالا نرود. Charlotte در همان گفت‌وگوی اول فهمید پشتِ ظاهرِ سخاوتمندِ او، حسابگریِ سردی پنهان است. هر کس به امیدِ سهمی از ارث دورش می‌چرخید و او این را خوب می‌دانست. گاهی مهربان می‌نمود و دمی بعد بر سرِ مبلغی ناچیز چانه می‌زد.",
+   "who": [
+    "Lady Denham",
+    "Charlotte"
+   ],
+   "setting": "a drawing room with heavy furniture",
+   "action": "an old widow speaks sharply to a young guest",
+   "mood": "shrewd"
+  },
+  {
+   "part": "story",
+   "fa": "در خانهٔ او Clara Brereton زندگی می‌کرد، خویشاوندی تنگدست و زیبا. همه می‌دانستند ماندنش به مهرِ بانوی پیر بسته است. Clara آرام، مؤدب و خوددار بود و کارهای کوچک را بی‌شکایت انجام می‌داد. Charlotte که رمان خوانده بود، در نگاهِ اول او را قهرمانِ قصه‌ای غم‌انگیز دید. بعد به خود خندید و سعی کرد واقع‌بین باشد. دختر شاید فقط راهی می‌جست تا آینده‌اش را نجات دهد و در این خانه جای پایی داشته باشد. Charlotte کنجکاو شد بداند این دختر در دل چه آرزویی دارد و تا چه اندازه در رنج است. بانوی پیر هم از داشتنِ همدمی بی‌آزار و کم‌خرج خشنود به نظر می‌رسید.",
+   "who": [
+    "Clara",
+    "Lady Denham"
+   ],
+   "setting": "a garden path beside a manor",
+   "action": "a quiet young woman follows an old lady carrying her shawl",
+   "mood": "delicate"
+  },
+  {
+   "part": "story",
+   "fa": "Sir Edward Denham برادرزادهٔ شوهرِ دومِ بانو بود، جوانی خوش‌چهره با لقب و درآمدی اندک. او شعر نقل می‌کرد، واژه‌های دشوار به کار می‌برد و خود را دلربایی خطرناک می‌پنداشت، چون رمان‌های عاشقانه را بد فهمیده بود. ابتدا Charlotte از خوش‌زبانی‌اش خوشش آمد، اما خیلی زود دید حرف‌هایش پر از آشفتگی است. او می‌خواست دلِ Clara را به دست آورد، همان دختری که رقیبش در ارث بود. از قهرمانانِ شرورِ رمان‌ها چنان با ستایش سخن می‌گفت که شنونده خنده‌اش می‌گرفت. هرچه بیشتر حرف می‌زد، کمتر معلوم می‌شد چه می‌خواهد بگوید.",
+   "who": [
+    "Sir Edward",
+    "Charlotte"
+   ],
+   "setting": "a seaside terrace with iron chairs",
+   "action": "a young man recites poetry with dramatic gestures",
+   "mood": "amused"
+  },
+  {
+   "part": "story",
+   "fa": "دو خواهر و یک برادرِ Parker هم به سندیتون آمدند. آن‌ها خود را سخت بیمار می‌دانستند و از داروها و درمان‌های عجیبشان با شوق حرف می‌زدند، در حالی که پر از انرژی بودند و مدام برای دیگران برنامه می‌چیدند. Diana، خواهرِ بزرگ‌تر، خبر آورد که دو گروهِ بزرگ قرار است خانه اجاره کنند. معلوم شد هر دو خبر دربارهٔ یک گروهِ کوچک است. برادرِ کوچک‌تر، Arthur، هم زیرِ پتو می‌نشست و نانِ پرکره می‌خورد. Charlotte با خود فکر کرد بیماریِ واقعی آن‌ها شاید بیکاری و خیال‌پردازی باشد. از صبح تا شب در رفت‌وآمد بودند و همان‌جا از ناتوانیِ خود می‌نالیدند.",
+   "who": [
+    "Parker",
+    "Charlotte"
+   ],
+   "setting": "a sitting room crowded with medicine bottles",
+   "action": "an eager gentleman reads a long letter aloud",
+   "mood": "comic"
+  },
+  {
+   "part": "story",
+   "fa": "Charlotte روزها در کتابخانه و کنارِ ساحل می‌گشت و آدم‌ها را تماشا می‌کرد. دفترِ نام‌نویسیِ کتابخانه تقریباً خالی بود و فروشنده امیدوار بود تازه‌واردان زیاد شوند. او می‌دید هر کس در این دهکده چیزی می‌فروشد: یکی هوا، یکی سلامتی، یکی لقب. با خود می‌گفت مردم وقتی سود را می‌بینند، عیب‌ها را نمی‌بینند. این نگاهِ آرام، او را از فریبِ هیجانِ میزبانش دور نگه می‌داشت. حتی خودش وسوسه شد چیزی بخرد که لازم نداشت و زود از آن دست کشید. بادِ دریا پرده‌های خانه‌های خالی را تکان می‌داد.",
+   "who": [
+    "Charlotte"
+   ],
+   "setting": "a lending library with shelves and trinkets",
+   "action": "a young woman looks at a subscription book with few names",
+   "mood": "observant"
+  },
+  {
+   "part": "story",
+   "fa": "صبحی مه‌آلود، هنگامِ رفتن به خانهٔ Lady Denham، از لای پرچین Sir Edward و Clara را دید که روی نیمکتی پنهانی سر در گوشِ هم داشتند. Charlotte فوراً راهش را کج کرد. حیرت کرد که دختری چنان محتاط تن به دیداری پنهانی داده است. حدس زد در این رابطه عشقِ چندانی نیست و هر دو حسابِ سود و زیانِ خود را دارند. دید داوریِ شتاب‌زده دربارهٔ آدم‌ها چقدر آسان است. از آن پس با احتیاطِ بیشتری به رفتارِ هر دو نگاه می‌کرد و چیزی به کسی نگفت. مه آن‌ها را از دیگران پنهان کرده بود، اما از چشمِ تیزِ او نه.",
+   "who": [
+    "Charlotte",
+    "Clara",
+    "Sir Edward"
+   ],
+   "setting": "a misty garden bench behind hedges",
+   "action": "a young woman glimpses two people whispering on a bench",
+   "mood": "secret"
+  },
+  {
+   "part": "story",
+   "fa": "در همین روزها Sidney، برادرِ دیگرِ Parker، با درشکه‌ای سبک از راه رسید. جوانی خوش‌قیافه، شوخ و دنیادیده بود که خواهر و برادرِ خود را بابتِ بیماری‌های خیالی دست می‌انداخت. قرار بود دو دوستش هم بیایند. حضورش دهکده را زنده کرد. Charlotte که به آدم‌های عجیبِ آنجا عادت کرده بود، در او کسی دید که مانندِ خودش می‌توانست ماجرا را از بیرون تماشا کند و لبخند بزند. او برادرِ بزرگش را دوست داشت، ولی رؤیاهایش را چندان جدی نمی‌گرفت. گفت خودش قصد دارد چند روزی بماند و ببیند این شهرِ تازه چه دارد.",
+   "who": [
+    "Sidney",
+    "Charlotte"
+   ],
+   "setting": "a sunny road with a light open carriage",
+   "action": "a smiling young man leans from a carriage to greet",
+   "mood": "lively"
+  },
+  {
+   "part": "story",
+   "fa": "کمی بعد بزرگانِ دهکده به دیدارِ عمارتِ Lady Denham رفتند و گفت‌وگو دربارهٔ مهمانانِ تازه بالا گرفت. بانو نگرانِ خرج بود و Parker در رؤیای رونق. در همین جا دست‌نوشتهٔ نویسنده قطع می‌شود. Jane Austen این رمان را در آخرین ماه‌های زندگی‌اش می‌نوشت و بیماری نگذاشت تمامش کند. هیچ‌کس با یقین نمی‌داند سرنوشتِ Charlotte، Sidney یا طرحِ بزرگِ سندیتون قرار بود چه شود. در آن تالار، تصویرِ شوهرِ درگذشته کوچک و در گوشه‌ای آویخته بود، گویی فراموش شده است. هیچ‌کس نمی‌دانست بانو سرانجام دارایی‌اش را به چه کسی خواهد بخشید.",
+   "who": [
+    "Lady Denham",
+    "Parker"
+   ],
+   "setting": "a manor entrance with a gate",
+   "action": "a group walks toward a great house",
+   "mood": "expectant"
+  },
+  {
+   "part": "story",
+   "fa": "آنچه از کتاب مانده، تنها آغازِ داستان است، اما آغازی پرجنب‌وجوش. شخصیت‌ها معرفی شده‌اند، رقابت بر سرِ ارث شکل گرفته و سرمایه‌ای در خطر است. خواننده می‌تواند حدس بزند که هیجانِ Parker با دشواری روبه‌رو می‌شود و Charlotte باید بارِ دیگر میانِ خیال و عقل داوری کند. بسیاری از نویسندگانِ بعدی کوشیده‌اند پایانی برایش بسازند، ولی پایانِ واقعی همچنان ناگفته مانده است. داستان درست وقتی می‌ایستد که همهٔ مهره‌ها چیده شده و بازی تازه می‌خواهد آغاز شود. گویی نویسنده قلم را لحظه‌ای زمین گذاشته و دیگر برنگشته است.",
+   "who": [
+    "Charlotte"
+   ],
+   "setting": "a quiet beach at dusk",
+   "action": "a young woman stands looking at the horizon",
+   "mood": "open"
+  },
+  {
+   "part": "analysis",
+   "fa": "Jane Austen در واپسین نوشته‌اش از خانه‌های اشرافی فاصله می‌گیرد و دهکده‌ای را نشان می‌دهد که می‌خواهد کالا شود. با طنز از سوداگری و بیماری‌های خیالی می‌گوید، با اینکه خودش سخت بیمار بود.",
+   "who": [],
+   "setting": "a desk with an unfinished manuscript and quill",
+   "action": "a quill beside an unfinished page",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این اثر می‌گوید شور بی‌حسابگری خطرناک است. و گاهی آدمِ آرامِ گوشهٔ اتاق، روشن‌تر از همه می‌بیند.",
+   "who": [],
+   "setting": "an unfinished page on a wooden table",
+   "action": "a blank half page in soft light",
+   "mood": "calm"
+  }
+ ],
+ "title_fa": "سندیتون"
+}

@@ -1,0 +1,177 @@
+{
+ "title_en": "Lady Susan",
+ "era": "English country houses, seventeen nineties",
+ "question": "بیوه‌ای زیبا و خوش‌زبان می‌تواند هر کسی را باور کند که بی‌گناه است. اگر با چنین آدمی هم‌خانه شوی، به گوشِ خودت اعتماد می‌کنی یا به شهرتش؟",
+ "characters": [
+  {
+   "name": "Susan",
+   "look_en": "very beautiful elegant widow of thirty five, fair hair, expressive gray eyes, graceful black silk gown"
+  },
+  {
+   "name": "Frederica",
+   "look_en": "shy girl of sixteen, soft brown hair, timid eyes, plain pale blue dress"
+  },
+  {
+   "name": "Catherine",
+   "look_en": "sensible married woman of thirty, dark hair in a cap, watchful eyes, neat green gown"
+  },
+  {
+   "name": "Reginald",
+   "look_en": "earnest young gentleman of twenty three, tall, auburn hair, open face, brown riding coat"
+  },
+  {
+   "name": "Sir James",
+   "look_en": "foolish cheerful rich young man, round pink face, bright waistcoat, endless grin"
+  },
+  {
+   "name": "Alicia",
+   "look_en": "fashionable married woman of thirty four, dark curls, feathered hat, plum colored dress"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Lady Susan Vernon چند ماه پیش بیوه شده بود. زیبا، باهوش و بسیار خوش‌سخن بود و می‌دانست چگونه مردان را دلبسته کند. در خانهٔ خانوادهٔ Manwaring، دلِ مردِ متأهلِ خانه را ربود و همزمان خواستگارِ دخترِ خانه، Sir James، را هم از او دور کرد تا برای دخترِ خودش نگهش دارد. خانه به آشوب کشید و او ناچار شد زودتر از موعد بار ببندد. تصمیم گرفت به خانهٔ برادرِ شوهرِ مرحومش برود. مردم دربارهٔ او پچ‌پچ می‌کردند، اما خودش هیچ نشانی از شرم نداشت. همسرِ Manwaring، زنی حسود و دلشکسته، اشک می‌ریخت و شوهرش را سرزنش می‌کرد.",
+   "who": [
+    "Susan"
+   ],
+   "setting": "a carriage leaving a country house in winter",
+   "action": "an elegant widow steps into a carriage while a wife weeps at the door",
+   "mood": "scandal"
+  },
+  {
+   "part": "story",
+   "fa": "Catherine، همسرِ Charles Vernon، از این مهمان دلِ خوشی نداشت. می‌دانست Susan پیش‌تر کوشیده بود ازدواجِ او را به هم بزند و شایعه‌های تازه را هم شنیده بود. در نامه‌ای به مادرش نوشت که از این دیدار بیمناک است. اما وقتی مهمان رسید، چنان آرام، مهربان و آراسته بود که حتی Catherine لحظه‌ای تردید کرد. با این همه خود را هشیار نگه داشت، چون می‌دید سخنانِ شیرین همیشه با کردارِ او سازگار نیست. شوهرش اما مردی خوش‌قلب و زودباور بود و جز خوبی در مهمان نمی‌دید. بچه‌هایش را هم زیر نظر گرفت که مهمان چگونه می‌کوشد دلشان را به دست آورد.",
+   "who": [
+    "Catherine"
+   ],
+   "setting": "a country manor morning room",
+   "action": "a wife reads a letter with a worried frown",
+   "mood": "suspicious"
+  },
+  {
+   "part": "story",
+   "fa": "Susan احساسِ واقعی‌اش را تنها برای دوستش Alicia Johnson می‌نوشت. در آن نامه‌ها از دخترش با بیزاری حرف می‌زد و او را کودن و دست‌وپاگیر می‌خواند. Frederica را به مدرسه‌ای در لندن سپرده بود تا درس بیاموزد و از سرِ ناچاری همسرِ Sir James شود. دربارهٔ خانوادهٔ شوهر هم با طعنه می‌نوشت. در ظاهر مادری دلسوز بود و در نهان زنی که هر کس را مهره‌ای در بازیِ خود می‌دید. باور داشت با صبر و خوش‌زبانی هر دشمنی را می‌توان به دوست بدل کرد. نوشت دروغ اگر خوب گفته شود، از راست هم دلپذیرتر است.",
+   "who": [
+    "Susan",
+    "Alicia"
+   ],
+   "setting": "a fashionable london parlor",
+   "action": "a widow writes a letter with a sly smile",
+   "mood": "cunning"
+  },
+  {
+   "part": "story",
+   "fa": "Reginald De Courcy، برادرِ Catherine، به خانهٔ خواهر آمد. شنیده‌ها او را آماده کرده بود که زنی فریبکار ببیند و با سردی برخورد کند. Susan همین را چالشی دید و خواست او را رام کند، هم برای سرگرمی و هم برای آنکه غرورش را بشکند. ساعت‌ها در باغ با او قدم زد و خود را قربانیِ تهمت نشان داد. چند هفته نگذشت که جوان به مدافعِ سرسختش تبدیل شد و خواهرش را بدگمان خواند. هر روز بیشتر از پیش حرف‌های او را حقیقت می‌پنداشت و از گذشته‌اش نمی‌پرسید. خواهرش یادآوری کرد که همین زن پیش‌تر چه کرده است، ولی گوشِ شنوایی نیافت.",
+   "who": [
+    "Reginald",
+    "Susan"
+   ],
+   "setting": "a long garden walk in frost",
+   "action": "a young man and an elegant widow walk deep in talk",
+   "mood": "beguiled"
+  },
+  {
+   "part": "story",
+   "fa": "خانوادهٔ De Courcy نگران شدند. پدر به پسرش نامه نوشت و هشدار داد که چنین ازدواجی مایهٔ رسواییِ خانواده است. Reginald پاسخ داد قصدِ ازدواج ندارد و تنها از زنی ستم‌دیده دفاع می‌کند. Susan وانمود کرد از این بدگمانی‌ها رنجیده است و همین دلسوزیِ جوان را بیشتر کرد. Catherine می‌دید هرچه بیشتر هشدار دهد، برادرش بیشتر به آن زن نزدیک می‌شود و راهی برای بیدار کردنش ندارد. مادرشان هم شب‌ها از فکرِ آیندهٔ پسر خواب نداشت و پیوسته نامه می‌نوشت. خودِ جوان از این همه دخالت دلخور شد و بیشتر پافشاری کرد.",
+   "who": [
+    "Catherine"
+   ],
+   "setting": "a family drawing room by candlelight",
+   "action": "a sister watches anxiously as her brother laughs with a guest",
+   "mood": "alarm"
+  },
+  {
+   "part": "story",
+   "fa": "در همین روزها خبر رسید Frederica از مدرسه گریخته است. او تابِ ازدواجِ اجباری را نداشت و می‌خواست به خانوادهٔ پدرش پناه ببرد، اما پیش از رسیدن گرفتارش کردند و مدرسه حاضر به پذیرشِ دوباره‌اش نشد. Charles او را به خانهٔ خود آورد. Catherine دختری دید که برخلافِ تصویری که مادرش ساخته بود، نه کندذهن بود و نه سرکش؛ فقط ترسیده، مهربان و تشنهٔ محبت. زن‌عمو کم‌کم دلبستهٔ او شد و تصمیم گرفت از دختر پشتیبانی کند. از ترسِ مادر سر به زیر می‌انداخت و بیشترِ روز را خاموش کنارِ بخاری می‌نشست.",
+   "who": [
+    "Frederica"
+   ],
+   "setting": "a school gate at dawn",
+   "action": "a frightened girl with a small bag slips out",
+   "mood": "desperate"
+  },
+  {
+   "part": "story",
+   "fa": "کمی بعد Sir James بی‌دعوت از راه رسید. بی‌وقفه حرف می‌زد و به شوخی‌های خودش می‌خندید. همه فهمیدند چه مردِ سبک‌مغزی است و Frederica با دیدنش رنگ می‌باخت. Reginald هم از خود پرسید چگونه مادری می‌تواند دخترش را به چنین کسی بدهد. Susan که نقشه‌اش لو رفته بود، وانمود کرد او را دعوت نکرده و به اصرارِ خودش آمده است. مادر از خشم سرخ شد، اما در برابرِ دیگران لبخند را از لب نینداخت. دخترک هر بار بهانه‌ای می‌آورد تا از اتاق بیرون برود.",
+   "who": [
+    "Sir James",
+    "Frederica"
+   ],
+   "setting": "a drawing room with a grinning visitor",
+   "action": "a cheerful young man bows while a girl shrinks away",
+   "mood": "awkward"
+  },
+  {
+   "part": "story",
+   "fa": "دختر که مادرش او را از گفتن با عمو و زن‌عمو منع کرده بود، در نامه‌ای کوتاه از Reginald یاری خواست. نوشت از Sir James بیزار است و ترجیح می‌دهد هر سختی را تحمل کند. جوان سخت برآشفت و نزدِ Susan رفت. میانشان مشاجره‌ای تند درگرفت و او خواست خانه را ترک کند. برای نخستین بار پرده اندکی کنار رفته بود و دیده می‌شد این مادر چگونه با دخترش رفتار می‌کند. با خود گفت جز این جوان کسی در آن خانه حرفش را خواهد شنید. دستش چنان می‌لرزید که کاغذ نزدیک بود بر پله‌ها بیفتد.",
+   "who": [
+    "Frederica",
+    "Reginald"
+   ],
+   "setting": "a staircase landing",
+   "action": "a trembling girl hands a young man a folded note",
+   "mood": "brave"
+  },
+  {
+   "part": "story",
+   "fa": "اما Susan استادِ وارونه کردنِ ماجرا بود. او را به خلوت خواست و گفت دختر سخنش را بد فهمیده و او هرگز قصدِ اجبار نداشته است. قول داد موضوعِ Sir James را کنار بگذارد. Reginald دوباره باور کرد و حتی پشیمان شد که چنین تند رفته است. Catherine که آن شب امیدوار شده بود، دید برادرش بار دیگر در دام افتاد. Susan به دوستش نوشت که از این پیروزی سرخوش است. حتی پذیرفت مدتی دخترش نزدِ آنان بماند تا خود به کارهایش برسد. سپس دختر را سرزنش کرد که آبروی مادرش را پیشِ غریبه برده است.",
+   "who": [
+    "Susan",
+    "Reginald"
+   ],
+   "setting": "a candle lit study",
+   "action": "a graceful widow speaks softly to a troubled young man",
+   "mood": "persuasive"
+  },
+  {
+   "part": "story",
+   "fa": "Susan به لندن رفت و Reginald هم در پیِ او آمد. حالا سخن از نامزدی بود و تنها انتظار می‌کشیدند که پدرِ پیرِ جوان دل نرم کند. در همان حال Manwaring پنهانی به دیدنِ Susan می‌آمد. او و Alicia نقشه می‌کشیدند که دو مرد هرگز با هم روبه‌رو نشوند. اما آقای Johnson، شوهرِ Alicia، از سرپرستانِ همسرِ Manwaring بود و آن زنِ دلشکسته ممکن بود هر لحظه به خانه‌شان بیاید. او خود را باهوش‌تر از همه می‌دانست و گمان نمی‌کرد روزی غافلگیر شود. می‌دانست دیر یا زود کوچک‌ترین اشتباهی همه‌چیز را بر باد خواهد داد.",
+   "who": [
+    "Susan",
+    "Alicia"
+   ],
+   "setting": "a london lodging with a mantel clock",
+   "action": "a widow and her friend whisper by the window",
+   "mood": "risk"
+  },
+  {
+   "part": "story",
+   "fa": "همان‌طور شد. Reginald برای رساندنِ نامه‌ای به خانهٔ Johnson رفت و همسرِ Manwaring را دید که گریان از رابطهٔ شوهرش با Susan می‌گفت. پرده یک‌باره افتاد. دیگر نه زبانِ نرم به کار آمد و نه انکار. جوان نامه‌ای نوشت و همه‌چیز را تمام کرد. Susan کوشید او را مقصر جلوه دهد، ولی این بار او تسلیم نشد و راهِ خانهٔ خواهرش را پیش گرفت. در یک ساعت همهٔ آن ماه‌ها فریب برای جوان معنای تازه‌ای پیدا کرد. بی‌آنکه چیزِ دیگری بپرسد، از خانه بیرون رفت و تا شب سرگردان بود.",
+   "who": [
+    "Reginald"
+   ],
+   "setting": "a hallway where a weeping woman sits",
+   "action": "a young man freezes at a door hearing the truth",
+   "mood": "shock"
+  },
+  {
+   "part": "story",
+   "fa": "Frederica نزدِ Catherine ماند. مادرش چند هفته بعد دخترش را به حالِ خود گذاشت. خانواده امیدوار بودند زخمِ دلِ Reginald کم‌کم خوب شود و روزی مهرش به این دخترِ آرام و پاک جلب گردد. Susan هم که تنها نمی‌ماند، با همان Sir James که برای دخترش در نظر داشت ازدواج کرد. راوی با طعنه می‌پرسد کدام‌یک در این ازدواج سزاوارِ دلسوزی است. آنجا برای نخستین بار کسی با او چنان رفتار کرد که گویی ارزشمند است. رنگ به گونه‌هایش برگشت و دوباره شروع به کتاب خواندن کرد.",
+   "who": [
+    "Frederica",
+    "Catherine"
+   ],
+   "setting": "a sunny country house garden",
+   "action": "an aunt embraces a young girl",
+   "mood": "gentle"
+  },
+  {
+   "part": "analysis",
+   "fa": "Jane Austen این داستان را در جوانی و به شکلِ نامه نوشت. خواننده دو چهرهٔ یک نفر را کنارِ هم می‌بیند. زنی که در روزگارِ وابستگی، تنها سلاحش هوش و زبان است و آن را بی‌رحمانه به کار می‌برد.",
+   "who": [],
+   "setting": "a bundle of letters tied with ribbon",
+   "action": "letters on a writing desk",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید زبانِ شیرین جای دلِ خوب را نمی‌گیرد. به کردار نگاه کن، نه به حرف.",
+   "who": [],
+   "setting": "a single sealed letter on a table",
+   "action": "a red seal on a letter",
+   "mood": "quiet"
+  }
+ ],
+ "title_fa": "لیدی سوزان"
+}
