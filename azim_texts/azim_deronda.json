@@ -1,0 +1,193 @@
+{
+ "title_en": "Daniel Deronda",
+ "era": "England, eighteen sixties",
+ "question": "دختری مغرور برای نجاتِ خانواده‌اش با مردی ازدواج می‌کند که می‌داند نباید. اگر بهای رفاه، آزادیِ روحت باشد، چطور دوباره خودت می‌شوی؟",
+ "characters": [
+  {
+   "name": "Gwendolen",
+   "look_en": "beautiful proud young woman of twenty one, chestnut brown hair, clear gray green eyes, elegant sea green gown"
+  },
+  {
+   "name": "Daniel",
+   "look_en": "thoughtful handsome young man of twenty five, dark wavy hair, deep kind dark eyes, plain dark coat"
+  },
+  {
+   "name": "Mirah",
+   "look_en": "small delicate young woman of nineteen, black curls, gentle dark eyes, simple worn dark dress"
+  },
+  {
+   "name": "Grandcourt",
+   "look_en": "pale languid gentleman of thirty six, thinning fair hair, cold heavy lidded eyes, immaculate gray suit"
+  },
+  {
+   "name": "Mordecai",
+   "look_en": "frail gaunt scholar of thirty, hollow cheeks, burning dark eyes, black worn coat"
+  },
+  {
+   "name": "Lydia",
+   "look_en": "faded handsome woman of forty, black hair with gray, bitter proud eyes, dark shawl"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در تالارِ قمارِ شهری آبگرم در آلمان، دختری زیبا به نام Gwendolen Harleth پشتِ میز نشسته بود و پیاپی می‌برد. ناگهان دید مردِ جوانی با نگاهی جدی تماشایش می‌کند و از آن لحظه بختش برگشت. خبر رسید خانواده‌اش همهٔ دارایی را از دست داده‌اند. برای خرجِ برگشت، گردنبندش را گرو گذاشت. کمی بعد بسته‌ای به دستش رسید: همان گردنبند، بازخریده شده و بی‌نام. حدس زد کارِ آن جوان، Daniel Deronda، است. نگاهِ آن مرد نه تحسین بود و نه تمسخر، و همین او را آشفته کرد.",
+   "who": [
+    "Gwendolen",
+    "Daniel"
+   ],
+   "setting": "a glittering casino hall in a German spa",
+   "action": "a young woman at a gaming table meets a man's gaze",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "یک سال پیش از آن، Gwendolen با مادر و خواهرانش به خانه‌ای تازه آمده بود. او خود را ملکهٔ هر جمعی می‌دانست، تیراندازی و سوارکاری می‌کرد و نمی‌خواست به فرمانِ شوهری درآید. پسرخاله‌اش Rex که دلباخته‌اش شد، با بی‌اعتنایی رانده شد. در همان حوالی، مردی ثروتمند و وارثِ چند ملک، Henleigh Grandcourt، پیدا شد. مردی سرد و کم‌حرف که این دختر را سرگرمیِ تازه‌ای می‌دید. مادرش که از بختِ بد خسته بود، امید داشت این دختر خانواده را سربلند کند.",
+   "who": [
+    "Gwendolen"
+   ],
+   "setting": "a country house with a garden",
+   "action": "a lively young woman rides ahead of others",
+   "mood": "confident"
+  },
+  {
+   "part": "story",
+   "fa": "درست وقتی گمان می‌رفت خواستگاری نزدیک است، زنی به نام Lydia Glasher او را به دیداری پنهانی خواند. گفت سال‌ها همسفرِ زندگیِ Grandcourt بوده و از او فرزندانی دارد. شوهرش را به خاطرِ این مرد ترک کرده و حالا حقِ فرزندانش در خطر است. Gwendolen تکان خورد و قول داد هرگز با او ازدواج نکند. بی‌آنکه منتظر بماند، با خویشاوندان راهیِ سفر شد و همان‌جا بود که به قمارخانه رسید. چشمانِ خستهٔ آن زن و سکوتِ بچه‌ها تا مدت‌ها پیشِ نظرش ماند.",
+   "who": [
+    "Gwendolen",
+    "Lydia"
+   ],
+   "setting": "a ring of standing stones in a park",
+   "action": "a bitter woman with two children confronts a young lady",
+   "mood": "shocking"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی برگشت، فقر در انتظار بود. تنها راهش معلمیِ سرخانه بود و خواست خوانندهٔ حرفه‌ای شود، اما استادی صریح گفت استعدادش کافی نیست. همان روزها Grandcourt دوباره آمد. او می‌دانست دختر از ماجرای آن زن خبر دارد. Gwendolen به خود گفت می‌تواند به آن زن و بچه‌ها کمک کند و مادرش را نجات دهد. پاسخِ آری داد، در حالی که وجدانش می‌گفت قولی را شکسته است. مادرش از این خبر چنان شاد شد که دختر دلش نیامد حقیقت را بگوید.",
+   "who": [
+    "Gwendolen",
+    "Grandcourt"
+   ],
+   "setting": "a small cottage room with a worried mother",
+   "action": "a pale gentleman offers his hand to a hesitant young woman",
+   "mood": "trapped"
+  },
+  {
+   "part": "story",
+   "fa": "شبِ عروسی جعبه‌ای از الماس‌های خانوادگی به دستش رسید. زنِ پیشین آن‌ها را فرستاده بود، با نامه‌ای که او را نفرین می‌کرد و می‌گفت با دستِ خود خوشبختی را از دیگری دزدیده است. Gwendolen فریاد کشید و جواهرها روی زمین پخش شد. از همان شب دانست در دام افتاده است. شوهرش مردی بود که بی‌فریاد و بی‌کتک، تنها با سکوت و اراده‌اش، نفسِ او را می‌گرفت. غرورِ همیشگی‌اش در همان شبِ نخست شکست و دیگر به آسانی برنگشت.",
+   "who": [
+    "Gwendolen",
+    "Lydia"
+   ],
+   "setting": "a dim bedroom with a box of diamonds",
+   "action": "a bride drops jewels in terror",
+   "mood": "horror"
+  },
+  {
+   "part": "story",
+   "fa": "از آن سو، Daniel که زیرِ سرپرستیِ مردی بزرگ‌منش، Sir Hugo، بزرگ شده بود، خبر نداشت پدر و مادرش کیستند. غروبی هنگامِ قایق‌رانی، دختری را دید که می‌خواست خود را در رود بیندازد. نجاتش داد. نامش Mirah بود، خواننده‌ای یهودی که از پدری سودجو گریخته و دنبالِ مادر و برادرِ گمشده‌اش می‌گشت. Daniel او را نزدِ خانواده‌ای مهربان سپرد و قول داد خویشانش را بیابد. دختر می‌گفت جز آوازِ مادرش، چیزی از کودکی به یاد ندارد.",
+   "who": [
+    "Daniel",
+    "Mirah"
+   ],
+   "setting": "a riverbank at dusk with a rowing boat",
+   "action": "a man in a boat rescues a young woman from the water",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "در جست‌وجویش به محلهٔ یهودیانِ لندن رفت. در کتاب‌فروشیِ کوچکی، مردی بیمار و لاغر به نام Mordecai ناگهان بازویش را گرفت و پرسید آیا یهودی است. مرد سال‌ها چشم‌به‌راهِ کسی بود که اندیشه‌هایش دربارهٔ آیندهٔ قومش را به ارث ببرد. Daniel گفت نه، اما دلش به سوی او کشیده شد. دیدارها ادامه یافت و معلوم شد Mordecai همان برادرِ گمشدهٔ Mirah است. سخنانش دربارهٔ امیدِ یک قومِ پراکنده، Daniel را ساعت‌ها به فکر می‌برد.",
+   "who": [
+    "Daniel",
+    "Mordecai"
+   ],
+   "setting": "a dusty bookshop with shelves to the ceiling",
+   "action": "a gaunt man grips the arm of a young visitor",
+   "mood": "intense"
+  },
+  {
+   "part": "story",
+   "fa": "Gwendolen حالا زنی ثروتمند و ساکت بود. در مهمانی‌ها هرگاه Daniel را می‌دید، در چند جملهٔ پنهانی از رنجِ درونش می‌گفت. او را وجدانِ خود کرده بود. می‌پرسید چگونه می‌توان بهتر شد وقتی آدم از خود بیزار است. Daniel پندش می‌داد به دیگران فکر کند و ترسش را نگهبانِ خود سازد. شوهر این گفت‌وگوها را می‌دید و با طعنه‌های سردش حلقه را تنگ‌تر می‌کرد. در برابرِ دیگران لبخند می‌زد و کسی گمان نمی‌کرد چه آتشی در دل دارد.",
+   "who": [
+    "Gwendolen",
+    "Daniel"
+   ],
+   "setting": "a grand ballroom with a quiet corner",
+   "action": "a married woman speaks in an anxious whisper",
+   "mood": "pleading"
+  },
+  {
+   "part": "story",
+   "fa": "نامه‌ای Daniel را به ایتالیا خواند. زنی بیمار و باشکوه، خوانندهٔ بزرگِ پیشین، خود را مادرش معرفی کرد. گفت یهودی است و چون نمی‌خواست زیرِ بارِ آیینِ پدر زندگی کند و آزادیِ هنر می‌خواست، پسرش را به Sir Hugo سپرد تا هرگز چیزی نداند. Daniel رنجید و همزمان آرام شد. حالا می‌دانست چرا دلش به Mirah و برادرش چنین نزدیک بوده است. مادر گفت دیدارِ دوباره‌ای در کار نخواهد بود، چون بیماری فرصتی نگذاشته است.",
+   "who": [
+    "Daniel",
+    "Lydia"
+   ],
+   "setting": "a hotel room in an Italian city",
+   "action": "an imperious dying woman speaks to a young man",
+   "mood": "revelation"
+  },
+  {
+   "part": "story",
+   "fa": "در همان شهر، Grandcourt همسرش را برای قایق‌سواری برد، جایی که کسی نبود تا پناهش دهد. ناگهان بادبان چرخید و مرد در آب افتاد. فریاد زد طناب را بینداز. Gwendolen لحظه‌ای خشکش زد، همان لحظه‌ای که سال‌ها در خیالِ تاریکش دیده بود. بعد خود را در آب انداخت، اما دیر شده بود. مرد غرق شد و او را از دریا بیرون کشیدند. آب بارِ دیگر آرام شد، گویی هیچ اتفاقی نیفتاده است.",
+   "who": [
+    "Gwendolen",
+    "Grandcourt"
+   ],
+   "setting": "a sailing boat on a blue southern sea",
+   "action": "a woman watches a man fall into the water",
+   "mood": "dreadful"
+  },
+  {
+   "part": "story",
+   "fa": "او به Daniel گفت من کشتمش، چون در دلم مرگش را خواسته بودم و درنگ کردم. مرد با مهربانی گفت آن آرزو گناهی نیست که جانش را گرفته باشد، و همین که پشیمانی، راهِ بهتر شدن است. Gwendolen از او خواست رهایش نکند. بازگشتند و معلوم شد وصیت‌نامه بیشترِ دارایی را به پسرِ آن زنِ دیگر داده است. Gwendolen آن را عادلانه دانست. مادرش شتابان رسید و دختر برای نخستین بار مثلِ کودکی در آغوشش گریست.",
+   "who": [
+    "Gwendolen",
+    "Daniel"
+   ],
+   "setting": "a small quiet room by the sea",
+   "action": "a trembling widow confesses to a young man",
+   "mood": "guilt"
+  },
+  {
+   "part": "story",
+   "fa": "Daniel دیگر می‌دانست کیست. عشقش به Mirah را بازگفت و دختر که گمان می‌کرد دلِ او نزدِ بانوی ثروتمند است، با شادی پذیرفت. Mordecai شاگرد و وارثِ خود را یافته بود. تصمیم گرفتند پس از ازدواج به شرق بروند تا برای داشتنِ سرزمینی برای قومشان بکوشند. بیمار می‌دانست خودش نخواهد رفت، اما اندیشه‌هایش زنده می‌ماند. اندک دارایی‌ای که داشت و صندوقی پر از نوشته‌های نیاکان، توشهٔ راهشان شد.",
+   "who": [
+    "Daniel",
+    "Mirah",
+    "Mordecai"
+   ],
+   "setting": "a modest lodging with a lamp",
+   "action": "a young man takes the hand of a young woman beside her sick brother",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی Daniel خبرِ رفتنش را داد، Gwendolen فرو ریخت. تازه فهمید دنیای او بسیار بزرگ‌تر از رنج‌های خودِ اوست و مرکزِ زندگیِ این مرد نیست. گریست، ولی در پایان گفت زنده می‌ماند و می‌کوشد بهتر باشد. روزِ عروسیِ Daniel، نامه‌ای فرستاد و نوشت که آشنایی با او بهترین اتفاقِ زندگی‌اش بوده است. Mordecai چندی بعد در آغوشِ خواهر و دوستش آرام گرفت. از آن پس در اندیشهٔ کمک به مادر و خواهرانش برآمد و آرام‌تر زندگی کرد.",
+   "who": [
+    "Gwendolen",
+    "Daniel"
+   ],
+   "setting": "a garden room with morning light",
+   "action": "a woman hears farewell news and grows pale",
+   "mood": "painful"
+  },
+  {
+   "part": "analysis",
+   "fa": "George Eliot دو داستان را کنارِ هم می‌بافد: زنی که از خودپرستی به وجدان می‌رسد و مردی که ریشهٔ خود را پیدا می‌کند. در روزگارِ خودش، نگاهِ همدلانه‌اش به یهودیان جسورانه بود.",
+   "who": [],
+   "setting": "a desk with a broken necklace and old book",
+   "action": "a turquoise necklace beside a book",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید پشیمانی می‌تواند آغازِ تازه‌ای باشد. و آدم وقتی بزرگ می‌شود که جهان را فراتر از خود ببیند.",
+   "who": [],
+   "setting": "a necklace on a wooden table",
+   "action": "a small necklace in soft light",
+   "mood": "quiet"
+  }
+ ],
+ "title_fa": "دانیل دروندا"
+}
