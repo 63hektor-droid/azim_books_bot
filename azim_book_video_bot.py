@@ -6600,7 +6600,7 @@ def paragraph_extras(texts):
 
 # Voice-only writing of the short words that the Gemini voice swallows or merges («در این» -> «دین»/«این»,
 # «را از» -> «از»). Only these words get vowel marks, only in the text sent to the voice: subtitles stay clean.
-_PL = "\u0600-\u06FF\u200c"
+_PL = "\u0621-\u065F\u066E-\u06D3\u06D5-\u06FF\u200c"      # Persian letters and marks, NOT «، ؛ ؟» (a word before a comma is a whole word too)
 _VOICE_WORDS = (("در", "دَر"), ("این", "اِین"), ("را", "رَا"), ("از", "اَز"))
 
 
@@ -11194,6 +11194,9 @@ def manual_next(posted, rejected):
         print(f"Hand-written text used: {b['title_en']} (no Gemini writing).", flush=True)
         script = {"scenes": scenes, "characters": t["characters"], "era_en": t.get("era", ""), "polished": True,
                   "manual": True, "second_opinion": True, "analysis_done": True, "proofread": True, "hook": t["question"]}
+        said = load_json(ROOT / "azim_names.json", {})            # how the voice says each English name
+        latin = " ".join(sc["narration_fa"] for sc in scenes)
+        script["names"] = {k: v for k, v in said.items() if re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", latin)}
         trim_closing(script)                         # before the pictures are attached: they follow the final sentences
         manual_pictures(script, t)
         return book, src, script
