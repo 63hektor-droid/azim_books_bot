@@ -1,0 +1,190 @@
+{
+ "title_en": "Nicholas Nickleby",
+ "era": "England, eighteen thirties",
+ "question": "جوانی بی‌پول باید نانِ خانواده‌اش را دربیاورد، اما هر جا می‌رود با ستمی تازه روبه‌رو می‌شود. اگر خاموش‌ماندن امنیت بیاورد، حاضرید به خاطرِ دیگری همه‌چیز را به خطر بیندازید؟",
+ "characters": [
+  {
+   "name": "Nicholas",
+   "look_en": "tall handsome young man of nineteen, wavy dark brown hair, clean shaven, bright eyes, dark green tailcoat"
+  },
+  {
+   "name": "Kate",
+   "look_en": "pretty slender young woman of seventeen, auburn ringlets, pale blue dress, white collar"
+  },
+  {
+   "name": "Ralph",
+   "look_en": "hard faced man of sixty, thin gray hair, sharp cold eyes, black coat, white neckcloth"
+  },
+  {
+   "name": "Smike",
+   "look_en": "frail thin youth of eighteen, ragged straw blond hair, hollow cheeks, too small patched jacket"
+  },
+  {
+   "name": "Squeers",
+   "look_en": "stout coarse schoolmaster of fifty, one eye blind, greasy flat hair, rumpled black suit"
+  },
+  {
+   "name": "Madeline",
+   "look_en": "graceful young woman of nineteen, glossy black hair parted in middle, gray mourning style dress"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "پس از مرگِ پدری که همهٔ پس‌اندازش را در معامله‌ای نافرجام باخته بود، Nicholas، جوانی نوزده‌ساله، همراهِ مادر و خواهرش Kate دست‌خالی به لندن آمد. تنها امیدشان عموی Nicholas، یعنی Ralph بود؛ رباخواری ثروتمند و سرد که جز پول چیزی برایش ارزش نداشت. Ralph از همان دیدارِ نخست از غرورِ برادرزاده‌اش بدش آمد. با این حال وعده داد که اگر پسر برای کار به شمال برود، هوای مادر و دختر را داشته باشد. Nicholas ناچار پذیرفت و با دلی نگران خداحافظی کرد.",
+   "who": [
+    "Nicholas",
+    "Ralph"
+   ],
+   "setting": "a gloomy London office with ledgers",
+   "action": "a young man stands before his cold uncle",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "محلِ کارِ تازه مدرسه‌ای شبانه‌روزی در یورکشایر به نامِ Dotheboys Hall بود. مدیرش Squeers، مردی یک‌چشم و خشن، پسرانی را می‌پذیرفت که خانواده‌هایشان می‌خواستند از سرِ خود بازشان کنند. بچه‌ها گرسنه و ژنده‌پوش بودند، کتک می‌خوردند و چیزِ چندانی نمی‌آموختند؛ پولی هم که برایشان می‌رسید به جیبِ مدیر و همسرش می‌رفت. بدحال‌تر از همه Smike بود، نوجوانی رنجور و پریشان‌حواس که سال‌ها پیش آنجا رها شده بود و حالا بی‌مزد نوکری می‌کرد. مهربانیِ معلمِ تازه نخستین دلگرمیِ زندگی‌اش شد.",
+   "who": [
+    "Squeers",
+    "Smike"
+   ],
+   "setting": "a bleak cold Yorkshire schoolroom",
+   "action": "a one eyed schoolmaster looms over ragged boys",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "روزی Smike از آن جهنم گریخت، اما گرفتارش کردند و بازش گرداندند. Squeers همهٔ شاگردان را گرد آورد تا پیشِ چشمشان او را تازیانه بزند. Nicholas که ماه‌ها خشمش را فرو خورده بود، فریاد زد که بس کند. وقتی مدیر بر خودِ او دست بلند کرد، جوان چوب را از دستش گرفت و حسابی کتکش زد. سپس با چند سکه پیاده راهیِ لندن شد. در راه کشاورزی خوش‌قلب به نامِ Browdie پولی قرضش داد و کمی بعد دریافت که Smike پنهانی دنبالش آمده است. از آن پس آن دو از هم جدا نشدند.",
+   "who": [
+    "Nicholas",
+    "Squeers"
+   ],
+   "setting": "a crowded schoolroom with frightened boys",
+   "action": "a young man seizes the cane from a schoolmaster",
+   "mood": "fierce"
+  },
+  {
+   "part": "story",
+   "fa": "در این فاصله Kate در کارگاهِ کلاه و لباسِ زنانه‌ای مشغول شده بود و با مادرش در خانه‌ای نمور و متروک از املاکِ عمو زندگی می‌کرد. Ralph شبی او را به مهمانیِ شامی برد تا مشتریانِ عیاشش را سرگرم کند. یکی از آنان، اشراف‌زاده‌ای بی‌شرم به نامِ Hawk، آزارش داد و از آن شب دست از سرش برنداشت. دختر گریان از عمویش یاری خواست، ولی Ralph که سودِ کارش را در رضایتِ آن مردان می‌دید، عملاً کاری نکرد. تنها کارمندِ ژنده‌پوشِ او، Noggs، دلش برای دختر سوخت.",
+   "who": [
+    "Kate",
+    "Ralph"
+   ],
+   "setting": "a candle lit dining room with drunken gentlemen",
+   "action": "a distressed young woman turns away from the table",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی Nicholas به لندن رسید، عمو از ماجرای مدرسه خبر داشت و او را جانی و دزد خواند. شرط گذاشت که تا آن پسر کنارِ خانواده است، کمکی به آن‌ها نخواهد کرد. Nicholas برای اینکه مادر و خواهرش بی‌پناه نمانند، همراهِ Smike شهر را ترک کرد. در راهِ پورتسموث با Crummles، سرپرستِ گروهی نمایشِ دوره‌گرد، آشنا شدند. جوان بازیگر و نمایش‌نامه‌نویسِ گروه شد و تماشاگران دوستش داشتند. Smike هم نقشی کوچک گرفت. برای نخستین بار هر دو نان و خنده‌ای داشتند، تا آنکه نامه‌ای هشداردهنده از Noggs رسید.",
+   "who": [
+    "Nicholas",
+    "Smike"
+   ],
+   "setting": "a small provincial theatre backstage",
+   "action": "two friends rehearse in costumes under lamps",
+   "mood": "cheerful"
+  },
+  {
+   "part": "story",
+   "fa": "Nicholas بی‌درنگ برگشت. پیش از آنکه خانواده را ببیند، در قهوه‌خانه‌ای شنید Hawk با دوستانش نامِ خواهرش را به تمسخر می‌برد. از او خواست خود را معرفی کند و توضیح دهد. مرد با غرور سر باز زد و خواست با درشکه‌اش برود. جوان راهش را گرفت، در کشمکش با دستهٔ تازیانه صورتش را شکافت و اسبِ رمیده درشکه را واژگون کرد. سپس Kate و مادر را از زیرِ سایهٔ عمو بیرون برد و به Ralph نوشت که از این پس هیچ کمکی از او نمی‌خواهند. دشمنیِ آن دو آشکار شد.",
+   "who": [
+    "Nicholas"
+   ],
+   "setting": "a London street outside a coffee house",
+   "action": "a young man confronts an aristocrat on a gig",
+   "mood": "violent"
+  },
+  {
+   "part": "story",
+   "fa": "حالا باز بیکار بود. روزی در دفترِ کاریابی پیرمردی خوش‌رو به نامِ Charles Cheeryble سرِ صحبت را با او باز کرد. این بازرگان و برادرِ دوقلویش از نیکوکارترین آدم‌های شهر بودند. داستانِ جوان را شنیدند، در تجارتخانهٔ خود شغلی آبرومند به او دادند و کلبه‌ای دنج برای خانواده‌اش فراهم کردند. برادرزاده‌شان Frank هم کم‌کم مهمانِ همیشگیِ آن خانه شد و به Kate دل بست. Nicholas نیز دلش جایی گیر کرده بود: دخترِ جوانِ ناشناسی که همان روزها در دفترِ کاریابی دیده بود.",
+   "who": [
+    "Nicholas"
+   ],
+   "setting": "a warm merchant counting house",
+   "action": "a kindly old merchant welcomes a young man",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "اما Ralph کینه را فراموش نکرده بود. او و Squeers نقشه کشیدند Smike را بربایند و با مدارکِ ساختگی مردی دیگر را پدرش معرفی کنند. مدیر روزی پسر را تنها یافت و به زور با خود برد. از بختِ خوش، Browdie که برای ماه‌عسل به لندن آمده بود، شبانه درِ اتاق را گشود و فراری‌اش داد. توطئهٔ بعدیِ ادعای پدری هم با هوشیاریِ دوستان به جایی نرسید. ولی ترسِ بازگشت به مدرسه در جانِ Smike ماند و تنِ ضعیفش روزبه‌روز فرسوده‌تر شد.",
+   "who": [
+    "Smike",
+    "Squeers"
+   ],
+   "setting": "a locked bedroom in a London lodging at night",
+   "action": "a thin youth escapes through an opened door",
+   "mood": "suspenseful"
+  },
+  {
+   "part": "story",
+   "fa": "روزی برادرانِ نیکوکار از Nicholas خواستند پنهانی به دختری تنگدست کمک کند، به بهانهٔ خریدنِ نقاشی‌هایش. او همان دخترِ ناشناس بود: Madeline، که از پدرِ بیمار و خودخواهش Bray پرستاری می‌کرد. Bray به Ralph و رباخوارِ پیری به نامِ Gride بدهکار بود. آن دو قرار گذاشتند دختر به عقدِ Gride درآید تا بدهی بخشیده شود. پیرمرد می‌دانست Madeline ارثی دارد که خودش از آن بی‌خبر است. دختر برای آسایشِ پدر خود را آمادهٔ این قربانی کرد و التماس‌های Nicholas را نپذیرفت.",
+   "who": [
+    "Nicholas",
+    "Madeline"
+   ],
+   "setting": "a shabby room with drawings on a table",
+   "action": "a young man pleads with a sorrowful young woman",
+   "mood": "anxious"
+  },
+  {
+   "part": "story",
+   "fa": "صبحِ روزِ عقد Nicholas همراهِ Kate خود را به خانهٔ Bray رساند و در برابرِ Ralph و Gride ایستاد. ناگهان صدای سنگینی از طبقهٔ بالا آمد؛ پدرِ دختر پیش از آنکه معامله سر بگیرد، جان داده بود. دیگر دلیلی برای آن ازدواج نمانده بود. جوان Madeline را که از هوش رفته بود به خانهٔ خود برد تا مادر و خواهرش پرستارش باشند. همان روزها خدمتکارِ Gride با صندوقِ اسنادش گریخت. تلاشِ Ralph و Squeers برای به چنگ آوردنِ وصیت‌نامهٔ دختر لو رفت و مدیرِ مدرسه دستگیر شد.",
+   "who": [
+    "Ralph",
+    "Madeline"
+   ],
+   "setting": "a stairway in a modest house on a wedding morning",
+   "action": "an old moneylender stands frozen as a bride faints",
+   "mood": "dramatic"
+  },
+  {
+   "part": "story",
+   "fa": "در همین حال Smike که سل گرفته بود، همراهِ دوستش به دهکدهٔ زادگاهِ Nicholas در دِوُن رفت تا هوای پاک نجاتش دهد. بیماری اما امان نداد. شبی هراسان گفت مردی را دیده که در کودکی او را به مدرسه سپرده بود. پیش از مرگ رازِ دلش را هم گشود: از همان روزِ اول Kate را دوست داشته و این عشق را خاموش نگه داشته است. سپس در آغوشِ تنها کسی که برایش برادری کرده بود، آرام چشم بست و زیرِ سایهٔ درختان به خاک سپرده شد.",
+   "who": [
+    "Smike",
+    "Nicholas"
+   ],
+   "setting": "a quiet garden under old trees in Devon",
+   "action": "a frail youth rests in his friend's arms",
+   "mood": "sorrowful"
+  },
+  {
+   "part": "story",
+   "fa": "مردی که Smike دیده بود Brooker نام داشت، کارمندِ پیشینِ Ralph. او فاش کرد که اربابش سال‌ها پیش مخفیانه ازدواج کرده و پسری داشته است. Brooker برای انتقام، کودک را به آن مدرسه سپرده و به پدر گفته بود مرده است. آن پسر همان Smike بود. رباخوار دریافت که با دستِ خود به آزارِ تنها فرزندش کمک کرده و آن فرزند در آغوشِ دشمنش جان داده است. شکست‌خورده و تنها به خانهٔ تاریکش برگشت و در اتاقِ زیرِ شیروانی خود را حلق‌آویز کرد.",
+   "who": [
+    "Ralph"
+   ],
+   "setting": "a dark attic in an old house",
+   "action": "an old man stands alone beneath the rafters facing a small window",
+   "mood": "bleak"
+  },
+  {
+   "part": "story",
+   "fa": "Madeline حالا وارثِ ثروتی بود و Nicholas از ترسِ اینکه مردم او را فرصت‌طلب بدانند، عشقش را پنهان می‌کرد. Kate هم به همین دلیل دستِ Frank را رد کرده بود. برادرانِ نیکوکار گره را گشودند و هر دو عروسی سر گرفت. با دستگیریِ Squeers، پسرها شوریدند و مدرسهٔ شوم برای همیشه فروپاشید؛ Browdie هم به آوارگان پناه داد. سال‌ها بعد Nicholas که شریکِ تجارتخانه شده بود، خانهٔ قدیمیِ پدری را خرید و بچه‌هایشان بر گورِ Smike گل می‌گذاشتند.",
+   "who": [
+    "Nicholas",
+    "Madeline"
+   ],
+   "setting": "a sunny country house with children in the garden",
+   "action": "a happy couple watches children carry flowers",
+   "mood": "peaceful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Charles Dickens خنده و خشم را کنارِ هم می‌نشاند. تصویرِ او از آن مدرسه چنان تکان‌دهنده بود که توجهِ مردم را به مدرسه‌های مشابه جلب کرد. در برابرِ Ralph که هر رابطه‌ای را معامله می‌بیند، آدم‌هایی ایستاده‌اند که بی‌چشمداشت دستِ هم را می‌گیرند.",
+   "who": [],
+   "setting": "an old desk with a quill and a school cane",
+   "action": "a quill rests beside an open book",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ رمان این است که بی‌تفاوتی، شریکِ ستم است و خانواده فقط به خون نیست. شما کجا دیده‌اید که ایستادنِ یک نفر، سرنوشتِ دیگری را تغییر دهد؟",
+   "who": [],
+   "setting": "a small lamp beside a window",
+   "action": "a lamp glows at dusk",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "نیکلاس نیکلبی"
+}

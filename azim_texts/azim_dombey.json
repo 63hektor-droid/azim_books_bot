@@ -1,0 +1,190 @@
+{
+ "title_en": "Dombey and Son",
+ "era": "London, eighteen forties",
+ "question": "بازرگانی مغرور همهٔ امیدش را به پسری بسته که نامِ تجارتخانه را زنده نگه دارد و فرزندِ دیگرش را نمی‌بیند. وقتی غرور همه‌چیز را از آدم بگیرد، آیا محبتی که پس زده بود هنوز منتظرش می‌ماند؟",
+ "characters": [
+  {
+   "name": "Dombey",
+   "look_en": "tall stiff proud merchant of fifty, thinning brown hair, cold pale eyes, black tailcoat and high white collar"
+  },
+  {
+   "name": "Florence",
+   "look_en": "gentle dark eyed girl growing into a young woman, long dark brown hair, simple white dress"
+  },
+  {
+   "name": "Paul",
+   "look_en": "frail small boy of six, thin pale face, large thoughtful eyes, little dark velvet suit"
+  },
+  {
+   "name": "Edith",
+   "look_en": "beautiful haughty widow of thirty, raven black hair, deep crimson gown"
+  },
+  {
+   "name": "Carker",
+   "look_en": "sleek manager of forty, very white teeth in a wide smile, smooth fair hair, neat gray suit"
+  },
+  {
+   "name": "Walter",
+   "look_en": "cheerful open faced young clerk, curly fair hair, blue jacket"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در London بازرگانی ثروتمند و سرد به نام Dombey صاحبِ تجارتخانه‌ای بزرگ بود. سال‌ها آرزو داشت پسری داشته باشد تا تابلوی شرکت معنا پیدا کند. سرانجام Paul به دنیا آمد، اما مادر پس از زایمان جان سپرد و تا آخرین لحظه دخترِ شش‌ساله‌اش Florence را در آغوش داشت. برای پدر، دختر سکه‌ای بود که به کارِ تجارت نمی‌آمد. او تمامِ توجهش را به نوزاد داد و زنی مهربان به نام Polly را برای شیر دادن استخدام کرد.",
+   "who": [
+    "Dombey",
+    "Florence"
+   ],
+   "setting": "a dim grand bedroom with heavy curtains",
+   "action": "a stern father looks at a cradle while a little girl stands apart",
+   "mood": "cold"
+  },
+  {
+   "part": "story",
+   "fa": "Polly دلش برای بچه‌های خودش تنگ شده بود. روزی همراهِ Susan، پرستارِ تندزبان و وفادارِ دختر، بچه‌ها را پنهانی به محلهٔ خود برد. در شلوغیِ خیابان Florence گم شد و پیرزنی ولگرد او را ربود و لباس‌هایش را از تنش درآورد. جوانی به نام Walter، کارمندِ سادهٔ همان تجارتخانه، دخترِ گریان را پیدا کرد و به مغازهٔ ابزارِ دریانوردیِ داییِ خود Solomon برد. این دیدار دوستی‌ای ساخت که سال‌ها دوام آورد. اما Polly به‌خاطرِ آن روز کارش را از دست داد.",
+   "who": [
+    "Walter",
+    "Florence"
+   ],
+   "setting": "a crowded dirty London street leading to an old instrument shop",
+   "action": "a kind young clerk comforts a lost little girl in rags",
+   "mood": "rescuing"
+  },
+  {
+   "part": "story",
+   "fa": "Paul کودکی ضعیف و عجیب بود که پرسش‌هایی بزرگ‌تر از سنش می‌پرسید؛ یک بار از پدر پرسید پول چیست و چرا نتوانسته مادرش را نجات دهد. برای تقویتِ بدنش او را به Brighton فرستادند، نخست به پانسیونِ پیرزنی سخت‌گیر و سپس به مدرسه‌ای که ذهنِ بچه‌ها را از درسِ سنگین پر می‌کرد. تنها دلخوشی‌اش خواهرش بود. کنارِ دریا ساعت‌ها به موج‌ها گوش می‌داد و می‌پرسید آب مدام چه می‌گوید. تنِ نحیفش زیرِ این فشار روزبه‌روز تحلیل رفت.",
+   "who": [
+    "Paul",
+    "Florence"
+   ],
+   "setting": "a grey pebble beach by the sea",
+   "action": "a frail boy sits in a little wheeled chair beside his sister",
+   "mood": "melancholy"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام پسرک را به خانه برگرداندند و او در حالی که دست در گردنِ خواهر داشت، چشم از جهان بست. Dombey درهم شکست، اما اندوه او را نرم نکرد. حسودی‌اش می‌شد که Paul تا دمِ مرگ Florence را بیشتر از پدر می‌خواست. دختر که تشنهٔ یک نگاهِ محبت‌آمیز بود، شب‌ها پشتِ درِ اتاقِ پدر می‌ایستاد و جرئتِ ورود نداشت. یک بار که وارد شد، مرد بی‌حرف او را تا پایینِ پله‌ها همراهی کرد و راهِ دلش را بست.",
+   "who": [
+    "Dombey",
+    "Florence"
+   ],
+   "setting": "a long dark staircase at night",
+   "action": "a young girl with a candle stands before a closed door",
+   "mood": "grieving"
+  },
+  {
+   "part": "story",
+   "fa": "Carker، مدیرِ تجارتخانه با لبخندی پر از دندان‌های سفید، در ظاهر خدمتگزارِ فروتنِ ارباب بود و در باطن برای خودش نقشه می‌کشید. رئیس که از دوستیِ Walter با دخترش خوشش نمی‌آمد، جوان را به مأموریتی دور در Barbados فرستاد. چندی بعد خبر رسید کشتی گم شده است. Solomon برای یافتنِ خواهرزاده بی‌خبر راهیِ سفر شد و مغازه را به دوستِ قدیمی‌اش ناخدا Cuttle سپرد، ملوانی خوش‌قلب که به‌جای یک دست قلابی داشت. Florence با شنیدنِ خبر، تنهاتر از همیشه شد.",
+   "who": [
+    "Carker",
+    "Walter"
+   ],
+   "setting": "a busy wharf with tall sailing ships",
+   "action": "a smiling manager watches a young clerk board a ship",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "Dombey در سفری با Edith آشنا شد، بیوه‌ای زیبا و مغرور از خانواده‌ای بی‌پول. مادرِ Edith سال‌ها او را مانندِ کالایی آرایش کرده بود تا به مردی ثروتمند بفروشد. بازرگان همسری باشکوه و وارثی تازه می‌خواست و زن راهِ دیگری برای خود نمی‌دید. پیش از عروسی با تلخی گفت که این معامله را می‌شناسد و وانمود به عشق نمی‌کند. اما در خانهٔ تازه، دیدنِ Florence دلش را نرم کرد و میانِ آن دو محبتی واقعی روییدن گرفت.",
+   "who": [
+    "Edith",
+    "Florence"
+   ],
+   "setting": "an elegant parlor with a piano",
+   "action": "a proud dark haired lady gently touches a shy young woman's hair",
+   "mood": "bittersweet"
+  },
+  {
+   "part": "story",
+   "fa": "شوهر انتظار داشت همسرش مانندِ کارمندان از او فرمان ببرد و Edith حاضر نبود سر خم کند. مهمانی‌ها به میدانِ جنگی خاموش تبدیل شد. Dombey که از مهرِ زن به دخترش نیز رنجیده بود، Carker را پیام‌رسانِ خود کرد تا تهدید کند اگر Edith رفتارش را عوض نکند، Florence تاوان خواهد داد. انتخابِ زیردست برای رساندنِ سرزنش‌ها، تحقیری بزرگ‌تر بود. زن برای حفظِ دختر خود را از او دور کرد و مدیرِ موذی از این شکاف بهره برد.",
+   "who": [
+    "Dombey",
+    "Edith"
+   ],
+   "setting": "a long formal dining table lit by candles",
+   "action": "a husband and wife glare at each other across the table",
+   "mood": "hostile"
+  },
+  {
+   "part": "story",
+   "fa": "در سالگردِ عروسی، Edith ناپدید شد و خبر رسید با Carker گریخته است. Florence با دلسوزی دوید تا پدر را دلداری دهد، اما مرد با خشم بر سینه‌اش کوبید و گفت هم‌دستِ همان زن است. آن ضربه آخرین امیدِ دختر را کشت. با گریه از خانه بیرون دوید و به مغازهٔ ابزارفروشی پناه برد. ناخدا Cuttle با همهٔ دست‌وپاچلفتگی‌اش برایش غذا پخت، اتاقی آماده کرد و مثلِ پدری مهربان از او نگهداری نمود. Susan هم دیگر کنارش نبود، چون پیش‌تر اخراج شده بود.",
+   "who": [
+    "Florence"
+   ],
+   "setting": "a cluttered nautical shop at night",
+   "action": "a weeping young woman runs through the shop door",
+   "mood": "desperate"
+  },
+  {
+   "part": "story",
+   "fa": "در همان مغازه معجزه‌ای رخ داد: Walter زنده بازگشت. کشتی غرق شده بود و کشتیِ دیگری او را از آب گرفته بود. دیدارِ دو دوستِ کودکی خیلی زود به اعترافِ عشق انجامید. جوان نگران بود فقرش دختر را به سختی بیندازد، ولی Florence گفت خانه‌ای جز کنارِ او ندارد. Solomon نیز از سفرِ دور برگشت. زن و شوهرِ جوان با هم سوارِ کشتی شدند و راهِ China را در پیش گرفتند تا زندگی تازه‌ای بسازند. Dombey حتی برای بدرقه‌شان نیامد و نخواست نامی از دخترش بشنود.",
+   "who": [
+    "Walter",
+    "Florence"
+   ],
+   "setting": "a ship deck at sunrise",
+   "action": "a young couple holds hands as the sails fill",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "Dombey با راهنماییِ همان پیرزنِ ولگرد که کینه‌ای از Carker داشت، ردِ فراری‌ها را تا Dijon در France گرفت. اما آنجا Edith به مردِ همراهش گفت هرگز دوستش نداشته و تنها خواسته هم او و هم شوهرش را خوار کند، سپس تنها رفت. Carker که خود بازیچه شده بود، هراسان از دستِ ارباب گریخت و به England برگشت. در ایستگاهی کوچک ناگهان با Dombey چشم‌درچشم شد، عقب رفت، روی ریل افتاد و زیرِ قطار جان داد.",
+   "who": [
+    "Carker",
+    "Dombey"
+   ],
+   "setting": "a small railway station at dawn",
+   "action": "a terrified man stumbles backward near an approaching train",
+   "mood": "dramatic"
+  },
+  {
+   "part": "story",
+   "fa": "پس از مرگِ مدیر آشکار شد که سال‌ها با پولِ شرکت معامله‌های خطرناک کرده است. تجارتخانه ورشکست شد و اثاثِ خانهٔ باشکوه را به حراج گذاشتند. برادر و خواهرِ Carker که خودِ او تحقیرشان کرده بود، ارثِ رسیده از وی را پنهانی در اختیارِ بازرگانِ درمانده گذاشتند تا گرسنه نماند. دوستانِ چاپلوس یکی‌یکی رفتند. Dombey تنها در اتاق‌های خالی می‌گشت، جای پای دخترش را روی پله‌ها به یاد می‌آورد و تازه می‌فهمید چه کسی را از خود رانده است. خانه‌ای که روزی نشانهٔ غرورش بود، حالا سرد و خالی مانده بود.",
+   "who": [
+    "Dombey"
+   ],
+   "setting": "an empty mansion with bare floors",
+   "action": "a gray broken man walks alone past auction tags",
+   "mood": "desolate"
+  },
+  {
+   "part": "story",
+   "fa": "پشیمانی چنان او را فرسود که شبی در آینه به خود خیره شد و به پایان دادن به زندگی‌اش اندیشید. همان لحظه Florence که با فرزندِ خردسالش از سفر برگشته بود، وارد شد. به پایش افتاد و به‌جای گله، از او خواست ببخشد که خانه را ترک کرده است. غرورِ پیرمرد سرانجام فروریخت و گریست. دختر او را به خانهٔ خود برد و با صبر پرستاری‌اش کرد. برای نخستین بار پدر دستِ او را گرفت و نخواست رها کند.",
+   "who": [
+    "Dombey",
+    "Florence"
+   ],
+   "setting": "a bare dusty room with a single mirror",
+   "action": "a young mother kneels and embraces her weeping father",
+   "mood": "redeeming"
+  },
+  {
+   "part": "story",
+   "fa": "Florence بعدها Edith را برای آخرین بار دید. زن سوگند خورد که هرگز معشوقهٔ Carker نبوده است. برای کسی که روزی همسرش بود پیامی کوتاه داد که در آن از او بخشش خواسته بود و سپس برای همیشه به خارج رفت. Susan نیز با جوانی خوش‌دل ازدواج کرد که مدت‌ها دلباختهٔ Florence بود. سال‌ها گذشت و مردم پیرمردی سپیدمو را می‌دیدند که کنارِ دریا با دو نوه‌اش قدم می‌زند و بیش از همه، دخترکِ کوچک را که نامش Florence است، با مهری بی‌اندازه می‌نگرد.",
+   "who": [
+    "Dombey"
+   ],
+   "setting": "a sunny seashore",
+   "action": "a white haired grandfather walks hand in hand with a little girl",
+   "mood": "peaceful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Dickens تجارتخانه‌ای را نشان می‌دهد که صاحبش حتی خانواده را دفترِ حساب می‌بیند. راه‌آهنِ تازه و پول، شهر را زیر و رو می‌کنند، اما آنچه آدم را نجات می‌دهد محبتی است که خریدنی نیست و با بی‌مهری هم خاموش نمی‌شود.",
+   "who": [],
+   "setting": "a ledger and a pocket watch on a desk",
+   "action": "a locomotive passing behind old rooftops",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "حرفِ آخرِ رمان این است که غرور دیر یا زود می‌شکند و عشق صبور می‌ماند. به نظرِ شما پدری چون Dombey سزاوارِ چنین بخششی بود؟",
+   "who": [],
+   "setting": "a quiet window facing the sea",
+   "action": "a small shell on a windowsill",
+   "mood": "gentle"
+  }
+ ],
+ "title_fa": "دامبی و پسر"
+}

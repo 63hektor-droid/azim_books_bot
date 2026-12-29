@@ -1,0 +1,193 @@
+{
+ "title_en": "Lorna Doone",
+ "era": "Exmoor and London, England, late seventeenth century",
+ "question": "پسری روستایی دل به دختری از خاندانِ دشمنانِ پدرش می‌بندد. آیا عشق می‌تواند از کینه و خون نیرومندتر باشد؟",
+ "characters": [
+  {
+   "name": "John",
+   "look_en": "very tall broad young farmer of twenty one, sandy hair, open ruddy face, rough brown leather jerkin"
+  },
+  {
+   "name": "Lorna",
+   "look_en": "graceful young woman of nineteen, long black wavy hair, dark eyes, white and dark green gown"
+  },
+  {
+   "name": "Carver",
+   "look_en": "huge brutal man of thirty five, thick black beard, cold eyes, black leather coat and boots"
+  },
+  {
+   "name": "Sir Ensor",
+   "look_en": "proud old nobleman of eighty, long silver hair, sharp pale face, faded crimson velvet robe"
+  },
+  {
+   "name": "Stickles",
+   "look_en": "wiry middle aged royal messenger, short chestnut hair, thin moustache, blue riding coat"
+  },
+  {
+   "name": "Annie",
+   "look_en": "gentle farm girl of nineteen, golden braids, round rosy face, yellow dress with white apron"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "John Ridd دوازده‌ساله بود که او را از مدرسه به خانه آوردند و فهمید پدرِ کشاورزش کشته شده است. قاتلان از خاندانِ Doone بودند، اشراف‌زادگانی که زمین‌هایشان را از دست داده، در دره‌ای دورافتاده در اِکسمور پناه گرفته و راهزنی پیشه کرده بودند. مردم از آن‌ها می‌ترسیدند و قانون هم جلویشان را نمی‌گرفت. پسرک در کنارِ مادرِ داغدار و خواهرانش، به‌ویژه Annie مهربان، مزرعه را سرِ پا نگه داشت و تیراندازی آموخت تا روزی انتقام بگیرد. مادر از او خواست دست به خشونت نزند، اما زخمِ آن روز در دلِ پسر ماند.",
+   "who": [
+    "John",
+    "Annie"
+   ],
+   "setting": "a moorland farmhouse under a gray sky",
+   "action": "a tall boy stands beside his grieving family",
+   "mood": "somber"
+  },
+  {
+   "part": "story",
+   "fa": "دو سه سال بعد هنگامِ ماهیگیری، از آبشاری تند بالا رفت و ناخواسته به درهٔ دشمن رسید. خسته و بی‌حال افتاد و وقتی چشم گشود، دختربچه‌ای زیبا بالای سرش بود. نامش Lorna بود و نوهٔ بزرگِ همان راهزنان به شمار می‌آمد. دخترک از تنهایی و خشونتِ اطرافیانش گفت. وقتی مردانِ مسلح نزدیک شدند، راهِ فرار را نشانش داد و جلوی چشمِ آن‌ها حواسشان را پرت کرد. آن چهره هیچ‌گاه از یادِ پسر نرفت.",
+   "who": [
+    "John",
+    "Lorna"
+   ],
+   "setting": "a hidden green valley with a steep waterfall",
+   "action": "a little girl bends over an exhausted boy by the stream",
+   "mood": "wondrous"
+  },
+  {
+   "part": "story",
+   "fa": "سال‌ها گذشت و پسر به مردی غول‌پیکر و نیرومند بدل شد که کشتی‌گیران هم حریفش نبودند. دوباره از همان آبشار بالا رفت و دلداده‌اش را دید که اکنون دوشیزه‌ای دلربا بود. قرار گذاشتند با نشانه‌هایی پنهانی از خطر خبر دهند. دختر گفت پدربزرگش Sir Ensor، رئیسِ پیرِ قبیله، تنها پشتیبانِ اوست. خطرِ اصلی Carver بود، مردی تنومند و بی‌رحم از همان خاندان که می‌خواست او را به زنی بگیرد و جانشینیِ پیرمرد را در دست داشت. دیدارهایشان کوتاه و پرخطر بود، چون نگهبانانِ دره شب و روز راه‌ها را می‌پاییدند.",
+   "who": [
+    "John",
+    "Lorna"
+   ],
+   "setting": "a secluded rocky bower above the valley",
+   "action": "a young man and woman meet secretly among ferns",
+   "mood": "romantic"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان John برای گواهی دادن دربارهٔ آشوب‌های ناحیه به لندن فراخوانده شد. آنجا دید که قدرتمندانی پشتِ راهزنان ایستاده‌اند و دست‌خالی برگشت. در خانه نیز ماجرایی تازه بود: Annie دل به پسرخاله‌اش Tom Faggus داده بود، راهزنی خوش‌سیما که بر مادیانی تیزپا می‌تاخت. مهم‌تر از همه، فرستادهٔ پادشاه، Stickles، مأمور شده بود اوضاعِ دره را بررسی کند و در مزرعهٔ Ridd اقامت گزید و دوستِ خانواده شد.",
+   "who": [
+    "Stickles",
+    "Annie"
+   ],
+   "setting": "a farm kitchen with a riding horse outside",
+   "action": "a royal messenger in blue talks with the family",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "ناگهان نشانه‌ها قطع شد. John جان بر کف گرفت، شبانه به دره رفت و دانست دختر را به جرمِ نپذیرفتنِ Carver در خانه حبس کرده‌اند. در راه نقشهٔ کشتنِ فرستادهٔ پادشاه را هم شنید و او را نجات داد. اندکی بعد پیرِ قبیله در بسترِ مرگ افتاد. نخست از عشقِ یک کشاورز خشمگین بود، اما سرانجام آن‌ها را بخشید و گردن‌بندی را که گمان می‌رفت شیشه‌ای و بی‌ارزش است به دختر سپرد.",
+   "who": [
+    "Sir Ensor",
+    "Lorna"
+   ],
+   "setting": "a dim chamber in a stone house",
+   "action": "a dying old man hands a necklace to a young woman",
+   "mood": "solemn"
+  },
+  {
+   "part": "story",
+   "fa": "پس از مرگِ پیرمرد، دیگر کسی از دختر حمایت نمی‌کرد. در آن زمستانِ سخت که برف همه‌جا را بسته بود، محاصره‌اش کردند و گرسنه نگهش داشتند تا تسلیم شود. John با کفش‌های برفی خود را به او رساند، او و خدمتکارِ کوچکش را روی سورتمه نشاند و از دلِ دره بیرون کشید. در خانهٔ Ridd مادر او را چون دخترِ خود پذیرفت. با آب شدنِ برف راهزنان حمله کردند، ولی اهلِ مزرعه آماده بودند و عقبشان راندند. از آن پس خانهٔ کشاورز پناهگاهی شد که همه برای دفاعش دست به دست هم دادند.",
+   "who": [
+    "John",
+    "Lorna"
+   ],
+   "setting": "deep snow on a wild moor at night",
+   "action": "a huge young man pulls a sledge carrying a young woman",
+   "mood": "daring"
+  },
+  {
+   "part": "story",
+   "fa": "پدرِ Carver که مشاورِ حیله‌گرِ خاندان بود، به بهانهٔ صلح به مزرعه آمد. دروغ‌هایی دربارهٔ پدرانِ دو دلداده گفت تا آن‌ها را از هم جدا کند و با نیرنگ گردن‌بند را ربود. سپس معلوم شد آن دانه‌ها الماسِ واقعی بوده‌اند. Stickles هم رازی بزرگ‌تر آشکار کرد: دختر اصلاً از تبارِ راهزنان نبود. او وارثِ خانواده‌ای اشرافی به نام Dugal بود که در کودکی، هنگامِ حمله به کالسکهٔ مادرش، ربوده شده بود.",
+   "who": [
+    "Stickles",
+    "Lorna"
+   ],
+   "setting": "a farm parlor with an empty jewel box",
+   "action": "a messenger reveals a secret to an astonished young woman",
+   "mood": "astonishing"
+  },
+  {
+   "part": "story",
+   "fa": "این خبر شادی و غم را با هم آورد. طبقِ قانون، دخترِ وارث باید زیرِ سرپرستیِ دادگاه به لندن می‌رفت و ازدواجِ بانویی والامقام با کشاورزی ساده ناممکن می‌نمود. او نمی‌خواست برود، اما چاره‌ای نبود. خویشاوندِ سالخورده‌اش Lord Brandir سرپرستی‌اش را بر عهده گرفت. John در مزرعه ماند، کار کرد و منتظرِ پیامی شد که نمی‌رسید. گمان می‌کرد زندگیِ پرزرق‌وبرقِ پایتخت او را از یادِ محبوبش برده است. دوری برای هر دو سخت بود، ولی هیچ‌کدام راهی برای رساندنِ خبرِ خود به دیگری نداشت.",
+   "who": [
+    "John",
+    "Lorna"
+   ],
+   "setting": "a country lane with a departing carriage",
+   "action": "a young farmer watches a carriage drive away",
+   "mood": "sorrowful"
+  },
+  {
+   "part": "story",
+   "fa": "آنگاه پادشاه درگذشت و دوکِ مانموث برای گرفتنِ تاج شورش کرد. Annie هراسان خبر داد که شوهرش Tom به شورشیان پیوسته است. John برای بازگرداندنش رفت و پس از شکستِ شورش، او را زخمی و نیمه‌جان یافت و فراری داد. اما خودش را به جای شورشی گرفتند و نزدیک بود بی‌محاکمه اعدامش کنند. Stickles درست به‌موقع رسید، نجاتش داد و برای پاک کردنِ نامش او را زیرِ نظرِ خود به لندن برد.",
+   "who": [
+    "John",
+    "Stickles"
+   ],
+   "setting": "a smoky battlefield at dawn",
+   "action": "soldiers seize a tall farmer while a rider hurries in",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "در لندن دوباره محبوبش را دید و فهمید دلش تغییر نکرده و نامه‌هایش به دستِ او نرسیده بود. شبی دو مهاجم به Lord Brandir حمله کردند و جوانِ نیرومند آن‌ها را از پا درآورد و جانِ پیرمرد را نجات داد. پادشاهِ تازه به پاسِ این دلیری و خدمتش، کشاورزِ ساده را شوالیه کرد. اکنون فاصلهٔ میانِ او و بانوی اشرافی کمتر شده بود، ولی پیش از هر چیز باید کارِ ناتمامِ دره را تمام می‌کرد.",
+   "who": [
+    "John",
+    "Lorna"
+   ],
+   "setting": "a grand royal hall with candles",
+   "action": "a tall young man kneels to receive knighthood",
+   "mood": "triumphant"
+  },
+  {
+   "part": "story",
+   "fa": "مردمِ ناحیه از غارت و آدم‌ربایی به تنگ آمده بودند؛ راهزنان حتی کودکی را کشته و مادرش را برده بودند. John رهبریِ کشاورزان را پذیرفت و شبانه به دره حمله کردند. خانه‌ها سوخت و بیشترِ مردانِ خاندان کشته شدند. پدرِ Carver را زنده گذاشتند و گردن‌بند را پس گرفتند. او فاش کرد که پدرِ John به دستِ پسرش کشته شده است. خودِ Carver گریخت و سوگند خورد انتقام بگیرد. آن شب مردم احساس کردند پس از سال‌ها ترس، سرانجام می‌توانند آسوده بخوابند.",
+   "who": [
+    "John",
+    "Carver"
+   ],
+   "setting": "burning stone houses in a night valley",
+   "action": "armed farmers storm while a huge man escapes",
+   "mood": "fierce"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام Lorna اجازه یافت به اِکسمور برگردد و با دلدارش ازدواج کند. کلیسای کوچک پر از مهمان بود و عروس در لباسِ سفید کنارِ داماد ایستاد. درست هنگامی که پیمانِ زناشویی تمام شد، صدای گلوله‌ای از پنجره برخاست. Carver شلیک کرده بود و دختر غرقِ خون در آغوشِ شوهرش افتاد. John که گمان می‌کرد همه‌چیز را از دست داده، بی‌هیچ سلاحی بر اسب پرید و قاتل را در دشت دنبال کرد.",
+   "who": [
+    "Lorna",
+    "Carver"
+   ],
+   "setting": "a small village church with flowers",
+   "action": "a bride collapses as a shadow flees the window",
+   "mood": "shocking"
+  },
+  {
+   "part": "story",
+   "fa": "کنارِ باتلاقی هولناک به او رسید. دو مردِ تنومند گلاویز شدند و John با همهٔ زورش دشمن را درهم شکست. Carver در گل‌ولایِ سیاه فرو رفت و پیشِ چشمِ او ناپدید شد. پیروز، زخمی و دل‌شکسته به خانه برگشت و یقین داشت همسرش مرده است. اما با پرستاریِ Annie هنوز نفس می‌کشید و کم‌کم بهبود یافت. آن دو پس از آن‌همه رنج، زندگیِ آرام و پرمهری را در کنارِ هم آغاز کردند. این بار دیگر دشمنی نبود که میانِ آن‌ها و خوشبختی بایستد.",
+   "who": [
+    "John",
+    "Carver"
+   ],
+   "setting": "a black bog on a lonely moor",
+   "action": "two huge men struggle at the edge of the mire",
+   "mood": "relieved"
+  },
+  {
+   "part": "analysis",
+   "fa": "Blackmore ماجرای عاشقانه را با طبیعتِ خشن و زیبای اِکسمور درهم می‌بافد. قهرمانش تنها زورِ بازو ندارد؛ صبر و وفاداری هم دارد. کتاب نشان می‌دهد اصل و نسب سرنوشتِ آدمی را تعیین نمی‌کند و انسانِ ساده می‌تواند از اشرافِ ستمگر شریف‌تر باشد.",
+   "who": [],
+   "setting": "a wide moor with heather and old stone",
+   "action": "heather swaying over distant hills",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ داستان این است که عشقِ وفادار از دیوارِ طبقه و کینهٔ کهنه می‌گذرد. اگر دلتان نزدِ کسی از خانوادهٔ دشمنتان گیر می‌کرد، پای آن می‌ایستادید؟",
+   "who": [],
+   "setting": "a warm farmhouse window at dusk",
+   "action": "a lantern glowing on a windowsill",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "لورنا دون"
+}

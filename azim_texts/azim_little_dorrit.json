@@ -1,0 +1,193 @@
+{
+ "title_en": "Little Dorrit",
+ "era": "London and Italy, eighteen twenties",
+ "question": "دختری در زندانِ بدهکاران به دنیا آمده و نانِ خانواده‌اش را با سوزن‌دوزی درمی‌آورد. اگر روزی ثروتی ناگهانی از راه برسد، آیا آدم‌ها واقعاً آزاد می‌شوند؟",
+ "characters": [
+  {
+   "name": "Arthur",
+   "look_en": "serious weary man of forty, dark hair graying at temples, sun tanned face, dark green travel coat"
+  },
+  {
+   "name": "Amy",
+   "look_en": "small slight young woman of twenty two, fair hair in a simple knot, large gentle eyes, worn brown dress"
+  },
+  {
+   "name": "William",
+   "look_en": "frail genteel old man of sixty, long white hair, faded velvet dressing gown"
+  },
+  {
+   "name": "Clennam",
+   "look_en": "severe old woman of sixty five, iron gray hair, black widow dress, seated in a wheeled chair"
+  },
+  {
+   "name": "Blandois",
+   "look_en": "swaggering stranger of forty, hooked nose, black mustache, dramatic long cloak"
+  },
+  {
+   "name": "Pancks",
+   "look_en": "short bustling man of thirty five, spiky black hair, stubbly chin, ink stained shabby coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Arthur Clennam پس از بیست سال کار در چین به لندن برمی‌گردد. پدرش همان‌جا درگذشته و پیش از مرگ ساعتی به او سپرده تا به دستِ همسرش برساند. درونِ ساعت نشانه‌ای است که می‌خواهد چیزی را فراموش نکنند. Arthur گمان می‌کند خانواده‌اش در حقِ کسی ستم کرده است. مادرش، خانم Clennam، زنی سرد و سخت‌گیر است که سال‌هاست روی صندلیِ چرخ‌دار در خانه‌ای تاریک نشسته. وقتی پسر از او می‌پرسد، برآشفته می‌شود و هیچ توضیحی نمی‌دهد. Arthur هم از شرکتِ خانوادگی کنار می‌کشد.",
+   "who": [
+    "Arthur",
+    "Clennam"
+   ],
+   "setting": "a dark gloomy old London house interior",
+   "action": "a man shows a pocket watch to a stern woman in a wheelchair",
+   "mood": "cold"
+  },
+  {
+   "part": "story",
+   "fa": "در همان خانه چشمش به دختری ریزنقش و کم‌حرف می‌افتد که برای مادرش خیاطی می‌کند. نامش Amy Dorrit است و همه او را دوریتِ کوچک صدا می‌زنند. Arthur از اینکه مادرِ خشکش به این دختر توجه دارد تعجب می‌کند و شبی دنبالش می‌رود. راه به زندانِ بدهکاران می‌رسد. Amy همان‌جا به دنیا آمده است. پدرش William بیش از بیست سال است پشتِ آن دیوارها مانده و زندانیان با احترامی آمیخته به شوخی او را پدرِ زندان می‌خوانند. بیرونِ زندان، او تنها خیاطی بی‌نام است.",
+   "who": [
+    "Arthur",
+    "Amy"
+   ],
+   "setting": "the high walls of a debtors prison at dusk",
+   "action": "a man follows a small seamstress to a prison gate",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "William هنوز رفتارِ نجیب‌زادگان را دارد و از دیگران هدیهٔ نقدی می‌پذیرد. Amy برای اینکه غرورِ او نشکند، وانمود می‌کند خبر ندارد پدر چگونه روزگار می‌گذراند و خودش کار کردنش را پنهان می‌کند. خواهرش Fanny در تماشاخانه می‌رقصد و برادرش به هیچ کاری بند نمی‌شود. Arthur می‌کوشد بدهیِ خانواده را روشن کند، اما در ادارهٔ دولتی‌ای که هنرش انجام ندادنِ کارهاست، از میزی به میزِ دیگر فرستاده می‌شود و پاسخی نمی‌گیرد. با این همه، هیچ گله‌ای از زبانش شنیده نمی‌شود.",
+   "who": [
+    "William",
+    "Amy"
+   ],
+   "setting": "a small prison room with a worn tablecloth",
+   "action": "a daughter serves supper to her proud old father",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "Arthur با مخترعی درستکار به نام Daniel Doyce شریک می‌شود و کارگاهی را اداره می‌کند. او دل‌بستهٔ دخترِ دوستانش، Pet، می‌شود، ولی دختر با نقاشی بی‌مهر به نام Gowan ازدواج می‌کند. Arthur خود را برای عشق پیر می‌پندارد. Amy سخت دوستش دارد، اما او متوجه نیست و با مهربانیِ پدرانه فرزندم خطابش می‌کند. دختر این درد را در دل نگه می‌دارد و تنها در قالبِ قصهٔ زنی ریزاندام که رازی را پنهان کرده، اندکی از آن می‌گوید. کار در کنارِ Doyce به او حسِ مفید بودن می‌دهد.",
+   "who": [
+    "Arthur",
+    "Amy"
+   ],
+   "setting": "a busy workshop with mechanical models",
+   "action": "a small young woman watches a man from a distance",
+   "mood": "wistful"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان مردی مرموز به لندن می‌آید که خود را Blandois می‌نامد. او پیش‌تر به اتهامِ کشتنِ همسرش در فرانسه زندانی بوده و سپس رها شده است. خوش‌زبان و تهدیدآمیز، به خانهٔ خانم Clennam راه پیدا می‌کند. خدمتکارِ قدیمی و حالا شریکِ خانه، Flintwinch، مراقبِ اوست، اما معلوم است بیگانه چیزی می‌داند. همسرِ Flintwinch که صداهای عجیبی در خانه می‌شنود و چیزهایی می‌بیند، همه را خواب می‌پندارد، چون شوهرش او را چنین قانع کرده است. حضورش سایه‌ای سنگین بر آن خانه می‌اندازد.",
+   "who": [
+    "Blandois",
+    "Clennam"
+   ],
+   "setting": "a shadowy staircase in a creaking house",
+   "action": "a cloaked stranger bows mockingly to a seated old woman",
+   "mood": "sinister"
+  },
+  {
+   "part": "story",
+   "fa": "مردی پرجنب‌وجوش به نام Pancks که کارش وصولِ اجاره است، پنهانی دربارهٔ نیاکانِ Amy تحقیق می‌کند. سرانجام کشف می‌کند William وارثِ ثروتی بزرگ است که بی‌صاحب مانده بود. Arthur خبر را به دختر می‌رساند و او نخستین فکرش این است که پدرش آزاد از دنیا خواهد رفت. بدهی‌ها پرداخت می‌شود و خانواده با کالسکه از زندان بیرون می‌رود. پیرمرد می‌خواهد همهٔ گذشته پاک شود. Amy از شدتِ هیجان بیهوش می‌شود و Arthur او را تا کالسکه می‌برد. سال‌ها انتظار در یک روز به پایان می‌رسد.",
+   "who": [
+    "Pancks",
+    "Amy"
+   ],
+   "setting": "a prison courtyard crowded with cheering inmates",
+   "action": "a carriage waits as a family leaves the gate",
+   "mood": "triumphant"
+  },
+  {
+   "part": "story",
+   "fa": "خانوادهٔ Dorrit به اروپا سفر می‌کنند و در ایتالیا میانِ اشراف می‌نشینند. خانمی استخدام می‌شود تا آداب یادشان دهد. William و Fanny از هر یادآوریِ زندان برمی‌آشفتند و Amy را سرزنش می‌کنند که هنوز مثلِ دخترِ خیاط رفتار می‌کند. او در کاخ‌ها بیش از پیش تنهاست و نامه‌هایی برای Arthur می‌نویسد. Fanny با Sparkler، پسرخواندهٔ سرمایه‌دارِ نامدار Merdle، ازدواج می‌کند. همه Merdle را نابغهٔ پول می‌دانند و William هم دارایی‌اش را به او می‌سپارد. دلش برای اتاقِ کوچکِ گذشته و سادگیِ آن تنگ می‌شود.",
+   "who": [
+    "Amy",
+    "William"
+   ],
+   "setting": "a marble palace balcony over Venetian canals",
+   "action": "a young woman in fine clothes writes a letter alone",
+   "mood": "lonely"
+  },
+  {
+   "part": "story",
+   "fa": "ذهنِ پیرمرد زیرِ بارِ این تظاهر تاب نمی‌آورد. در مهمانیِ باشکوهی در رُم برمی‌خیزد و گمان می‌کند هنوز در زندان است. با مهربانی به حاضران خوشامد می‌گوید و از تازه‌واردان می‌خواهد پدرِ زندان را فراموش نکنند. اشراف حیرت‌زده نگاه می‌کنند و Amy او را آرام بیرون می‌برد. چند روز بعد William در کنارِ دخترش جان می‌دهد و برادرش نیز همان شب از اندوه می‌میرد. آنچه پول نتوانست از خاطرِ او پاک کند، در آخرین روزها آشکار شد.",
+   "who": [
+    "William",
+    "Amy"
+   ],
+   "setting": "a glittering banquet hall in Rome",
+   "action": "a confused old man rises at a feast while guests stare",
+   "mood": "heartbreaking"
+  },
+  {
+   "part": "story",
+   "fa": "در لندن ناگهان خبر می‌رسد Merdle خود را کشته است. کارهایش فریبی بزرگ بوده و هرچه مردم به او سپرده بودند از میان رفته است. Arthur که به تشویقِ Pancks پولِ کارگاه را هم در آن کار گذاشته بود، خود را مقصر می‌داند. نمی‌خواهد زیانِ شریکش پنهان بماند و مسئولیت را آشکارا می‌پذیرد. طلبکاران دست‌بردار نیستند و او به همان زندانِ بدهکاران می‌افتد. از قضا اتاقی که به او می‌دهند، همان است که خانوادهٔ Dorrit سال‌ها در آن زیسته بودند.",
+   "who": [
+    "Arthur",
+    "Pancks"
+   ],
+   "setting": "angry crowd outside a shuttered bank",
+   "action": "a broken man enters a bare prison room",
+   "mood": "despairing"
+  },
+  {
+   "part": "story",
+   "fa": "Arthur در حبس بیمار و ناامید می‌شود. تازه آنجا می‌فهمد Amy سال‌ها عاشقش بوده است. یک روز دختر با همان لباسِ سادهٔ قدیم به دیدارش می‌آید و پرستاری‌اش می‌کند. پیشنهاد می‌دهد ثروتش را برای آزادیِ او خرج کند، اما Arthur نمی‌پذیرد و می‌گوید نمی‌خواهد زندگیِ او را با شکستِ خود آلوده کند. کمی بعد روشن می‌شود دارایی Amy نیز همراهِ سرمایهٔ پدرش نزدِ Merdle از دست رفته است و او حالا دوباره بی‌چیز است. خبرِ سقوطش در همهٔ محله می‌پیچد و آشنایان با دریغ از او یاد می‌کنند.",
+   "who": [
+    "Amy",
+    "Arthur"
+   ],
+   "setting": "a dim prison room with a vase of flowers",
+   "action": "a small woman feeds a sick man by the window",
+   "mood": "gentle"
+  },
+  {
+   "part": "story",
+   "fa": "در همین حال Blandois که مدتی ناپدید شده بود پیدا می‌شود و رازِ خانه را می‌فروشد. خانم Clennam مادرِ واقعیِ Arthur نیست. او نوزاد را از زنی که شوهرش دوست می‌داشت گرفت تا انتقام بگیرد. افزون بر این، بخشی از وصیت‌نامه‌ای را پنهان کرده بود که پولی برای Amy در نظر داشت. زنِ پیر که سال‌ها خود را مجریِ عدالتِ خدا می‌دانست، ناگهان از صندلی برمی‌خیزد، تا زندان می‌دود و از دختر بخشش می‌خواهد. گل‌هایی که می‌آورد تنها رنگِ آن اتاقِ دلگیر است.",
+   "who": [
+    "Clennam",
+    "Blandois"
+   ],
+   "setting": "an old parlor lit by one candle",
+   "action": "a stern old woman rises from her wheelchair in shock",
+   "mood": "dramatic"
+  },
+  {
+   "part": "story",
+   "fa": "Amy او را می‌بخشد و دو زن با هم به سوی خانه برمی‌گردند. درست پیشِ چشمشان ساختمانِ پوسیده با غرشی فرو می‌ریزد و Blandois زیرِ آوار می‌ماند. خانم Clennam همان‌جا بر زمین می‌افتد و تا پایانِ عمر دیگر نمی‌تواند سخن بگوید یا حرکت کند. Flintwinch پیش‌تر با پولِ شرکت گریخته است. Amy تصمیم می‌گیرد رازِ تولدِ Arthur را از زبانِ خود بر او تحمیل نکند و از پولی که حقش بوده نیز چیزی نخواهد. برای او آرامشِ محبوبش مهم‌تر است. آنچه سال‌ها پنهان مانده بود، حالا دیگر نمی‌تواند در تاریکی بماند.",
+   "who": [
+    "Amy",
+    "Clennam"
+   ],
+   "setting": "a narrow street with a collapsing house in dust",
+   "action": "two women stand frozen as a building falls",
+   "mood": "shocking"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام Doyce با موفقیت و ثروت از خارج بازمی‌گردد. او دوستش را سرزنش نمی‌کند، بدهی‌ها را می‌پردازد و جایش را در کارگاه پس می‌دهد. Amy پیش از عقد از Arthur می‌خواهد برگه‌هایی را بی‌آنکه بخواند در آتش بیندازد و او از سرِ اعتماد چنین می‌کند. دیگر ثروتی میانشان نیست که یکی را بالاتر از دیگری بنشاند. آن دو در کلیسایی نزدیکِ زندان ازدواج می‌کنند و آرام به میانِ شلوغیِ خیابان می‌روند تا زندگیِ ساده و مفیدی بسازند. گرد و خاک کوچه را می‌پوشاند و همسایه‌ها سراسیمه بیرون می‌ریزند.",
+   "who": [
+    "Arthur",
+    "Amy"
+   ],
+   "setting": "a modest church doorway on a busy street",
+   "action": "a newly married couple walks hand in hand into the crowd",
+   "mood": "joyful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Charles Dickens که پدرِ خودش طعمِ زندانِ بدهکاران را چشیده بود، نشان می‌دهد زندان فقط دیوار نیست. غرور، گناهِ پنهان، کاغذبازی و پرستشِ پول هم آدم‌ها را اسیر می‌کنند. در میانِ همه، Amy با خدمتِ بی‌صدا از درون آزاد می‌ماند.",
+   "who": [],
+   "setting": "an open prison gate and a key",
+   "action": "sunlight passes through iron bars",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ کتاب این است که آزادیِ واقعی از راستی و مهر می‌آید، نه از دارایی. می‌شود در کاخ اسیر بود و در تنگدستی سبک‌بال. به نظرِ شما کدام دیوارِ نادیدنی بیش از همه آدم‌ها را زندانی می‌کند؟",
+   "who": [],
+   "setting": "an open window over city roofs",
+   "action": "a bird flies from an open window",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "دوریت کوچک"
+}

@@ -1,0 +1,190 @@
+{
+ "title_en": "The Old Curiosity Shop",
+ "era": "England, London and countryside, eighteen forties",
+ "question": "پیرمردی برای خوشبخت کردنِ عزیزترین کسش راهی پنهانی و خطرناک را برمی‌گزیند. اگر عشق با وسوسه درآمیزد، چه کسی بهای آن را می‌پردازد؟",
+ "characters": [
+  {
+   "name": "Nell",
+   "look_en": "delicate girl of thirteen, long fair hair, large blue eyes, plain gray dress and straw bonnet"
+  },
+  {
+   "name": "Grandfather",
+   "look_en": "frail thin man of seventy, long white hair, hollow cheeks, worn brown coat"
+  },
+  {
+   "name": "Quilp",
+   "look_en": "very short stocky man of fifty, huge head, wild black hair, sly grin, tall hat and soiled neckcloth"
+  },
+  {
+   "name": "Kit",
+   "look_en": "awkward cheerful boy of sixteen, shaggy red hair, wide mouth, patched green jacket"
+  },
+  {
+   "name": "Swiveller",
+   "look_en": "lanky easygoing young man of twenty four, curly brown hair, shabby blue coat with brass buttons"
+  },
+  {
+   "name": "Marchioness",
+   "look_en": "small thin servant girl of thirteen, tangled dark hair, pale face, oversized brown apron"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در کوچه‌ای از لندن، مغازه‌ای پر از زره‌های زنگ‌زده، مجسمه‌های عجیب و اثاثیهٔ کهنه بود. دختری نزدیک به چهارده‌ساله به نام Nell آنجا با پدربزرگش زندگی می‌کرد و خانه را می‌گرداند. پدر و مادرش مرده بودند و پیرمرد جز او دلبستگیِ بزرگی نداشت. تنها دوستِ دختر، Kit بود، پسرکی دست‌وپاچلفتی و خوش‌قلب که در مغازه پادویی می‌کرد و Nell به او نوشتن یاد می‌داد. شب‌ها پدربزرگ بیرون می‌رفت و نوه‌اش تا سپیده تنها و نگران چشم‌به‌راه می‌ماند.",
+   "who": [
+    "Nell",
+    "Kit"
+   ],
+   "setting": "a crowded dim curiosity shop with old armor",
+   "action": "a young girl teaches a boy to write by candlelight",
+   "mood": "quiet"
+  },
+  {
+   "part": "story",
+   "fa": "راز این بود که پیرمرد قمار می‌کرد. خیال داشت ثروتی ببرد تا نوه‌اش هرگز طعمِ فقر را نچشد، اما هر شب بیشتر می‌باخت. پولِ بازی را از Quilp قرض می‌گرفت، رباخواری کوتاه‌قد و بدخو که از آزارِ دیگران لذت می‌برد و حتی همسرِ خودش را می‌ترساند. قرض‌ها روی هم انباشته شد. سرانجام Quilp از رازِ قمار خبردار شد، دیگر پولی نداد و برای گرفتنِ طلبش مغازه و همهٔ دارایی را تصاحب کرد. پیرمرد گمان کرد Kit رازش را فاش کرده و او را از خانه راند.",
+   "who": [
+    "Quilp",
+    "Grandfather"
+   ],
+   "setting": "a shop with sealed furniture and ledgers",
+   "action": "a short sneering man sits in the old man's chair",
+   "mood": "menacing"
+  },
+  {
+   "part": "story",
+   "fa": "پدربزرگ از این ضربه بیمار شد و عقلش دیگر مثلِ گذشته کار نکرد. Quilp در خانه جا خوش کرده بود و نگاه‌هایش دختر را می‌ترساند. Nell تصمیم گرفت پیش از آنکه آن‌ها را از هم جدا کنند، بگریزند. سحرگاهی که همه خواب بودند، کلید را بی‌صدا برداشت، دستِ پیرمرد را گرفت و از خانه بیرون رفتند. مقصدی نداشتند و پولشان بسیار کم بود. از آن ساعت کودک راهنما و پرستار شد و بزرگ‌ترِ خانواده مانند بچه‌ای مطیع دنبالش راه افتاد.",
+   "who": [
+    "Nell",
+    "Grandfather"
+   ],
+   "setting": "a silent London street at dawn",
+   "action": "a girl leads an old man by the hand carrying a small bundle",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "در همان حال، برادرِ ولخرجِ Nell که گمان می‌کرد پیرمرد گنجی پنهان دارد، دوستش Swiveller را واداشت خواهرش را پیدا کند و به همسری بگیرد. Swiveller جوانی بی‌خیال، پرحرف و اهلِ شعر و خوشگذرانی بود. Quilp می‌دانست گنجی در کار نیست، ولی برای تماشای رسواییِ آن دو با نقشه همراه شد. او Swiveller را به عنوانِ منشی نزدِ Brass فرستاد، وکیلی نادرست که همراهِ خواهرِ سخت‌گیرش دفتری را اداره می‌کرد و به فرمانِ Quilp گوش می‌داد.",
+   "who": [
+    "Swiveller",
+    "Quilp"
+   ],
+   "setting": "a cluttered lawyer office with tall stools",
+   "action": "a young man in a shabby coat starts work at a desk",
+   "mood": "comic"
+  },
+  {
+   "part": "story",
+   "fa": "مسافران در راه با دو نمایشگرِ خیمه‌شب‌بازی همراه شدند. Nell عروسک‌های پاره را می‌دوخت، اما وقتی فهمید آن دو می‌خواهند برای گرفتنِ پاداش خبرشان را بدهند، در شلوغیِ میدانِ مسابقه با پدربزرگ گریخت. سپس معلمی تنگدست و مهربان یک شب پناهشان داد؛ مردی که داغِ مرگِ بهترین شاگردش را در دل داشت. بعد بانو Jarley، صاحبِ نمایشگاهِ سیارِ مجسمه‌های مومی، دختر را به کار گرفت تا مجسمه‌ها را برای تماشاگران معرفی کند و برای نخستین بار کمی آرامش یافتند.",
+   "who": [
+    "Nell",
+    "Grandfather"
+   ],
+   "setting": "a traveling waxwork wagon on a country road",
+   "action": "a girl with a pointer explains wax figures to visitors",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "آرامش دوامی نداشت. شبی در مهمان‌خانه‌ای پیرمرد چشمش به ورق‌بازها افتاد و آتشِ قمار دوباره در دلش روشن شد. اندک پولی را که Nell پنهان کرده بود گرفت و باخت. حتی شبانه همچون دزدی به اتاقِ نوه‌اش رفت تا سکه‌ها را بردارد. کمی بعد قماربازها او را وسوسه کردند که صندوقِ صاحبِ نمایشگاه را بدزدد. دختر این گفت‌وگو را پنهانی شنید، او را بیدار کرد و گفت خوابی وحشتناک دیده است و باید همان دم از آنجا بروند.",
+   "who": [
+    "Grandfather",
+    "Nell"
+   ],
+   "setting": "a dark inn room with a card table",
+   "action": "an old man plays cards feverishly while a girl watches in fear",
+   "mood": "anxious"
+  },
+  {
+   "part": "story",
+   "fa": "آن دو از شهرهای صنعتیِ پر از دود و کوره گذشتند، جایی که کارگرانِ گرسنه خشمگین بودند و کسی به گدایان نگاه نمی‌کرد. شبی کارگری آن‌ها را کنارِ آتشِ کوره گرم کرد. پاهای Nell زخمی شده بود و دیگر توانی نداشت. وقتی در راه از حال رفت، رهگذری که او را بلند کرد همان معلمِ مهربان بود. او دختر را به مهمان‌خانه برد، پزشک آورد و سپس هر دو را با خود به دهکده‌ای دور برد که در آن کارِ تازه‌ای یافته بود. معلم قول داد تا وقتی زنده است تنهایشان نگذارد.",
+   "who": [
+    "Nell",
+    "Grandfather"
+   ],
+   "setting": "a smoky industrial town with glowing furnaces",
+   "action": "an exhausted girl collapses on a muddy road",
+   "mood": "bleak"
+  },
+  {
+   "part": "story",
+   "fa": "در دهکده خانه‌ای کنارِ کلیسای کهن به آن‌ها سپردند و دختر نگهداریِ کلیسا را بر عهده گرفت. میانِ سنگِ قبرها و دیوارهای پوشیده از پیچک آرام می‌گرفت و اهالی دوستش داشتند. پیرمرد سرانجام از قمار دور شد و همهٔ فکرش نوه‌اش بود. اما رنجِ سفر کارِ خود را کرده بود. Nell روزبه‌روز رنگ‌پریده‌تر و ضعیف‌تر می‌شد و پسربچه‌ای که به او انس گرفته بود گریان می‌پرسید آیا به‌راستی می‌خواهد فرشته شود.",
+   "who": [
+    "Nell"
+   ],
+   "setting": "an ancient village church with ivy and graves",
+   "action": "a pale girl sweeps leaves near old tombstones",
+   "mood": "serene"
+  },
+  {
+   "part": "story",
+   "fa": "در لندن، Kit نزدِ خانواده‌ای نیک‌دل کار پیدا کرده بود و خرجِ مادر و برادر و خواهرِ کوچکش را می‌داد. مردی ناشناس و ثروتمند در خانهٔ Brass اتاق گرفت و با پشتکار سراغِ فراریان را گرفت. او به Kit اعتماد کرد، ولی وقتی رد را تا نمایشگاهِ مومی گرفتند، دختر و پیرمرد ناپدید شده بودند. Quilp که از این جست‌وجو و از پسرک کینه داشت، نقشه‌ای کشید: Brass اسکناسی در کلاهِ Kit گذاشت و او را دزد خواند.",
+   "who": [
+    "Kit",
+    "Quilp"
+   ],
+   "setting": "a lawyer office with a hat on a table",
+   "action": "a shocked boy stares as a banknote is pulled from his hat",
+   "mood": "alarming"
+  },
+  {
+   "part": "story",
+   "fa": "پسرِ بی‌گناه محکوم شد که به تبعیدگاهی دوردست فرستاده شود. اما در آن خانه دخترکی خدمتکار بود که خواهرِ وکیل او را گرسنه و زندانی نگه می‌داشت. Swiveller دلش برایش سوخته بود، با او ورق بازی می‌کرد و لقبِ Marchioness به او داده بود. وقتی مردِ جوان سخت بیمار شد، همین دختر از خانه گریخت و هفته‌ها پرستاری‌اش کرد. سپس گفت پشتِ در شنیده است که اربابانش دربارهٔ توطئه علیه Kit حرف می‌زده‌اند.",
+   "who": [
+    "Marchioness",
+    "Swiveller"
+   ],
+   "setting": "a shabby bedroom with medicine bottles",
+   "action": "a small servant girl tends a sick young man",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "با این گواهی و یاریِ مردِ ناشناس، حقیقت آشکار شد. Kit آزاد شد و وکیل به زندان افتاد. Quilp که خبر یافت در پی‌اش هستند، شبی تاریک و پر از مه خواست از لانه‌اش کنارِ رودخانه بگریزد. راه را گم کرد، در تِیمز افتاد و غرق شد. فریادِ کمکش را کسی به‌موقع نشنید. در همین روزها نشانی از دهکده رسید و معلوم شد مردِ غریبه برادرِ کوچکِ پیرمرد است که سال‌ها دور از وطن زیسته و حالا برای نجاتشان بازگشته است. خبرِ مرگِ آن مردِ بدخواه در شهر کسی را غمگین نکرد.",
+   "who": [
+    "Quilp"
+   ],
+   "setting": "a foggy riverside wharf at night",
+   "action": "a short man stumbles toward the black water",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "در سرمای زمستان، برادرِ مسافر همراهِ Kit و اربابِ مهربانش راهیِ دهکده شدند. برف راه را پوشانده بود و دیروقت رسیدند. پیرمرد کنارِ آتشی خاموش نشسته بود و آهسته می‌گفت دختر خواب است و نباید بیدارش کرد. حتی برادرش را نشناخت. وقتی به اتاقِ کناری رفتند، Nell را دیدند که بر بسترش آرام گرفته و برای همیشه چشم بسته بود. دو روز پیش از رسیدنِ آن‌ها، پس از رنجی دراز، جان داده بود.",
+   "who": [
+    "Grandfather",
+    "Kit"
+   ],
+   "setting": "a snowy cottage with a dying fire",
+   "action": "an old man sits staring while visitors enter quietly",
+   "mood": "mournful"
+  },
+  {
+   "part": "story",
+   "fa": "پیرمرد مرگِ نوه را باور نمی‌کرد. هر روز با سبدی در دست کنارِ گورش می‌نشست و منتظرِ بازگشتش می‌ماند، تا روزی همان‌جا بی‌جان پیدایش کردند و کنارِ دختر به خاک سپردند. زندگیِ دیگران ادامه یافت. Swiveller با ارثیه‌ای کوچک Marchioness را به مدرسه فرستاد و سال‌ها بعد با او ازدواج کرد. Kit سروسامان گرفت، تشکیلِ خانواده داد و بارها قصهٔ آن دوستِ مهربان را برای فرزندانش بازگفت.",
+   "who": [
+    "Kit"
+   ],
+   "setting": "a churchyard with a small grave under old trees",
+   "action": "a young man tells a story to his children",
+   "mood": "bittersweet"
+  },
+  {
+   "part": "analysis",
+   "fa": "Charles Dickens فقر و طمع را در برابرِ پاکیِ کودکی می‌گذارد که زودتر از سنش بزرگ شده است. قمارِ پدربزرگ از دوست داشتن آغاز می‌شود، اما همان عزیز را قربانی می‌کند. در کنارِ تلخی، آدم‌های کوچک و بی‌ادعا نشان می‌دهند که وفاداری هنوز زنده است.",
+   "who": [],
+   "setting": "an old lamp and playing cards on a dusty table",
+   "action": "scattered cards beside a small bonnet",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ کتاب این است که عشقِ بی‌تدبیر می‌تواند آسیب بزند و مهربانیِ کوچک گاهی زندگی‌ای را نجات می‌دهد. اگر جای Nell بودید، رازِ عزیزتان را پنهان می‌کردید یا از کسی کمک می‌خواستید؟",
+   "who": [],
+   "setting": "a single candle in a window",
+   "action": "a candle glowing in a quiet shop",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "مغازهٔ عتیقه‌فروشی"
+}

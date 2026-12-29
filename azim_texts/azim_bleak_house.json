@@ -1,0 +1,189 @@
+{
+ "title_en": "Bleak House",
+ "era": "Victorian London and English countryside, eighteen fifties",
+ "question": "پرونده‌ای در دادگاه آن‌قدر کش آمده که دیگر کسی درست نمی‌داند از کجا شروع شد. اگر امیدِ ارث زندگیِ آدم را ببلعد، آیا دل کندن از آن هنوز ممکن است؟",
+ "characters": [
+  {
+   "name": "Esther",
+   "look_en": "modest gentle young woman of twenty, smooth brown hair, plain dove gray dress, ring of keys at waist"
+  },
+  {
+   "name": "Dedlock",
+   "look_en": "tall proud beautiful lady of forty, glossy black hair, pale face, deep crimson velvet gown"
+  },
+  {
+   "name": "Jarndyce",
+   "look_en": "kind stout gentleman of sixty, silver hair, round cheerful face, loose brown coat"
+  },
+  {
+   "name": "Richard",
+   "look_en": "handsome restless young man of nineteen, curly fair hair, bright blue coat"
+  },
+  {
+   "name": "Tulkinghorn",
+   "look_en": "thin secretive old lawyer of seventy, bald head, sharp narrow eyes, rusty black suit"
+  },
+  {
+   "name": "Bucket",
+   "look_en": "sturdy watchful detective of fifty, thick dark side whiskers, heavy greatcoat and hat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در لندنِ غرق در مه، پرونده‌ای به نامِ Jarndyce در دادگاهِ رسیدگی به ارث و وصیت سال‌هاست دست‌به‌دست می‌شود. چند وصیت‌نامهٔ ناسازگار ماجرا را آغاز کرده‌اند و وکیلان از همین سردرگمی نان می‌خورند. دختری به نام Esther Summerson، که بخشی از قصه را خودش روایت می‌کند، دور از این هیاهو بزرگ شده است. مادرخوانده‌اش زنی سخت‌گیر بود و همیشه طوری رفتار می‌کرد که گویی به دنیا آمدنِ دخترک ننگی بوده است. Esther پدر و مادرِ خود را نمی‌شناسد و تنها آرزو دارد روزی کسی دوستش بدارد.",
+   "who": [
+    "Esther"
+   ],
+   "setting": "a foggy court street in old London",
+   "action": "a lonely girl clutching a doll by a window",
+   "mood": "gloomy"
+  },
+  {
+   "part": "story",
+   "fa": "پس از مرگِ مادرخوانده، مردی مهربان به نام John Jarndyce سرپرستیِ Esther را به عهده می‌گیرد. او خودش از طرف‌های همان پرونده است، اما از آن دوری می‌کند، چون دیده که چگونه آدم‌ها را از پا درمی‌آورد. دو خویشاوندِ جوانش، Richard و Ada، هم زیرِ حمایتِ او به خانه‌ای به نامِ خانهٔ متروک می‌آیند. برخلافِ نامش، آنجا گرم و دلپذیر است. Esther کلیدهای خانه را به دست می‌گیرد، همدمِ Ada می‌شود و کم‌کم می‌بیند که میانِ آن دو جوان عشقی شکفته است.",
+   "who": [
+    "Jarndyce",
+    "Esther"
+   ],
+   "setting": "a warm rambling country house entrance",
+   "action": "a kind old man welcomes three young people",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "در سوی دیگر، بانو Dedlock زندگیِ باشکوه و کسل‌کننده‌ای دارد. او همسرِ Sir Leicester، اشراف‌زاده‌ای سالخورده و مغرور است. روزی وکیلِ خانواده، Tulkinghorn، کاغذی دربارهٔ همان پرونده برایشان می‌خواند. بانو با دیدنِ دست‌خطِ رونویس چنان جا می‌خورد که نزدیک است از حال برود. وکیل که کارش جمع کردنِ رازهای خاندان‌های بزرگ است، این لحظه را از یاد نمی‌برد. تصمیم می‌گیرد صاحبِ آن دست‌خط را پیدا کند و بفهمد چه پیوندی با این زنِ بلندمرتبه دارد. در ظاهر هیچ چیز نمی‌تواند آرامشِ او را بر هم بزند.",
+   "who": [
+    "Dedlock",
+    "Tulkinghorn"
+   ],
+   "setting": "a grand drawing room in a country mansion",
+   "action": "a lady turns pale over a document held by a lawyer",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "جست‌وجو به اتاقی محقر بالای دکانِ پیرمردی به نام Krook می‌رسد. رونویسِ تنگدست، که خود را Nemo یا هیچ‌کس می‌نامید، مرده پیدا می‌شود. تنها کسی که از مهربانی‌اش خبر دارد، پسرکِ بی‌خانمانی به نام Jo است که گذرگاه‌های خیابان را جارو می‌کند. چندی بعد زنی با لباسِ خدمتکارِ خود پنهانی نزدِ پسرک می‌رود و می‌خواهد خانه و گورِ آن مرد را نشانش دهد. آن زن بانو Dedlock است و Tulkinghorn رفته‌رفته از این دیدار باخبر می‌شود. آنجا نه نامه‌ای از خویشان هست و نه نشانی از گذشته‌ای روشن.",
+   "who": [
+    "Dedlock"
+   ],
+   "setting": "a shabby alley beside an iron graveyard gate",
+   "action": "a veiled woman follows a ragged boy",
+   "mood": "mysterious"
+  },
+  {
+   "part": "story",
+   "fa": "Richard نمی‌تواند به کاری دل ببندد. مدتی پزشکی می‌خواند، بعد سراغِ حقوق می‌رود و سپس لباسِ ارتش می‌پوشد. در همه حال خیالش این است که پرونده به زودی تمام می‌شود و ثروتی بزرگ به او می‌رسد. Jarndyce بارها هشدار می‌دهد که به این امید تکیه نکند، اما جوان کم‌کم به سرپرستِ خود بدگمان می‌شود و او را رقیبِ خویش می‌پندارد. Ada همچنان دوستش دارد و نگران است. پول و وقت و تندرستیِ Richard ذره‌ذره در راهروهای دادگاه خرج می‌شود.",
+   "who": [
+    "Richard",
+    "Jarndyce"
+   ],
+   "setting": "a lawyers office piled with dusty papers",
+   "action": "a young man pores over bundles of documents",
+   "mood": "restless"
+  },
+  {
+   "part": "story",
+   "fa": "روزی Jo، تب‌دار و سرگردان، نزدیکِ خانهٔ متروک پیدا می‌شود و Esther به او پناه می‌دهد. پسرک شبانه ناپدید می‌شود، اما بیماری‌اش می‌ماند. خدمتکارِ کوچکِ خانه آبله می‌گیرد و Esther خودش از او پرستاری می‌کند تا آنکه بیماری به جانِ خودش می‌افتد. مدتی بینایی‌اش را از دست می‌دهد. وقتی بهبود می‌یابد، نشانه‌های آبله چهره‌اش را دگرگون کرده است. به پزشکِ جوانی به نام Woodcourt علاقه داشت، ولی حالا با خود می‌گوید باید آن امید را کنار بگذارد. دوستانش می‌بینند که دیگر آن جوانِ خندانِ روزهای نخست نیست.",
+   "who": [
+    "Esther"
+   ],
+   "setting": "a small sickroom with a single lamp",
+   "action": "a young woman nurses a feverish child",
+   "mood": "sorrowful"
+  },
+  {
+   "part": "story",
+   "fa": "در دورانِ نقاهت، بانو Dedlock در جایی خلوت به دیدارش می‌آید و جلوی او زانو می‌زند. می‌گوید مادرِ اوست. سال‌ها پیش، پیش از ازدواج، دل‌باختهٔ افسری به نام Hawdon بود، همان رونویسی که گمنام مرد. خواهرش به او گفته بود نوزاد مرده است، اما خود پنهانی دخترک را بزرگ کرده بود. مادر می‌گوید این راز باید پوشیده بماند و دیگر نباید یکدیگر را ببینند. Esther او را در آغوش می‌گیرد و می‌بخشد، هرچند می‌داند همین دیدار شاید آخرین دیدارشان باشد.",
+   "who": [
+    "Esther",
+    "Dedlock"
+   ],
+   "setting": "a secluded woodland path",
+   "action": "a proud lady kneels before a young woman and weeps",
+   "mood": "emotional"
+  },
+  {
+   "part": "story",
+   "fa": "مدتی بعد Jarndyce در نامه‌ای از Esther خواستگاری می‌کند و او از سرِ قدرشناسی می‌پذیرد، با آنکه دلش جای دیگری است. در همین حال Tulkinghorn رازِ بانو را تمام و کمال دانسته و آن را مانندِ تیغی بالای سرش نگه داشته است. یک شب به او اعلام می‌کند که دیگر خود را پایبندِ سکوت نمی‌داند و هر وقت بخواهد همه چیز را به شوهرش خواهد گفت. بانو با دلی آشفته در باغ‌ها و خیابان‌ها قدم می‌زند. صبحِ روزِ بعد وکیل را در اتاقش تیرخورده و مرده پیدا می‌کنند.",
+   "who": [
+    "Tulkinghorn",
+    "Dedlock"
+   ],
+   "setting": "a dark lawyers chamber under a painted ceiling",
+   "action": "a lawyer coldly warns a proud lady",
+   "mood": "menacing"
+  },
+  {
+   "part": "story",
+   "fa": "کارآگاهی تیزبین به نام Bucket پرونده را به دست می‌گیرد. ابتدا سربازِ پیشینی به نام George را بازداشت می‌کند که با وکیل درگیری داشت. بدخواهانی هم با نامه‌های بی‌نام انگشتِ اتهام را به سوی بانو Dedlock می‌گیرند. اما کارآگاه صبورانه نشانه‌ها را کنارِ هم می‌گذارد و می‌فهمد قاتل Hortense است، خدمتکارِ فرانسویِ پیشینِ بانو. او از خانم خود کینه داشت و از وکیل هم خشمگین بود، چون از او استفاده کرده و سپس دست‌خالی رهایش کرده بود. Hortense دستگیر می‌شود.",
+   "who": [
+    "Bucket"
+   ],
+   "setting": "a detective study with letters on a table",
+   "action": "a stout detective points at an angry young maid",
+   "mood": "sharp"
+  },
+  {
+   "part": "story",
+   "fa": "ولی بانو از بی‌گناه شناخته شدنِ خود خبر ندارد. وقتی می‌شنود رازش فاش شده، چند خط پوزش برای شوهرش می‌نویسد و در سرمای سخت از خانه می‌گریزد. Sir Leicester که حقیقت را از کارآگاه شنیده، سکته می‌کند. با این همه، با دستی لرزان می‌نویسد که او را می‌بخشد و می‌خواهد بازگردد. Bucket شبانه همراهِ Esther در برف به دنبالش می‌روند. بانو برای گمراه کردنِ تعقیب‌کنندگان لباسش را با زنی تهیدست عوض کرده و همین جست‌وجو را دشوارتر می‌کند.",
+   "who": [
+    "Bucket",
+    "Esther"
+   ],
+   "setting": "a snowy road at night with a carriage",
+   "action": "a detective and a young woman search by lantern light",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام ردِ او به لندن می‌رسد. کنارِ درِ آهنیِ گورستانِ تهیدستان، جایی که Hawdon خفته است، زنی بر زمین افتاده. Esther گمان می‌کند همان زنِ فقیر است، اما وقتی چهره‌اش را برمی‌گرداند، مادرِ خود را می‌بیند که دیگر جان ندارد. بخششی که می‌توانست نجاتش دهد، هرگز به گوشش نرسید. Sir Leicester شکسته و ناتوان به ملکِ خود بازمی‌گردد و با وفاداری یادِ همسرش را پاس می‌دارد. پیش از این، پسرکِ جاروکش هم از بیماری و بی‌پناهی جان داده بود.",
+   "who": [
+    "Esther",
+    "Dedlock"
+   ],
+   "setting": "an iron gate of a poor burial ground at dawn",
+   "action": "a young woman kneels beside a fallen figure in the snow",
+   "mood": "tragic"
+  },
+  {
+   "part": "story",
+   "fa": "پس از مدتی وصیت‌نامه‌ای تازه‌تر پیدا می‌شود که به سودِ Richard و Ada به نظر می‌رسد. Richard که پنهانی با Ada ازدواج کرده و حالا بیمار و فرسوده است، با امید به دادگاه می‌رود. آنجا می‌فهمد پرونده به پایان رسیده، چون هزینه‌های دادرسی تمامِ دارایی را خورده است. چیزی برای بردن نمانده. او از Jarndyce پوزش می‌خواهد و اندکی بعد چشم می‌بندد. فرزندشان پس از مرگِ پدر به دنیا می‌آید و سرپرستِ مهربان مادر و کودک را زیرِ سقفِ خود می‌گیرد. سفرِ او همان‌جا تمام شده که عشقِ جوانی‌اش آرمیده است.",
+   "who": [
+    "Richard",
+    "Jarndyce"
+   ],
+   "setting": "a crowded court hall with piles of paper carried out",
+   "action": "a pale young man sinks onto a bench",
+   "mood": "devastating"
+  },
+  {
+   "part": "story",
+   "fa": "Jarndyce که فهمیده دلِ Esther با Woodcourt است، او را از قولی که داده آزاد می‌کند. حتی پنهانی خانه‌ای در شمال آماده کرده و نامِ خانهٔ متروک را بر آن گذاشته تا آن دو زندگی‌شان را آنجا آغاز کنند. Esther با پزشکِ جوان ازدواج می‌کند. شوهرش به درمانِ بینوایان می‌پردازد و خودش صاحبِ دو دختر می‌شود. زنی که کودکی‌اش را با احساسِ بی‌کسی گذرانده بود، حالا میانِ کسانی زندگی می‌کند که بی‌هیچ دادگاه و سندی دوستش دارند.",
+   "who": [
+    "Jarndyce",
+    "Esther"
+   ],
+   "setting": "a pretty new cottage with roses",
+   "action": "an old guardian shows a young couple their new home",
+   "mood": "joyful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Charles Dickens در این رمان نشان می‌دهد که نهادی بی‌رحم چگونه آرام‌آرام زندگی‌ها را می‌فرساید. مهِ آغازِ داستان تصویری از همین سردرگمی است. در برابرش، مهربانیِ بی‌ادعای Esther راهی روشن می‌گشاید و یادآوری می‌کند که رنجِ فقیران و غرورِ اشراف به هم گره خورده‌اند.",
+   "who": [],
+   "setting": "a stack of legal papers in fog",
+   "action": "a candle beside bundles tied with red tape",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ کتاب این است که دل بستن به ثروتِ نیامده می‌تواند امروزِ آدم را بسوزاند. ارزشِ ما را نیکی‌مان می‌سازد، نه نام و نَسَب. شما برای چه امیدی بیش از اندازه صبر کرده‌اید؟",
+   "who": [],
+   "setting": "an open door with morning light",
+   "action": "sunlight falls on an empty desk",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "خانهٔ قانون‌زده"
+}

@@ -1,0 +1,188 @@
+{
+ "title_en": "Our Mutual Friend",
+ "era": "London, eighteen sixties",
+ "question": "پیرمردی ثروتمند در وصیتش شرط می‌گذارد که وارث تنها با ازدواج با دختری ناشناس به دارایی برسد. آیا می‌شود دلِ کسی را که پول چشمش را گرفته، پیش از سپردنِ قلبِ خود به او آزمود؟",
+ "characters": [
+  {
+   "name": "John",
+   "look_en": "quiet serious young man of twenty eight, dark short hair, clean shaven, plain black coat"
+  },
+  {
+   "name": "Bella",
+   "look_en": "lively pretty young woman of nineteen, glossy chestnut curls, rose colored dress"
+  },
+  {
+   "name": "Boffin",
+   "look_en": "stout cheerful man of sixty, bald head, bushy gray side whiskers, loose brown coat"
+  },
+  {
+   "name": "Lizzie",
+   "look_en": "strong graceful young woman of nineteen, long black hair, dark eyes, worn gray shawl"
+  },
+  {
+   "name": "Eugene",
+   "look_en": "languid elegant barrister of thirty, wavy fair hair, fine blue frock coat"
+  },
+  {
+   "name": "Bradley",
+   "look_en": "stiff tense schoolmaster of twenty six, slicked black hair, pale face, tight black suit and white collar"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "شبی تاریک بر رودِ Thames در London، قایق‌رانی به نام Hexam همراهِ دخترش Lizzie پارو می‌زد. کارِ مرد این بود که اجسادِ غرق‌شده را از آب بگیرد و جیبشان را بگردد. دختر از این کار بیزار بود، اما پدرش را دوست داشت. آن شب جسدی یافتند که مدارکِ همراهش نشان می‌داد متعلق به John Harmon است، جوانی که پس از سال‌ها دوری برمی‌گشت تا ثروتی هنگفت را تحویل بگیرد. خبرِ مرگ به‌سرعت در شهر پیچید و سرِ زبان‌ها افتاد.",
+   "who": [
+    "Lizzie"
+   ],
+   "setting": "a dark wide river at night under city lights",
+   "action": "a young woman rows a small boat while an old boatman watches the water",
+   "mood": "ominous"
+  },
+  {
+   "part": "story",
+   "fa": "پدرِ John، پیرمردی خسیس که از جمع‌آوری و فروشِ زباله و خاکسترِ شهر پولدار شده بود، شرطی عجیب گذاشته بود: پسر باید با دختری ناشناس به نام Bella ازدواج کند. حالا که وارث مرده به حساب می‌آمد، همهٔ دارایی به Boffin رسید، سرکارگرِ قدیمی و ساده‌دلِ پیرمرد. Boffin و همسرش که فرزندی نداشتند، دلشان برای Bella سوخت؛ دختری زیبا از خانواده‌ای تنگدست که ناگهان هم شوهر و هم ثروتِ وعده‌داده‌شده را از دست داده بود. او را به خانهٔ تازهٔ خود بردند.",
+   "who": [
+    "Boffin",
+    "Bella"
+   ],
+   "setting": "a grand new house beside tall dust mounds",
+   "action": "an elderly kind man welcomes a pretty young woman at the door",
+   "mood": "hopeful"
+  },
+  {
+   "part": "story",
+   "fa": "اندکی بعد جوانی آرام که خود را Rokesmith می‌نامید، پیشنهاد کرد منشیِ Boffin شود و با دقت و درستکاری همهٔ کارهای خانه را به دست گرفت. اما او کسی جز خودِ John نبود. هنگامِ بازگشت، مردی که قصدِ کشتنش را داشت به او داروی بیهوشی داده و لباسش را پوشیده بود، و سپس خودِ آن مرد کشته شده و به رود افتاده بود. John که جان به در برده بود، تصمیم گرفت پنهان بماند و پیش از هر چیز Bella را بشناسد.",
+   "who": [
+    "John"
+   ],
+   "setting": "a study filled with account books",
+   "action": "a quiet young secretary writes at a desk by lamplight",
+   "mood": "secretive"
+  },
+  {
+   "part": "story",
+   "fa": "Bella بی‌پرده می‌گفت عاشقِ پول است و از فقرِ خانهٔ پدری بیزار. وقتی منشی به او دل بست و احساسش را گفت، دختر با غرور ردش کرد و حتی رنجید که مردی بی‌چیز چنین جرئتی داشته است. John دلشکسته نتیجه گرفت که بهتر است همان مرده بماند و ثروت برای همیشه نزدِ Boffin باشد. او نامِ واقعی‌اش را در دل دفن کرد. اما همسرِ Boffin که کودکیِ John را به یاد داشت، روزی از حالتِ چهره‌اش او را شناخت و راز را به شوهرش گفت.",
+   "who": [
+    "John",
+    "Bella"
+   ],
+   "setting": "a sunlit drawing room with tall windows",
+   "action": "a proud young woman turns away from a sorrowful secretary",
+   "mood": "painful"
+  },
+  {
+   "part": "story",
+   "fa": "از سوی دیگر، مردی نادرست به نام Riderhood به طمعِ پاداش، قایق‌رانِ پیر را به قتلِ وارث متهم کرد. همسایه‌ها از Hexam و دخترش دوری گزیدند. پیش از آنکه حقیقت روشن شود، خودِ پیرمرد در رود غرق شد و Lizzie تنها ماند. دو مرد به او دل باختند. یکی Eugene بود، وکیلی جوان، باهوش و بی‌حوصله از طبقهٔ مرفه که هیچ چیز را جدی نمی‌گرفت. دیگری Bradley، معلمِ سخت‌کوشِ برادرِ Lizzie که با رنجِ بسیار خود را از فقر بالا کشیده بود.",
+   "who": [
+    "Lizzie"
+   ],
+   "setting": "a poor riverside room with a dying fire",
+   "action": "a young woman sits alone wrapped in a shawl",
+   "mood": "lonely"
+  },
+  {
+   "part": "story",
+   "fa": "Bradley ظاهری آرام و مرتب داشت، ولی در درونش آتشی مهارنشدنی می‌سوخت. شبی در کنارِ گورستانی از Lizzie خواستگاری کرد و با شنیدنِ جوابِ رد، مشت بر سنگ کوبید تا دستش خون افتاد. او دریافته بود که دل دختر پیشِ رقیبش است و لحنِ تمسخرآمیزِ Eugene خشمش را دوچندان می‌کرد. Lizzie که از خشمِ معلم می‌ترسید و به نیتِ وکیل هم اطمینان نداشت، بی‌خبر London را ترک کرد و در روستایی کنارِ همان رود، در کارخانهٔ کاغذسازی کاری گرفت.",
+   "who": [
+    "Bradley",
+    "Lizzie"
+   ],
+   "setting": "an old churchyard at dusk",
+   "action": "a tense schoolmaster strikes a stone wall while a young woman recoils",
+   "mood": "violent"
+  },
+  {
+   "part": "story",
+   "fa": "در خانهٔ Boffin ظاهراً اتفاقی تلخ رخ می‌داد. پیرمردِ مهربان روزبه‌روز خسیس و بدخلق می‌شد، کتاب‌های سرگذشتِ خسیس‌ها را می‌خرید و با منشی‌اش تحقیرآمیز رفتار می‌کرد. Bella با نگرانی می‌دید که پول چه بر سرِ آدمی خوش‌قلب آورده است و کم‌کم در آینهٔ او خودش را می‌دید. سرانجام Boffin منشی را به جرمِ دلبستن به دختر، جلوی همه دشنام داد و اخراج کرد. این صحنه چیزی را در دلِ Bella بیدار کرد که تا آن روز انکارش می‌کرد.",
+   "who": [
+    "Boffin",
+    "Bella"
+   ],
+   "setting": "a richly furnished room in disorder",
+   "action": "an old man shouts and points to the door while a young woman watches in shock",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "Bella به دفاع از جوان برخاست، گردنبند و پولی را که به او داده بودند پس گذاشت و به خانهٔ فقیرانهٔ پدر برگشت. او فهمید عشقِ راستین برایش از هر ثروتی ارزشمندتر است. کمی بعد بی‌سروصدا با John ازدواج کرد، مردی که هنوز او را Rokesmith می‌دانست. آن‌ها خانهٔ کوچکی گرفتند، دخترشان به دنیا آمد و زن با شادی خانه‌داری آموخت. هر بار که شوهرش می‌پرسید دلش برای تجمل تنگ نشده، لبخند می‌زد و می‌گفت آنچه می‌خواسته همین‌جاست.",
+   "who": [
+    "Bella",
+    "John"
+   ],
+   "setting": "a tiny cosy cottage kitchen",
+   "action": "a young wife cradles a baby beside her husband",
+   "mood": "warm"
+  },
+  {
+   "part": "story",
+   "fa": "در این میان Boffin دشمنی هم در کنار داشت. Wegg، مردی با پای چوبی که استخدام شده بود تا برای اربابِ بی‌سواد کتاب بخواند، در تپه‌های زباله وصیت‌نامه‌ای پیدا کرد که بیشترِ دارایی را به دولت می‌بخشید. او با این سند به فکرِ باج‌گیری افتاد و آشنایش Venus، صاحبِ دکانی پر از استخوان و جانورِ خشک‌شده، را شریک کرد. اما Venus پشیمان شد و پنهانی همه‌چیز را برای پیرمرد فاش کرد. Boffin وانمود کرد تسلیم شده است و منتظرِ فرصت ماند.",
+   "who": [
+    "Boffin"
+   ],
+   "setting": "a gloomy shop full of bones and stuffed animals",
+   "action": "a stout old man listens in hiding behind shelves",
+   "mood": "sly"
+  },
+  {
+   "part": "story",
+   "fa": "Eugene سرانجام محلِ پنهان‌شدنِ Lizzie را یافت، هرچند خودش نمی‌دانست با او چه می‌خواهد بکند. Bradley که شب‌ها سایه‌به‌سایه دنبالش می‌رفت، لباسی شبیهِ لباسِ Riderhood پوشید تا گناه به گردنِ او بیفتد و در کنارِ رود از پشت به رقیب حمله کرد. ضربه‌ها سنگین بود و مردِ نیمه‌جان به آب افتاد. Lizzie صدای حادثه را شنید، با مهارتی که از روزهای قایق‌رانی با پدرش داشت پارو زد و او را از مرگ بیرون کشید.",
+   "who": [
+    "Eugene",
+    "Lizzie"
+   ],
+   "setting": "a moonlit river bank with reeds",
+   "action": "a young woman in a rowing boat pulls a wounded man from the water",
+   "mood": "urgent"
+  },
+  {
+   "part": "story",
+   "fa": "Eugene روزها میانِ مرگ و زندگی ماند. رنج، بی‌خیالی‌اش را شست و دید که تنها خواسته‌اش همراهیِ همان دختری است که جانش را نجات داده است. بر بسترِ بیماری با او ازدواج کرد، هرچند می‌دانست محافلِ اشرافی این پیوند را ننگ می‌شمارند. پرستاریِ صبورانهٔ Lizzie او را آرام‌آرام به زندگی برگرداند. از آن پس مردِ بیهودهٔ پیشین تصمیم گرفت کار کند، مسئولیت بپذیرد و سربلند کنارِ همسرش بایستد. حتی نامِ مهاجم را هم پنهان نگه داشت تا آبروی زن لکه‌دار نشود.",
+   "who": [
+    "Eugene",
+    "Lizzie"
+   ],
+   "setting": "a small quiet sickroom with morning light",
+   "action": "a woman holds the hand of a bandaged man in bed",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "Bradley با شنیدنِ خبرِ عروسی فهمید جنایتش تنها آن دو را به هم رسانده است. Riderhood که راز را کشف کرده بود، لباس‌های دورانداختهٔ او را از آب بیرون کشید و برای سکوتش همهٔ دارایی و آینده‌اش را طلب کرد. معلم راهی برای رهایی نمی‌دید. روزی برفی کنارِ دریچهٔ سدِ رود، باج‌گیر را محکم در آغوش گرفت و با خود به آبِ عمیق کشاند. هر دو غرق شدند و وسواسی که همه‌چیزِ او را بلعیده بود، با مرگش پایان یافت.",
+   "who": [
+    "Bradley"
+   ],
+   "setting": "a snowy river lock with dark gates",
+   "action": "a desperate schoolmaster stands at the edge of the lock",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام پلیس Rokesmith را بازشناخت و او ناچار شد هویتش را روشن کند. آنگاه Boffin و همسرش خانه‌ای باشکوه را که برای زوج آماده کرده بودند نشانِ Bella دادند و اعتراف کردند خساستِ پیرمرد نمایشی بوده تا دختر چهرهٔ زشتِ پول‌پرستی را ببیند. ثروت را هم با شادی به John بازگرداندند. Wegg که با غرور برای گرفتنِ سهمش آمده بود، دریافت وصیت‌نامه‌ای تازه‌تر وجود دارد. او را از خانه بیرون بردند و درونِ گاریِ زباله انداختند.",
+   "who": [
+    "John",
+    "Boffin"
+   ],
+   "setting": "a bright elegant mansion hall",
+   "action": "a smiling old man hands keys to a young couple",
+   "mood": "joyful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Dickens رود و تپه‌های زباله را کنارِ هم می‌گذارد تا بپرسد ارزشِ واقعی کجاست. آدم‌هایش بارها غرق می‌شوند و دوباره زاده می‌شوند، و همان پولی که یکی را تباه می‌کند، در دستِ دیگری وسیلهٔ مهربانی می‌شود.",
+   "who": [],
+   "setting": "river mist over heaps of dust",
+   "action": "old coins lying among ashes beside water",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "پیامِ رمان این است که انسان می‌تواند عوض شود، اگر خود را صادقانه ببیند. شما اگر جای Bella بودید، از چنین آزمونِ پنهانی دلگیر می‌شدید یا سپاسگزار؟",
+   "who": [],
+   "setting": "a single lamp by a window over the river",
+   "action": "a small golden ring on a wooden table",
+   "mood": "thoughtful"
+  }
+ ],
+ "title_fa": "دوست مشترک ما"
+}
