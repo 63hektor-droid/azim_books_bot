@@ -54,7 +54,7 @@ PAD = 0.25                # pause after each scene (seconds)
 TOTAL_BOOKS = 2000              # only novels
 MAX_SECONDS = 720         # every video is at most 12 minutes
 MIN_SECONDS = 485         # every video is longer than 8 minutes (YouTube mid-roll ads need 8 minutes)
-MIN_SLOW = 0.90           # slowest allowed voice speed (below this the narration is too short for 8 minutes)
+MIN_SLOW = 0.95           # slowest allowed voice speed (below this the narration is too short for 8 minutes)
 MAX_SPEED = 1.2           # maximum voice speed-up (higher sounds unnatural)
 ZOOM_MAX = 1 + float(os.environ.get("AZIM_ZOOM") or 0.09)    # camera movement: zoom / sideways pan of 9 % (0 = none)
 WATERMARK = os.environ.get("AZIM_WATERMARK", "Samurai Reader").strip()   # Telegram channel name, bottom-left of EVERY picture ("" = none)
@@ -3493,8 +3493,8 @@ ANALYSIS_SHAPES = [
 
 
 HOOK_INTRO = "می‌خواهیم به چرایی این سوال برسیم که:"      # user rule (Dec 19, 2026): intro sentence + PAUSE + the question + PAUSE
-HOOK_PAUSE_MID = 1.8       # silence inserted between the intro sentence and the question (about 2 s with the trimmed natural pause)
-HOOK_PAUSE_END = 1.8       # silence after the question, before the story starts
+HOOK_PAUSE_MID = 0.8       # silence between the intro sentence and the question (about 1 s with the natural pause; user, Dec 29, 2026)
+HOOK_PAUSE_END = 0.8       # silence after the question, before the story starts
 
 
 def hook_parts(text):
@@ -3518,7 +3518,7 @@ def add_hook_pause(wav, text):
     quiet = silences(wav, 0.12)
     segs, start = [], 0.0
     for k, (_, mid) in enumerate(cuts[:-1]):
-        # cut only inside a REAL silence (never in the middle of a word) and make the whole pause about 2 seconds
+        # cut only inside a REAL silence (never in the middle of a word) and make the whole pause about 1 second
         real = [(a_, b_) for a_, b_ in quiet if a_ - 0.05 <= mid <= b_ + 0.05]
         if real:
             a_, b_ = real[0]
@@ -6724,6 +6724,64 @@ def gemini_voice_text(t):
     return force_marks(t)
 
 
+CUT_TRIES = 6          # places tried for one paragraph border
+HEAD_SECONDS = 6.0     # the start of a paragraph that is listened to
+
+
+def head_matches(heard, expected, n=20):
+    """True when the words heard right after a cut are the first words of the next paragraph."""
+    import difflib
+    a, b = letters_only(heard)[:n], letters_only(expected)[:n]
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.65
+
+
+def heard_words(wav, start):
+    """The words spoken in the few seconds after "start" (None = listening not available)."""
+    clip = wav.with_name(wav.stem + "_head.mp3")
+    try:
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(start, 0):.2f}", "-t", f"{HEAD_SECONDS}", "-i", str(wav),
+            "-ac", "1", "-b:a", "48k", str(clip)])
+        r = gemini_json('Write down exactly the Persian words of this audio, from the first word, without adding or correcting '
+                        'anything. Return JSON: {"text": "..."}', minutes=3, models=CHEAP_MODELS, audio=clip.read_bytes())
+        time.sleep(3)
+        return str(r.get("text") or "")
+    except Exception as e:  # noqa: BLE001
+        note(f"  Border check unavailable: {str(e)[:100]}")
+        return None
+
+
+def fix_cuts(wav, cuts, texts, listen=heard_words, pauses=None):
+    """Every border between two paragraphs is checked by LISTENING (Dec 29, 2026: a late or early cut put the first sentence of a
+    paragraph into the previous one; the re-read of one of them then said it twice, or dropped it). A wrong border is moved to
+    the nearest real pause after which the next paragraph really starts. Returns (cuts, borders that could not be confirmed)."""
+    cuts, unsure = [list(c) for c in cuts], set()
+    if len(cuts) < 2:
+        return cuts, unsure
+    pauses = silences(wav, 0.25) if pauses is None else pauses
+    total = cuts[-1][1]
+    for k in range(1, len(cuts)):
+        low = cuts[k - 1][0] + 1.0
+        now = max(cuts[k][0], low)
+        near = sorted(((a + b) / 2 for a, b in pauses if low < (a + b) / 2 < total - 1.0 and abs((a + b) / 2 - now) <= 30),
+                      key=lambda x: abs(x - now))
+        found = None
+        for t in [now] + [x for x in near if abs(x - now) > 0.2][:CUT_TRIES - 1]:
+            heard = listen(wav, t)
+            if heard is None:
+                break
+            if head_matches(heard, texts[k]):
+                found = t
+                break
+        if found is None:
+            unsure.add(k)
+            found = now
+        elif abs(found - cuts[k][0]) > 0.2:
+            note(f"  Border {k} moved from {cuts[k][0]:.1f} s to {found:.1f} s (heard by listening).")
+        cuts[k - 1][1] = cuts[k][0] = found
+        cuts[k][1] = max(cuts[k][1], found + 0.5)
+    return [tuple(c) for c in cuts], unsure
+
+
 def gemini_voice_groups(scenes, kind):
     """The free Gemini TTS allows only 10 requests a day: the paragraphs are read in a few GROUPS (about
     GEMINI_GROUP_WORDS words per request), then the recording is cut back into paragraphs at the pauses."""
@@ -6738,6 +6796,7 @@ def gemini_voice_groups(scenes, kind):
     if cur:
         groups.append(cur)
     print(f"Gemini TTS: {len(groups)} request(s) for {len(scenes)} paragraphs", flush=True)
+    alone = set()          # paragraphs beside a border that listening could not confirm: each is read on its own
     for gi, idxs in enumerate(groups):
         texts = []
         for i in idxs:
@@ -6747,12 +6806,24 @@ def gemini_voice_groups(scenes, kind):
         full = WORK / f"graw_{gi:02d}.wav"
         gemini_tts("\n\n".join(gemini_voice_text(x) for x in texts), kind, full, GEMINI_TTS_STYLE)
         cuts = split_by_silence(full, [max(len(t), 1) for t in texts], paragraph_extras(texts))
+        cuts, unsure = fix_cuts(full, cuts, [gemini_voice_text(x) for x in texts])
+        for k in unsure:
+            alone.update((idxs[k - 1], idxs[k]))
         note("  Gemini group %d: cuts at %s s" % (gi, ", ".join(f"{b:.1f}" for _, b in cuts[:-1])))
         for i, (a, b) in zip(idxs, cuts):
             sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(full), "-ss", f"{a:.2f}", "-to", f"{b:.2f}",
                 str(WORK / f"raw_{i:02d}.wav")])
         if gi < len(groups) - 1:
             time.sleep(25)                       # free tier: 3 requests per minute
+    for i in sorted(alone):
+        sc = scenes[i]
+        plain = ((sc.get("spoken_fa") or sc["narration_fa"]) if GEMINI_TTS_TEXT == "spoken" else sc["narration_fa"]).strip()
+        model = _gtts.get("model") or GEMINI_TTS_MODEL
+        if tts_left(model) < 1:
+            raise MainVoiceQuota("a paragraph border could not be confirmed and no free voice request is left: the video waits")
+        note(f"  Paragraph {i}: its border is not certain, it is read on its own.")
+        time.sleep(25)
+        gemini_tts(gemini_voice_text(plain), kind, WORK / f"raw_{i:02d}.wav", GEMINI_TTS_STYLE)
     verify_gemini_voice(scenes, kind)
     return [WORK / f"raw_{i:02d}.wav" for i in range(len(scenes))]
 
@@ -7029,7 +7100,7 @@ def gemini_voice_allowed():
     return n < GEMINI_VIDEOS_PER_DAY
 
 
-MAX_FILL = 30.0      # a voice this many seconds short is filled with slightly longer pauses between paragraphs
+MAX_FILL = 45.0      # a voice this many seconds short is filled with slightly longer pauses between paragraphs
 
 
 def scene_pause(total_talk, n):
@@ -7079,7 +7150,7 @@ def silences(path, min_sil=0.18):
                     [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]))
 
 
-def level_tempos(scenes, durs, lo=0.93, hi=1.07, tol=0.10, talk=None):
+def level_tempos(scenes, durs, lo=1.0, hi=1.10, tol=0.06, talk=None):
     """Only a clearly fast or slow paragraph is corrected, and only a little (Dec 22, 2026: the earlier correction by words per second,
     x0.86 to x1.18, itself made the narrator sound faster and slower). The rate is LETTERS per second of SPEECH (pauses not counted)."""
     talk = talk or durs
@@ -8569,6 +8640,11 @@ For EACH picture return:
     smooth digital or heavy dark look, characters whose heads are suddenly much bigger (a chibi look) or whose style differs from
     the other pictures: at most 3; a picture that looks like a PHOTOGRAPH, a film still, a realistic render or a dark cinematic picture
     (real skin, real fabric, deep black background, no visible pencil strokes) is ALWAYS wrong, even when all the pictures look like that: at most 2;
+  * AGE: a grown-up (young man or woman) of the narration drawn as a child, or a child drawn as a grown-up: at most 2;
+  * ACTION ON A BODY PART: something put on, touching or done to one part of the body (eyelids, lips, hand, ear) must be on exactly that part;
+    on another part (juice for the eyelids put on the mouth): at most 2;
+  * HANDS AND LEGS: count them: a person with 3 or more arms or hands, or 3 or more legs: at most 2 and "limbs_ok" false;
+  * TOO EARLY: a transformed look (for example a man with a donkey head) before the narration of this picture says it: at most 2;
   * SCALE: a person much bigger or much smaller than the others at the same distance (a giant or a dwarf; a child is smaller by
     nature): at most 4;
   * a missing arm, hand or head, or a hand growing from the wrong place: "limbs_ok" false;
@@ -11465,6 +11541,11 @@ KNOWN_ERRORS = (
     ("E131", "صدا قطع و وصل و رباتی بود و تلفظ و مکث‌ها غلط بود (صدای پشتیبان)", "هیچ ویدیویی با صدای پشتیبان منتشر نمی‌شود؛ تا صدای اصلی آماده شود صبر می‌کند", "بدون صدای پشتیبان"),
     ("E132", "نگارش متن اشتباه بود: کلمهٔ چسبیده به اسم انگلیسی، دو املای یک اسم، جمله‌های ضعیف و تکراری، نبودن نام فارسی کتاب", "ویرایش نهایی کل متن فقط با مدل قوی + اصلاح فاصله با کد + نام فارسی کتاب؛ بدون ویرایش منتشر نمی‌شود", "ویرایش نهایی قوی"),
     ("E133", "نمایشنامه یا حماسه «رمان» نامیده شد", "نوع اثر (نمایشنامه، حماسه، منظومه) درست نوشته می‌شود", "نام نوع اثر"),
+    ("E134", "مکث سوال اول ۲ ثانیه بود؛ باید ۱ ثانیه باشد (همهٔ ویدیوها)", "HOOK_PAUSE_MID و HOOK_PAUSE_END = ۰٫۸ (حدود ۱ ثانیه با مکث طبیعی)", "مکث یک ثانیه"),
+    ("E135", "جمله‌ای دو بار خوانده شد، جمله‌ای جا افتاد و راوی از متن عقب یا جلو شد", "مرز هر بند با گوش‌دادن تأیید و جابه‌جا می‌شود؛ اگر تأیید نشد هر دو بند جدا خوانده می‌شوند یا ویدیو صبر می‌کند", "مرز بندها"),
+    ("E136", "سرعت راوی متغیر و جایی خیلی کند بود", "هیچ بندی کندتر نمی‌شود؛ فقط بند کند تا ۱٫۱ تند می‌شود", "یکنواختی سرعت"),
+    ("E137", "تلفظ غلط: خِرَد، تِروا، اَشک‌هایش، دُم، زِه، بِه دَر", "اعراب این واژه‌ها در azim_pronunciation.json (فقط متنِ صدا)", "تلفظ ۲۹ دسامبر"),
+    ("E138", "تصویر: جوان به شکل کودک، عمل روی عضو اشتباه، ۳ دست یا ۴ پا، تغییر چهره پیش از رسیدن داستان", "معیارهای تازهٔ داور تصویر", "داور تصویر ۲۹ دسامبر"),
 )
 
 
@@ -11632,7 +11713,7 @@ def run_self_tests():
         drop_repeated_sentences(_ad, book=_bk)
         check("جملهٔ نویسنده", sum(1 for sc_ in _ad["scenes"] for x_ in split_sentences(sc_["narration_fa"]) if is_author_sentence(x_, _bk)) == 1 and "THE AUTHOR IS NAMED ONLY ONCE" in TONE_RULES)
         _lv = level_tempos([{"narration_fa": " ".join(["کلمه"] * 20)}] * 5, [10, 10, 10, 5, 10])
-        check("یکنواختی سرعت", _lv[3] <= 0.94 and _lv[0] == 1.0 and all(0.93 <= t_ <= 1.07 for t_ in _lv))
+        check("یکنواختی سرعت", _lv[3] == 1.0 and _lv[0] == 1.0 and all(1.0 <= t_ <= 1.10 for t_ in _lv))
         check("معرفی شخصیت", "WHO IS WHO" in TONE_RULES and "unexplained" in inspect.getsource(story_gate) and "جادوگر" in _ROLE_FA.pattern)
         check("فونت زیرنویس", "resolve()" in inspect.getsource(setup_sub_font))
         _rj = [{"title_en": "Pinocchio", "reason": "too short for a 3-minute video: x"}]
@@ -11734,7 +11815,7 @@ def run_self_tests():
                {"part": "wrap", "narration_fa": "در جمع‌بندی، خوب. پایان است."}]
         trim_closing({"scenes": _sc})
         check("پایان کوتاه", closing_words(_sc) <= 105 and ANALYSIS_WORDS <= 90)
-        check("سوال دو جمله‌ای و مکث", hook_question(HOOK_INTRO + " اگر چنین شود. چه می‌کنی؟")[1] == 2 and HOOK_PAUSE_MID >= 1.7 and HOOK_PAUSE_END >= 1.7
+        check("سوال دو جمله‌ای و مکث", hook_question(HOOK_INTRO + " اگر چنین شود. چه می‌کنی؟")[1] == 2 and HOOK_PAUSE_MID <= 1.0 and HOOK_PAUSE_END <= 1.0
               and "ensure_hook(" in inspect.getsource(main))
         check("ویراستاری فارسی", accept_edit("او به Venice رفت.", "او به ونیز رفت.") and not accept_edit("او رفت.", "Tom رفت.") and "persian_edit(" in inspect.getsource(main))
         _rb = rebeat([{"narration_fa": "الف ب پ. ت ث ج چ.", "beats": ["الف ب.", "پ ت ث."]}])[0]["beats"]
@@ -11744,9 +11825,17 @@ def run_self_tests():
         _w = [{"part": "story", "narration_fa": "الف."}, {"part": "wrap", "narration_fa": "این کتاب درباره عشق است."}]
         check("اصلاح خلاصه رد نمی‌شود", not has_wrapup(_w) and has_wrapup(ensure_wrap_marker(_w)) and has_wrapup(ensure_wrap_marker(_w))
               and _w[1]["narration_fa"].count("جمع‌بندی") == 1 and "ensure_wrap_marker(" in inspect.getsource(story_gate))
+        _fc, _un = fix_cuts(Path("x.wav"), [(0, 14), (14, 30)], ["الف", "مرد دل به دریا می‌زند و روزها پیش می‌رود"],
+                            listen=lambda w, t: "مرد دل به دریا می‌زند و روزها" if abs(t - 10) < 0.3 else "پری هم توشه راه و آب",
+                            pauses=[(9.8, 10.2), (13.8, 14.2)])
+        check("مرز بندها", abs(_fc[0][1] - 10) < 0.3 and abs(_fc[1][0] - 10) < 0.3 and not _un)
+        _pv = [("الهه خرد آمد", "خِرَد"), ("جنگ تروا", "تِرُوا"), ("اشک‌هایش را", "اَشک"), ("دم تکان می‌دهد", "دُم"),
+               ("کمان را زه می‌کند", "زِه"), ("جان به در نمی‌برد", "بِه دَر")]
+        check("تلفظ ۲۹ دسامبر", all(m_ in gemini_voice_text(x_) for x_, m_ in _pv))
+        check("داور تصویر ۲۹ دسامبر", all(k_ in inspect.getsource(check_images) for k_ in ("AGE:", "BODY PART", "HANDS AND LEGS", "TOO EARLY")))
         check("سال با صفر", fix_numbers("در سال‌های شانزده و پنج و شانزده و شش میلادی") == "در سال‌های هزار و ششصد و پنج و هزار و ششصد و شش میلادی"
               and fix_numbers("او شانزده و پنج سکه داشت") == "او شانزده و پنج سکه داشت")
-        check("مکث دو ثانیه", HOOK_PAUSE_MID <= 1.8 and "silences(wav" in inspect.getsource(add_hook_pause))
+        check("مکث یک ثانیه", HOOK_PAUSE_MID <= 1.0 and "silences(wav" in inspect.getsource(add_hook_pause))
         _fw = feminine_face({"tag_en": "A 30-year-old woman", "look_en": "A woman; clean-shaven; long hair", "key_en": "gray hair"})
         check("چهرهٔ زنانه", "shaven" not in _fw["look_en"] and "feminine" in _fw["key_en"])
         check("واژهٔ ساده", "کند و بند" not in fix_numbers("او را در کند و بند انداختند."))
