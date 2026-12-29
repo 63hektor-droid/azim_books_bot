@@ -1,0 +1,190 @@
+{
+ "title_en": "The Sign of the Four",
+ "era": "London and India, eighteen eighties",
+ "question": "هر سال مرواریدی گران‌بها از فرستنده‌ای ناشناس به دستِ دختری تنها می‌رسد. اگر گنجی که حقِ توست میانِ تو و عشقت دیوار بکشد، آرزو می‌کردی پیدا شود یا گم بماند؟",
+ "characters": [
+  {
+   "name": "Holmes",
+   "look_en": "very tall lean man of thirty four, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat"
+  },
+  {
+   "name": "Watson",
+   "look_en": "sturdy doctor of thirty six, short brown hair and mustache, plain tweed suit"
+  },
+  {
+   "name": "Mary",
+   "look_en": "young lady of twenty seven, small, blond hair under a little hat, gentle blue eyes, simple gray beige dress"
+  },
+  {
+   "name": "Small",
+   "look_en": "sunburnt burly man of fifty, grizzled curly hair and beard, deep lined face, wooden right leg, rough pea jacket"
+  },
+  {
+   "name": "Thaddeus",
+   "look_en": "short man of thirty, bald shining head with a fringe of red hair, nervous pale eyes, astrakhan trimmed coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Sherlock Holmes وقتی پرونده‌ای نداشت، از بی‌حوصلگی به مادهٔ مخدر پناه می‌برد و دکتر Watson با نگرانی سرزنشش می‌کرد. می‌گفت چرا ذهنِ درخشانت را نابود می‌کنی؟ Holmes پاسخ می‌داد ذهنم از سکون می‌پوسد، مسئله‌ای به من بده. برای نشان دادنِ مهارتش، از روی ساعتِ جیبیِ دکتر گفت برادرِ مرحومش مردی بی‌نظم بوده است. در همین حال، زنی جوان درِ خانه را زد و پرونده‌ای تازه آورد. دکتر می‌ترسید دوستش کم‌کم خود را از میان ببرد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a cozy sitting room with a fire and violin",
+   "action": "a doctor looks worried at his restless friend",
+   "mood": "concern"
+  },
+  {
+   "part": "story",
+   "fa": "Mary Morstan گفت پدرش افسرِ ارتش در هند بود. ده سال پیش به لندن آمد و پیغام داد که در هتل منتظرِ اوست، اما ناپدید شد. چند سال بعد، آگهی‌ای نشانی‌اش را خواست و از آن پس هر سال مرواریدی درشت به دستش رسید. امروز نامه‌ای آمده بود که می‌گفت به تو ستم شده، امشب کنارِ تماشاخانه بیا و دو دوست همراه بیاور. Watson همان دیدارِ اول دل به او باخت. Holmes از دست‌خط و مُهرِ نامه‌ها دانست فرستنده کسی است که می‌خواهد ناشناس بماند، اما قصدِ آزار ندارد.",
+   "who": [
+    "Mary",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a sitting room with a young lady holding a small box",
+   "action": "a lady shows pearls to two men",
+   "mood": "mysterious"
+  },
+  {
+   "part": "story",
+   "fa": "مردی آنان را به خانه‌ای در حومهٔ شهر برد. آنجا Thaddeus Sholto، مردی کوچک‌اندام و عصبی، گفت پدرش سرگرد Sholto دوستِ پدرِ Mary بود. سرگرد گنجی از هند آورده بود. شبی که پدرِ دختر سهمش را خواست، بر سرِ آن جدل شد و قلبِ Morstan ایستاد. سرگرد از ترس مرگش را پنهان کرد. سال‌ها بعد در بسترِ مرگ می‌خواست جای گنج را بگوید که چهره‌ای پشتِ پنجره دید و جان داد. Thaddeus گفت خودش مروارید می‌فرستاده، چون وجدانش آرام نمی‌گرفت.",
+   "who": [
+    "Thaddeus",
+    "Mary",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a richly decorated eastern style room",
+   "action": "a bald nervous man talks while smoking a water pipe",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "برادرِ Thaddeus، Bartholomew، پس از سال‌ها کندوکاو گنج را در سقفِ خانه پیدا کرده بود. وقتی به آنجا رسیدند، در از داخل قفل بود. آن را شکستند و او را مرده یافتند، با لبخندی ترسناک بر چهره و خاری زهرآلود پشتِ گوش. گنج ناپدید شده بود. کاغذی کنارِ پیکر افتاده بود که رویش نوشته بود نشانهٔ چهار. Thaddeus وحشت‌زده می‌دانست گمانِ مردم به خودِ او خواهد رفت. Holmes به همه گفت دست نزنند تا نشانه‌ها از میان نرود.",
+   "who": [
+    "Thaddeus",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a dark upper room of a large house at night",
+   "action": "men break open a door and see a man slumped in a chair",
+   "mood": "horror"
+  },
+  {
+   "part": "story",
+   "fa": "پلیسی خودبین به نام Athelney Jones رسید و بی‌درنگ Thaddeus را دستگیر کرد. Holmes اما ردِ پایی بسیار کوچک و اثرِ پایی چوبی یافت. گفت مردی با یک پای چوبی که نمی‌توانسته از دیوار بالا برود، همدستی کوچک و چابک داشته که از سقف وارد شده و طناب انداخته است. آن همدست پایش به مادهٔ قیرمانندی خورده بود. بوی تند و ماندگارِ آن می‌توانست راهنمای خوبی باشد. او به دکتر گفت وقتی ناممکن را کنار بگذاری، هرچه بماند حقیقت است.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "an attic with a trapdoor to the roof",
+   "action": "a detective examines small footprints with a lens",
+   "mood": "focused"
+  },
+  {
+   "part": "story",
+   "fa": "Watson سگی پیر و زشت به نام Toby را آورد که بینیِ بی‌مانندی داشت. سگ ردِ بو را گرفت و دو مرد کیلومترها در کوچه‌های لندن دنبالش دویدند. یک بار به اشتباه سر از انبارِ چوب درآوردند و خندیدند، سپس مسیرِ درست را یافتند. رد به کنارِ رودِ تیمز رسید. آنجا فهمیدند مردی با پای چوبی قایقِ تندروی سیاهی با دو خطِ سرخ را کرایه کرده و ناپدید شده است.",
+   "who": [
+    "Watson",
+    "Holmes"
+   ],
+   "setting": "a foggy morning street with a mongrel dog",
+   "action": "a dog sniffs the ground pulling two men on a leash",
+   "mood": "eager"
+  },
+  {
+   "part": "story",
+   "fa": "Holmes بچه‌های خیابانی را دوباره به جست‌وجو فرستاد. روزها خبری نشد و او بی‌قرار بود، شب تا صبح در اتاق راه می‌رفت و ویولن می‌زد. در این میان، Jones ناچار Thaddeus را آزاد کرد و از Holmes کمک خواست. کارآگاه با خود گفت قایقِ به این شناخته‌شدگی را جایی پنهان کرده‌اند، شاید در تعمیرگاهی. لباسِ ملوانِ پیری پوشید و خودش راهی ساحل شد تا سرنخ را پیدا کند. Watson هم از دیدنِ دوستِ همیشه مطمئنش در این حال نگران شده بود.",
+   "who": [
+    "Holmes"
+   ],
+   "setting": "a sitting room littered with newspapers",
+   "action": "a tired man plays violin by the window",
+   "mood": "restless"
+  },
+  {
+   "part": "story",
+   "fa": "شب هنگام با قایقِ پلیس کمین کردند. قایقِ سیاه ناگهان بیرون آمد و تعقیبی نفس‌گیر روی رود آغاز شد. کوچک‌اندامی که کنارِ مردِ پا‌چوبی بود، لولهٔ دمشی را به لب برد تا خارِ زهرآلود بیندازد. Holmes و Watson هم‌زمان شلیک کردند و او در آب افتاد. قایقِ فراریان به گل نشست. مردِ پا‌چوبی تلاش کرد بگریزد، اما پایش در گل فرو رفت و گرفتار شد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a police launch speeding on a dark river",
+   "action": "two boats race while a small dart is fired",
+   "mood": "thrilling"
+  },
+  {
+   "part": "story",
+   "fa": "صندوقِ آهنی را با هیجان به خانهٔ Mary بردند. Watson در دل غمگین بود، چون اگر او ثروتمند می‌شد، یک پزشکِ تنگدست جرئت نمی‌کرد از عشقش بگوید. قفل را شکستند. صندوق خالیِ خالی بود. Watson بی‌اختیار گفت خدا را شکر. دختر پرسید چرا؟ دکتر دستش را گرفت و اعتراف کرد دوستش دارد و گنج میانشان فاصله می‌انداخت. Mary با مهربانی گفت پس من هم خدا را شکر می‌کنم. Mary آرام‌تر از همه بود، گویی ثروت هیچ‌وقت آرزوی بزرگش نبوده است.",
+   "who": [
+    "Watson",
+    "Mary"
+   ],
+   "setting": "a small drawing room with an empty iron box open on a table",
+   "action": "a man and a young woman look into an empty chest",
+   "mood": "tender"
+  },
+  {
+   "part": "story",
+   "fa": "مرد، Jonathan Small، گفت گنج را دانه‌دانه در رود ریخته تا به دستِ کسی جز صاحبانِ نشانِ چهار نیفتد. سپس سرگذشتش را تعریف کرد. جوانی سرباز بود که تمساحی پایش را کند. در هند، هنگامِ شورشِ بزرگ، نگهبانِ قلعه‌ای شد. دو سربازِ هندی او را میانِ مرگ و همدستی مخیر کردند: بازرگانی را بکشند که گنجِ یک شاهزاده را حمل می‌کرد و سهمی ببرند. Holmes برایش سیگار و نوشیدنی آورد و گفت هرچه می‌دانی راست بگو.",
+   "who": [
+    "Small",
+    "Holmes"
+   ],
+   "setting": "a sitting room with a bound man beside the fire",
+   "action": "a man with a wooden leg tells his story while officers listen",
+   "mood": "bitter"
+  },
+  {
+   "part": "story",
+   "fa": "آن‌ها بازرگان را کشتند و گنج را پنهان کردند و با هم سوگندِ وفاداری خوردند. اما جنایت فاش شد و هر چهار نفر به زندانی در جزیره‌ای دور فرستاده شدند. آنجا Small با دو افسر، Sholto و Morstan، معامله کرد: آزادی در برابرِ سهمی از گنج. Sholto که بدهکار بود، تنها رفت، صندوق را برداشت و به انگلستان گریخت. Small سال‌ها خشم را در دل نگه داشت و نقشهٔ بازپس‌گیری کشید. از آن پس عبارتِ نشانهٔ چهار برایشان پیمانی شد که نباید شکسته می‌شد.",
+   "who": [
+    "Small"
+   ],
+   "setting": "a walled prison island with palm trees by the sea",
+   "action": "convicts and officers talk in a shabby office",
+   "mood": "betrayal"
+  },
+  {
+   "part": "story",
+   "fa": "او با کمکِ بومیِ کوچک‌اندامی به نام Tonga از جزیره گریخت. وقتی به لندن رسید، سرگرد در حالِ مرگ بود و همان چهرهٔ پشتِ پنجره خودِ Small بود. سال‌ها بعد خبرِ پیدا شدنِ گنج را شنید. Tonga از سقف وارد شد و طناب انداخت. Small گفت قصدِ کشتن نداشته و همراهش خودسرانه خار زده بود. با افسوس گفت این گنج برای هیچ‌کس جز بدبختی نیاورده است. هر روز کنارِ دریا به صندوقی فکر می‌کرد که دیگران به نامش خرج می‌کردند.",
+   "who": [
+    "Small"
+   ],
+   "setting": "a dark riverside garden by moonlight",
+   "action": "a man with a wooden leg waits under a window holding a rope",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "Jones اعتبارِ دستگیری را از آنِ خود کرد. Watson خبرِ نامزدی‌اش را داد و Holmes آهی کشید. گفت دختر بسیار باهوشی است، اما عشق احساس است و با منطقِ سرد سازگار نیست. من هرگز ازدواج نمی‌کنم. دکتر گفت انصاف نیست، تو همهٔ کار را کردی، من همسر یافتم و Jones افتخار؛ برای تو چه ماند؟ Holmes دست به سوی شیشهٔ مخدرش برد و گفت همین. پیرمرد سال‌ها با ترسِ همین روز زندگی کرده بود و شب‌ها نگهبان می‌گذاشت.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "the sitting room late at night",
+   "action": "one friend announces his engagement while the other reaches for a small case",
+   "mood": "bittersweet"
+  },
+  {
+   "part": "analysis",
+   "fa": "Arthur Conan Doyle در کنارِ معما، ماجرای طمع را روایت می‌کند. گنجی که با خون به دست آمد هر صاحبی را آلوده کرد. تصویرِ کتاب از مردمِ شرق متأثر از نگاهِ استعماریِ آن روزگار است. Holmes نیز این‌بار آدمی شکننده دیده می‌شود. Watson اما می‌دانست دوستش در دل برای او خوشحال است، حتی اگر به زبان نیاورد.",
+   "who": [],
+   "setting": "a desk with a pearl and an old box",
+   "action": "a single pearl beside an open iron box",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید گاهی خالی بودنِ صندوق بزرگ‌ترین بخت است. طمع می‌بندد و محبت آزاد می‌کند.",
+   "who": [],
+   "setting": "a single pearl on a wooden table",
+   "action": "a pearl in soft light",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "نشانهٔ چهار"
+}

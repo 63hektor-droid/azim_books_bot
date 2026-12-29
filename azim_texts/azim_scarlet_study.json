@@ -1,0 +1,177 @@
+{
+ "title_en": "A Study in Scarlet",
+ "era": "London, eighteen eighties",
+ "question": "مردی کشته شده که هیچ زخمی بر تنش نیست و روی دیوار واژه‌ای با خون نوشته‌اند. آیا هر قاتلی را باید هیولا دانست، یا گاهی پشتِ جنایت داستانی از ظلم پنهان است؟",
+ "characters": [
+  {
+   "name": "Holmes",
+   "look_en": "very tall lean man of twenty eight, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat"
+  },
+  {
+   "name": "Watson",
+   "look_en": "sturdy army doctor of thirty, tanned tired face, short brown hair and mustache, plain tweed suit, walking stick"
+  },
+  {
+   "name": "Hope",
+   "look_en": "tall sunburnt man of forty five, long graying brown hair and beard, fierce eyes, rough cab driver coat and bowler hat"
+  },
+  {
+   "name": "Lucy",
+   "look_en": "young woman of twenty, chestnut hair loose, bright hazel eyes, simple frontier dress"
+  },
+  {
+   "name": "Ferrier",
+   "look_en": "rugged farmer of fifty, gray beard, broad shoulders, worn leather vest"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "دکتر Watson پزشکِ ارتش بود که در جنگِ افغانستان گلوله خورد و سپس گرفتارِ تب شد. با تنی ناتوان و مقرریِ ناچیز به لندن برگشت. هتل برایش گران تمام می‌شد و دنبالِ هم‌خانه‌ای می‌گشت. دوستی قدیمی گفت مردی را می‌شناسد که همین دغدغه را دارد، اما آدمِ عجیبی است. در آزمایشگاهِ بیمارستان، با موادِ شیمیایی سرگرم است و گاهی پیکرها را با چوب می‌کوبد تا بداند کبودی چگونه پدید می‌آید. نه کاری داشت و نه خانواده‌ای نزدیک، و روزها را بی‌هدف می‌گذراند.",
+   "who": [
+    "Watson"
+   ],
+   "setting": "a crowded London street with cabs in fog",
+   "action": "a weary former soldier walks with a stick",
+   "mood": "lonely"
+  },
+  {
+   "part": "story",
+   "fa": "نامش Sherlock Holmes بود. همان لحظهٔ اول به Watson گفت از افغانستان آمده است. دکتر حیرت کرد. بعدها Holmes توضیح داد که رنگِ سوختهٔ پوست، حالتِ نظامی و دستِ آسیب‌دیده همه‌چیز را می‌گفت. دو مرد خانه‌ای در خیابانِ بیکر اجاره کردند. Holmes خود را کارآگاهِ مشاور می‌خواند. وقتی پلیس درمانده می‌شد، سراغش می‌آمد و او اغلب بی‌آنکه از صندلی برخیزد گره را می‌گشود. Watson شیفته و کلافه بود، چون این مرد بعضی چیزهای ساده را نمی‌دانست و در کارِ خود بی‌همتا بود.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a chemistry laboratory with glass flasks",
+   "action": "a thin man eagerly shows a test tube to a visitor",
+   "mood": "astonishing"
+  },
+  {
+   "part": "story",
+   "fa": "روزی نامه‌ای از کارآگاه Gregson رسید. مردی آمریکایی به نام Drebber در خانه‌ای خالی مرده بود. بر تنش زخمی دیده نمی‌شد، اما روی دیوار با خون کلمه‌ای آلمانی نوشته بودند که معنایش انتقام است. حلقه‌ای زنانه هم کنارش افتاده بود. Holmes با ذره‌بین کفِ اتاق و ردِ پاها را بررسی کرد و گفت قاتل مردی قدبلند است که صورتی سرخ دارد و سیگارِ خاصی می‌کشد. Watson برای نخستین بار دید رفیقش چگونه از چیزهایی که دیگران لگدمال می‌کنند، داستانی کامل می‌سازد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "an empty dusty room with faded wallpaper",
+   "action": "detectives bend over a body while one reads a word on the wall",
+   "mood": "grim"
+  },
+  {
+   "part": "story",
+   "fa": "کارآگاه Lestrade خیال می‌کرد نویسنده می‌خواسته نامِ زنی را بنویسد و فرصت نکرده. Holmes لبخند زد. سپس سراغِ پاسبانی رفتند که جسد را یافته بود. او گفت هنگامِ برگشت، مستی را جلوی در دیده که سرود می‌خواند. Holmes گفت همان مردِ مست قاتل بود و برای بردنِ حلقه برگشته بود. آگهی‌ای داد که حلقه پیدا شده. پیرزنی آمد و آن را گرفت، اما کارآگاه را فریب داد و در تاریکی ناپدید شد. کارآگاه می‌گفت خطرناک‌ترین اشتباه این است که پیش از جمع‌کردنِ نشانه‌ها نظریه بسازی.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a narrow London lane at night",
+   "action": "a policeman speaks with two men under a gas lamp",
+   "mood": "puzzled"
+  },
+  {
+   "part": "story",
+   "fa": "دو کارآگاهِ پلیس هر کدام راهِ خود را رفتند. یکی پسرِ صاحبِ پانسیونی را دستگیر کرد که Drebber مزاحمِ خواهرش شده بود. دیگری سراغِ منشیِ مقتول، Stangerson، رفت و او را در هتلی با ضربهٔ چاقو کشته یافت. باز هم همان واژه بر دیوار بود. در اتاقش جعبه‌ای با دو قرص پیدا شد. Holmes یکی را آزمود و دانست یکی بی‌خطر و دیگری زهر است. سپس بچه‌های خیابانی را برای یافتنِ درشکه‌چیِ خاصی فرستاد. هر سرنخی که یکی می‌ساخت، با خبرِ تازه فرو می‌ریخت و تنها Holmes از این قتلِ دوم شگفت‌زده نشد.",
+   "who": [
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a sitting room with a crowd of ragged street boys",
+   "action": "a gang of boys reports to a tall man by the fire",
+   "mood": "clever"
+  },
+  {
+   "part": "story",
+   "fa": "پسرکی خبر آورد که درشکه دمِ در است. Holmes از راننده خواست بالا بیاید و در بستنِ چمدان کمک کند. همین که مرد خم شد، دستبند بر دستش زد و به حاضران گفت قاتلِ دو آمریکایی، Jefferson Hope، پیشِ شماست. راننده تقلا کرد، حتی خواست از پنجره بیرون بپرد، ولی چند مرد او را گرفتند. کارآگاهان هنوز نمی‌دانستند چرا این مردِ ساده سال‌ها در پیِ دو مسافرِ خارجی بوده است. Holmes تنها کسی بود که از آغاز می‌دانست باید دنبالِ مردی با درشکه بگردد.",
+   "who": [
+    "Holmes",
+    "Hope"
+   ],
+   "setting": "the front hall of a lodging house",
+   "action": "a tall cab driver struggles as a man snaps handcuffs on him",
+   "mood": "sudden"
+  },
+  {
+   "part": "story",
+   "fa": "داستان به بیست سال و بیشتر پیش برمی‌گردد، به بیابانِ آمریکا. مردی به نام John Ferrier و دختربچه‌ای به نام Lucy، تنها بازماندهٔ کاروانی گم‌شده، از تشنگی در آستانهٔ مرگ بودند. کاروانِ بزرگی از پیروانِ کلیسای مورمون از راه رسید. رهبرشان گفت نجاتتان می‌دهیم، به شرطِ آنکه آیینِ ما را بپذیرید. Ferrier پذیرفت و دختر را به فرزندی گرفت. سال‌ها گذشت و او کشاورزی ثروتمند شد و Lucy دختری زیبا و آزاده. تنها امیدشان این بود که مرگ بی‌دردی داشته باشند، اما سرنوشت راهِ دیگری برایشان نوشته بود.",
+   "who": [
+    "Ferrier",
+    "Lucy"
+   ],
+   "setting": "a barren salt desert with a lone rock",
+   "action": "a starving man and a small girl sit beside a boulder",
+   "mood": "hopeless"
+  },
+  {
+   "part": "story",
+   "fa": "روزی اسبِ Lucy میانِ گلهٔ گاوها رم کرد و جوانی شکارچی به نام Jefferson Hope جانش را نجات داد. دلباختهٔ هم شدند و قرارِ ازدواج گذاشتند. Hope برای کاری چند ماه رفت. اما قانونِ سختِ آن جامعه اجازه نمی‌داد دختر با بیگانه پیوند بگیرد. رهبرشان دستور داد Lucy یکی از دو پسرِ بزرگان را برگزیند، Drebber یا Stangerson. یک ماه مهلت داد و هر روز نشانی تهدیدآمیز بر خانهٔ Ferrier پدیدار شد. Ferrier ظاهراً از آیینِ همسایگان پیروی می‌کرد، اما هرگز نپذیرفت دخترش به زور شوهر داده شود.",
+   "who": [
+    "Lucy",
+    "Hope"
+   ],
+   "setting": "a wide ranch in a mountain valley",
+   "action": "a young woman on horseback is helped by a young hunter",
+   "mood": "romantic"
+  },
+  {
+   "part": "story",
+   "fa": "شبِ آخرِ مهلت، Hope برگشت و پدر و دختر را از میانِ نگهبانان فراری داد. از کوه‌ها گذشتند. وقتی آذوقه تمام شد، Hope برای شکار دور شد. بازگشت و آتشی خاموش و گوری تازه یافت. Ferrier کشته شده و Lucy را برده بودند. دختر را به زور به Drebber دادند و او در کمتر از یک ماه از اندوه جان سپرد. Hope پنهانی کنارِ تابوتش رفت، حلقه را از انگشتش درآورد و سوگند خورد انتقام بگیرد. نشانه‌ها شمارشِ معکوسِ روزها بود، روی در و دیوار و حتی سقفِ اتاقِ خواب.",
+   "who": [
+    "Hope",
+    "Lucy",
+    "Ferrier"
+   ],
+   "setting": "a mountain pass under stars",
+   "action": "three fugitives lead horses along a rocky trail",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "از آن پس سال‌ها زندگی‌اش تعقیبِ دو مرد بود. پول تمام می‌کرد، کار می‌کرد و دوباره راه می‌افتاد. آن‌ها از شهری به شهری در آمریکا و سپس اروپا گریختند. سرانجام در لندن یافتشان. درشکه‌چی شد تا نشانی‌شان را زیرِ نظر بگیرد. بیماریِ قلبی‌اش پیشرفته بود و می‌دانست عمرِ زیادی ندارد. شبی Drebber مست را سوارِ درشکه کرد و به همان خانهٔ خالی برد و چهره‌اش را به او نشان داد. از آن روز مردِ جوان دیگر آن شکارچیِ شاد نبود و جز یک هدف برایش چیزی نمانده بود.",
+   "who": [
+    "Hope"
+   ],
+   "setting": "a foggy European city street",
+   "action": "a haggard man watches from a cab as two travelers pass",
+   "mood": "obsessed"
+  },
+  {
+   "part": "story",
+   "fa": "او دو قرص پیشِ دشمنش گذاشت، یکی زهر و دیگری بی‌خطر. گفت یکی را بردار و من دیگری را می‌خورم؛ بگذار سرنوشت داوری کند. Drebber زهر را برداشت و مرد. Hope از هیجان خون‌دماغ شد و با خونِ خود آن واژه را نوشت تا پلیس را گمراه کند. Stangerson اما همین پیشنهاد را نپذیرفت و با چاقو حمله کرد و در کشمکش کشته شد. دشمنانش می‌دانستند کسی در پی‌شان است و هرگز دیروقت تنها بیرون نمی‌رفتند.",
+   "who": [
+    "Hope"
+   ],
+   "setting": "a candle lit empty room",
+   "action": "two men face each other with a small pill box between them",
+   "mood": "fateful"
+  },
+  {
+   "part": "story",
+   "fa": "Hope همه‌چیز را آرام گفت و خود را نه قاتل، که اجراکنندهٔ عدالت می‌دانست. همان شب، پیش از محاکمه، رگِ قلبش ترکید و صبح او را با لبخندی بر لب در سلول یافتند. روزنامه‌ها افتخارِ کشفِ ماجرا را به دو کارآگاهِ پلیس دادند و نامی از Holmes نبردند. Watson که از این بی‌انصافی برآشفته بود، گفت من همه‌چیز را ثبت خواهم کرد تا مردم حقیقت را بدانند. حلقهٔ Lucy را جلوی چشمِ او گرفت تا بداند این مرگ به خاطرِ کیست.",
+   "who": [
+    "Hope",
+    "Holmes",
+    "Watson"
+   ],
+   "setting": "a small prison cell at dawn",
+   "action": "a calm man lies on a cot with a faint smile",
+   "mood": "peaceful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Arthur Conan Doyle در این نخستین داستان، کارآگاهی ساخت که با مشاهده و استدلال پیش می‌رود. نیمهٔ دوم نشان می‌دهد هر جنایتی ریشه‌ای دارد. تصویرِ کتاب از مورمون‌ها یک‌سویه است و از آن انتقاد شده. با این حال Holmes از همین‌جا زاده شد. گفت اگر Drebber دوباره زنده می‌شد، باز همین کار را تکرار می‌کرد.",
+   "who": [],
+   "setting": "a writing desk with a magnifying glass and notebook",
+   "action": "a magnifying glass on a notebook",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید چشمِ تیزبین حقیقت را می‌یابد، اما فهمیدنِ دلِ آدم‌ها چیزِ دیگری است. انتقام کسی را زنده نمی‌کند. Holmes اما تنها شانه بالا انداخت و گفت مهم این است که معما حل شد.",
+   "who": [],
+   "setting": "a gold ring on a wooden table",
+   "action": "a small ring in lamp light",
+   "mood": "quiet"
+  }
+ ],
+ "title_fa": "اتود در قرمز لاکی"
+}

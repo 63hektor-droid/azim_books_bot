@@ -1,0 +1,183 @@
+{
+ "title_en": "Kidnapped",
+ "era": "Scotland, seventeen fifties",
+ "question": "فرض کن برای گرفتنِ ارثِ پدرت به خانهٔ تنها خویشاوندت می‌روی و او تو را به دریا می‌سپارد. برای بازگشت، تا کجا حاضری به غریبه‌ای اعتماد کنی که قانون دنبالش است؟",
+ "characters": [
+  {
+   "name": "David",
+   "look_en": "slim youth of seventeen, light brown hair, honest gray eyes, plain brown coat, breeches and worn buckled shoes"
+  },
+  {
+   "name": "Alan",
+   "look_en": "small wiry man of thirty five, pockmarked lively face, dancing bright eyes, blue French coat with silver buttons, feathered hat and sword"
+  },
+  {
+   "name": "Ebenezer",
+   "look_en": "thin stooped old man of sixty, unshaven sharp face, suspicious small eyes, nightcap and shabby gray flannel gown"
+  },
+  {
+   "name": "Hoseason",
+   "look_en": "tall stern sea captain of forty, weathered face, dark hair, thick blue sea coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "David Balfour جوانی هفده‌ساله بود که پدر و مادرش را از دست داده بود. کشیشِ دهکده نامه‌ای از پدرِ مرحومش به او داد که نشانیِ خانهٔ شائوز را داشت. David با بقچه‌ای کوچک راه افتاد و گمان می‌کرد خویشاوندی ثروتمند انتظارش را می‌کشد. اما هرکس نشانیِ خانه را شنید، چهره درهم کشید. زنی حتی آن خانه را نفرین کرد. وقتی رسید، ساختمانی نیمه‌تمام و تاریک دید با پنجره‌هایی شکسته که هیچ نشانی از رفاه نداشت. او دلش می‌خواست جایی برای خود پیدا کند و دیگر سربارِ کسی نباشد.",
+   "who": [
+    "David"
+   ],
+   "setting": "a village road with a distant gloomy stone mansion",
+   "action": "a young man with a bundle walks toward a half built house",
+   "mood": "curious"
+  },
+  {
+   "part": "story",
+   "fa": "پیرمردی با تفنگی در دست پشتِ پنجره ظاهر شد. او Ebenezer، برادرِ پدرِ David، بود. مردی خسیس و بدگمان که فرنیِ سرد می‌خورد و شمع را خاموش می‌کرد تا هزینه نشود. David در حرف‌ها و نشانه‌ها بوی دروغ شنید. از کتابی قدیمی فهمید پدرش برادرِ بزرگ‌تر بوده و شاید خانه و زمین حقِ خودش باشد. پیرمرد متوجهِ کنجکاویِ او شد و فهمید این پسر دیر یا زود حقیقت را خواهد فهمید. David تصمیم گرفت بماند و سر از کارِ عمویش دربیاورد، هرچند خوابِ راحتی نداشت.",
+   "who": [
+    "Ebenezer",
+    "David"
+   ],
+   "setting": "a dark cold kitchen with one candle",
+   "action": "a stingy old man with a blunderbuss eyes the youth",
+   "mood": "suspicious"
+  },
+  {
+   "part": "story",
+   "fa": "شبی طوفانی، Ebenezer به او گفت برود بالای برج و صندوقی را بیاورد، اما اجازه نداد چراغی ببرد. David در تاریکی پله‌پله بالا رفت که برقِ آسمان درخشید و دید پله‌ها ناگهان تمام می‌شوند و زیرِ پایش پرتگاه است. اگر یک قدمِ دیگر برمی‌داشت، کارش تمام بود. با احتیاط برگشت و عمویش را غافلگیر کرد. پیرمرد از وحشت از حال رفت و David فهمید او قصدِ کشتنش را داشته است. از آن شب فهمید در این خانه نباید به هیچ لبخندی دل ببندد.",
+   "who": [
+    "Ebenezer",
+    "David"
+   ],
+   "setting": "a crumbling stone tower staircase during a storm",
+   "action": "a youth on a broken stair clings to the wall in lightning",
+   "mood": "shocking"
+  },
+  {
+   "part": "story",
+   "fa": "فردا Ebenezer وانمود کرد می‌خواهد نزدِ وکیل بروند. در بندر، ناخدایی به نام Hoseason با David حرف زد و او را دعوت کرد کشتی‌اش، کاونت، را ببیند. پسر از کنجکاوی پذیرفت. همین که روی عرشه رسید، قایقِ عمویش دور شد. فریاد کشید، اما ضربه‌ای بر سرش خورد و بی‌هوش شد. وقتی به هوش آمد، در انبارِ تاریکِ کشتی بسته بود و کشتی به سوی سرزمین‌های دور می‌رفت تا او را به بیگاری بفروشند. پسرِ روستایی که تا آن روز دریا را از نزدیک ندیده بود، ناگهان همه‌چیزش را از دست داد.",
+   "who": [
+    "Hoseason",
+    "David"
+   ],
+   "setting": "a harbor with a tall sailing ship at anchor",
+   "action": "a captain invites the youth into a small boat",
+   "mood": "trap"
+  },
+  {
+   "part": "story",
+   "fa": "روزها در تب و تاریکی گذشت. ملوانان مردانی خشن بودند، اما برخی دلشان برایش می‌سوخت. David را به خدمتِ کابینِ افسران گماشتند. پسرک دیگری به نام Ransome آنجا کار می‌کرد و معاونِ مستِ کشتی او را چنان زد که جان داد. ناخدا این مرگ را پنهان کرد. David دید در این کشتی قانونی جز زور نیست و باید هوشیار بماند. او منتظرِ فرصتی بود که شاید هیچ‌وقت پیش نیاید.",
+   "who": [
+    "David"
+   ],
+   "setting": "the dim lower deck of a ship in a rough sea",
+   "action": "a bound youth sits among barrels while a sailor brings water",
+   "mood": "despair"
+  },
+  {
+   "part": "story",
+   "fa": "شبی کشتی در مه به قایقی کوچک کوبید و تنها یک نفر نجات یافت. مردی خوش‌لباس و چابک به نام Alan Breck، از هوادارانِ پادشاهِ تبعیدی که مأموران دنبالش بودند. او کیسه‌ای طلا داشت. David شنید ناخدا و افسران قصد دارند او را بکشند و پولش را بردارند. بی‌درنگ خبرش کرد. دو نفر در کابینِ کوچک سنگر گرفتند. Alan با شمشیر و David با تپانچه جنگیدند و مهاجمان را عقب راندند. برای نخستین بار جانش را برای مردی به خطر انداخت که تازه شناخته بودش.",
+   "who": [
+    "Alan",
+    "David"
+   ],
+   "setting": "the narrow roundhouse cabin of a ship at night",
+   "action": "two fighters defend a doorway against sailors",
+   "mood": "courage"
+  },
+  {
+   "part": "story",
+   "fa": "بعد از پیروزی، Alan از شادی شعر ساخت و دکمهٔ نقره‌ای از کتش کند و به David داد. گفت هر جا این دکمه را نشان بدهی، دوستانِ من کمکت می‌کنند. ناخدا که افرادِ زیادی از دست داده بود، پذیرفت آن‌ها را در ساحلِ اسکاتلند پیاده کند. اما پیش از رسیدن، کشتی به صخره خورد و David در موج‌ها افتاد. Alan را دیگر ندید و تنها، روی تکه‌چوبی به ساحلِ جزیرهٔ کوچکی رسید.",
+   "who": [
+    "Alan",
+    "David"
+   ],
+   "setting": "the deck after the fight under a gray morning",
+   "action": "a swordsman cuts a silver button from his coat and gives it",
+   "mood": "friendship"
+  },
+  {
+   "part": "story",
+   "fa": "David گمان می‌کرد در جزیره‌ای دورافتاده زندانی شده است. روزها گرسنه ماند، صدف خورد و مریض شد. سرانجام ماهیگیرانی با خنده به او فهماندند که هنگامِ جزر می‌تواند پیاده به خشکی برود. از آن پس، با نشان‌دادنِ دکمهٔ نقره‌ای، مردمِ بلندی‌ها راهنمایی‌اش کردند. فهمید Alan زنده است و پیغام گذاشته که در سرزمینِ خویشاوندانش منتظرِ دیدنِ اوست. راهش از دره‌ها و روستاهای غریب می‌گذشت. در آن تنهایی بارها به خانهٔ کودکی‌اش فکر کرد و از سادگیِ خود پشیمان شد.",
+   "who": [
+    "David"
+   ],
+   "setting": "a rocky tidal islet in the rain",
+   "action": "a ragged youth searches for shellfish on wet rocks",
+   "mood": "lonely"
+  },
+  {
+   "part": "story",
+   "fa": "در راه، David با مأمورِ پادشاه، Colin Campbell، روبه‌رو شد که برای بیرون‌کردنِ خانواده‌ها از خانه‌شان می‌آمد. ناگهان تیری از میانِ درختان شلیک شد و مأمور بر زمین افتاد. سربازان گمان کردند David همدستِ قاتل است. او دوان‌دوان گریخت و Alan را میانِ بوته‌ها یافت. Alan سوگند خورد که خودش شلیک نکرده. با این حال، اکنون هر دو تحتِ تعقیب بودند و باید از سرتاسرِ سرزمینِ پر از سرباز می‌گذشتند. کسی نمی‌توانست ثابت کند او بی‌گناه است، جز خودِ قاتلی که ناپدید شده بود.",
+   "who": [
+    "David",
+    "Alan"
+   ],
+   "setting": "a hillside path in a pine forest",
+   "action": "a gunshot rings out and a man falls from his horse as the youth looks on",
+   "mood": "alarm"
+  },
+  {
+   "part": "story",
+   "fa": "روزهای فرار طاقت‌فرسا بود. زیرِ آفتابِ سوزان روی سنگی دراز کشیدند تا سربازان دور شوند، شب‌ها از رودها و دشت‌های پر از خارزار گذشتند و David تقریباً از پا افتاد. خویشاوندِ Alan، James، را به جرمِ همین قتل دستگیر کردند. Alan هنوز برای کمک به او پول می‌خواست. David از ناسازگاریِ رفیقش خسته شده بود، اما می‌دانست بدونِ دانشِ او از کوه‌ها زنده نمی‌ماند. هر صدای پایی ممکن بود آخرین صدایی باشد که می‌شنوند.",
+   "who": [
+    "David",
+    "Alan"
+   ],
+   "setting": "bare moorland with heather under a hot sun",
+   "action": "two fugitives crawl among rocks while soldiers ride below",
+   "mood": "exhausting"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی Alan پولِ David را در قمار باخت، میانِ آن‌ها کدورت افتاد. David با طعنه‌هایش او را آزرد تا جایی که دست به شمشیر بردند. اما پسر که از تب و خستگی ناتوان شده بود، گفت دیگر نمی‌تواند ادامه دهد. Alan بی‌درنگ شمشیر را انداخت، پشیمان شد و او را به دوش کشید. خانواده‌ای مهربان از او پرستاری کردند و دوستی‌شان از پیش محکم‌تر شد. هر دو فهمیدند غرور نزدیک بود جانشان را بگیرد.",
+   "who": [
+    "David",
+    "Alan"
+   ],
+   "setting": "a mountain hideout and a lamp lit cave",
+   "action": "two friends quarrel then one supports the other who faints",
+   "mood": "reconciliation"
+  },
+  {
+   "part": "story",
+   "fa": "سرانجام David نزدِ وکیلی به نام Rankeillor رفت که داستانش را باور کرد. با کمکِ او نقشه‌ای کشیدند. Alan شبانه درِ خانهٔ عمو را زد و وانمود کرد David را در اختیار دارد. Ebenezer برای خلاص‌شدن از پسر، اعتراف کرد که به ناخدا پول داده تا او را برباید. وکیل و David در تاریکی همه‌چیز را شنیدند. پیرمرد ناچار شد بیشترِ درآمدِ ملک را به برادرزاده‌اش بدهد.",
+   "who": [
+    "David",
+    "Alan",
+    "Ebenezer"
+   ],
+   "setting": "the dark doorway of the old mansion at night",
+   "action": "a hidden listener overhears an old man confess",
+   "mood": "clever"
+  },
+  {
+   "part": "story",
+   "fa": "David وارثِ حقِ خود شد، اما Alan هنوز باید از کشور می‌گریخت. David ترتیبِ رفتنش را داد و برای James هم کمک خواست. بر سرِ تپه‌ای مشرف به ادینبورگ از هم جدا شدند. هیچ‌کدام حرفِ بزرگی نزدند، چون گریه‌شان می‌گرفت. David به سوی بانک رفت تا زندگیِ تازه‌اش را آغاز کند، ولی دلش سنگین بود، گویی چیزی ارزشمندتر از ثروت را پشتِ سر می‌گذاشت. این‌بار David خودش صحنه را چیده بود و دیگر آن پسرِ خوش‌باورِ روزِ اول نبود.",
+   "who": [
+    "David",
+    "Alan"
+   ],
+   "setting": "a hill road above a city at dawn",
+   "action": "two friends part with a silent handshake",
+   "mood": "bittersweet"
+  },
+  {
+   "part": "analysis",
+   "fa": "Robert Louis Stevenson ماجرایی پر از تعقیب ساخته، اما دلِ آن دوستیِ دو آدمِ ناهمسان است. David محتاط و پایبندِ قانون است و Alan مغرور و جنگجو. قتلِ مأمور از رویدادی واقعی در تاریخِ اسکاتلند الهام گرفته شده است. راه، پسرکی ساده را به مردی تبدیل می‌کند.",
+   "who": [],
+   "setting": "a desk with an old map of Scotland",
+   "action": "an old map and a silver button on a table",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید حق را می‌توان پس گرفت، اما نه تنها. دوستِ واقعی گاهی همانی است که با تو فرق دارد. و غرور ارزشِ باختنِ او را ندارد.",
+   "who": [],
+   "setting": "a single silver button on a wooden table",
+   "action": "a silver button in morning light",
+   "mood": "warm"
+  }
+ ],
+ "title_fa": "ربوده‌شده"
+}

@@ -1,0 +1,187 @@
+{
+ "title_en": "Uncle Tom's Cabin",
+ "era": "American South, eighteen fifties",
+ "question": "قانونی می‌گوید یک انسان را می‌توان مثلِ یک صندلی خرید و فروخت. اگر تو جای او بودی، می‌گریختی یا می‌ماندی و ایمانت را حفظ می‌کردی؟",
+ "characters": [
+  {
+   "name": "Tom",
+   "look_en": "tall broad middle aged black man, short graying curly hair, kind calm dark eyes, plain linen shirt, suspenders and worn brown trousers"
+  },
+  {
+   "name": "Eliza",
+   "look_en": "young black woman of twenty five, slender, dark hair tied under a red kerchief, large anxious eyes, simple blue cotton dress and brown shawl"
+  },
+  {
+   "name": "George",
+   "look_en": "strong young black man of twenty seven, short hair, proud sharp eyes, gray work shirt and dark coat"
+  },
+  {
+   "name": "Eva",
+   "look_en": "little girl of seven, long golden curls, blue eyes, white muslin dress with a blue sash"
+  },
+  {
+   "name": "Legree",
+   "look_en": "heavy coarse man of fifty, bullet head, sandy bristled hair, small cold eyes, dirty white shirt and tall boots"
+  },
+  {
+   "name": "Shelby",
+   "look_en": "gentleman planter of forty, neat brown hair and side whiskers, tired eyes, dark frock coat"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "در ایالتِ کنتاکی، مردی به نام Shelby مزرعه‌ای داشت و با برده‌هایش کمتر از دیگران بدرفتاری می‌کرد. اما زیرِ بارِ بدهیِ سنگینی رفته بود و طلبکارش، دلالی به نام Haley، تنها یک راهِ تسویه پیشِ پایش گذاشت. باید دو نفر را بفروشد. یکی Tom بود، مباشرِ درستکاری که سال‌ها همهٔ کارهای مزرعه را به او سپرده بودند. دیگری Harry، پسرِ کوچکِ خدمتکاری به نام Eliza. خریدار برایش فرقی نمی‌کرد که این‌ها خانواده دارند، چون قانون آن‌ها را دارایی می‌دانست.",
+   "who": [
+    "Shelby",
+    "Tom"
+   ],
+   "setting": "a comfortable parlor of a Kentucky farmhouse",
+   "action": "a troubled gentleman signs a paper across a table",
+   "mood": "uneasy"
+  },
+  {
+   "part": "story",
+   "fa": "Eliza پشتِ در، گفت‌وگوی اربابش را شنید. همان شب پسرش را بغل کرد و تصمیم گرفت بگریزد. پیش از رفتن به کلبهٔ Tom سر زد و خبرِ فروختنش را داد. Chloe، همسرِ Tom، التماس کرد که او هم فرار کند. اما Tom نپذیرفت. گفت اگر او برود، ارباب ناچار می‌شود همهٔ برده‌ها را بفروشد و خانواده‌های بیشتری از هم می‌پاشند. اگر باید کسی فروخته شود، بگذارید او باشد. با این حال رفتنِ Eliza را درست دانست، چون پای جانِ یک کودک در میان بود.",
+   "who": [
+    "Eliza"
+   ],
+   "setting": "a wooden cabin at night with snow outside",
+   "action": "a young mother wraps her sleeping child in a shawl",
+   "mood": "desperate"
+  },
+  {
+   "part": "story",
+   "fa": "مأمورانِ Haley تا کنارِ رودِ اوهایو دنبالش آمدند. آن سوی رود ایالتی آزاد بود، اما رود پر از تکه‌های یخِ شناور بود و قایقی حرکت نمی‌کرد. وقتی صدای اسب‌ها نزدیک شد، Eliza کودک را محکم‌تر گرفت و روی یخ‌ها پرید. تکه‌ها زیرِ پایش تکان می‌خوردند، کفشش از پا درآمد و پاهایش خون افتاد، ولی ایستاد و جست و دوباره پرید. سرانجام مردی در ساحلِ مقابل دستش را گرفت و بالا کشید. تعقیب‌کنندگان مبهوت مانده بودند و جرئت نکردند دنبالش بروند.",
+   "who": [
+    "Eliza"
+   ],
+   "setting": "a wide river full of floating ice at winter dawn",
+   "action": "a woman leaps across ice blocks with a child in her arms",
+   "mood": "terrified"
+  },
+  {
+   "part": "story",
+   "fa": "شوهرِ Eliza، George، در مزرعهٔ دیگری برده بود. او جوانی باهوش بود که دستگاهی مفید اختراع کرده بود، اما اربابش از روی حسادت او را به سخت‌ترین کارها گماشت. George هم گریخت. در راه، خانواده به هم رسیدند و خانواده‌هایی از گروهِ مذهبیِ کویکرها پناهشان دادند. وقتی شکارچیانِ برده در گذرگاهی سنگی محاصره‌شان کردند، George از بالای صخره گفت تا آخرین نفس از آزادی‌اش دفاع می‌کند. با شلیکِ او، دشمنان عقب نشستند و راهِ کانادا باز شد.",
+   "who": [
+    "George"
+   ],
+   "setting": "a stone road through a rocky pass",
+   "action": "a young man stands on a ledge aiming a pistol to protect his family",
+   "mood": "defiant"
+  },
+  {
+   "part": "story",
+   "fa": "Tom را دست‌بسته از زن و فرزندانش جدا کردند. او با کشتیِ بخار به سوی جنوب برده می‌شد، جایی که نامش برای برده‌ها ترسناک بود. روی عرشه با دختری کوچک به نام Eva آشنا شد که مهربان و کنجکاو بود و برایش کتاب می‌خواند. روزی دختر در آب افتاد و Tom بی‌درنگ پشتِ سرش شیرجه زد و او را بیرون کشید. پدرِ Eva، St. Clare، به اصرارِ دخترش Tom را خرید. برای نخستین بار پس از فروخته‌شدن، امیدی در دلِ Tom جوانه زد.",
+   "who": [
+    "Tom",
+    "Eva"
+   ],
+   "setting": "the deck of a river steamboat on a wide brown river",
+   "action": "a tall man pulls a small girl from the water",
+   "mood": "heroic"
+  },
+  {
+   "part": "story",
+   "fa": "در خانهٔ St. Clare در نیواورلئان، Tom روزهای آرام‌تری داشت. St. Clare مردی خوش‌قلب اما بی‌اراده بود که می‌دانست برده‌داری ظلم است، ولی کاری نمی‌کرد. دخترعمویش Ophelia از شمال آمده بود و با برده‌داری مخالف بود، اما خودش هم از دست‌زدن به سیاه‌پوستان اکراه داشت. او مسئولِ تربیتِ دخترکِ یتیمی به نام Topsy شد که گمان می‌کرد هیچ‌کس دوستش ندارد. Eva و Tom غروب‌ها با هم کتابِ مقدس می‌خواندند و دربارهٔ بهشت حرف می‌زدند.",
+   "who": [
+    "Tom",
+    "Eva"
+   ],
+   "setting": "a shaded veranda and garden of a New Orleans mansion",
+   "action": "a little girl sits beside a man and they read a large book",
+   "mood": "peaceful"
+  },
+  {
+   "part": "story",
+   "fa": "Eva کم‌کم بیمار و ضعیف شد و فهمید عمرش کوتاه است. از پدرش خواست Tom را آزاد کند و با مهربانی به Topsy گفت که دوستش دارد. همین یک جمله، دلِ سختِ آن دختر را شکست و او برای اولین بار گریست. Eva به همهٔ اهلِ خانه تاری از موهای طلایی‌اش داد تا به یادش باشند. سپس آرام درگذشت. Ophelia هم فهمید بدونِ محبت، هیچ تربیتی به جایی نمی‌رسد. غمِ او خانه را ساکت کرد و پدر را دگرگون ساخت.",
+   "who": [
+    "Eva",
+    "Tom"
+   ],
+   "setting": "a bright bedroom with white curtains and flowers",
+   "action": "a frail girl lies in bed and gives a lock of her hair",
+   "mood": "sorrowful"
+  },
+  {
+   "part": "story",
+   "fa": "St. Clare سرانجام تصمیم گرفت وعده‌اش را عملی کند و کاغذهای آزادیِ Tom را آماده کرد. Tom از شادی اشک ریخت، اما گفت تا وقتی اربابش به آرامش نرسیده، کنارش می‌ماند. ولی پیش از آنکه کار تمام شود، St. Clare هنگامِ میانجیگری در دعوایی چاقو خورد و جان داد. همسرش Marie، که از برده‌ها بیزار بود، حاضر نشد قول را انجام دهد و دستور داد همه را به حراج بفرستند. یک امضای نیمه‌کاره، سرنوشتِ انسانی را زیر و رو کرد.",
+   "who": [
+    "Tom"
+   ],
+   "setting": "a study with an open window at evening",
+   "action": "a grieving father sits at a desk with legal papers",
+   "mood": "hope then loss"
+  },
+  {
+   "part": "story",
+   "fa": "خریدارِ تازه، Simon Legree بود، مزرعه‌داری بی‌رحم که می‌گفت برده را باید تا آخرین رمق کار کشید و بعد دیگری خرید. خانه‌اش ویرانه‌ای تاریک بود و سگ‌هایش را برای تعقیبِ فراریان تربیت کرده بود. همان روزِ اول سرودنامهٔ Tom را دور انداخت و گفت از این پس خدای تو من هستم. Tom سر به زیر کار می‌کرد، اما در دلش تسلیم نشد. او پنهانی به همراهانِ خسته کمک می‌کرد و پنبهٔ سبدش را در سبدِ زنی بیمار می‌ریخت.",
+   "who": [
+    "Legree",
+    "Tom"
+   ],
+   "setting": "a ruined cotton plantation house under a gray sky",
+   "action": "a heavy man holds up a fist before a calm prisoner",
+   "mood": "menacing"
+  },
+  {
+   "part": "story",
+   "fa": "روزی Legree به او دستور داد زنی ناتوان را شلاق بزند. Tom گفت هر کاری بخواهید می‌کنم، جز این. گفت تنم شاید مالِ شما باشد، اما روحم نه. ارباب چنان خشمگین شد که او را تا بی‌هوشی زدند. زنی به نام Cassy، که سال‌ها زیرِ سلطهٔ Legree رنج دیده بود، شبانه به او آب داد. ابتدا گفت مقاومت بی‌فایده است و خدا این سرزمین را فراموش کرده. Tom با اینکه خودش هم لحظه‌هایی دچارِ تردید می‌شد، دوباره ایمانش را پیدا کرد.",
+   "who": [
+    "Tom",
+    "Legree"
+   ],
+   "setting": "a dusty cotton field at sunset",
+   "action": "a tired man refuses to raise a whip",
+   "mood": "brave"
+  },
+  {
+   "part": "story",
+   "fa": "Cassy و دختری جوان به نام Emmeline نقشهٔ فرار کشیدند. آن‌ها با ترساندنِ Legree از ارواح، در اتاقِ زیرِ شیروانی پنهان شدند. Legree مطمئن بود Tom از مخفیگاه خبر دارد. Tom راستش را گفت: می‌دانم، اما نمی‌گویم، حتی اگر بمیرم. به دستورِ ارباب او را بی‌رحمانه کتک زدند. دو کارگری که زده بودندش، بعد پشیمان شدند و Tom آن‌ها را بخشید. او دیگر توانِ برخاستن نداشت، ولی آرامشی در چهره‌اش بود که دشمنش را آشفته می‌کرد.",
+   "who": [
+    "Tom",
+    "Legree"
+   ],
+   "setting": "a dark attic room and a wooden shed at night",
+   "action": "a man refuses to speak while the master shouts",
+   "mood": "steadfast"
+  },
+  {
+   "part": "story",
+   "fa": "دو روز بعد، George Shelby، پسرِ اربابِ سابقش، از راه رسید تا Tom را بازخرد کند. او سال‌ها پیش قول داده بود. اما دیر شده بود. Tom چشمانش را گشود، پسر را شناخت، پیامی برای زن و فرزندانش داد و جان سپرد. George مشتی به Legree زد، پیکر را در جایی دور از آن مزرعه به خاک سپرد و سرِ گور سوگند خورد هرچه بتواند برای پایان‌دادن به این نفرین انجام دهد.",
+   "who": [
+    "Tom"
+   ],
+   "setting": "a rough shed with straw at morning",
+   "action": "a young gentleman kneels beside a dying man",
+   "mood": "heartbreaking"
+  },
+  {
+   "part": "story",
+   "fa": "George به کنتاکی برگشت و خبرِ مرگ را به Chloe داد. سپس همهٔ برده‌هایش را آزاد کرد و گفت هرگاه کلبهٔ Tom را دیدید، به یاد بیاورید آزادی‌تان را مدیونِ او هستید. از آن سو، Eliza و George و پسرشان به کانادا رسیدند. Cassy نیز در راه فهمید Eliza همان دخترِ گمشده‌اش است و خانواده‌ای که سال‌ها پیش از هم دریده شده بود، دوباره کنارِ هم جمع شد.",
+   "who": [
+    "George"
+   ],
+   "setting": "a farmhouse porch in Kentucky in spring",
+   "action": "a young master hands papers of freedom to gathered workers",
+   "mood": "hopeful"
+  },
+  {
+   "part": "analysis",
+   "fa": "Harriet Beecher Stowe نشان می‌دهد که برده‌داری حتی در خانه‌های مهربان هم ظلم است، چون یک بدهی یا یک مرگ می‌تواند خانواده‌ای را از هم بپاشد. قانونی که انسان را کالا بداند، دستِ خوب‌ها را هم آلوده می‌کند. این کتاب هزاران خواننده را به فکر واداشت و بحث دربارهٔ برده‌داری را داغ‌تر کرد. امروز هم برخی نقدها شیوهٔ تصویرِ سیاه‌پوستان در آن را ساده‌انگارانه می‌دانند.",
+   "who": [],
+   "setting": "a printing press with stacks of pages",
+   "action": "an old printed book open on a desk",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید هیچ‌کس را نمی‌توان دارایی شمرد. سکوتِ آدم‌های خوب هم ظلم را زنده نگه می‌دارد. کرامتِ درون را هیچ زنجیری نمی‌گیرد.",
+   "who": [],
+   "setting": "a small wooden cabin with warm light",
+   "action": "a humble cabin under an evening sky",
+   "mood": "hopeful"
+  }
+ ],
+ "title_fa": "کلبهٔ عمو تام"
+}

@@ -1,0 +1,203 @@
+{
+ "title_en": "King Solomon's Mines",
+ "era": "southern Africa, eighteen eighties",
+ "question": "نقشه‌ای کهنه وعدهٔ گنجی افسانه‌ای را می‌دهد، ولی هیچ‌کس از راهش زنده برنگشته است. تو برای پیدا کردنِ برادرِ گمشدهٔ دوستت، پا در این راه می‌گذاشتی؟",
+ "characters": [
+  {
+   "name": "Allan",
+   "look_en": "small wiry hunter of fifty five, short grizzled hair standing up, gray beard, sharp brown eyes, weathered khaki shirt and wide hat"
+  },
+  {
+   "name": "Henry",
+   "look_en": "very tall broad English gentleman of thirty, thick yellow hair and beard, large gray eyes, brown shooting jacket"
+  },
+  {
+   "name": "Good",
+   "look_en": "stout neat naval officer of thirty one, dark hair, round face, a monocle in one eye, clean collar and tweed coat"
+  },
+  {
+   "name": "Umbopa",
+   "look_en": "very tall powerful african man of thirty, short black hair, proud calm face, leopard skin cloak over one shoulder"
+  },
+  {
+   "name": "Gagool",
+   "look_en": "tiny very old african woman, bald wrinkled head, piercing black eyes, fur cloak, leaning low"
+  },
+  {
+   "name": "Twala",
+   "look_en": "huge heavy african king of forty five, one eye, cruel thick lips, ostrich plumes and chain armor"
+  }
+ ],
+ "paras": [
+  {
+   "part": "story",
+   "fa": "Allan Quatermain شکارچیِ سالخورده‌ای بود که سال‌ها در جنوبِ آفریقا فیل شکار کرده بود و خود را آدمی محتاط و حتی ترسو می‌دانست. در یک سفرِ دریایی با Sir Henry Curtis و دوستش، سروان Good، آشنا شد. Henry دنبالِ برادرِ کوچکش George می‌گشت که پس از دعوایی بر سرِ ارث، با نامِ دیگری به آفریقا رفته و ناپدید شده بود. می‌گفتند به جست‌وجوی معادنِ افسانه‌ایِ سلیمان شاه راهی شده است. Henry از Allan خواست راهنمایشان شود. Allan در آغاز دودل بود، چون می‌دانست بیشترِ کسانی که به آن سو رفته‌اند، هرگز برنگشته‌اند.",
+   "who": [
+    "Allan",
+    "Henry",
+    "Good"
+   ],
+   "setting": "the deck of a coastal steamship at sunset",
+   "action": "three men talk beside the rail",
+   "mood": "intrigued"
+  },
+  {
+   "part": "story",
+   "fa": "Allan نقشه‌ای داشت که سال‌ها پیش مردی پرتغالی در حالِ مرگ به او سپرده بود. جدِ آن مرد، سه قرن پیش، آن را با خونِ خود روی تکه‌پارچه‌ای کشیده بود. نقشه از صحرایی بی‌آب، دو کوهِ بلند و غاری پر از الماس خبر می‌داد. Allan می‌دانست این سفر شاید بی‌بازگشت باشد. با این حال در برابرِ دستمزدی که آیندهٔ پسرش را تأمین می‌کرد، پذیرفت. مردی قدبلند و باوقار به نام Umbopa هم خواست بی‌مزد همراهشان شود.",
+   "who": [
+    "Allan",
+    "Henry"
+   ],
+   "setting": "a lamp lit room with an old linen map spread on a table",
+   "action": "an old hunter shows a faded map",
+   "mood": "mysterious"
+  },
+  {
+   "part": "story",
+   "fa": "پس از شکارِ فیل و گذشتن از سرزمین‌های پرخطر، به صحرایی رسیدند که جز شن و آفتاب چیزی نداشت. آبشان تمام شد و زبان‌ها خشک شد. Allan به یادِ نشانیِ نقشه افتاد که از چشمه‌ای در میانهٔ راه می‌گفت. جست‌وجو کردند و روزی که تقریباً امیدشان بریده بود، بر سرِ تپه‌ای گودالی آبِ گل‌آلود یافتند. همان آبِ بدمزه جانشان را نجات داد و توانستند به دامنهٔ کوه‌ها برسند. هر قدم روی شنِ داغ به اندازهٔ صد قدم توانشان را می‌گرفت.",
+   "who": [
+    "Allan",
+    "Henry",
+    "Good",
+    "Umbopa"
+   ],
+   "setting": "an endless sandy desert under a burning sun",
+   "action": "exhausted travelers trudge with empty water bottles",
+   "mood": "desperate"
+  },
+  {
+   "part": "story",
+   "fa": "بالا رفتن از کوه این بار با سرمای کشنده همراه بود. شب را در غاری گذراندند و یکی از همراهانشان از سرما جان داد. صبح، در ته غار، پیکرِ یخ‌زدهٔ مردی را دیدند که قرن‌ها همان‌جا نشسته بود؛ همان جدِ پرتغالی که نقشه را کشیده بود. وقتی از گردنه پایین آمدند، دشتی سبز و آباد و جادهٔ سنگیِ صاف و قدیمی پیشِ رویشان گسترده بود. سرزمینی که هیچ‌کس خبرش را نداشت. آن پیکرِ خاموش نشان می‌داد نقشه راست می‌گفته و همچنین اینکه این راه چه بهایی دارد.",
+   "who": [
+    "Allan",
+    "Henry",
+    "Good"
+   ],
+   "setting": "snowy mountain peaks and a cave",
+   "action": "freezing men huddle in a cave beside a frozen old corpse",
+   "mood": "awe"
+  },
+  {
+   "part": "story",
+   "fa": "گروهی از جنگجویانِ نیزه‌به‌دست محاصره‌شان کردند. سروان Good در همان لحظه فقط نیمی از صورتش را تراشیده بود و پاهایش برهنه بود. وقتی از ترس دندانِ مصنوعی‌اش را تکان داد، جنگجویان حیرت کردند. Allan فرصت را غنیمت شمرد و گفت آن‌ها از ستاره‌ها آمده‌اند. یک تیرِ تفنگ هم ادعایش را باورپذیر کرد. آنان را نزدِ پادشاهِ سرزمین، Twala، بردند و Good ناچار شد با همان صورتِ نیمه‌تراشیده و پاهای برهنه بماند. از آن پس مردمِ آنجا با ترس و احترام به این غریبه‌های عجیب نگاه می‌کردند.",
+   "who": [
+    "Good",
+    "Allan"
+   ],
+   "setting": "a green valley beside a stream",
+   "action": "warriors with spears surround a half shaved man",
+   "mood": "tense"
+  },
+  {
+   "part": "story",
+   "fa": "Twala حاکمی بی‌رحم و یک‌چشم بود که با کشتنِ برادرش تخت را گرفته بود. کنارش زنی بسیار پیر به نام Gagool می‌نشست که می‌گفتند از همه‌چیز خبر دارد. هر سال مراسمی برگزار می‌شد که در آن او و زنانِ جادوگرِ دیگر، مردانی را به اتهامِ خیانت نشان می‌دادند و همان‌جا کشته می‌شدند. مردم از ترس دم نمی‌زدند. تازه‌واردان با چشمِ خود دیدند صدها نفر بی‌گناه قربانیِ قدرت می‌شوند و دانستند نمی‌توانند بی‌تفاوت بمانند.",
+   "who": [
+    "Twala",
+    "Gagool"
+   ],
+   "setting": "a great circle of warriors in a royal village",
+   "action": "a tiny old woman points and a huge one eyed king watches",
+   "mood": "terrifying"
+  },
+  {
+   "part": "story",
+   "fa": "در همان شب Umbopa رازی را فاش کرد. بر کمرش نقشِ ماری خال‌کوبی شده بود که نشانِ پادشاهانِ آن سرزمین است. او Ignosi، پسرِ شاهِ کشته‌شده، بود. مادرش هنگامِ کودکی او را از چنگِ Twala فراری داده بود. حالا آمده بود تا حقش را بگیرد. عموی سالخورده‌ای از خاندانِ شاهی، Infadoos، و گروهی از سرداران که از ستم خسته بودند، به او پیوستند. اما می‌خواستند نشانه‌ای آسمانی ببینند تا مطمئن شوند. Allan در ابتدا باور نکرد، اما نشانه روشن بود و خشمِ مردم از Twala واقعی.",
+   "who": [
+    "Umbopa",
+    "Henry",
+    "Allan"
+   ],
+   "setting": "inside a dim hut at night",
+   "action": "a tall man opens his cloak to reveal a tattoo of a snake",
+   "mood": "revelation"
+  },
+  {
+   "part": "story",
+   "fa": "Good در تقویمِ دریایی‌اش دیده بود که به‌زودی خورشیدگرفتگی رخ می‌دهد. آن‌ها اعلام کردند که خورشید را خاموش خواهند کرد. وقتی آسمان کم‌کم تاریک شد، فریادِ وحشت برخاست و سرداران باور کردند. در آن آشوب، Ignosi و یارانش از شهر بیرون رفتند و سپاهشان را گرد آوردند. پیش از آن، دختری به نام Foulata که قرار بود قربانی شود، به دستِ آنان نجات یافت و از آن پس پرستارِ Good شد. مسافران می‌دانستند اگر حساب اشتباه باشد، همان‌جا کشته می‌شوند.",
+   "who": [
+    "Good",
+    "Allan"
+   ],
+   "setting": "a dusk sky with a dark disk over the sun above a village",
+   "action": "people stare upward in fear",
+   "mood": "wonder"
+  },
+  {
+   "part": "story",
+   "fa": "نبردِ بزرگی درگرفت. سپاهِ کوچک‌ترِ Ignosi روی تپه ایستاد و موج‌موج مهاجم را عقب راند. Henry با تبر چنان جنگید که جنگجویان نامِ تازه‌ای بر او گذاشتند. سرانجام سپاهِ پادشاه شکست خورد و Twala اسیر شد. او درخواست کرد در نبردِ تن‌به‌تن بمیرد و Henry پذیرفت. پس از کشمکشی سخت، ضربهٔ تبر کارِ ستمگر را تمام کرد. Ignosi شاه شد و قول داد دیگر کسی بی‌محاکمه کشته نشود. Allan که همیشه خود را ترسو می‌خواند، آن روز در کنارِ دیگران تا آخر ایستاد.",
+   "who": [
+    "Henry",
+    "Umbopa",
+    "Twala"
+   ],
+   "setting": "a great battlefield on a hill",
+   "action": "two warriors fight with battle axes surrounded by ranks of shields",
+   "mood": "heroic"
+  },
+  {
+   "part": "story",
+   "fa": "حالا وقتِ گنج بود. Ignosi به Gagool دستور داد راهِ معادن را نشان دهد، وگرنه جانش را از دست می‌دهد. پیرزن آنان را از غاری پر از سنگ‌های آویزان گذراند، به تالاری که شاهانِ مرده را به سنگ تبدیل کرده بودند. سپس اهرمی پنهان را کشید و دیواری عظیم آهسته بالا رفت. پشتِ آن، صندوق‌هایی پر از الماس و عاج و سکه بود، درست همان‌گونه که نقشه وعده داده بود. پیرزن با خنده‌ای تلخ می‌گفت کسانِ دیگری هم پیش از آن‌ها این سنگ‌ها را دیده‌اند و سودی نبرده‌اند.",
+   "who": [
+    "Allan",
+    "Gagool",
+    "Henry",
+    "Good"
+   ],
+   "setting": "a deep cavern with stalactites and seated statues",
+   "action": "an old woman leads explorers with a lamp",
+   "mood": "eerie"
+  },
+  {
+   "part": "story",
+   "fa": "در حالی که آن‌ها به درخششِ الماس‌ها خیره بودند، Gagool پنهانی خواست بگریزد. Foulata او را گرفت و پیرزن با خنجر دختر را زخمی کرد. سپس زیرِ درِ سنگیِ در حالِ بسته‌شدن خزید، اما دیر شد و سنگ بر سرش فرود آمد. سه مرد در تاریکی زندانی شدند. Foulata در آغوشِ Good جان داد. غذا اندک بود و چراغ رو به خاموشی می‌رفت. ثروتی بی‌اندازه داشتند که حتی یک جرعه هوا نمی‌خرید.",
+   "who": [
+    "Gagool",
+    "Good"
+   ],
+   "setting": "a stone door descending in a treasure chamber",
+   "action": "a heavy stone slab falls as men rush toward it",
+   "mood": "horror"
+  },
+  {
+   "part": "story",
+   "fa": "وقتی امید تمام شده بود، Allan متوجه شد هوا تازه می‌ماند. پس باید راهی به بیرون باشد. درِ کوچکی در کف پیدا کردند که به پلکانی باریک می‌رسید. ساعت‌ها در دالان‌های پیچ‌درپیچ سرگردان بودند و از کنارِ آبی خروشان گذشتند. سرانجام نورِ ستاره‌ها را دیدند و از سوراخِ لانهٔ جانوری بیرون خزیدند. Allan پیش از رفتن مشتی الماس در جیب ریخته بود؛ همان اندک هم برای ثروتمند شدن کافی بود. در آن تاریکی، هیچ‌کدام دیگران را رها نکرد و نوبتی پیش‌قدم می‌شدند.",
+   "who": [
+    "Allan",
+    "Henry",
+    "Good"
+   ],
+   "setting": "a narrow dark stone tunnel with an underground stream",
+   "action": "three men crawl toward a tiny patch of starlight",
+   "mood": "relief"
+  },
+  {
+   "part": "story",
+   "fa": "هنگامِ بازگشت، Ignosi با اندوه وداع کرد و راهی آسان‌تر نشانشان داد. در واحه‌ای سرسبز، کلبه‌ای دیدند و مردی لنگ از آن بیرون آمد. George بود، برادرِ گمشده. پایش زیرِ سنگی شکسته و دو سال آنجا گیر افتاده بود. دو برادر یکدیگر را در آغوش گرفتند و کدورتِ قدیمی فراموش شد. Henry گفت همان اول باید سهمی از ارث به او می‌داد. سفری که برای یافتنِ او آغاز شده بود، سرانجام به مقصدِ اصلی‌اش رسید.",
+   "who": [
+    "Henry",
+    "Allan",
+    "Good"
+   ],
+   "setting": "a small hut in a green oasis beside a spring",
+   "action": "a lame man limps out and two brothers embrace",
+   "mood": "joyful"
+  },
+  {
+   "part": "analysis",
+   "fa": "H. Rider Haggard با این ماجرا، داستانِ جست‌وجوی سرزمینِ گمشده را محبوب کرد. گنج بهانهٔ سفر است، اما آنچه می‌ماند وفاداری و شجاعت است. نگاهِ کتاب به مردمِ آفریقا متأثر از روزگارِ استعمار است و امروز جای نقد دارد. با این همه، Ignosi را مردی بزرگ و باوقار نشان می‌دهد.",
+   "who": [],
+   "setting": "a desk with an old map and a rough diamond",
+   "action": "a map beside a small shining stone",
+   "mood": "reflective"
+  },
+  {
+   "part": "wrap",
+   "fa": "در جمع‌بندی، این کتاب می‌گوید گنجِ بی‌راهِ خروج، تنها یک زندان است. آنچه ما را بیرون می‌آورد هوشیاری و همراهی است.",
+   "who": [],
+   "setting": "a small diamond on a wooden table",
+   "action": "a single stone in warm light",
+   "mood": "calm"
+  }
+ ],
+ "title_fa": "معادن سلیمان شاه"
+}
