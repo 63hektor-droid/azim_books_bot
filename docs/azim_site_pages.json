@@ -430,5 +430,14 @@
   "author_en": "Homer",
   "date": "2026-12-28",
   "cover": true
+ },
+ {
+  "slug": "the-iliad",
+  "title_fa": "ایلیاد",
+  "title_en": "The Iliad",
+  "author_fa": "هومر",
+  "author_en": "Homer",
+  "date": "2026-12-30",
+  "cover": true
  }
 ]
