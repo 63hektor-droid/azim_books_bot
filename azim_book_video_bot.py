@@ -10438,7 +10438,7 @@ def write_youtube_files(book, src, script, final, total):
             n = len(pics)
             for k, frac in enumerate((0.25, 0.5, 0.75), 1):
                 try:
-                    make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, f"خلاصه و تحلیل {kind_fa(book)}", font)
+                    make_thumbnail(pics[min(n - 1, int(n * frac))]["img"], out / f"azim_youtube_thumbnail_{k}.jpg", tfa, str(script.get("yt_thumb") or f"خلاصه و تحلیل {kind_fa(book)}"), font)
                 except Exception as e:  # noqa: BLE001
                     print(f"Thumbnail {k} failed: {str(e)[:100]}", flush=True)
         short_note = ""
@@ -10471,6 +10471,7 @@ def write_youtube_files(book, src, script, final, total):
         hashtags = " ".join(["#خلاصه_کتاب", "#رمان", tag_(tfa)])
         mine = str(script.get("personal_text") or "").strip()
         mine_block = f"\n\nنظر من دربارهٔ این کتاب:\n{mine}" if mine else ""
+        first = str(script.get("yt_desc") or first).strip()
         desc = (f"{first}\nخلاصهٔ کامل داستان و تحلیل {kind_fa(book)} «{tfa}» ({book['title_en']}) نوشتهٔ {afa} ({book['author_en']}).\n"
                 f"کانال «{CHANNEL_THEME}».\n\n"
                 + "\n".join(chap) + mine_block + f"\n\n{attribution_text(src)}\n\nتصاویر و صدا با هوش مصنوعی ساخته شده‌اند (طراحی مدادی غیرواقعی).\n\n{hashtags}")
@@ -11273,6 +11274,10 @@ def manual_next(posted, rejected):
         said = load_json(ROOT / "azim_names.json", {})            # how the voice says each English name
         latin = " ".join(sc["narration_fa"] for sc in scenes)
         script["names"] = {k: v for k, v in said.items() if re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", latin)}
+        yt = t.get("yt") or {}                                    # hand-written YouTube texts
+        for key, name in (("title_q", "title_q"), ("desc", "yt_desc"), ("thumb", "yt_thumb")):
+            if yt.get(key):
+                script[name] = str(yt[key]).strip()
         trim_closing(script)                         # before the pictures are attached: they follow the final sentences
         manual_pictures(script, t)
         return book, src, script
