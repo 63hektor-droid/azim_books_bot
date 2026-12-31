@@ -5493,8 +5493,27 @@ def drop_substitutes(present, narration, chars):
     return [n for n in present if n in named]
 
 
+def _person_text(o):
+    """An unnamed person as words. A plan may give it as a dict (or an older saved plan as the text of a dict)."""
+    if isinstance(o, str) and o.lstrip().startswith("{"):
+        d = dict(re.findall(r"'(gender|age|hair|build|clothes)':\s*'([^']*)", o))
+        o = d or o
+    if not isinstance(o, dict):
+        return " ".join(str(o).split())
+    g = {"male": "man", "female": "woman"}.get(str(o.get("gender") or "").strip().lower(), str(o.get("gender") or "person"))
+    age = str(o.get("age") or "").strip()
+    bits = [g + (f" aged {age}" if age.isdigit() else "")]
+    if o.get("hair"):
+        bits.append(str(o["hair"]).replace(" hair", "") + " hair")
+    if o.get("build"):
+        bits.append(str(o["build"]))
+    if o.get("clothes"):
+        bits.append("wearing " + str(o["clothes"]))
+    return " ".join(", ".join(bits).split())
+
+
 def _str_list(x, n):
-    return [" ".join(str(i).split()) for i in (x if isinstance(x, list) else []) if str(i).strip()][:n]
+    return [_person_text(i) for i in (x if isinstance(x, list) else []) if str(i).strip()][:n]
 
 
 def strip_colors(text):
@@ -7464,6 +7483,19 @@ def _plural_marks(o, j):
 _INSECT_RX = re.compile(r"\b(?:giant |huge |big |enormous )?(?:beetles?|insects?|bugs?|cockroach(?:es)?|vermin|scarabs?|spiders?)\b", re.I)
 
 
+def place_text(scene, places=None):
+    """The place in words: the description of the planned place, otherwise the plan's own words or the paragraph's setting."""
+    loc = " ".join(str(scene.get("location") or "").split())
+    for x in places or []:
+        if isinstance(x, dict) and x.get("id") == loc:
+            detail = re.split(r"(?<=[.])\s+", str(x.get("detail_en") or ""))
+            return f"{x.get('name_en') or loc.replace('_', ' ')}: {_trim_words(' '.join(detail[:2]), 24)}"
+    if loc and loc != "other" and " " in loc:
+        return _trim_words(loc, 16)
+    setting = " ".join(str(scene.get("setting_en") or "").split())
+    return _trim_words(setting or ("" if loc == "other" else loc.replace("_", " ")), 16)
+
+
 def compact_prompt(chars, scene, ref_names=None, fix=""):
     """Short ordered prompt: event, people, place, shot, style. Always inside what the picture service reads (1900 characters)."""
     byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
@@ -7479,7 +7511,7 @@ def compact_prompt(chars, scene, ref_names=None, fix=""):
         who = f"reference image {ref_idx[n]}" if n in ref_idx else _trim_words(clean(c.get("look_en")), 20)
         act = _trim_words(clean(roles.get(n)), 14)
         people.append(f"{n} ({who})" + (f": {act}" if act else ""))
-    others = [_trim_words(clean(o), 10) for o in (scene.get("others") or [])][:max(MAX_PEOPLE - len(names), 0)]
+    others = [_trim_words(clean(_person_text(o)), 14) for o in (scene.get("others") or [])][:max(MAX_PEOPLE - len(names), 0)]
     people += [o for o in others if o]
     parts = [f"Pencil sketch illustration of one clear moment: {event}."]
     if fix:          # the judge asked for this in a redraw: it stands right after the event, so it is never cut
@@ -7495,13 +7527,20 @@ def compact_prompt(chars, scene, ref_names=None, fix=""):
     if emo and people:
         parts.append(f"Feelings: {emo}.")
     guards = " ".join(clean(scene.get(k)) for k in ("sea_en", "river_en", "guard_en", "animal_en", "alone_en") if scene.get(k))
+    # FLUX draws what it reads: «No boat or ship anywhere» put a ship into the picture, «never children» drew children
+    guards = " ".join(x for x in re.split(r"(?<=[.])\s+", guards) if not x.startswith("No "))
+    guards = re.sub(r",? never (?:a )?child(?:ren)?\b", "", guards)
     if guards:
         parts.append(_trim_words(guards, 45))
     if FIGHT_RX.search(event):
         parts.append("Only one weapon; the two people stay apart.")
-    place = _trim_words(clean(scene.get("location")), 8)
+    place = clean(scene.get("place_en")) or place_text(scene)
     era = _trim_words(clean(str(scene.get("era_en") or "").split(". Clothing of that time")[0]), 14)
-    parts.append(f"Place: {place}." + (f" Era: {era}." if era else ""))
+    parts.append(f"Background filled edge to edge with the detailed place: {place.rstrip('.')}." )
+    if era:
+        parts.append(f"All clothes, hats and objects are period ones of: {era}.")
+    if people and not re.search(r"\b(?:child|children|boy|girl|baby|kid)\b", event + " " + " ".join(people), re.I):
+        parts.append("Full-grown adults with adult faces and broad adult shoulders.")
     parts.append("Medium shot from the waist up, place visible behind. Natural head size, two arms and two hands each.")
     parts.append("Light hand-drawn graphite pencil on white paper, fine hatching, no color, not a photo, no writing.")
     return " ".join(parts)[:1900 - len(PLACE_NOTE) - 1]
@@ -8788,7 +8827,7 @@ For EACH picture return:
 - "age_ok": false when a named character looks clearly younger or older than the age of his or her look sheet (a child instead of an
   adult or an adult instead of a child) or than his or her reference portrait. Otherwise true.
 - "idle": true when ANY person (named or not) only stands, sits or poses and is NOT visibly DOING the action of ITS "narration_fa" sentence with the
-  whole body (the picture should show the action in a dynamic pose, not a portrait or a straight standing figure). Otherwise false.
+  body (pictures are framed from the waist up: judge the hands, shoulders, head and eyes, not the legs). Otherwise false.
 - "trait_ok": false when a character with a visible body trait in its sheet (hunchback...) does not show it or looks like a child. Otherwise true.
 - "extra_face": true when a second face or a face-like shape appears anywhere except on the real head of a person. Otherwise false.
 - "proportion_ok": false when any person has legs shorter than the torso or a body part clearly out of scale. Otherwise true.
@@ -8862,7 +8901,7 @@ Return JSON {{"checks": [{{"n": 1, "people_count": 2, "limbs_ok": true, "head_ok
                 fix = ("every head has exactly one face; no second face or face-like shape on any forehead, hat, hair, clothes or shadow; " + fix)[:200]
             if c.get("proportion_ok") is False:
                 score = min(score, 2)
-                fix = ("natural body proportions: long legs about half of the body height, small head, normal hands and feet; " + fix)[:200]
+                fix = ("natural adult proportions seen from the waist up, natural head size, broad shoulders, normal hands; " + fix)[:200]
             if c.get("vehicle_ok") is False:
                 score = min(score, 3)
                 fix = ("the carriage is pulled by two harnessed horses fully visible in front of it; " + fix)[:200]
@@ -8877,7 +8916,7 @@ Return JSON {{"checks": [{{"n": 1, "people_count": 2, "limbs_ok": true, "head_ok
                 fix = ("every named person at exactly the age of his or her reference image, never a child instead of an adult or the other way round; " + fix)[:200]
             if c.get("idle") is True:
                 score = min(score, 4)
-                fix = ("every person in a dynamic full-body pose in the middle of the action of the sentence, never standing or posing; " + fix)[:220]
+                fix = ("seen from the waist up, hands, shoulders and eyes busy with the action of the sentence; " + fix)[:220]
             if c.get("outfit_ok") is False:
                 score = min(score, 3)
                 fix = ("every person wears clothes that fit his or her job and class, never another profession's uniform; " + fix)[:220]
@@ -12301,6 +12340,7 @@ def main():
                 a_ = script["author"]
                 sc["visual_en"] = f"{sc.get('visual_en', '')} The writer (seen from behind) is {writer_look(a_)}."
                 sc["people_en"] = f"exactly one person: the writer, a {a_.get('gender', 'person')}, seen from behind, nobody else"
+            sc["place_en"] = place_text(sc, script.get("locations"))
             sc["look_sheets"] = [f"{c['name']}: {c['look_en']}" for c in script.get("characters", [])
                                  if isinstance(c, dict) and c.get("name") in (sc.get("characters_present") or [])]
             img = WORK / f"img_{i:02d}_{j}.jpg"
