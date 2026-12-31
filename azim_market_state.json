@@ -1,0 +1,210 @@
+{
+ "alerted": [],
+ "all_signals": false,
+ "backtest": {
+  "BTC:1h": {
+   "break": {
+    "days": 374,
+    "first": -10.6,
+    "n": 178,
+    "pf": 0.84,
+    "second": -10.0,
+    "total": -20.6,
+    "win": 34
+   },
+   "revert": {
+    "days": 374,
+    "first": 1.2,
+    "n": 130,
+    "pf": 1.01,
+    "second": -0.5,
+    "total": 0.6,
+    "win": 37
+   },
+   "trend": {
+    "days": 374,
+    "first": 0.1,
+    "n": 107,
+    "pf": 0.81,
+    "second": -15.7,
+    "total": -15.6,
+    "win": 33
+   }
+  },
+  "BTC:4h": {
+   "break": {
+    "days": 749,
+    "first": -6.4,
+    "n": 94,
+    "pf": 0.91,
+    "second": 0.5,
+    "total": -5.9,
+    "win": 33
+   },
+   "revert": {
+    "days": 749,
+    "first": 10.0,
+    "n": 65,
+    "pf": 1.23,
+    "second": -0.5,
+    "total": 9.5,
+    "win": 40
+   },
+   "trend": {
+    "days": 749,
+    "first": 10.0,
+    "n": 49,
+    "pf": 1.63,
+    "second": 7.3,
+    "total": 17.4,
+    "win": 47
+   }
+  },
+  "BTC:5m": {
+   "break": {
+    "days": 90,
+    "first": -195.3,
+    "n": 497,
+    "pf": 0.53,
+    "second": -31.3,
+    "total": -226.7,
+    "win": 33
+   },
+   "revert": {
+    "days": 90,
+    "first": -156.1,
+    "n": 416,
+    "pf": 0.42,
+    "second": -96.7,
+    "total": -252.8,
+    "win": 30
+   },
+   "trend": {
+    "days": 90,
+    "first": -174.0,
+    "n": 399,
+    "pf": 0.48,
+    "second": -34.3,
+    "total": -208.3,
+    "win": 34
+   }
+  },
+  "XAU:1h": {
+   "break": {
+    "days": 374,
+    "first": 4.8,
+    "n": 181,
+    "pf": 1.07,
+    "second": 3.8,
+    "total": 8.6,
+    "win": 36
+   },
+   "revert": {
+    "days": 374,
+    "first": 10.1,
+    "n": 141,
+    "pf": 0.97,
+    "second": -13.3,
+    "total": -3.2,
+    "win": 33
+   },
+   "trend": {
+    "days": 374,
+    "first": 5.5,
+    "n": 93,
+    "pf": 1.05,
+    "second": -2.4,
+    "total": 3.1,
+    "win": 35
+   }
+  },
+  "XAU:4h": {
+   "break": {
+    "days": 749,
+    "first": 12.5,
+    "n": 108,
+    "pf": 1.41,
+    "second": 13.6,
+    "total": 26.1,
+    "win": 42
+   },
+   "revert": {
+    "days": 749,
+    "first": 7.6,
+    "n": 63,
+    "pf": 1.21,
+    "second": 0.8,
+    "total": 8.4,
+    "win": 38
+   },
+   "trend": {
+    "days": 749,
+    "first": 14.0,
+    "n": 50,
+    "pf": 1.66,
+    "second": 3.8,
+    "total": 17.8,
+    "win": 46
+   }
+  },
+  "XAU:5m": {
+   "break": {
+    "days": 90,
+    "first": -29.6,
+    "n": 388,
+    "pf": 0.78,
+    "second": -33.3,
+    "total": -62.9,
+    "win": 31
+   },
+   "revert": {
+    "days": 90,
+    "first": -31.6,
+    "n": 378,
+    "pf": 0.91,
+    "second": 6.3,
+    "total": -25.3,
+    "win": 34
+   },
+   "trend": {
+    "days": 90,
+    "first": -10.7,
+    "n": 326,
+    "pf": 1.0,
+    "second": 10.8,
+    "total": 0.1,
+    "win": 36
+   }
+  }
+ },
+ "backtest_at": 1798729074,
+ "closed": [],
+ "news": [
+  {
+   "cur": "USD",
+   "f": "",
+   "impact": "Medium",
+   "p": "",
+   "t": 1798468200,
+   "title": "President Trump Speaks"
+  },
+  {
+   "cur": "USD",
+   "f": "",
+   "impact": "High",
+   "p": "",
+   "t": 1798657200,
+   "title": "FOMC Meeting Minutes"
+  }
+ ],
+ "news_at": 1798729074,
+ "offset": 0,
+ "open": [],
+ "owner": "",
+ "seen": {},
+ "view": {
+  "ind": "RSI",
+  "sym": "XAU",
+  "tf": "5m"
+ }
+}
