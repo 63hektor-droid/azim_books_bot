@@ -14,9 +14,9 @@ const GIFT = { repo: "63hektor-droid/azim_gift_scout", workflow: "azim_gift_scou
 const GIFT_CRON = "* * * * *";
 const GIFT_REPLY = { ...GIFT, inputs: { mode: "reply" } };
 
-async function messageWaiting(token) {
+async function messageWaiting(env) {
   // no offset: Telegram keeps the message for the bot itself
-  const api = `https://api.telegram.org/bot${token}`;
+  const api = `https://api.telegram.org/bot${env.GIFT_BOT_TOKEN}`;
   const r = await fetch(`${api}/getUpdates?limit=20&timeout=0`);
   const data = await r.json();
   if (!data.ok) return false;
@@ -29,8 +29,8 @@ async function messageWaiting(token) {
   return Boolean(data.result.length);
 }
 
-async function busy(env, job) {
-  const r = await fetch(`https://api.github.com/repos/${job.repo}/actions/workflows/${job.workflow}/runs?per_page=5`, {
+async function giftBusy(env) {
+  const r = await fetch(`https://api.github.com/repos/${GIFT.repo}/actions/workflows/${GIFT.workflow}/runs?per_page=5`, {
     headers: {
       "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
       "Accept": "application/vnd.github+json",
@@ -43,22 +43,9 @@ async function busy(env, job) {
 
 async function giftTick(env, time) {
   if (new Date(time).getUTCMinutes() % 15 === 0) return startWorkflow(env, GIFT);
-  if (env.GIFT_BOT_TOKEN && await messageWaiting(env.GIFT_BOT_TOKEN) && !(await busy(env, GIFT))) {
+  if (env.GIFT_BOT_TOKEN && await messageWaiting(env) && !(await giftBusy(env))) {
     return startWorkflow(env, GIFT_REPLY);
   }
-}
-
-// Market bot (gold and bitcoin): a scan every 5 minutes; a reply run when a message is waiting.
-// Needs the Worker secret MARKET_BOT_TOKEN. The busy check comes first, because a running job is
-// already reading the messages and a second reader would interrupt it.
-const MARKET = { repo: "63hektor-droid/azim_books_bot", workflow: "azim-market.yml", inputs: { mode: "scan" } };
-const MARKET_REPLY = { ...MARKET, inputs: { mode: "reply" } };
-
-async function marketTick(env, time) {
-  if (!env.MARKET_BOT_TOKEN) return;
-  if (await busy(env, MARKET)) return;
-  if (await messageWaiting(env.MARKET_BOT_TOKEN)) return startWorkflow(env, MARKET_REPLY);
-  if (new Date(time).getUTCMinutes() % 5 === 1) return startWorkflow(env, MARKET);
 }
 
 async function startWorkflow(env, job) {
@@ -79,12 +66,7 @@ async function startWorkflow(env, job) {
 
 export default {
   async scheduled(controller, env, ctx) {
-    if (controller.cron === GIFT_CRON) {
-      ctx.waitUntil(giftTick(env, controller.scheduledTime));
-      ctx.waitUntil(marketTick(env, controller.scheduledTime));
-    } else {
-      ctx.waitUntil(startWorkflow(env, BOOK));
-    }
+    ctx.waitUntil(controller.cron === GIFT_CRON ? giftTick(env, controller.scheduledTime) : startWorkflow(env, BOOK));
   },
   // no public trigger: anybody who knew the address could otherwise start runs. Test from the dashboard instead
   // (Worker -> Settings -> Triggers -> Cron Triggers -> "Trigger scheduled event" or Workers "Test scheduled").

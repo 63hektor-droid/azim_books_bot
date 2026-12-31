@@ -16,7 +16,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       DISPATCH_TOKEN: ${{ secrets.AZIM_DISPATCH_TOKEN }}
       GIFT_BOT_TOKEN: ${{ secrets.AZIM_GIFT_BOT_TOKEN }}
-      MARKET_BOT_TOKEN: ${{ secrets.AZIM_MARKET_BOT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,14 +62,6 @@ jobs:
             printf '%s' "$GIFT_BOT_TOKEN" | npx --yes wrangler@4 secret put GIFT_BOT_TOKEN 2>&1 | tail -5
           else
             echo "AZIM_GIFT_BOT_TOKEN is not set yet: the gift bot still runs every 15 minutes."
-          fi
-      - name: Store the market bot token inside the Worker
-        working-directory: clock
-        run: |
-          if [ -n "$MARKET_BOT_TOKEN" ]; then
-            printf '%s' "$MARKET_BOT_TOKEN" | npx --yes wrangler@4 secret put MARKET_BOT_TOKEN 2>&1 | tail -5
-          else
-            echo "AZIM_MARKET_BOT_TOKEN is not set yet."
           fi
       - name: Test start with the stored token (only when test_start is 1)
         if: ${{ github.event.inputs.test_start == '1' }}
