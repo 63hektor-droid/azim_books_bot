@@ -1321,14 +1321,14 @@ def strip_jewelry(chars, source_text=""):
     return chars
 
 
-_GRIM_RX = re.compile(r"kill|murder|stab|strangl|smother|chok|slain|slay|dies|dying|death|dead|sword|dagger|blade|hang|rage|furious|accus|betray|"
-                      r"jealous|hatred|threat|fight|attack|struggl|grief|weep|کشت|قتل|خفه|خنجر|خشم|خیانت|مرگ|حمله|زخمی|جان داد", re.I)
+_GRIM_RX = re.compile(r"\b(?:kill|murder|stab|strangl|smother|chok|slain|slay|dies\b|dying|death|dead\b|sword|dagger|hanged|noose|rage\b|furious|"
+                      r"accus|betray|jealous|hatred|threaten|fight|attack|struggl|grief|weep)", re.I)
 
 
 def grim_guard(sc, beat_text):
     """Nobody smiles while killing, fighting or grieving (Dec 22, 2026)."""
     keys = ("visual_en", "event_en", "emotion_en")
-    if not _GRIM_RX.search(" ".join([str(beat_text)] + [str(sc.get(k) or "") for k in keys])):
+    if not _GRIM_RX.search(" ".join(str(sc.get(k) or "") for k in keys)):      # only the planned picture decides: the sentence may speak of an earlier death
         return sc
     for k in keys:
         if sc.get(k):
@@ -4544,6 +4544,9 @@ def _aboard(text, phrase):
     return " ".join(p for i, p in enumerate(parts) if i <= c_ or not _SHORE_HOUSES_EN.search(p)).replace("..", ".").replace("..", ".")
 
 
+_LAND_PLACE_EN = re.compile(r"\b(?:room|yard|garden|castle|palace|house|hall|kitchen|library|court(?:room|yard)?|stable|inn|forest|jungle|mountains?|valley|farm|field|orchard|church|prison|cell)\b", re.I)
+
+
 def sea_fix(sc, beat_text):
     """Free check in code: a picture whose sentence is AT SEA is drawn at sea (not on the shore), the people are INSIDE a boat or ON the
     deck of a ship (never standing or walking on the water or the waves), a person who goes to sea by ship is aboard it (not on the
@@ -4552,6 +4555,9 @@ def sea_fix(sc, beat_text):
     if not at_sea(t):
         return sc
     txt0 = " ".join(str(sc.get(k_) or "") for k_ in ("visual_en", "event_en"))
+    where = txt0 + " " + str(sc.get("location") or "")
+    if _LAND_PLACE_EN.search(where) and not _WATER14_EN.search(where) and not _SHORE_EN.search(where):
+        return sc            # «she was sent back to the ship» told over a picture of a yard: the yard stays
     ship = bool(_SHIP_FA.search(t) or _SHIP_EN.search(txt0))
     if not ship and SEA_STORY.get("vessel") == "ship" and not _BOAT_FA.search(t):
         ship = True          # a story told with a SHIP: a beat that only says «sea» is drawn with the ship, never with a boat
@@ -4702,7 +4708,7 @@ def new_guards(sc, beat_text, chars):
     if _SIT_FA.search(t) or re.search(r"\b(?:sofa|couch|armchair|bench|sits? on a chair)\b", txt, re.I):
         notes.append("A seated person has two legs and both feet visible.")
     # 7. a body carried in the arms
-    if _CARRY_FA.search(t) or re.search(r"\b(?:carr(?:ies|ying)|holds? in (?:his|her) arms|cradl\w+)\b", txt, re.I):
+    if _CARRY_FA.search(t) or re.search(r"\b(?:carr(?:ies|ying) (?:him|her|(?:a|the) (?:[\w-]+ )?(?:child|body|boy|girl|woman|man|baby))|holds? (?:[\w ]+ )?in (?:his|her) arms|cradl\w+)\b", txt, re.I):
         notes.append("The carried person lies across the arms; no other legs on the ground.")
     # 8. a diving helmet only in a diving sentence
     if not _DIVE_FA.search(t):
@@ -4771,6 +4777,9 @@ _THREE_FA = re.compile(r"(?:هر\s*سه|سه\s*(?:نفر|مرد|زن|دوست|ب
 _MONSTER_CREATURE_EN = re.compile(r"monster|dragon|beast|dinosaur|demon|creature|giant|ogre|troll|alien|werewolf|vampire|serpent|kraken|raptor", re.I)
 
 
+_ON_VESSEL_PHRASE = re.compile(r"\s*\b(?:on|aboard|in|inside)\s+(?:board\s+)?(?:(?:a|an|the)\s+)?(?:[\w-]+\s+){0,2}?(?:ship'?s?\s+deck|deck of (?:a|the) ship|ship|boat|galley|vessel|deck)\b", re.I)
+
+
 def dec6_guards(sc, beat_text, chars, scene_text=""):
     """Free checks in code (no Gemini call, no extra picture) for the errors of Dec 6, 2026 that the plan prompt alone did not stop:
     1 a boat or ship in a picture although neither the sentence nor its paragraph says one; 2 a table, chair or bed without legs;
@@ -4791,6 +4800,11 @@ def dec6_guards(sc, beat_text, chars, scene_text=""):
                 v_ = str(sc.get(k_) or "")
                 if v_ and _VESSEL_ANY_EN.search(v_):
                     v2 = _strip_sentences(v_, _VESSEL_ANY_EN)
+                    if k_ == "visual_en":        # a plan written as one long sentence loses only the boat clause, not the whole picture
+                        v2 = ", ".join(c.strip() for c in v_.split(",") if not _VESSEL_ANY_EN.search(c))
+                    if not v2 and k_ in ("event_en", "action_en"):      # «two men talk on a ship» keeps the talk
+                        kept = " ".join(_ON_VESSEL_PHRASE.sub("", v_).split())
+                        v2 = kept if not _VESSEL_ANY_EN.search(kept) else ""
                     if k_ == "visual_en" and len(v2.split()) < 10:
                         v2 = (v2 + " The people walk on along the " + ("grassy river bank." if is_river(t) else "path.")).strip()
                     elif not v2 and k_ in ("event_en", "action_en"):
@@ -4909,6 +4923,8 @@ def inject_event(sc, beat_text):
         if hints:
             sc["event_en"] = ". ".join(hints + ([str(sc["event_en"])] if sc.get("event_en") else []))
         return sc
+    if str(sc.get("event_en") or "").strip():      # the plan has its own event: a generic line must not push it aside (a mourning scene instead of a flight)
+        return sc
     hints = [en for pat, keys, en in _EVENT_LEXICON if re.search(pat, t) and not any(k in have for k in keys)][:2]
     if not (sc.get("creatures_en") or any(w in SRC_LOWER["t"] for g in _CREATURE_GATE[:8] for w in g)):    # no creature in this story:
         hints = [h.replace("the huge creature lunges toward the running people with its mouth wide open",
@@ -4974,7 +4990,7 @@ _FORCE_FA = re.compile(_pw("طوفان|توفان|تندباد|گردباد|مو
 _REAL_CREATURE_FA = re.compile(_pw("موجود|جانور|حیوان|ماهی|نهنگ|کوسه|عنکبوت|مار|گرگ|خرس|ببر|عقاب|پرنده|حشره|ملخ|هشت\\W?پا|ماهی\\W?مرکب"))
 _REAL_MONSTER_SRC = re.compile(r"\b(?:monsters?|ogres?|demons?|goblins?|trolls?|fiends?|kraken|leviathan|dragons?|giants?)\b")
 _MONSTER_NOUN_EN = re.compile(r"\b(?:monsters?|sea[- ]monsters?|creatures?|beasts?|dragons?|demons?|serpents?|fiends?|ogres?|trolls?|kraken|leviathan|tentacles?|devils?|"
-                              r"giants?(?!\s+(?:waves?|swells?|clouds?|storm|rollers?|breakers?|sails?)))\b", re.I)
+                              r"giants?(?!\s+(?:ferns?|trees?|leaves|rocks?|cliffs?|doors?|columns?|wheels?|waves?|swells?|clouds?|storm|rollers?|breakers?|sails?)))\b", re.I)
 STORM_EN = "Subject: the storm itself, towering dark waves, black clouds, lightning, spray."
 FIG_NOTE_EN = "The fearsome word only tells size or fury; no monster, giant or creature appears."
 
@@ -5077,7 +5093,7 @@ _ANY_CREATURE_FA = re.compile(_pw("موجود|جانور|حیوان|ماهی|ن�
 _FORCE_FA2 = re.compile(_pw("نیروی امنیتی|نیروهای امنیتی|نیروها|نیروی|نیرو|سرکوب|تعقیب|سایه|گارد|نگهبان|مامور|ماموران|سرباز|پلیس|دشمن|ارتش|امپریال|امپراتوری|شکارچی|مهاجم|مهاجمان|تعقیب\\W?کننده"))
 _MONSTER_ANY_EN = re.compile(r"\b(?:(?:huge|giant|gigantic|dark|shadowy|terrifying|fearsome|horrible|hideous|ghostly|sea|shadow|monstrous)[ -]+){0,2}"
                              r"(?:monsters?|beasts?|demons?|fiends?|ogres?|trolls?|kraken|leviathan|devils?|creatures?|serpents?|dragons?|ghosts?|spectres?|specters?|phantoms?|wraiths?|"
-                             r"giants?(?!\s+(?:waves?|swells?|clouds?|storm|rollers?|breakers?|sails?)))\b", re.I)
+                             r"giants?(?!\s+(?:ferns?|trees?|leaves|rocks?|cliffs?|doors?|columns?|wheels?|waves?|swells?|clouds?|storm|rollers?|breakers?|sails?)))\b", re.I)
 _MONSTER_SUB = re.compile(r"(?:\b(?:an?|the|some)\s+)?" + _MONSTER_ANY_EN.pattern, re.I)
 FORCE_NOTE_EN = ("Pursuers, guards, soldiers and security forces are ordinary human men in plain uniforms with two arms and two legs; a shadow is a flat "
                  "dark shadow of a man on the ground or the wall.")
@@ -7954,14 +7970,14 @@ _VIOLENT = [
     (r"\b(?:blood(?:y)?|gore|gory|wounds?|wounded|mangled|torn apart|corpses?|dead bod(?:y|ies))\b", ""),
     (r"\b(?:kill(?:s|ed|ing)?|murder(?:s|ed|ing)?|slaughter(?:s|ed|ing)?)\b",
      "stands over, in shadow, threatening, while the shocked victim sinks gently down (soft storybook moment, no blood)"),
-    (r"\b(?:devour(?:s|ed|ing)?|eat(?:s|ing)?|ate|attack(?:s|ed|ing)?|assault(?:s|ed|ing)?)\b",
+    (r"\b(?:devour(?:s|ed|ing)?|attack(?:s|ed|ing)?|assault(?:s|ed|ing)?)\b",
      "charges at"),
     (r"\b(?:bit|bites?|biting)\b", "lunges at"),
     (r"\b(?:hang(?:s|ed|ing)? (?:himself|herself|themselves)|hanged|hanging from (?:a|the) (?:rope|noose|beam))\b", "an empty rope hangs above a toppled chair"),
     (r"\b(?:dying|dies|died|death|dead)\b", "is mourned by the others"),
     (r"\b(?:scream(?:s|ed|ing)?|shriek(?:s|ed|ing)?)\b", "cries out"),
     (r"\b(?:jaws?|teeth|fangs?|claws?)\b", "head"),
-    (r"\b(?:guns?|rifles?|shot|shoots?|shooting|weapons?|knife|knives|swords?)\b", "tool"),
+    (r"\b(?:guns?|rifles?|gunshots?|(?:is|are|was|were|gets?|got) shot|shot (?:dead|him|her|them|in the)|shoots?|shooting|weapons?|knife|knives|swords?)\b", "tool"),
 ]
 
 
