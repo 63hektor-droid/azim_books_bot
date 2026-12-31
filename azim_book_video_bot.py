@@ -7496,6 +7496,11 @@ def place_text(scene, places=None):
     return _trim_words(setting or ("" if loc == "other" else loc.replace("_", " ")), 16)
 
 
+STYLE_SENTENCE = "Light hand-drawn graphite pencil sketch on bright white paper, thin clean lines, fine hatching, black and white."
+NIGHT_RX = re.compile(r"\b(?:night|midnight|moonlit|moonlight|dark|darkness|cellar|dungeon|cave|candlelight)\b", re.I)
+REDRAW = {"round": 0}             # which redraw is being made now (0 = first drawing)
+
+
 def compact_prompt(chars, scene, ref_names=None, fix=""):
     """Short ordered prompt: event, people, place, shot, style. Always inside what the picture service reads (1900 characters)."""
     byname = {c.get("name"): c for c in chars if isinstance(c, dict) and c.get("name")}
@@ -7542,7 +7547,12 @@ def compact_prompt(chars, scene, ref_names=None, fix=""):
     if people and not re.search(r"\b(?:child|children|boy|girl|baby|kid)\b", event + " " + " ".join(people), re.I):
         parts.append("Full-grown adults with adult faces and broad adult shoulders.")
     parts.append("Medium shot from the waist up, place visible behind. Natural head size, two arms and two hands each.")
-    parts.append("Light hand-drawn graphite pencil on white paper, fine hatching, no color, not a photo, no writing.")
+    parts.append(STYLE_SENTENCE)
+    if NIGHT_RX.search(event + " " + place + " " + clean(scene.get("time_en"))):     # night and cellar pictures came out black, photo-like
+        parts.append("The darkness is only suggested: a drawn moon or candle and a few hatched shadows, the paper stays mostly white.")
+    if REDRAW["round"] >= 2:          # second redraw: another approach, the style first and fewer words competing with it
+        parts = [STYLE_SENTENCE] + [x for x in parts if x != STYLE_SENTENCE and not x.startswith(("Feelings:", "Background filled"))]
+        parts.append(f"Simple drawn background: {_trim_words(place, 14).rstrip('.')}.")
     return " ".join(parts)[:1900 - len(PLACE_NOTE) - 1]
 
 
@@ -8629,6 +8639,14 @@ def expected_people(sc):
     return n if n else None
 
 
+def redraw_request(specific, general):
+    """What a redraw is asked for: the judge's own words about THIS picture first, then at most one general rule. The image prompt
+    keeps only about 40 words of it, so the specific part must never be behind the general rules."""
+    specific = " ".join(str(specific or "").split()).strip(" ;.")
+    rule = str(general or "").split(";")[0].strip(" ;.")
+    return "; ".join(x for x in (specific[:170], rule[:150]) if x)
+
+
 def check_images(jobs, models=None):
     """ONE Gemini call looks at up to CHECK_BATCH pictures. Returns a list with (score, what is missing) or None for
     each picture; returns None if the check is not available (the pictures are then kept as they are)."""
@@ -8867,7 +8885,8 @@ Return JSON {{"checks": [{{"n": 1, "people_count": 2, "limbs_ok": true, "head_ok
             score = int(c.get("score", 10))
             if j["sc"].get("look_sheets"):
                 score = min(score, int(c.get("look_score", 10)))
-            fix = str(c.get("fix_en") or c.get("missing", "")).strip()
+            specific = str(c.get("fix_en") or c.get("missing", "")).strip()
+            fix = ""                       # general rules collected below; the judge's own request is put in front of them at the end
             try:
                 if j["sc"].get("look_sheets") and int(c.get("look_score", 10)) < MIN_SCORE:
                     fix = ("every person with exactly the face shape, eyes, nose, hairstyle and age of his or her reference "
@@ -8946,7 +8965,7 @@ Return JSON {{"checks": [{{"n": 1, "people_count": 2, "limbs_ok": true, "head_ok
                 fr = c.get("painting_free")
                 fr = {k_: (fr.get(k_) is True) for k_ in ("bottom", "top")} if isinstance(fr, dict) else {}
                 box = {"box": box, "free": fr}
-            res.append((score, fix, box))
+            res.append((score, redraw_request(specific, fix), box))
         return res
     except (GeminiBlocked, GeminiQuotaExhausted):
         raise
@@ -9439,8 +9458,8 @@ def _ssim_pair(a, b):
         return None
 
 
-PHOTO_FIX = ("a LIGHT hand-drawn pencil sketch on bright WHITE paper: thin gray pencil lines and light hatching, a white paper "
-             "background, NOT a photograph and NOT a dark cinematic picture")
+PHOTO_FIX = ("a LIGHT hand-drawn pencil sketch in bright daylight on WHITE paper: thin gray pencil lines, light hatching, "
+             "large areas of bare white paper")
 
 
 def _chroma(path):
@@ -9763,6 +9782,7 @@ def check_and_fix_images(jobs):
             for k, missing in low:
                 j = jobs[k]
                 try:
+                    REDRAW["round"] = rnd + 1
                     make_image(j["build"], j["img"], j["seed"] + 1000 * (rnd + 1), 0, fix=missing)
                     j["reused"] = False
                     todo.append(k)
@@ -9773,6 +9793,8 @@ def check_and_fix_images(jobs):
         except ImageServiceUnavailable as e:
             print(f"Redraw stopped ({e}): the best pictures so far are kept.", flush=True)
             break
+        finally:
+            REDRAW["round"] = 0
     polish_pictures(jobs, best)                            # the free quota that is left today goes into the weakest pictures
     for k, (score, data, box) in best.items():             # keep the best picture of all tries
         jobs[k]["img"].write_bytes(data)
@@ -11974,6 +11996,8 @@ def run_self_tests():
               and "حماسهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "epic"})
               and youtube_titles("الف", "ب", "چرا؟", "", 9, "نمایشنامهٔ")[0] == "نمایشنامهٔ «الف» | چرا؟")
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
+        check("دستور بازکشی", redraw_request("a boy at an open gate", "show EXACTLY the sentence; other rule").startswith("a boy at an open gate"))
+        check("انتظار سهمیه", "quota_wait_is_normal(exc)" in Path(__file__).read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
         bad.append(f"خطای آزمون: {e}")
     todo_ = [e_ for e_, _d, _g, t_ in KNOWN_ERRORS if t_ is None]
@@ -12406,7 +12430,7 @@ def main():
                 else:
                     prompt_ = build_prompt(FIXED_STYLE, chars, sc, fix, ref_names=rn, limit=limit, style_ref=bool(sref))
                 refs_ = [cast_refs[n] for n in rn] + ([str(sref)] if sref else [])
-                pr_ = PLACE_REF_OF.get(i) if use_refs else None
+                pr_ = PLACE_REF_OF.get(i) if use_refs and REDRAW["round"] < 2 else None
                 if pr_ and len(refs_) < 4 and sc.get("kind") != "author" and Path(pr_).exists():
                     refs_.append(str(pr_))
                     prompt_ += " " + PLACE_NOTE
@@ -13579,6 +13603,12 @@ _PAINTING_B64 = (
 )
 
 
+def quota_wait_is_normal(exc):
+    """On a preparation day a finished free picture quota only means "continue tomorrow": the run is not marked as failed
+    (no error e-mail). On a video day it still counts as a failure, because the video was not published."""
+    return STAGE["v"] == "prep" and any(x in str(exc) for x in ("daily free quota", "free neurons left today"))
+
+
 if __name__ == "__main__":
     try:
         try:
@@ -13603,7 +13633,7 @@ if __name__ == "__main__":
             if pend and int(pend.get("attempts", 0)) > 0:      # this stop is not the book's fault
                 pend["attempts"] = int(pend["attempts"]) - 1
                 save_json(PENDING_FILE, pend)
-            sys.exit(1)
+            sys.exit(0 if quota_wait_is_normal(exc) else 1)
         except SystemExit:
             raise
         except Exception as exc:  # noqa: BLE001
