@@ -10168,11 +10168,30 @@ def beat_ends(mp3, d, weights):
     return out
 
 
+CAPTION_SECONDS = 4.0
+
+
+def labels_ass(labels, font):
+    """The labels of a video as a subtitle file: top right, one size smaller than the subtitle, soft fade."""
+    def stamp(sec):
+        cs = int(round(sec * 100))
+        return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+    rows = "".join(f"Dialogue: 0,{stamp(a)},{stamp(b)},L,,0,0,0,,{{\\fad(250,250)}}{bidi_wrap(DIAC.sub("", re.sub(r'[{}\\\\]', '', x)))}\n"
+                   for a, b, x in labels)
+    return ("[Script Info]\nScriptType: v4.00+\nPlayResX: 384\nPlayResY: 288\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
+            "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+            "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+            "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            f"Style: L,{font},{max(SUB_FONT_SIZE - 3, 10)},&H00FFFFFF,&H00FFFFFF,&H8C141414,&H8C141414,0,0,0,0,100,100,0,0,3,2,0,9,10,10,10,1\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + rows)
+
+
 def build_video(scenes, durs, out_path, names=None):
     scene_starts = []
     SENT_ENDS.clear()
     clips = []
     srt = []
+    labels = []
     n = 0
     t = 0.0
     for i, (s, d) in enumerate(zip(scenes, durs)):
@@ -10185,6 +10204,11 @@ def build_video(scenes, durs, out_path, names=None):
         ends_ = beat_ends(WORK / f"voice_{i:02d}.mp3", d, bw)
         for j in range(len(beats)):
             frames = max(total_frames - used, 1) if j == len(beats) - 1 else max(round(ends_[j] * FPS) - used, 1)
+            bvs_ = s.get("beat_visuals") or []
+            label = str((bvs_[j] if j < len(bvs_) else {}).get("caption_fa") or "").strip()
+            if label:
+                at = t + used / FPS
+                labels.append((at, at + min(CAPTION_SECONDS, frames / FPS), label))
             used += frames
             motion = camera_motion(i + j, frames)
             # The picture fills the 16:9 frame; a picture of a very different shape is fitted on a dark blurred copy of itself.
@@ -10277,6 +10301,9 @@ def build_video(scenes, durs, out_path, names=None):
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
             f"Dialogue: 0,0:00:00.00,9:59:59.00,WM,,0,0,0,,{wm}\n", encoding="utf-8")
         vf_final += ",subtitles=wm.ass:fontsdir=azim_fonts"
+    if labels:
+        (WORK / "labels.ass").write_text(labels_ass(labels, font_family), encoding="utf-8")
+        vf_final += ",subtitles=labels.ass:fontsdir=azim_fonts"
     # the YouTube master: full HD, high quality (saved as a GitHub artifact; Telegram gets a smaller copy)
     sh(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4",
         "-vf", vf_final,
@@ -11264,6 +11291,27 @@ def is_for_children(book, src=None):
 AZIM_TEXTS_DIR = ROOT / "azim_texts"      # hand-written scripts: used BEFORE Gemini writes anything
 
 
+def regroup_sentences(text, n):
+    """The paragraph cut into n parts of whole sentences with about the same number of words, or None (fewer sentences than parts)."""
+    sents = split_sentences(DIAC.sub("", text))
+    if n < 1 or len(sents) < n:
+        return None
+    out, left = [], sum(len(x.split()) for x in sents)
+    for k in range(n, 0, -1):
+        take, size = [sents.pop(0)], 0
+        size = len(take[0].split())
+        while len(sents) >= k and size + len(sents[0].split()) / 2 <= left / k:
+            x = sents.pop(0)
+            take.append(x)
+            size += len(x.split())
+        if k == 1:
+            take += sents
+            sents = []
+        out.append(" ".join(take))
+        left -= size
+    return out
+
+
 def manual_pictures(script, t):
     """Hand-written pictures ("open_pics" and "pics" of each paragraph): used only when every paragraph has exactly one
     picture for each of its parts; otherwise the bot plans all pictures itself."""
@@ -11273,6 +11321,8 @@ def manual_pictures(script, t):
     if not all(plans) or len(plans) != len(scenes):
         return script
     beats = [split_beats_by_names(make_beats(sc["narration_fa"]), chars) for sc in scenes]
+    # an important event may have more pictures than usual: its sentences are shared out among them
+    beats = [regroup_sentences(sc["narration_fa"], len(p)) or b if len(p) > len(b) else b for sc, b, p in zip(scenes, beats, plans)]
     if any(len(b) != len(p) for b, p in zip(beats, plans)):
         print("Hand-written pictures do not fit the sentences: the bot plans the pictures.", flush=True)
         return script
