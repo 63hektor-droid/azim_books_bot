@@ -1,0 +1,67 @@
+name: azim-market
+# Gold / bitcoin Telegram bot (folder azim_market). Started by the Cloudflare clock (azim-clock) and, as a backup, by GitHub's schedule.
+# A push to azim_market/ runs the checks and a "probe" of the live data sources (no Telegram needed).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "scan, reply or probe"
+        default: "scan"
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
+    paths: ["azim_market/**", ".github/workflows/azim-market.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: azim-market
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AZIM_MARKET_BOT_TOKEN: ${{ secrets.AZIM_MARKET_BOT_TOKEN }}
+      AZIM_TWELVE_KEY: ${{ secrets.AZIM_TWELVE_KEY }}
+      MODE: ${{ github.event_name == 'push' && 'probe' || github.event.inputs.mode || 'scan' }}
+    steps:
+      - name: Anything to do?
+        id: gate
+        run: |
+          if [ -n "$AZIM_MARKET_BOT_TOKEN" ] || [ "$MODE" = "probe" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "AZIM_MARKET_BOT_TOKEN is not set yet."; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy requests matplotlib
+        if: steps.gate.outputs.go == '1'
+      - name: Get the saved state (branch azim-market-state)
+        if: steps.gate.outputs.go == '1'
+        run: |
+          B=azim-market-state
+          [ "$MODE" = "probe" ] && B=azim-market-probe
+          echo "BRANCH=$B" >> "$GITHUB_ENV"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code "$url" "refs/heads/$B" >/dev/null 2>&1; then
+            git clone -q --depth 1 -b "$B" "$url" ../state
+          else
+            git init -q -b "$B" ../state && git -C ../state remote add origin "$url"
+          fi
+      - name: Checks
+        if: steps.gate.outputs.go == '1' && env.MODE == 'probe'
+        working-directory: azim_market
+        run: python azim_market_test.py
+      - name: Run
+        if: steps.gate.outputs.go == '1'
+        working-directory: azim_market
+        run: AZIM_STATE_DIR="$GITHUB_WORKSPACE/../state" python azim_market_bot.py "$MODE"
+      - name: Save the state (only when it changed)
+        if: always() && steps.gate.outputs.go == '1'
+        run: |
+          cd ../state || exit 0
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=azim-bot -c user.email=azim-bot@users.noreply.github.com commit -q -m "azim: market state"
+          git push -q origin "HEAD:$BRANCH"
