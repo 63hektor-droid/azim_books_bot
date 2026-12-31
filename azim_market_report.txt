@@ -1,0 +1,8 @@
+XAU 5m unseen_days=124 trades=253 win=45% total=-3.9R avg=-0.016 pf=0.97 halves=-0.7/-3.2 maxDD=22.3 t=-0.22 exit=(1.5, 2.0) rejected
+XAU 15m unseen_days=437 trades=291 win=51% total=50.2R avg=0.173 pf=1.35 halves=28.1/22.1 maxDD=17.5 t=2.43 exit=(3.0, 1.0) APPROVED
+XAU 1h unseen_days=899 trades=549 win=55% total=57.2R avg=0.104 pf=1.22 halves=58.4/-1.2 maxDD=22.6 t=2.34 exit=(2.0, 1.5) rejected
+XAU 4h unseen_days=1299 trades=97 win=44% total=2.3R avg=0.023 pf=1.04 halves=3.0/-0.8 maxDD=11.1 t=0.2 exit=(3.0, 1.0) rejected
+BTC 5m unseen_days=124 trades=101 win=37% total=-25.8R avg=-0.255 pf=0.62 halves=-19.8/-5.9 maxDD=29.5 t=-2.22 exit=(3.0, 1.5) rejected
+BTC 15m unseen_days=437 trades=250 win=40% total=-14.9R avg=-0.059 pf=0.9 halves=5.2/-20.0 maxDD=39.7 t=-0.75 exit=(3.0, 1.5) rejected
+BTC 1h unseen_days=899 trades=272 win=47% total=12.3R avg=0.045 pf=1.08 halves=2.3/10.0 maxDD=16.1 t=0.62 exit=(3.0, 1.5) rejected
+BTC 4h unseen_days=1299 trades=105 win=45% total=13.0R avg=0.124 pf=1.22 halves=17.0/-4.0 maxDD=12.7 t=0.97 exit=(1.5, 1.5) rejected
