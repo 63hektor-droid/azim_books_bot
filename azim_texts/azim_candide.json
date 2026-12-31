@@ -53,7 +53,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, castle library in morning light, old scholar raising forefinger beside a wooden globe, young man at an oak table leaning forward, open books, inkwell, tall arched window, stag antlers on the stone wall"
+          "visual_en": "Medium view, castle library in morning light, old scholar raising forefinger beside a wooden globe, young man at an oak table leaning forward, open books, inkwell, tall arched window, stag antlers on the stone wall",
+          "caption_fa": "Pangloss، معلمِ قصر"
         },
         {
           "event_en": "a young man gazes shyly at the baron's daughter across the castle garden",
@@ -71,7 +72,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium-wide view, sunny walled castle garden, rose arch, stone fountain, young woman cutting a rose, young man watching her shyly, the castle towers and high walls closing the garden behind them"
+          "visual_en": "Medium-wide view, sunny walled castle garden, rose arch, stone fountain, young woman cutting a rose, young man watching her shyly, the castle towers and high walls closing the garden behind them",
+          "caption_fa": "Cunegonde، دخترِ بارون"
         }
       ]
     },
@@ -101,7 +103,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Side view, great oak castle door open, a heavy furious baron in a fur trimmed coat raising his boot, young man stumbling down snowy steps with arms out, bare trees, grey winter sky"
+          "visual_en": "Side view, great oak castle door open, a heavy furious baron in a fur trimmed coat raising his boot, young man stumbling down snowy steps with arms out, bare trees, grey winter sky",
+          "caption_fa": "قصرِ بارون"
         },
         {
           "event_en": "a hungry young soldier flees across a ruined battlefield",
@@ -149,7 +152,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, Dutch canal street, gabled brick houses, a very thin old beggar in torn rags with long pointed nose and small round spectacles leaning on a stick, young man staring in amazement, barges on the water, cloudy morning"
+          "visual_en": "Medium view, Dutch canal street, gabled brick houses, a very thin old beggar in torn rags with long pointed nose and small round spectacles leaning on a stick, young man staring in amazement, barges on the water, cloudy morning",
+          "caption_fa": "هلند"
         },
         {
           "event_en": "the recovering teacher still argues cheerfully while the young man sits in grief",
@@ -183,6 +187,28 @@
       "mood": "terror",
       "pics": [
         {
+          "event_en": "a storm breaks the ship near the harbor while the kind man falls into the waves",
+          "location": "the deck of a wooden ship in a violent storm",
+          "characters_present": [
+            "Candide",
+            "Pangloss"
+          ],
+          "roles": {
+            "Candide": "gripping the rail, reaching out over the side",
+            "Pangloss": "clinging to a mast rope behind him"
+          },
+          "emotion_en": "Candide: horrified wide eyes; Pangloss: frightened open mouth",
+          "others": [],
+          "creatures_en": [],
+          "must_show": [
+            "storm waves",
+            "broken mast"
+          ],
+          "people_en": "exactly 2 people, nobody else",
+          "visual_en": "Medium view, broken mast and torn sails, huge waves over the deck, Lisbon towers far behind, young man reaching over the rail toward a man's hand in the water",
+          "caption_fa": "در راهِ لیسبون"
+        },
+        {
           "event_en": "a great earthquake brings down the city as two travelers cling together",
           "location": "Lisbon harbor street with collapsing buildings",
           "characters_present": [
@@ -211,7 +237,8 @@
             "object": "falling stones and leaning tower",
             "place": "Lisbon harbor street",
             "result": "dust, rubble and a cracked street"
-          }
+          },
+          "caption_fa": "لیسبون"
         },
         {
           "event_en": "the old teacher preaches on the ruins while a dark officer listens",
@@ -260,7 +287,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, empty stone square at dusk, tall grim church walls, a torch, a bent old woman with a lantern and basket helping a weak young man up, long shadows, distant smoke"
+          "visual_en": "Medium view, empty stone square at dusk, tall grim church walls, a torch, a bent old woman with a lantern and basket helping a weak young man up, long shadows, distant smoke",
+          "caption_fa": "لیسبون، دادگاهِ تفتیشِ عقاید"
         },
         {
           "event_en": "a young woman lifts her veil and the wounded young man stares in amazement",
@@ -305,6 +333,43 @@
       "action": "the young couple and an old woman ride away quickly in the dark",
       "mood": "urgent",
       "pics": [
+        {
+          "event_en": "the young woman tells how two powerful men keep her captive",
+          "location": "a candlelit room in a Lisbon house",
+          "characters_present": [
+            "Cunegonde",
+            "Candide"
+          ],
+          "roles": {
+            "Cunegonde": "seated, speaking with tearful eyes, hands clasped",
+            "Candide": "leaning toward her, listening with concern"
+          },
+          "emotion_en": "Cunegonde: sorrowful wet eyes; Candide: worried frown",
+          "others": [],
+          "creatures_en": [],
+          "must_show": [],
+          "people_en": "exactly 2 people, nobody else",
+          "visual_en": "Medium view, candlelit room, young woman telling her story, young man leaning close, heavy door and barred window behind"
+        },
+        {
+          "event_en": "the young man stands holding a sword as two rich men fall back in the candlelit room",
+          "location": "the candlelit room of the Lisbon house",
+          "characters_present": [
+            "Candide",
+            "Cunegonde"
+          ],
+          "roles": {
+            "Candide": "standing between her and the men, sword lowered, shocked",
+            "Cunegonde": "shrinking back against a chair, hand over her mouth"
+          },
+          "emotion_en": "Candide: shocked pale face; Cunegonde: terrified eyes",
+          "others": [],
+          "creatures_en": [],
+          "must_show": [],
+          "people_en": "exactly 2 people, nobody else",
+          "visual_en": "Medium view, candlelit room, overturned chair, two richly dressed men slumping back into shadow, young man with a lowered sword, young woman shrinking back",
+          "gentle_en": "a young man with a lowered sword stands in shock in a candlelit room, an overturned chair beside him"
+        },
         {
           "event_en": "the young couple and an old woman ride away from Lisbon at night",
           "location": "a moonlit stable yard and city gate",
@@ -355,7 +420,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, colonial balcony, white arches, harbor with sailing ships below, a richly dressed governor bowing with a flowery hat in hand, young woman at the railing turning slightly away, bright afternoon"
+          "visual_en": "Medium view, colonial balcony, white arches, harbor with sailing ships below, a richly dressed governor bowing with a flowery hat in hand, young woman at the railing turning slightly away, bright afternoon",
+          "caption_fa": "بوینوس‌آیرس"
         },
         {
           "event_en": "the young man and his servant flee into the jungle toward a camp",
@@ -375,7 +441,8 @@
           ],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium-wide view, dense jungle trail, giant ferns and vines, two riders on horses with four legs each, a wooden palisade camp with a gate ahead, parrots in the branches, humid light"
+          "visual_en": "Medium-wide view, dense jungle trail, giant ferns and vines, two riders on horses with four legs each, a wooden palisade camp with a gate ahead, parrots in the branches, humid light",
+          "caption_fa": "Cacambo، خدمتکارِ Candide"
         },
         {
           "event_en": "the quarrel over marriage ends in a sword fight in the camp",
@@ -438,7 +505,8 @@
             "object": "gold pebbles and gems",
             "place": "hidden mountain valley",
             "result": "hands full of glittering stones"
-          }
+          },
+          "caption_fa": "الدورادو"
         },
         {
           "event_en": "the two leave the paradise leading red sheep loaded with treasure",
@@ -509,7 +577,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, wooden deck with ropes, barrels and rigging, rough grey sea, far away a small ship with full sails leaving, young man leaning on the rail, stout older man beside him shrugging"
+          "visual_en": "Medium view, wooden deck with ropes, barrels and rigging, rough grey sea, far away a small ship with full sails leaving, young man leaning on the rail, stout older man beside him shrugging",
+          "caption_fa": "Martin، پیرمردِ بدبین"
         }
       ]
     },
@@ -561,7 +630,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, Venice canal terrace at evening, gondola and arched bridge behind, lanterns, a table with a glass, servant in patched worn clothes leaning to whisper, young man gripping the table"
+          "visual_en": "Medium view, Venice canal terrace at evening, gondola and arched bridge behind, lanterns, a table with a glass, servant in patched worn clothes leaning to whisper, young man gripping the table",
+          "caption_fa": "ونیز"
         }
       ]
     },
@@ -597,7 +667,8 @@
             "chain"
           ],
           "people_en": "exactly 2 people, nobody else",
-          "visual_en": "Medium view, dim galley rowing deck, long wooden oars, iron chains, light through hatches, thin old scholar on a bench looking up, young man bending toward him astonished, sea beyond oar ports"
+          "visual_en": "Medium view, dim galley rowing deck, long wooden oars, iron chains, light through hatches, thin old scholar on a bench looking up, young man bending toward him astonished, sea beyond oar ports",
+          "caption_fa": "در راهِ قسطنطنیه"
         },
         {
           "event_en": "the young man pays jewels to the galley captain to free the prisoners",
@@ -647,6 +718,24 @@
           "must_show": [],
           "people_en": "exactly 2 people, nobody else",
           "visual_en": "Medium view, riverside yard, laundry lines, wooden washtub and soap, distant domes across the water, a tired woman in a plain work dress with loose dull hair, young man taking her hand, pale afternoon"
+        },
+        {
+          "event_en": "a simple wedding as the young man takes the weary woman's hand",
+          "location": "a small riverside chapel yard near Constantinople",
+          "characters_present": [
+            "Candide",
+            "Cunegonde"
+          ],
+          "roles": {
+            "Candide": "holding her hand, solemn and resolved",
+            "Cunegonde": "in a plain dress with a few field flowers, looking down"
+          },
+          "emotion_en": "Candide: calm resigned eyes; Cunegonde: small uncertain smile",
+          "others": [],
+          "creatures_en": [],
+          "must_show": [],
+          "people_en": "exactly 2 people, nobody else",
+          "visual_en": "Medium view, simple yard by the water, a few field flowers, distant domes, young man and weary woman holding hands before an old stone arch"
         }
       ]
     },
@@ -680,7 +769,8 @@
           "creatures_en": [],
           "must_show": [],
           "people_en": "exactly 3 people, nobody else",
-          "visual_en": "Medium view, small orchard, orange and fig trees, baskets of fruit, a simple wooden house, an old farmer in a white turban offering oranges, young man accepting, stout older man listening, warm low sun"
+          "visual_en": "Medium view, small orchard, orange and fig trees, baskets of fruit, a simple wooden house, an old farmer in a white turban offering oranges, young man accepting, stout older man listening, warm low sun",
+          "caption_fa": "مزرعه‌ای نزدیکِ قسطنطنیه"
         }
       ]
     },

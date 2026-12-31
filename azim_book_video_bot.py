@@ -10176,7 +10176,7 @@ def labels_ass(labels, font):
     def stamp(sec):
         cs = int(round(sec * 100))
         return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
-    rows = "".join(f"Dialogue: 0,{stamp(a)},{stamp(b)},L,,0,0,0,,{{\\fad(250,250)}}{bidi_wrap(DIAC.sub("", re.sub(r'[{}\\\\]', '', x)))}\n"
+    rows = "".join(f"Dialogue: 0,{stamp(a)},{stamp(b)},L,,0,0,0,,{{\\fad(250,250)}}{bidi_wrap(DIAC.sub('', re.sub(r'[{}\\\\]', '', x)))}\n"
                    for a, b, x in labels)
     return ("[Script Info]\nScriptType: v4.00+\nPlayResX: 384\nPlayResY: 288\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
