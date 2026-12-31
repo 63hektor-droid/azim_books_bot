@@ -11226,6 +11226,7 @@ def manual_pictures(script, t):
         sc["beat_visuals"] = []
         for v in plan:
             v = dict(v)
+            v["hand"] = True            # written by hand: the word-guessing guards must not rewrite it
             v.setdefault("visual_en", f"Medium shot. {v['event_en']}. Place: {v['location']}.")
             v.setdefault("kind", "event")
             v.setdefault("characters_present", [])
@@ -12224,6 +12225,7 @@ def main():
             sc["era_en"] = script.get("era_en", "")
             if j < len(bvs):
                 sc["visual_en"] = bvs[j]["visual_en"]
+                sc["hand"] = bool(bvs[j].get("hand"))
                 sc["event_en"] = bvs[j].get("event_en", "")
                 sc["roles"] = bvs[j].get("roles", {})
                 sc["characters_present"] = bvs[j]["characters_present"]
@@ -12234,6 +12236,7 @@ def main():
                 sc["gentle_en"] = bvs[j].get("gentle_en", "")
                 sc["creatures_en"] = bvs[j].get("creatures_en", [])
                 if (_VIOLENT_ANY.search(" ".join([str(sc.get("visual_en") or ""), str(sc.get("event_en") or "")]))
+                        and (not sc["hand"] or bvs[j].get("gentle_en"))
                         and not (SEA_STORY["on"] and at_sea(DIAC.sub("", beat)) and not re.search(r"\b(?:blood|corpse|dead bod|drown)", str(sc.get("visual_en") or ""), re.I))):
                     gentle_ = str(sc.get("gentle_en") or "").strip() or soften_violence(sc.get("visual_en"))
                     sc["visual_full_en"] = sc["visual_en"]
@@ -12251,24 +12254,27 @@ def main():
             for k_ in ("visual_en", "event_en", "people_en"):
                 if sc.get(k_):
                     sc[k_] = strip_jewelry_text(sc[k_], str(src.get("text") or ""))
-            grim_guard(sc, beat)
-            inject_subjects(sc, beat, script.get("subjects"))
-            inject_event(sc, beat)
-            figurative_fix(sc, beat)               # «a monstrous storm»: the storm is drawn, never a monster
-            monster_gate(sc, beat, script.get("characters", []))   # security forces / shadows of pursuers are men, never a monster
-            prop_fix(sc, beat)                     # a needle only when the sentence names one
-            river_fix(sc, beat)                    # a river is not the sea: no shark, no fish in the sky
-            frame_guard(sc, script.get("characters", []))      # every picture with a person: waist-up shot, no legs, no feet, no shoes, no third leg
-            flee_fix(sc, beat)                     # «escape from a failed love»: a sad slow walk, never a person running away
-            child_guard(sc, beat, script.get("characters", []))      # a child only when the sentence names a child
-            others_guard(sc, beat, script.get("characters", []))     # no unnamed people that the sentence never mentions
-            sea_fix(sc, beat)                      # at sea: a boat under the people, creatures in the water, no shore, no merged faces
-            if str(s.get("part") or "story") == "story":
-                island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
-            literal_fix(sc, beat)                  # no cane out of nowhere, a shelter is a building, real animals, one leg, old people look old
-            new_guards(sc, beat, script.get("characters", []))   # octopus is not a shark, a dog is not a monster, kids are small, ship scale, wheel, legs, no signs, no empty scene
-            dec6_guards(sc, beat, script.get("characters", []), s.get("narration_fa", ""))   # no boat nobody mentions, table legs, bare monster, adult hunter, three people
-            dec14_guards(sc, beat, script.get("characters", []))   # nobody walks on water, a creature has one head and one body, a character is not drawn twice
+            if sc.get("hand"):      # hand-written picture: only the waist-up framing; guessing from words changed its event and faces
+                frame_guard(sc, script.get("characters", []))
+            else:
+                grim_guard(sc, beat)
+                inject_subjects(sc, beat, script.get("subjects"))
+                inject_event(sc, beat)
+                figurative_fix(sc, beat)               # «a monstrous storm»: the storm is drawn, never a monster
+                monster_gate(sc, beat, script.get("characters", []))   # security forces / shadows of pursuers are men, never a monster
+                prop_fix(sc, beat)                     # a needle only when the sentence names one
+                river_fix(sc, beat)                    # a river is not the sea: no shark, no fish in the sky
+                frame_guard(sc, script.get("characters", []))      # every picture with a person: waist-up shot, no legs, no feet, no shoes, no third leg
+                flee_fix(sc, beat)                     # «escape from a failed love»: a sad slow walk, never a person running away
+                child_guard(sc, beat, script.get("characters", []))      # a child only when the sentence names a child
+                others_guard(sc, beat, script.get("characters", []))     # no unnamed people that the sentence never mentions
+                sea_fix(sc, beat)                      # at sea: a boat under the people, creatures in the water, no shore, no merged faces
+                if str(s.get("part") or "story") == "story":
+                    island_fix(sc, beat)               # alone on a deserted island: nobody else, no street, no houses
+                literal_fix(sc, beat)                  # no cane out of nowhere, a shelter is a building, real animals, one leg, old people look old
+                new_guards(sc, beat, script.get("characters", []))   # octopus is not a shark, a dog is not a monster, kids are small, ship scale, wheel, legs, no signs, no empty scene
+                dec6_guards(sc, beat, script.get("characters", []), s.get("narration_fa", ""))   # no boat nobody mentions, table legs, bare monster, adult hunter, three people
+                dec14_guards(sc, beat, script.get("characters", []))   # nobody walks on water, a creature has one head and one body, a character is not drawn twice
             if dead and not any((events_by_id.get(x_) or {}).get("flashback") for x_ in (s.get("ev_ids") or [])):
                 drop_dead_from_pic(sc, is_dead)    # a character who died in an earlier picture is never drawn again (alive)
             card_kind = None
