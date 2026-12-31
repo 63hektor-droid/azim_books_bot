@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Margaret",
-   "look_en": "tall dignified young woman of nineteen, dark eyes, thick black hair, proud calm face, dark blue victorian dress"
+   "look_en": "tall dignified young woman of nineteen, dark eyes, thick black hair, proud calm face, dark blue victorian dress",
+   "fa": "مارگارت",
+   "role_fa": "دختری از جنوب"
   },
   {
    "name": "Thornton",
-   "look_en": "tall strong mill owner of thirty, severe handsome face, gray blue eyes, dark hair, black frock coat"
+   "look_en": "tall strong mill owner of thirty, severe handsome face, gray blue eyes, dark hair, black frock coat",
+   "fa": "تورنتون",
+   "role_fa": "کارخانه‌دار شمالی"
   },
   {
    "name": "Higgins",
-   "look_en": "wiry weaver of forty, sharp eyes, stubbled chin, rough brown jacket and cap"
+   "look_en": "wiry weaver of forty, sharp eyes, stubbled chin, rough brown jacket and cap",
+   "fa": "هیگینز",
+   "role_fa": "کارگر و رهبر اعتصاب"
   },
   {
    "name": "Bessy",
-   "look_en": "frail sick girl of nineteen, thin pale face, large eyes, gray shawl"
+   "look_en": "frail sick girl of nineteen, thin pale face, large eyes, gray shawl",
+   "fa": "بسی",
+   "role_fa": "دختر بیمار هیگینز"
   },
   {
    "name": "Hale",
-   "look_en": "gentle anxious former clergyman of fifty, soft gray hair, mild eyes, worn black coat"
+   "look_en": "gentle anxious former clergyman of fifty, soft gray hair, mild eyes, worn black coat",
+   "fa": "هیل",
+   "role_fa": "پدر مارگارت"
   }
  ],
  "paras": [

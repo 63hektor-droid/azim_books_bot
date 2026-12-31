@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Arthur",
-   "look_en": "serious weary man of forty, dark hair graying at temples, sun tanned face, dark green travel coat"
+   "look_en": "serious weary man of forty, dark hair graying at temples, sun tanned face, dark green travel coat",
+   "fa": "آرتور",
+   "role_fa": "مردی تازه‌بازگشته"
   },
   {
    "name": "Amy",
-   "look_en": "small slight young woman of twenty two, fair hair in a simple knot, large gentle eyes, worn brown dress"
+   "look_en": "small slight young woman of twenty two, fair hair in a simple knot, large gentle eyes, worn brown dress",
+   "fa": "ایمی",
+   "role_fa": "دوریت کوچک"
   },
   {
    "name": "William",
-   "look_en": "frail genteel old man of sixty, long white hair, faded velvet dressing gown"
+   "look_en": "frail genteel old man of sixty, long white hair, faded velvet dressing gown",
+   "fa": "ویلیام",
+   "role_fa": "پدر زندانی ایمی"
   },
   {
    "name": "Clennam",
-   "look_en": "severe old woman of sixty five, iron gray hair, black widow dress, seated in a wheeled chair"
+   "look_en": "severe old woman of sixty five, iron gray hair, black widow dress, seated in a wheeled chair",
+   "fa": "کلنام",
+   "role_fa": "مادر سخت‌گیر آرتور"
   },
   {
    "name": "Blandois",
-   "look_en": "swaggering stranger of forty, hooked nose, black mustache, dramatic long cloak"
+   "look_en": "swaggering stranger of forty, hooked nose, black mustache, dramatic long cloak",
+   "fa": "بلاندوا",
+   "role_fa": "مرد خطرناک"
   },
   {
    "name": "Pancks",
-   "look_en": "short bustling man of thirty five, spiky black hair, stubbly chin, ink stained shabby coat"
+   "look_en": "short bustling man of thirty five, spiky black hair, stubbly chin, ink stained shabby coat",
+   "fa": "پنکس",
+   "role_fa": "مأمور وصول اجاره"
   }
  ],
  "paras": [

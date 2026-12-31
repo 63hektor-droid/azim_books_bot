@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Rachel",
-   "look_en": "proud young woman of eighteen, dark hair, black eyes, small graceful figure, yellow evening dress"
+   "look_en": "proud young woman of eighteen, dark hair, black eyes, small graceful figure, yellow evening dress",
+   "fa": "راشل",
+   "role_fa": "صاحب الماس"
   },
   {
    "name": "Franklin",
-   "look_en": "lively young gentleman, brown hair, short beard, travelling coat"
+   "look_en": "lively young gentleman, brown hair, short beard, travelling coat",
+   "fa": "فرانکلین",
+   "role_fa": "خویشاوند راشل"
   },
   {
    "name": "Betteredge",
-   "look_en": "kind old house steward of seventy, white hair, round face, black waistcoat"
+   "look_en": "kind old house steward of seventy, white hair, round face, black waistcoat",
+   "fa": "بترج",
+   "role_fa": "پیشخدمت پیر خانه"
   },
   {
    "name": "Cuff",
-   "look_en": "thin elderly detective, sharp chin, dry yellow face, steel gray eyes, black suit"
+   "look_en": "thin elderly detective, sharp chin, dry yellow face, steel gray eyes, black suit",
+   "fa": "کاف",
+   "role_fa": "کارآگاه"
   },
   {
    "name": "Godfrey",
-   "look_en": "smooth handsome man, flaxen hair, large frame, charity worker in fine coat"
+   "look_en": "smooth handsome man, flaxen hair, large frame, charity worker in fine coat",
+   "fa": "گادفری",
+   "role_fa": "خویشاوند دیگر راشل"
   },
   {
    "name": "Jennings",
-   "look_en": "strange looking physician assistant, hair half black half white, deep lined face"
+   "look_en": "strange looking physician assistant, hair half black half white, deep lined face",
+   "fa": "جنینگز",
+   "role_fa": "دستیار پزشک"
   }
  ],
  "paras": [

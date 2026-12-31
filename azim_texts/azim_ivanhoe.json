@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Ivanhoe",
-   "look_en": "young knight of twenty five, fair hair, firm face, chain mail and a plain surcoat"
+   "look_en": "young knight of twenty five, fair hair, firm face, chain mail and a plain surcoat",
+   "fa": "آیوانهو",
+   "role_fa": "شوالیهٔ جوان"
   },
   {
    "name": "Rowena",
-   "look_en": "fair noble lady, golden hair, blue eyes, sea green silk gown"
+   "look_en": "fair noble lady, golden hair, blue eyes, sea green silk gown",
+   "fa": "روونا",
+   "role_fa": "محبوب آیوانهو"
   },
   {
    "name": "Rebecca",
-   "look_en": "beautiful Jewish healer, black hair, dark eyes, yellow turban and rich eastern dress"
+   "look_en": "beautiful Jewish healer, black hair, dark eyes, yellow turban and rich eastern dress",
+   "fa": "ربکا",
+   "role_fa": "دختر درمانگر"
   },
   {
    "name": "Guilbert",
-   "look_en": "fierce Templar knight of forty, sun darkened face, black beard, white mantle with red cross"
+   "look_en": "fierce Templar knight of forty, sun darkened face, black beard, white mantle with red cross",
+   "fa": "گیلبر",
+   "role_fa": "شوالیهٔ معبد"
   },
   {
    "name": "Richard",
-   "look_en": "very tall powerful king, reddish gold hair and beard, black armor"
+   "look_en": "very tall powerful king, reddish gold hair and beard, black armor",
+   "fa": "ریچارد",
+   "role_fa": "پادشاه انگلستان"
   },
   {
    "name": "Robin",
-   "look_en": "cheerful outlaw archer, green tunic and hood, longbow"
+   "look_en": "cheerful outlaw archer, green tunic and hood, longbow",
+   "fa": "رابین",
+   "role_fa": "سردستهٔ کمانداران"
   }
  ],
  "paras": [

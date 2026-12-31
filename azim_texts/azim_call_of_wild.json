@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Buck",
-   "look_en": "very large powerful dog, mix of Saint Bernard and Scotch shepherd, thick dark brown and black coat, white splash on chest, intelligent amber eyes, a normal real dog"
+   "look_en": "very large powerful dog, mix of Saint Bernard and Scotch shepherd, thick dark brown and black coat, white splash on chest, intelligent amber eyes, a normal real dog",
+   "fa": "باک",
+   "role_fa": "سگ قهرمان داستان"
   },
   {
    "name": "Thornton",
-   "look_en": "rugged man of thirty five, sandy beard, kind blue eyes, weathered face, fur collar coat and brimmed hat"
+   "look_en": "rugged man of thirty five, sandy beard, kind blue eyes, weathered face, fur collar coat and brimmed hat",
+   "fa": "ثورنتون",
+   "role_fa": "صاحب مهربان باک"
   },
   {
    "name": "Francois",
-   "look_en": "lean dark haired French Canadian man of forty, thin mustache, red wool cap, heavy sheepskin coat"
+   "look_en": "lean dark haired French Canadian man of forty, thin mustache, red wool cap, heavy sheepskin coat",
+   "fa": "فرانسوا",
+   "role_fa": "سورتمه‌ران"
   },
   {
    "name": "Hal",
-   "look_en": "young man of nineteen, pale face, weak chin, new clean parka, big knife and revolver on belt"
+   "look_en": "young man of nineteen, pale face, weak chin, new clean parka, big knife and revolver on belt",
+   "fa": "هال",
+   "role_fa": "مسافر بی‌تجربه"
   }
  ],
  "paras": [

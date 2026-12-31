@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Allan",
-   "look_en": "small wiry hunter of fifty five, short grizzled hair standing up, gray beard, sharp brown eyes, weathered khaki shirt and wide hat"
+   "look_en": "small wiry hunter of fifty five, short grizzled hair standing up, gray beard, sharp brown eyes, weathered khaki shirt and wide hat",
+   "fa": "آلن",
+   "role_fa": "شکارچی و راوی"
   },
   {
    "name": "Henry",
-   "look_en": "very tall broad English gentleman of thirty, thick yellow hair and beard, large gray eyes, brown shooting jacket"
+   "look_en": "very tall broad English gentleman of thirty, thick yellow hair and beard, large gray eyes, brown shooting jacket",
+   "fa": "هنری",
+   "role_fa": "مردی در جست‌وجوی برادر"
   },
   {
    "name": "Good",
-   "look_en": "stout neat naval officer of thirty one, dark hair, round face, a monocle in one eye, clean collar and tweed coat"
+   "look_en": "stout neat naval officer of thirty one, dark hair, round face, a monocle in one eye, clean collar and tweed coat",
+   "fa": "گود",
+   "role_fa": "ناخدای بازنشسته"
   },
   {
    "name": "Umbopa",
-   "look_en": "very tall powerful african man of thirty, short black hair, proud calm face, leopard skin cloak over one shoulder"
+   "look_en": "very tall powerful african man of thirty, short black hair, proud calm face, leopard skin cloak over one shoulder",
+   "fa": "اومبوپا",
+   "role_fa": "راهنمای مرموز"
   },
   {
    "name": "Gagool",
-   "look_en": "tiny very old african woman, bald wrinkled head, piercing black eyes, fur cloak, leaning low"
+   "look_en": "tiny very old african woman, bald wrinkled head, piercing black eyes, fur cloak, leaning low",
+   "fa": "گاگول",
+   "role_fa": "پیرزن جادوگر"
   },
   {
    "name": "Twala",
-   "look_en": "huge heavy african king of forty five, one eye, cruel thick lips, ostrich plumes and chain armor"
+   "look_en": "huge heavy african king of forty five, one eye, cruel thick lips, ostrich plumes and chain armor",
+   "fa": "توالا",
+   "role_fa": "پادشاه ستمگر"
   }
  ],
  "paras": [

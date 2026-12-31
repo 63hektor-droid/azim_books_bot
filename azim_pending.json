@@ -1231,27 +1231,37 @@
    {
     "name": "Candide",
     "look_en": "young man of twenty, slim, fair skin, round innocent face, wide light brown eyes, short curly chestnut hair, small dimple in chin, plain blue eighteenth century coat, cream shirt, brown knee breeches",
-    "glasses": false
+    "glasses": false,
+    "fa": "کاندید",
+    "role_fa": "جوان ساده‌دل"
    },
    {
     "name": "Cunegonde",
     "look_en": "young woman of seventeen, rosy cheeks, oval face, large green eyes, long golden hair tied loosely with a red ribbon, small beauty mark on left cheek, rose pink eighteenth century gown with white lace",
-    "glasses": false
+    "glasses": false,
+    "fa": "کونگوند",
+    "role_fa": "دختر بارون و محبوب کاندید"
    },
    {
     "name": "Pangloss",
     "look_en": "thin old scholar of sixty, long narrow face, pointed nose, bald crown with gray tufts, raised forefinger habit, long worn black academic robe with a white collar",
-    "glasses": false
+    "glasses": false,
+    "fa": "پانگلوس",
+    "role_fa": "معلم خوش‌بین"
    },
    {
     "name": "Martin",
     "look_en": "stout man of fifty, weathered olive skin, heavy tired eyelids, thick gray eyebrows, short gray beard, deep forehead lines, dark green wool coat and a flat black cap",
-    "glasses": false
+    "glasses": false,
+    "fa": "مارتین",
+    "role_fa": "همسفر بدبین"
    },
    {
     "name": "Cacambo",
     "look_en": "sturdy man of thirty, warm brown skin, square jaw, bright black eyes, straight black hair in a short tail, wide brimmed straw hat, orange scarf, leather vest over a white shirt",
-    "glasses": false
+    "glasses": false,
+    "fa": "کاکامبو",
+    "role_fa": "خدمتکار وفادار"
    }
   ],
   "era_en": "18th century, around 1756, Europe, South America and Ottoman lands",

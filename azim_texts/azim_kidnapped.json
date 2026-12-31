@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "David",
-   "look_en": "slim youth of seventeen, light brown hair, honest gray eyes, plain brown coat, breeches and worn buckled shoes"
+   "look_en": "slim youth of seventeen, light brown hair, honest gray eyes, plain brown coat, breeches and worn buckled shoes",
+   "fa": "دیوید",
+   "role_fa": "جوان یتیم"
   },
   {
    "name": "Alan",
-   "look_en": "small wiry man of thirty five, pockmarked lively face, dancing bright eyes, blue French coat with silver buttons, feathered hat and sword"
+   "look_en": "small wiry man of thirty five, pockmarked lively face, dancing bright eyes, blue French coat with silver buttons, feathered hat and sword",
+   "fa": "آلن",
+   "role_fa": "یاغی اسکاتلندی"
   },
   {
    "name": "Ebenezer",
-   "look_en": "thin stooped old man of sixty, unshaven sharp face, suspicious small eyes, nightcap and shabby gray flannel gown"
+   "look_en": "thin stooped old man of sixty, unshaven sharp face, suspicious small eyes, nightcap and shabby gray flannel gown",
+   "fa": "ابنزر",
+   "role_fa": "عموی خسیس دیوید"
   },
   {
    "name": "Hoseason",
-   "look_en": "tall stern sea captain of forty, weathered face, dark hair, thick blue sea coat"
+   "look_en": "tall stern sea captain of forty, weathered face, dark hair, thick blue sea coat",
+   "fa": "هوسیسن",
+   "role_fa": "ناخدای کشتی"
   }
  ],
  "paras": [

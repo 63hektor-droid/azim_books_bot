@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Pickwick",
-   "look_en": "plump kindly retired gentleman of sixty, bald head, round spectacles, blue tailcoat, cream waistcoat, tight gaiters"
+   "look_en": "plump kindly retired gentleman of sixty, bald head, round spectacles, blue tailcoat, cream waistcoat, tight gaiters",
+   "fa": "پیکویک",
+   "role_fa": "پیرمرد خوش‌قلب"
   },
   {
    "name": "Sam",
-   "look_en": "lean cheeky young man of twenty five, short sandy hair, striped waistcoat, old white hat"
+   "look_en": "lean cheeky young man of twenty five, short sandy hair, striped waistcoat, old white hat",
+   "fa": "سم",
+   "role_fa": "خدمتکار زبر و زرنگ"
   },
   {
    "name": "Jingle",
-   "look_en": "tall skinny man of thirty, long black hair, shabby tight green coat, sly grin"
+   "look_en": "tall skinny man of thirty, long black hair, shabby tight green coat, sly grin",
+   "fa": "جینگل",
+   "role_fa": "بازیگر حقه‌باز"
   },
   {
    "name": "Winkle",
-   "look_en": "slim young man of twenty five, curly chestnut hair, green shooting jacket"
+   "look_en": "slim young man of twenty five, curly chestnut hair, green shooting jacket",
+   "fa": "وینکل",
+   "role_fa": "دوست پیکویک"
   },
   {
    "name": "Bardell",
-   "look_en": "comfortable widow of forty, round face, brown hair under frilled cap, plum dress, white apron"
+   "look_en": "comfortable widow of forty, round face, brown hair under frilled cap, plum dress, white apron",
+   "fa": "باردل",
+   "role_fa": "صاحبخانهٔ پیکویک"
   },
   {
    "name": "Wardle",
-   "look_en": "big hearty country squire of fifty five, red cheeks, gray side whiskers, brown riding coat"
+   "look_en": "big hearty country squire of fifty five, red cheeks, gray side whiskers, brown riding coat",
+   "fa": "واردل",
+   "role_fa": "دوست مهمان‌نواز"
   }
  ],
  "paras": [

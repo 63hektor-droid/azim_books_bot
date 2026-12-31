@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Bazarov",
-   "look_en": "tall strong young man of twenty five, long face, broad forehead, greenish eyes, sandy side whiskers, long loose dusty coat with tassels"
+   "look_en": "tall strong young man of twenty five, long face, broad forehead, greenish eyes, sandy side whiskers, long loose dusty coat with tassels",
+   "fa": "بازاروف",
+   "role_fa": "پزشک جوان و همه‌چیزانکار"
   },
   {
    "name": "Arkady",
-   "look_en": "slim fresh young man of twenty three, soft brown hair, open friendly gray eyes, neat university graduate coat"
+   "look_en": "slim fresh young man of twenty three, soft brown hair, open friendly gray eyes, neat university graduate coat",
+   "fa": "آرکادی",
+   "role_fa": "دوست بازاروف"
   },
   {
    "name": "Nikolai",
-   "look_en": "gentle man of forty four, slightly lame, silver streaked hair, mild kind eyes, plaid trousers and a loose summer jacket"
+   "look_en": "gentle man of forty four, slightly lame, silver streaked hair, mild kind eyes, plaid trousers and a loose summer jacket",
+   "fa": "نیکلای",
+   "role_fa": "پدر آرکادی"
   },
   {
    "name": "Pavel",
-   "look_en": "elegant aristocrat of forty five, trim gray hair, long nails, refined features, white collar, tailored English suit"
+   "look_en": "elegant aristocrat of forty five, trim gray hair, long nails, refined features, white collar, tailored English suit",
+   "fa": "پاول",
+   "role_fa": "عموی آرکادی"
   },
   {
    "name": "Anna",
-   "look_en": "poised widow of twenty nine, rich dark hair, calm clear eyes, gentle smile, black and white silk dress"
+   "look_en": "poised widow of twenty nine, rich dark hair, calm clear eyes, gentle smile, black and white silk dress",
+   "fa": "آنا",
+   "role_fa": "بانوی بیوهٔ مستقل"
   }
  ],
  "paras": [

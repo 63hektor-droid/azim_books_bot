@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Becky",
-   "look_en": "small slender young woman of twenty, sandy hair, large clever green eyes, pale skin, quick smile, plain dark green regency gown, later rich silk"
+   "look_en": "small slender young woman of twenty, sandy hair, large clever green eyes, pale skin, quick smile, plain dark green regency gown, later rich silk",
+   "fa": "بکی",
+   "role_fa": "دختر زیرک و جاه‌طلب"
   },
   {
    "name": "Amelia",
-   "look_en": "gentle round faced young woman of nineteen, soft brown curls, tender hazel eyes, white muslin gown"
+   "look_en": "gentle round faced young woman of nineteen, soft brown curls, tender hazel eyes, white muslin gown",
+   "fa": "آملیا",
+   "role_fa": "دوست ساده‌دل بکی"
   },
   {
    "name": "Rawdon",
-   "look_en": "big heavy young officer of thirty, ruddy face, thick dark mustache, red military coat"
+   "look_en": "big heavy young officer of thirty, ruddy face, thick dark mustache, red military coat",
+   "fa": "رودون",
+   "role_fa": "افسر قمارباز"
   },
   {
    "name": "George",
-   "look_en": "handsome vain officer of twenty four, black curly hair, black whiskers, red uniform with gold braid"
+   "look_en": "handsome vain officer of twenty four, black curly hair, black whiskers, red uniform with gold braid",
+   "fa": "جورج",
+   "role_fa": "نامزد آملیا"
   },
   {
    "name": "Dobbin",
-   "look_en": "tall awkward officer with large hands and feet, sandy hair, honest blue eyes, red uniform"
+   "look_en": "tall awkward officer with large hands and feet, sandy hair, honest blue eyes, red uniform",
+   "fa": "دابین",
+   "role_fa": "دوست وفادار"
   }
  ],
  "paras": [

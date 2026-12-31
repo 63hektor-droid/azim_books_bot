@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Tom",
-   "look_en": "tall broad middle aged black man, short graying curly hair, kind calm dark eyes, plain linen shirt, suspenders and worn brown trousers"
+   "look_en": "tall broad middle aged black man, short graying curly hair, kind calm dark eyes, plain linen shirt, suspenders and worn brown trousers",
+   "fa": "تام",
+   "role_fa": "مرد درستکار"
   },
   {
    "name": "Eliza",
-   "look_en": "young black woman of twenty five, slender, dark hair tied under a red kerchief, large anxious eyes, simple blue cotton dress and brown shawl"
+   "look_en": "young black woman of twenty five, slender, dark hair tied under a red kerchief, large anxious eyes, simple blue cotton dress and brown shawl",
+   "fa": "الیزا",
+   "role_fa": "مادری فداکار"
   },
   {
    "name": "George",
-   "look_en": "strong young black man of twenty seven, short hair, proud sharp eyes, gray work shirt and dark coat"
+   "look_en": "strong young black man of twenty seven, short hair, proud sharp eyes, gray work shirt and dark coat",
+   "fa": "جورج",
+   "role_fa": "شوهر الیزا"
   },
   {
    "name": "Eva",
-   "look_en": "little girl of seven, long golden curls, blue eyes, white muslin dress with a blue sash"
+   "look_en": "little girl of seven, long golden curls, blue eyes, white muslin dress with a blue sash",
+   "fa": "ایوا",
+   "role_fa": "دختر مهربان ارباب"
   },
   {
    "name": "Legree",
-   "look_en": "heavy coarse man of fifty, bullet head, sandy bristled hair, small cold eyes, dirty white shirt and tall boots"
+   "look_en": "heavy coarse man of fifty, bullet head, sandy bristled hair, small cold eyes, dirty white shirt and tall boots",
+   "fa": "لگری",
+   "role_fa": "مزرعه‌دار بی‌رحم"
   },
   {
    "name": "Shelby",
-   "look_en": "gentleman planter of forty, neat brown hair and side whiskers, tired eyes, dark frock coat"
+   "look_en": "gentleman planter of forty, neat brown hair and side whiskers, tired eyes, dark frock coat",
+   "fa": "شلبی",
+   "role_fa": "ارباب نخست تام"
   }
  ],
  "paras": [

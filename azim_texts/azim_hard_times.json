@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Gradgrind",
-   "look_en": "square faced stern man of fifty, bald head, heavy brows, black coat buttoned tight"
+   "look_en": "square faced stern man of fifty, bald head, heavy brows, black coat buttoned tight",
+   "fa": "گرادگرایند",
+   "role_fa": "مرد پیرو عدد و حساب"
   },
   {
    "name": "Louisa",
-   "look_en": "reserved young woman of twenty, pale face, dark thoughtful eyes, smooth brown hair, plain gray dress"
+   "look_en": "reserved young woman of twenty, pale face, dark thoughtful eyes, smooth brown hair, plain gray dress",
+   "fa": "لوئیزا",
+   "role_fa": "دختر گرادگرایند"
   },
   {
    "name": "Sissy",
-   "look_en": "warm dark haired girl, bright dark eyes, rosy cheeks, simple red brown dress"
+   "look_en": "warm dark haired girl, bright dark eyes, rosy cheeks, simple red brown dress",
+   "fa": "سیسی",
+   "role_fa": "دختر سیرک"
   },
   {
    "name": "Bounderby",
-   "look_en": "loud heavy man of fifty, puffy red face, thin hair, gold watch chain, showy waistcoat"
+   "look_en": "loud heavy man of fifty, puffy red face, thin hair, gold watch chain, showy waistcoat",
+   "fa": "باوندربی",
+   "role_fa": "کارخانه‌دار لاف‌زن"
   },
   {
    "name": "Tom",
-   "look_en": "sulky young man, narrow eyes, curled brown hair, rumpled jacket"
+   "look_en": "sulky young man, narrow eyes, curled brown hair, rumpled jacket",
+   "fa": "تام",
+   "role_fa": "برادر لوئیزا"
   },
   {
    "name": "Stephen",
-   "look_en": "honest weary weaver of forty, gray hair, deep lined face, coarse work clothes"
+   "look_en": "honest weary weaver of forty, gray hair, deep lined face, coarse work clothes",
+   "fa": "استیون",
+   "role_fa": "کارگر درستکار"
   }
  ],
  "paras": [

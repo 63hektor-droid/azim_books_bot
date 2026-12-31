@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Dombey",
-   "look_en": "tall stiff proud merchant of fifty, thinning brown hair, cold pale eyes, black tailcoat and high white collar"
+   "look_en": "tall stiff proud merchant of fifty, thinning brown hair, cold pale eyes, black tailcoat and high white collar",
+   "fa": "دامبی",
+   "role_fa": "تاجر مغرور"
   },
   {
    "name": "Florence",
-   "look_en": "gentle dark eyed girl growing into a young woman, long dark brown hair, simple white dress"
+   "look_en": "gentle dark eyed girl growing into a young woman, long dark brown hair, simple white dress",
+   "fa": "فلورنس",
+   "role_fa": "دختر دامبی"
   },
   {
    "name": "Paul",
-   "look_en": "frail small boy of six, thin pale face, large thoughtful eyes, little dark velvet suit"
+   "look_en": "frail small boy of six, thin pale face, large thoughtful eyes, little dark velvet suit",
+   "fa": "پل",
+   "role_fa": "پسر و وارث دامبی"
   },
   {
    "name": "Edith",
-   "look_en": "beautiful haughty widow of thirty, raven black hair, deep crimson gown"
+   "look_en": "beautiful haughty widow of thirty, raven black hair, deep crimson gown",
+   "fa": "ادیت",
+   "role_fa": "همسر دوم دامبی"
   },
   {
    "name": "Carker",
-   "look_en": "sleek manager of forty, very white teeth in a wide smile, smooth fair hair, neat gray suit"
+   "look_en": "sleek manager of forty, very white teeth in a wide smile, smooth fair hair, neat gray suit",
+   "fa": "کارکر",
+   "role_fa": "مدیر شرکت دامبی"
   },
   {
    "name": "Walter",
-   "look_en": "cheerful open faced young clerk, curly fair hair, blue jacket"
+   "look_en": "cheerful open faced young clerk, curly fair hair, blue jacket",
+   "fa": "والتر",
+   "role_fa": "کارمند جوان"
   }
  ],
  "paras": [

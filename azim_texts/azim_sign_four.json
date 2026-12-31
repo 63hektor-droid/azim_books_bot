@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Holmes",
-   "look_en": "very tall lean man of thirty four, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat"
+   "look_en": "very tall lean man of thirty four, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat",
+   "fa": "هولمز",
+   "role_fa": "کارآگاه"
   },
   {
    "name": "Watson",
-   "look_en": "sturdy doctor of thirty six, short brown hair and mustache, plain tweed suit"
+   "look_en": "sturdy doctor of thirty six, short brown hair and mustache, plain tweed suit",
+   "fa": "واتسن",
+   "role_fa": "دوست هولمز"
   },
   {
    "name": "Mary",
-   "look_en": "young lady of twenty seven, small, blond hair under a little hat, gentle blue eyes, simple gray beige dress"
+   "look_en": "young lady of twenty seven, small, blond hair under a little hat, gentle blue eyes, simple gray beige dress",
+   "fa": "مری",
+   "role_fa": "دختر جویای پدر"
   },
   {
    "name": "Small",
-   "look_en": "sunburnt burly man of fifty, grizzled curly hair and beard, deep lined face, wooden right leg, rough pea jacket"
+   "look_en": "sunburnt burly man of fifty, grizzled curly hair and beard, deep lined face, wooden right leg, rough pea jacket",
+   "fa": "اسمال",
+   "role_fa": "مرد پا‌چوبی"
   },
   {
    "name": "Thaddeus",
-   "look_en": "short man of thirty, bald shining head with a fringe of red hair, nervous pale eyes, astrakhan trimmed coat"
+   "look_en": "short man of thirty, bald shining head with a fringe of red hair, nervous pale eyes, astrakhan trimmed coat",
+   "fa": "تادئوس",
+   "role_fa": "پسر سرگرد"
   }
  ],
  "paras": [

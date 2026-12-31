@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Ivan",
-   "look_en": "man of forty five, medium build, pale skin, high forehead, neat brown hair parted at side, trimmed brown beard with gray streaks, tired hazel eyes, dark blue Russian civil service uniform coat, later a gray dressing gown"
+   "look_en": "man of forty five, medium build, pale skin, high forehead, neat brown hair parted at side, trimmed brown beard with gray streaks, tired hazel eyes, dark blue Russian civil service uniform coat, later a gray dressing gown",
+   "fa": "ایوان",
+   "role_fa": "کارمند عالی‌رتبهٔ دادگستری"
   },
   {
    "name": "Praskovya",
-   "look_en": "woman of forty, plump, fair skin, sharp dark eyes, thin lips, dark hair in a high tight bun, small pearl earrings, deep purple high collared dress of the 1880s with black lace"
+   "look_en": "woman of forty, plump, fair skin, sharp dark eyes, thin lips, dark hair in a high tight bun, small pearl earrings, deep purple high collared dress of the 1880s with black lace",
+   "fa": "پراسکوویا",
+   "role_fa": "همسر ایوان"
   },
   {
    "name": "Gerasim",
-   "look_en": "young peasant man of twenty, broad shoulders, healthy rosy face, clean shaven, clear blue eyes, thick straw blond hair, kind wide smile, simple red linen Russian shirt with rope belt and a canvas apron"
+   "look_en": "young peasant man of twenty, broad shoulders, healthy rosy face, clean shaven, clear blue eyes, thick straw blond hair, kind wide smile, simple red linen Russian shirt with rope belt and a canvas apron",
+   "fa": "گراسیم",
+   "role_fa": "خدمتکار روستایی"
   },
   {
    "name": "Vasya",
-   "look_en": "boy of thirteen, thin, pale, large gray eyes with dark shadows, short sandy hair, freckled nose, gray school uniform jacket with brass buttons"
+   "look_en": "boy of thirteen, thin, pale, large gray eyes with dark shadows, short sandy hair, freckled nose, gray school uniform jacket with brass buttons",
+   "fa": "واسیا",
+   "role_fa": "پسر ایوان"
   },
   {
    "name": "Pyotr",
-   "look_en": "man of forty six, tall and slim, long face, clean chin with black sideburns, round gold spectacles, sleek black hair, black formal frock coat with a gray cravat"
+   "look_en": "man of forty six, tall and slim, long face, clean chin with black sideburns, round gold spectacles, sleek black hair, black formal frock coat with a gray cravat",
+   "fa": "پیوتر",
+   "role_fa": "همکار ایوان"
   }
  ],
  "paras": [

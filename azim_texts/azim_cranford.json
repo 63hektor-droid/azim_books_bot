@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Matty",
-   "look_en": "gentle shy spinster of fifty five, gray curls under a lace cap, soft timid eyes, modest lavender silk gown"
+   "look_en": "gentle shy spinster of fifty five, gray curls under a lace cap, soft timid eyes, modest lavender silk gown",
+   "fa": "متی",
+   "role_fa": "بانوی مهربان شهرک"
   },
   {
    "name": "Deborah",
-   "look_en": "stern upright spinster of sixty, strong chin, firm mouth, stiff dark gown and tall cap"
+   "look_en": "stern upright spinster of sixty, strong chin, firm mouth, stiff dark gown and tall cap",
+   "fa": "دبرا",
+   "role_fa": "خواهر بزرگ‌تر متی"
   },
   {
    "name": "Mary",
-   "look_en": "observant young woman of twenty five, neat brown hair, simple blue dress"
+   "look_en": "observant young woman of twenty five, neat brown hair, simple blue dress",
+   "fa": "مری",
+   "role_fa": "دوست جوان و راوی"
   },
   {
    "name": "Brown",
-   "look_en": "cheerful weathered retired captain of sixty, gray whiskers, plain old coat"
+   "look_en": "cheerful weathered retired captain of sixty, gray whiskers, plain old coat",
+   "fa": "براون",
+   "role_fa": "ناخدای بازنشسته"
   },
   {
    "name": "Peter",
-   "look_en": "sunburnt old gentleman of sixty five, white hair and beard, twinkling eyes, light foreign suit"
+   "look_en": "sunburnt old gentleman of sixty five, white hair and beard, twinkling eyes, light foreign suit",
+   "fa": "پیتر",
+   "role_fa": "برادر گمشدهٔ متی"
   },
   {
    "name": "Martha",
-   "look_en": "sturdy young maid, rosy cheeks, strong arms, apron and white cap"
+   "look_en": "sturdy young maid, rosy cheeks, strong arms, apron and white cap",
+   "fa": "مارتا",
+   "role_fa": "خدمتکار متی"
   }
  ],
  "paras": [

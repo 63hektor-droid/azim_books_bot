@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Tess",
-   "look_en": "beautiful country girl of eighteen, large dark eyes, full dark brown hair with a red ribbon, fresh rosy face, white cotton dress, later plain field clothes"
+   "look_en": "beautiful country girl of eighteen, large dark eyes, full dark brown hair with a red ribbon, fresh rosy face, white cotton dress, later plain field clothes",
+   "fa": "تس",
+   "role_fa": "دختر روستایی"
   },
   {
    "name": "Angel",
-   "look_en": "gentle thoughtful young man of twenty six, fair wavy hair, blue eyes, short light beard, brown country jacket"
+   "look_en": "gentle thoughtful young man of twenty six, fair wavy hair, blue eyes, short light beard, brown country jacket",
+   "fa": "انجل",
+   "role_fa": "جوان کشاورزی‌آموز"
   },
   {
    "name": "Alec",
-   "look_en": "flashy young man of twenty four, dark complexion, black curled mustache, bold eyes, checked riding suit"
+   "look_en": "flashy young man of twenty four, dark complexion, black curled mustache, bold eyes, checked riding suit",
+   "fa": "الک",
+   "role_fa": "جوان ثروتمند"
   },
   {
    "name": "Parent",
-   "look_en": "weak cheerful country man of fifty, red face, gray stubble, old brown coat"
+   "look_en": "weak cheerful country man of fifty, red face, gray stubble, old brown coat",
+   "fa": "پدر و مادر",
+   "role_fa": "خانوادهٔ فقیر تس"
   }
  ],
  "paras": [

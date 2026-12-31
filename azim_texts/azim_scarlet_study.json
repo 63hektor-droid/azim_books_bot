@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Holmes",
-   "look_en": "very tall lean man of twenty eight, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat"
+   "look_en": "very tall lean man of twenty eight, sharp hawk like nose, keen gray eyes, dark neat hair, long dark coat",
+   "fa": "هولمز",
+   "role_fa": "کارآگاه"
   },
   {
    "name": "Watson",
-   "look_en": "sturdy army doctor of thirty, tanned tired face, short brown hair and mustache, plain tweed suit, walking stick"
+   "look_en": "sturdy army doctor of thirty, tanned tired face, short brown hair and mustache, plain tweed suit, walking stick",
+   "fa": "واتسن",
+   "role_fa": "پزشک و راوی"
   },
   {
    "name": "Hope",
-   "look_en": "tall sunburnt man of forty five, long graying brown hair and beard, fierce eyes, rough cab driver coat and bowler hat"
+   "look_en": "tall sunburnt man of forty five, long graying brown hair and beard, fierce eyes, rough cab driver coat and bowler hat",
+   "fa": "هوپ",
+   "role_fa": "شکارچی جوان"
   },
   {
    "name": "Lucy",
-   "look_en": "young woman of twenty, chestnut hair loose, bright hazel eyes, simple frontier dress"
+   "look_en": "young woman of twenty, chestnut hair loose, bright hazel eyes, simple frontier dress",
+   "fa": "لوسی",
+   "role_fa": "دختر دشت‌های غرب"
   },
   {
    "name": "Ferrier",
-   "look_en": "rugged farmer of fifty, gray beard, broad shoulders, worn leather vest"
+   "look_en": "rugged farmer of fifty, gray beard, broad shoulders, worn leather vest",
+   "fa": "فریر",
+   "role_fa": "پدرخواندهٔ لوسی"
   }
  ],
  "paras": [

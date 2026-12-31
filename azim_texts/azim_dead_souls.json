@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Chichikov",
-   "look_en": "plump middle aged man of forty, round smooth face, neat side whiskers, small polite eyes, thinning brown hair, shiny cranberry colored tailcoat"
+   "look_en": "plump middle aged man of forty, round smooth face, neat side whiskers, small polite eyes, thinning brown hair, shiny cranberry colored tailcoat",
+   "fa": "چیچیکوف",
+   "role_fa": "خریدار روح‌های مرده"
   },
   {
    "name": "Manilov",
-   "look_en": "fair sugary gentleman of thirty five, light blond hair, pale blue eyes, permanent sweet smile, green frock coat"
+   "look_en": "fair sugary gentleman of thirty five, light blond hair, pale blue eyes, permanent sweet smile, green frock coat",
+   "fa": "مانیلوف",
+   "role_fa": "زمین‌دار خیال‌باف"
   },
   {
    "name": "Sobakevich",
-   "look_en": "huge bear like landowner of fifty, broad red face, heavy jaw, small eyes, big hands, brown thick coat"
+   "look_en": "huge bear like landowner of fifty, broad red face, heavy jaw, small eyes, big hands, brown thick coat",
+   "fa": "سوباکویچ",
+   "role_fa": "زمین‌دار زمخت"
   },
   {
    "name": "Nozdryov",
-   "look_en": "loud rosy man of thirty five, black thick hair, unequal side whiskers, flashing eyes, braided hunting jacket"
+   "look_en": "loud rosy man of thirty five, black thick hair, unequal side whiskers, flashing eyes, braided hunting jacket",
+   "fa": "نوزدریوف",
+   "role_fa": "زمین‌دار قمارباز"
   },
   {
    "name": "Plyushkin",
-   "look_en": "tiny old man of seventy, sharp chin, quick mouse like eyes, gray stubble, ragged patched dressing gown with keys"
+   "look_en": "tiny old man of seventy, sharp chin, quick mouse like eyes, gray stubble, ragged patched dressing gown with keys",
+   "fa": "پلیوشکین",
+   "role_fa": "زمین‌دار خسیس"
   }
  ],
  "paras": [

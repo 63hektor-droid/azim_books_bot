@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Catherine",
-   "look_en": "cheerful naive girl of seventeen, round fresh face, wide curious gray eyes, brown curls, white muslin gown with blue ribbon"
+   "look_en": "cheerful naive girl of seventeen, round fresh face, wide curious gray eyes, brown curls, white muslin gown with blue ribbon",
+   "fa": "کاترین",
+   "role_fa": "دختر خیال‌پرداز"
   },
   {
    "name": "Henry",
-   "look_en": "witty young clergyman of twenty five, dark lively eyes, neat brown hair, playful smile, dark coat"
+   "look_en": "witty young clergyman of twenty five, dark lively eyes, neat brown hair, playful smile, dark coat",
+   "fa": "هنری",
+   "role_fa": "جوان شوخ‌طبع"
   },
   {
    "name": "Isabella",
-   "look_en": "showy pretty woman of twenty one, black ringlets, bright eyes, pink gown and feathered hat"
+   "look_en": "showy pretty woman of twenty one, black ringlets, bright eyes, pink gown and feathered hat",
+   "fa": "ایزابلا",
+   "role_fa": "دوست تازهٔ کاترین"
   },
   {
    "name": "General",
-   "look_en": "stern tall widower of sixty, gray hair, sharp eyes, military bearing, dark coat"
+   "look_en": "stern tall widower of sixty, gray hair, sharp eyes, military bearing, dark coat",
+   "fa": "ژنرال",
+   "role_fa": "پدر هنری"
   }
  ],
  "paras": [

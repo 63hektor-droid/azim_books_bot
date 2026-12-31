@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "WhiteFang",
-   "look_en": "large gray wolf dog with thick silver gray coat, sharp white fangs, pale yellow eyes, lean strong body, a normal real animal"
+   "look_en": "large gray wolf dog with thick silver gray coat, sharp white fangs, pale yellow eyes, lean strong body, a normal real animal",
+   "fa": "سپیددندان",
+   "role_fa": "گرگ‌سگ قهرمان"
   },
   {
    "name": "Weedon",
-   "look_en": "tall clean shaven man of thirty, warm brown eyes, neat brown hair, gentle face, khaki mining coat"
+   "look_en": "tall clean shaven man of thirty, warm brown eyes, neat brown hair, gentle face, khaki mining coat",
+   "fa": "ویدن",
+   "role_fa": "صاحب مهربان"
   },
   {
    "name": "Beauty",
-   "look_en": "small ugly man of forty, pointed head, yellow uneven teeth, muddy eyes, greasy dark clothes"
+   "look_en": "small ugly man of forty, pointed head, yellow uneven teeth, muddy eyes, greasy dark clothes",
+   "fa": "بیوتی",
+   "role_fa": "مرد بدرفتار"
   },
   {
    "name": "Beaver",
-   "look_en": "stern older man of the north with long black hair, deep lined face, fur trimmed hide coat"
+   "look_en": "stern older man of the north with long black hair, deep lined face, fur trimmed hide coat",
+   "fa": "بیور",
+   "role_fa": "نخستین صاحب"
   }
  ],
  "paras": [

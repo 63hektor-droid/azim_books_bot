@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Esther",
-   "look_en": "modest gentle young woman of twenty, smooth brown hair, plain dove gray dress, ring of keys at waist"
+   "look_en": "modest gentle young woman of twenty, smooth brown hair, plain dove gray dress, ring of keys at waist",
+   "fa": "استر",
+   "role_fa": "دختری بی‌خبر از خانواده‌اش"
   },
   {
    "name": "Dedlock",
-   "look_en": "tall proud beautiful lady of forty, glossy black hair, pale face, deep crimson velvet gown"
+   "look_en": "tall proud beautiful lady of forty, glossy black hair, pale face, deep crimson velvet gown",
+   "fa": "ددلاک",
+   "role_fa": "بانوی اشرافی"
   },
   {
    "name": "Jarndyce",
-   "look_en": "kind stout gentleman of sixty, silver hair, round cheerful face, loose brown coat"
+   "look_en": "kind stout gentleman of sixty, silver hair, round cheerful face, loose brown coat",
+   "fa": "جارندایس",
+   "role_fa": "سرپرست مهربان استر"
   },
   {
    "name": "Richard",
-   "look_en": "handsome restless young man of nineteen, curly fair hair, bright blue coat"
+   "look_en": "handsome restless young man of nineteen, curly fair hair, bright blue coat",
+   "fa": "ریچارد",
+   "role_fa": "جوان امیدوار به ارثیه"
   },
   {
    "name": "Tulkinghorn",
-   "look_en": "thin secretive old lawyer of seventy, bald head, sharp narrow eyes, rusty black suit"
+   "look_en": "thin secretive old lawyer of seventy, bald head, sharp narrow eyes, rusty black suit",
+   "fa": "تالکینگهورن",
+   "role_fa": "وکیل رازجو"
   },
   {
    "name": "Bucket",
-   "look_en": "sturdy watchful detective of fifty, thick dark side whiskers, heavy greatcoat and hat"
+   "look_en": "sturdy watchful detective of fifty, thick dark side whiskers, heavy greatcoat and hat",
+   "fa": "باکت",
+   "role_fa": "کارآگاه پلیس"
   }
  ],
  "paras": [

@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Gwendolen",
-   "look_en": "beautiful proud young woman of twenty one, chestnut brown hair, clear gray green eyes, elegant sea green gown"
+   "look_en": "beautiful proud young woman of twenty one, chestnut brown hair, clear gray green eyes, elegant sea green gown",
+   "fa": "گوندولن",
+   "role_fa": "دختری مغرور و زیبا"
   },
   {
    "name": "Daniel",
-   "look_en": "thoughtful handsome young man of twenty five, dark wavy hair, deep kind dark eyes, plain dark coat"
+   "look_en": "thoughtful handsome young man of twenty five, dark wavy hair, deep kind dark eyes, plain dark coat",
+   "fa": "دانیل",
+   "role_fa": "جوانی در جست‌وجوی اصل خود"
   },
   {
    "name": "Mirah",
-   "look_en": "small delicate young woman of nineteen, black curls, gentle dark eyes, simple worn dark dress"
+   "look_en": "small delicate young woman of nineteen, black curls, gentle dark eyes, simple worn dark dress",
+   "fa": "میرا",
+   "role_fa": "دختر آوازخوان"
   },
   {
    "name": "Grandcourt",
-   "look_en": "pale languid gentleman of thirty six, thinning fair hair, cold heavy lidded eyes, immaculate gray suit"
+   "look_en": "pale languid gentleman of thirty six, thinning fair hair, cold heavy lidded eyes, immaculate gray suit",
+   "fa": "گرندکورت",
+   "role_fa": "اشراف‌زادهٔ سرد"
   },
   {
    "name": "Mordecai",
-   "look_en": "frail gaunt scholar of thirty, hollow cheeks, burning dark eyes, black worn coat"
+   "look_en": "frail gaunt scholar of thirty, hollow cheeks, burning dark eyes, black worn coat",
+   "fa": "موردخای",
+   "role_fa": "دانشمند بیمار"
   },
   {
    "name": "Lydia",
-   "look_en": "faded handsome woman of forty, black hair with gray, bitter proud eyes, dark shawl"
+   "look_en": "faded handsome woman of forty, black hair with gray, bitter proud eyes, dark shawl",
+   "fa": "لیدیا",
+   "role_fa": "زنی از گذشتهٔ گرندکورت"
   }
  ],
  "paras": [

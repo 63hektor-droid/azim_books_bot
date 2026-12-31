@@ -5,31 +5,45 @@
  "characters": [
   {
    "name": "Hawkeye",
-   "look_en": "lean white frontier scout of forty, weathered face, green hunting shirt, long rifle"
+   "look_en": "lean white frontier scout of forty, weathered face, green hunting shirt, long rifle",
+   "fa": "هاک‌آی",
+   "role_fa": "دیده‌بان جنگل"
   },
   {
    "name": "Chingachgook",
-   "look_en": "strong older Mohican warrior, shaved head with a scalp tuft, calm dignified face, buckskin leggings"
+   "look_en": "strong older Mohican warrior, shaved head with a scalp tuft, calm dignified face, buckskin leggings",
+   "fa": "چینگاچگوک",
+   "role_fa": "بزرگ موهیکان‌ها"
   },
   {
    "name": "Uncas",
-   "look_en": "young athletic Mohican warrior, dark bright eyes, black hair, hunting frock"
+   "look_en": "young athletic Mohican warrior, dark bright eyes, black hair, hunting frock",
+   "fa": "آنکاس",
+   "role_fa": "پسر چینگاچگوک"
   },
   {
    "name": "Magua",
-   "look_en": "fierce Huron man with scarred sullen face, dark war paint"
+   "look_en": "fierce Huron man with scarred sullen face, dark war paint",
+   "fa": "ماگوا",
+   "role_fa": "دشمن کینه‌جو"
   },
   {
    "name": "Cora",
-   "look_en": "brave dark haired young woman, dark eyes, dusty blue traveling dress"
+   "look_en": "brave dark haired young woman, dark eyes, dusty blue traveling dress",
+   "fa": "کورا",
+   "role_fa": "دختر بزرگ فرمانده"
   },
   {
    "name": "Alice",
-   "look_en": "delicate fair young woman, golden hair, pale green dress"
+   "look_en": "delicate fair young woman, golden hair, pale green dress",
+   "fa": "آلیس",
+   "role_fa": "خواهر کورا"
   },
   {
    "name": "Heyward",
-   "look_en": "young British officer, brown hair, red coat"
+   "look_en": "young British officer, brown hair, red coat",
+   "fa": "هیوارد",
+   "role_fa": "افسر جوان"
   }
  ],
  "paras": [

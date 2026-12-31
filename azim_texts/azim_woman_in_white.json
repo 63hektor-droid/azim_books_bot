@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Walter",
-   "look_en": "young drawing teacher of twenty eight, dark hair, honest brown eyes, plain brown coat"
+   "look_en": "young drawing teacher of twenty eight, dark hair, honest brown eyes, plain brown coat",
+   "fa": "والتر",
+   "role_fa": "معلم نقاشی"
   },
   {
    "name": "Laura",
-   "look_en": "gentle fair young woman of twenty, pale blonde hair, soft blue eyes, lilac dress"
+   "look_en": "gentle fair young woman of twenty, pale blonde hair, soft blue eyes, lilac dress",
+   "fa": "لورا",
+   "role_fa": "شاگرد والتر"
   },
   {
    "name": "Marian",
-   "look_en": "strong intelligent woman of twenty five, dark complexion, thick black hair, firm jaw, dark green dress"
+   "look_en": "strong intelligent woman of twenty five, dark complexion, thick black hair, firm jaw, dark green dress",
+   "fa": "ماریان",
+   "role_fa": "خواهر دلیر لورا"
   },
   {
    "name": "Anne",
-   "look_en": "thin pale young woman, fair hair, frightened blue eyes, plain white dress and shawl"
+   "look_en": "thin pale young woman, fair hair, frightened blue eyes, plain white dress and shawl",
+   "fa": "آن",
+   "role_fa": "زن سفیدپوش"
   },
   {
    "name": "Percival",
-   "look_en": "nervous aristocrat of forty five, bald front, sharp grey eyes, riding coat"
+   "look_en": "nervous aristocrat of forty five, bald front, sharp grey eyes, riding coat",
+   "fa": "پرسیوال",
+   "role_fa": "نامزد لورا"
   },
   {
    "name": "Fosco",
-   "look_en": "very fat Italian count of sixty, smooth round face, shrewd grey eyes, bright embroidered waistcoat, white mice on his shoulder"
+   "look_en": "very fat Italian count of sixty, smooth round face, shrewd grey eyes, bright embroidered waistcoat, white mice on his shoulder",
+   "fa": "فاسکو",
+   "role_fa": "کنت مرموز"
   }
  ],
  "paras": [

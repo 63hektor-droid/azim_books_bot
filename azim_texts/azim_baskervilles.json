@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Holmes",
-   "look_en": "tall lean man of thirty five, sharp hawk nose, keen gray eyes, high forehead, black hair combed back, clean shaven, long charcoal tweed coat and a gray cloth travelling cap"
+   "look_en": "tall lean man of thirty five, sharp hawk nose, keen gray eyes, high forehead, black hair combed back, clean shaven, long charcoal tweed coat and a gray cloth travelling cap",
+   "fa": "هولمز",
+   "role_fa": "کارآگاه مشهور"
   },
   {
    "name": "Watson",
-   "look_en": "sturdy man of thirty seven, square friendly face, warm brown eyes, neat brown mustache, short brown hair, brown tweed suit with waistcoat and a bowler hat"
+   "look_en": "sturdy man of thirty seven, square friendly face, warm brown eyes, neat brown mustache, short brown hair, brown tweed suit with waistcoat and a bowler hat",
+   "fa": "واتسن",
+   "role_fa": "دوست و همراه هولمز"
   },
   {
    "name": "Henry",
-   "look_en": "short athletic man of thirty, tanned skin, dark eyes, thick black eyebrows, strong jaw, wavy dark brown hair, rust red tweed suit"
+   "look_en": "short athletic man of thirty, tanned skin, dark eyes, thick black eyebrows, strong jaw, wavy dark brown hair, rust red tweed suit",
+   "fa": "هنری",
+   "role_fa": "وارث تازهٔ عمارت"
   },
   {
    "name": "Stapleton",
-   "look_en": "small slim man of thirty five, pale lean jaw, flaxen blond hair, gray eyes, clean shaven, light gray summer suit, straw hat, carrying a butterfly net"
+   "look_en": "small slim man of thirty five, pale lean jaw, flaxen blond hair, gray eyes, clean shaven, light gray summer suit, straw hat, carrying a butterfly net",
+   "fa": "استیپلتون",
+   "role_fa": "همسایهٔ طبیعت‌دوست"
   },
   {
    "name": "Beryl",
-   "look_en": "tall elegant woman of twenty eight, olive skin, large black eyes, glossy black hair in a loose bun, cream white dress with a dark green shawl"
+   "look_en": "tall elegant woman of twenty eight, olive skin, large black eyes, glossy black hair in a loose bun, cream white dress with a dark green shawl",
+   "fa": "بریل",
+   "role_fa": "زن همراه استیپلتون"
   }
  ],
  "paras": [

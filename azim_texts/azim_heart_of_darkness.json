@@ -4,15 +4,21 @@
  "characters": [
   {
    "name": "Marlow",
-   "look_en": "lean man of thirty two, sunken cheeks, sallow tanned skin, straight brown hair, calm deep brown eyes, short beard, navy blue sailor jacket and a peaked cap"
+   "look_en": "lean man of thirty two, sunken cheeks, sallow tanned skin, straight brown hair, calm deep brown eyes, short beard, navy blue sailor jacket and a peaked cap",
+   "fa": "مارلو",
+   "role_fa": "ملوان و راوی"
   },
   {
    "name": "Kurtz",
-   "look_en": "very tall gaunt man of forty, bald high head, hollow pale face, burning dark eyes, thin lips, loose white linen clothes"
+   "look_en": "very tall gaunt man of forty, bald high head, hollow pale face, burning dark eyes, thin lips, loose white linen clothes",
+   "fa": "کورتز",
+   "role_fa": "مأمور عاج در جنگل"
   },
   {
    "name": "Manager",
-   "look_en": "stocky man of thirty eight, ordinary face, cold blue eyes, reddish short whiskers, faint odd smile, crumpled white suit and pith helmet"
+   "look_en": "stocky man of thirty eight, ordinary face, cold blue eyes, reddish short whiskers, faint odd smile, crumpled white suit and pith helmet",
+   "fa": "مدیر",
+   "role_fa": "رئیس پایگاه"
   }
  ],
  "paras": [

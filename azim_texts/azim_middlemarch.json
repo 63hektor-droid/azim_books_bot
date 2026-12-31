@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Dorothea",
-   "look_en": "serious young woman of nineteen, large earnest eyes, simple dark hair parted in center, plain gray gown"
+   "look_en": "serious young woman of nineteen, large earnest eyes, simple dark hair parted in center, plain gray gown",
+   "fa": "دوروتیا",
+   "role_fa": "زن جوان آرمان‌خواه"
   },
   {
    "name": "Casaubon",
-   "look_en": "dry scholar of forty eight, thin sallow face, deep set eyes, sparse gray hair, black coat"
+   "look_en": "dry scholar of forty eight, thin sallow face, deep set eyes, sparse gray hair, black coat",
+   "fa": "کازوبون",
+   "role_fa": "دانشمند سالخورده"
   },
   {
    "name": "Lydgate",
-   "look_en": "ambitious doctor of twenty seven, strong brow, dark eyes, brown hair, neat dark coat"
+   "look_en": "ambitious doctor of twenty seven, strong brow, dark eyes, brown hair, neat dark coat",
+   "fa": "لایدگیت",
+   "role_fa": "پزشک تازه‌وارد"
   },
   {
    "name": "Rosamond",
-   "look_en": "elegant pretty woman of twenty two, fair skin, blue eyes, golden hair, pale green silk gown"
+   "look_en": "elegant pretty woman of twenty two, fair skin, blue eyes, golden hair, pale green silk gown",
+   "fa": "روزاموند",
+   "role_fa": "دختر زیبای شهردار"
   },
   {
    "name": "Will",
-   "look_en": "lively young man of twenty five, curly light brown hair, bright gray eyes, loose artist coat"
+   "look_en": "lively young man of twenty five, curly light brown hair, bright gray eyes, loose artist coat",
+   "fa": "ویل",
+   "role_fa": "خویشاوند جوان کازوبون"
   },
   {
    "name": "Fred",
-   "look_en": "cheerful young man of twenty three, ruddy face, sandy hair, riding coat"
+   "look_en": "cheerful young man of twenty three, ruddy face, sandy hair, riding coat",
+   "fa": "فرد",
+   "role_fa": "برادر روزاموند"
   }
  ],
  "paras": [

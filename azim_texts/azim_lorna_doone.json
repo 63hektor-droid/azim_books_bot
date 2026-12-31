@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "John",
-   "look_en": "very tall broad young farmer of twenty one, sandy hair, open ruddy face, rough brown leather jerkin"
+   "look_en": "very tall broad young farmer of twenty one, sandy hair, open ruddy face, rough brown leather jerkin",
+   "fa": "جان",
+   "role_fa": "کشاورز جوان"
   },
   {
    "name": "Lorna",
-   "look_en": "graceful young woman of nineteen, long black wavy hair, dark eyes, white and dark green gown"
+   "look_en": "graceful young woman of nineteen, long black wavy hair, dark eyes, white and dark green gown",
+   "fa": "لورنا",
+   "role_fa": "دختری در میان دون‌ها"
   },
   {
    "name": "Carver",
-   "look_en": "huge brutal man of thirty five, thick black beard, cold eyes, black leather coat and boots"
+   "look_en": "huge brutal man of thirty five, thick black beard, cold eyes, black leather coat and boots",
+   "fa": "کارور",
+   "role_fa": "جنگجوی خشن دون"
   },
   {
    "name": "Sir Ensor",
-   "look_en": "proud old nobleman of eighty, long silver hair, sharp pale face, faded crimson velvet robe"
+   "look_en": "proud old nobleman of eighty, long silver hair, sharp pale face, faded crimson velvet robe",
+   "fa": "سر انسور",
+   "role_fa": "بزرگ خاندان دون"
   },
   {
    "name": "Stickles",
-   "look_en": "wiry middle aged royal messenger, short chestnut hair, thin moustache, blue riding coat"
+   "look_en": "wiry middle aged royal messenger, short chestnut hair, thin moustache, blue riding coat",
+   "fa": "استیکلز",
+   "role_fa": "مأمور پادشاه"
   },
   {
    "name": "Annie",
-   "look_en": "gentle farm girl of nineteen, golden braids, round rosy face, yellow dress with white apron"
+   "look_en": "gentle farm girl of nineteen, golden braids, round rosy face, yellow dress with white apron",
+   "fa": "آنی",
+   "role_fa": "خواهر جان"
   }
  ],
  "paras": [

@@ -5,23 +5,33 @@
   "characters": [
     {
       "name": "Candide",
-      "look_en": "young man of twenty, slim, fair skin, round innocent face, wide light brown eyes, short curly chestnut hair, small dimple in chin, plain blue eighteenth century coat, cream shirt, brown knee breeches"
+      "look_en": "young man of twenty, slim, fair skin, round innocent face, wide light brown eyes, short curly chestnut hair, small dimple in chin, plain blue eighteenth century coat, cream shirt, brown knee breeches",
+      "fa": "کاندید",
+      "role_fa": "جوان ساده‌دل"
     },
     {
       "name": "Cunegonde",
-      "look_en": "young woman of seventeen, rosy cheeks, oval face, large green eyes, long golden hair tied loosely with a red ribbon, small beauty mark on left cheek, rose pink eighteenth century gown with white lace"
+      "look_en": "young woman of seventeen, rosy cheeks, oval face, large green eyes, long golden hair tied loosely with a red ribbon, small beauty mark on left cheek, rose pink eighteenth century gown with white lace",
+      "fa": "کونگوند",
+      "role_fa": "دختر بارون و محبوب کاندید"
     },
     {
       "name": "Pangloss",
-      "look_en": "thin old scholar of sixty, long narrow face, pointed nose, small round spectacles, bald crown with gray tufts, raised forefinger habit, long worn black academic robe with a white collar"
+      "look_en": "thin old scholar of sixty, long narrow face, pointed nose, small round spectacles, bald crown with gray tufts, raised forefinger habit, long worn black academic robe with a white collar",
+      "fa": "پانگلوس",
+      "role_fa": "معلم خوش‌بین"
     },
     {
       "name": "Martin",
-      "look_en": "stout man of fifty, weathered olive skin, heavy tired eyelids, thick gray eyebrows, short gray beard, deep forehead lines, dark green wool coat and a flat black cap"
+      "look_en": "stout man of fifty, weathered olive skin, heavy tired eyelids, thick gray eyebrows, short gray beard, deep forehead lines, dark green wool coat and a flat black cap",
+      "fa": "مارتین",
+      "role_fa": "همسفر بدبین"
     },
     {
       "name": "Cacambo",
-      "look_en": "sturdy man of thirty, warm brown skin, square jaw, bright black eyes, straight black hair in a short tail, wide brimmed straw hat, orange scarf, leather vest over a white shirt"
+      "look_en": "sturdy man of thirty, warm brown skin, square jaw, bright black eyes, straight black hair in a short tail, wide brimmed straw hat, orange scarf, leather vest over a white shirt",
+      "fa": "کاکامبو",
+      "role_fa": "خدمتکار وفادار"
     }
   ],
   "paras": [

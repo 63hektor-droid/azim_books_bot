@@ -4,19 +4,27 @@
  "characters": [
   {
    "name": "Narrator",
-   "look_en": "thin man of forty, sallow sickly face, untidy dark hair, bitter narrow eyes, stubbly chin, hunched posture, worn frayed brown dressing gown, when young a shabby green civil service coat"
+   "look_en": "thin man of forty, sallow sickly face, untidy dark hair, bitter narrow eyes, stubbly chin, hunched posture, worn frayed brown dressing gown, when young a shabby green civil service coat",
+   "fa": "راوی",
+   "role_fa": "کارمند گوشه‌گیر"
   },
   {
    "name": "Liza",
-   "look_en": "young woman of twenty, pale oval face, serious gray eyes, straight light brown hair, shy mouth, plain dark brown dress with a knitted shawl"
+   "look_en": "young woman of twenty, pale oval face, serious gray eyes, straight light brown hair, shy mouth, plain dark brown dress with a knitted shawl",
+   "fa": "لیزا",
+   "role_fa": "دختر جوان تنها"
   },
   {
    "name": "Zverkov",
-   "look_en": "confident officer of twenty four, ruddy handsome face, glossy brown hair, thick mustache, proud chin, bright green officer uniform with gold epaulettes"
+   "look_en": "confident officer of twenty four, ruddy handsome face, glossy brown hair, thick mustache, proud chin, bright green officer uniform with gold epaulettes",
+   "fa": "زورکوف",
+   "role_fa": "هم‌کلاسی قدیمی"
   },
   {
    "name": "Apollon",
-   "look_en": "solemn old servant of sixty, gray slicked hair, large nose, pursed lips, long black buttoned servant coat"
+   "look_en": "solemn old servant of sixty, gray slicked hair, large nose, pursed lips, long black buttoned servant coat",
+   "fa": "آپولون",
+   "role_fa": "خدمتکار راوی"
   }
  ],
  "paras": [

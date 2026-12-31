@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Nell",
-   "look_en": "delicate girl of thirteen, long fair hair, large blue eyes, plain gray dress and straw bonnet"
+   "look_en": "delicate girl of thirteen, long fair hair, large blue eyes, plain gray dress and straw bonnet",
+   "fa": "نل",
+   "role_fa": "دختر نوجوان و مهربان"
   },
   {
    "name": "Grandfather",
-   "look_en": "frail thin man of seventy, long white hair, hollow cheeks, worn brown coat"
+   "look_en": "frail thin man of seventy, long white hair, hollow cheeks, worn brown coat",
+   "fa": "پدربزرگ",
+   "role_fa": "صاحب عتیقه‌فروشی"
   },
   {
    "name": "Quilp",
-   "look_en": "very short stocky man of fifty, huge head, wild black hair, sly grin, tall hat and soiled neckcloth"
+   "look_en": "very short stocky man of fifty, huge head, wild black hair, sly grin, tall hat and soiled neckcloth",
+   "fa": "کویلپ",
+   "role_fa": "رباخوار بدخواه"
   },
   {
    "name": "Kit",
-   "look_en": "awkward cheerful boy of sixteen, shaggy red hair, wide mouth, patched green jacket"
+   "look_en": "awkward cheerful boy of sixteen, shaggy red hair, wide mouth, patched green jacket",
+   "fa": "کیت",
+   "role_fa": "دوست وفادار نل"
   },
   {
    "name": "Swiveller",
-   "look_en": "lanky easygoing young man of twenty four, curly brown hair, shabby blue coat with brass buttons"
+   "look_en": "lanky easygoing young man of twenty four, curly brown hair, shabby blue coat with brass buttons",
+   "fa": "سویولر",
+   "role_fa": "جوان سبک‌سر"
   },
   {
    "name": "Marchioness",
-   "look_en": "small thin servant girl of thirteen, tangled dark hair, pale face, oversized brown apron"
+   "look_en": "small thin servant girl of thirteen, tangled dark hair, pale face, oversized brown apron",
+   "fa": "مارشیونس",
+   "role_fa": "دخترک خدمتکار"
   }
  ],
  "paras": [

@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Goriot",
-   "look_en": "heavy man of sixty nine grown thin, white powdered hair, kind watery blue eyes, soft round chin, deeply lined face, worn brown wool frock coat and a faded yellow waistcoat"
+   "look_en": "heavy man of sixty nine grown thin, white powdered hair, kind watery blue eyes, soft round chin, deeply lined face, worn brown wool frock coat and a faded yellow waistcoat",
+   "fa": "گوریو",
+   "role_fa": "پدری سالخورده"
   },
   {
    "name": "Eugene",
-   "look_en": "slim young man of twenty two, fair skin, black wavy hair, bright blue eyes, straight nose, neat but modest black student coat with a white cravat"
+   "look_en": "slim young man of twenty two, fair skin, black wavy hair, bright blue eyes, straight nose, neat but modest black student coat with a white cravat",
+   "fa": "اوژن",
+   "role_fa": "دانشجوی جوان"
   },
   {
    "name": "Vautrin",
-   "look_en": "broad powerful man of forty, red brown side whiskers, dark piercing eyes, thick neck, wide confident smile, dark green coat with brass buttons"
+   "look_en": "broad powerful man of forty, red brown side whiskers, dark piercing eyes, thick neck, wide confident smile, dark green coat with brass buttons",
+   "fa": "ووترن",
+   "role_fa": "مستأجر مرموز"
   },
   {
    "name": "Delphine",
-   "look_en": "graceful woman of twenty six, golden blonde curled hair, blue eyes, small mouth, pale blue silk empire gown with pearls"
+   "look_en": "graceful woman of twenty six, golden blonde curled hair, blue eyes, small mouth, pale blue silk empire gown with pearls",
+   "fa": "دلفین",
+   "role_fa": "دختر گوریو"
   },
   {
    "name": "Anastasie",
-   "look_en": "tall proud woman of twenty eight, raven black hair, dark eyes, long neck, crimson silk gown with diamond necklace"
+   "look_en": "tall proud woman of twenty eight, raven black hair, dark eyes, long neck, crimson silk gown with diamond necklace",
+   "fa": "آناستازی",
+   "role_fa": "دختر دیگر گوریو"
   }
  ],
  "paras": [

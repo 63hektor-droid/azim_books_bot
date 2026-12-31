@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Myshkin",
-   "look_en": "slender young man of twenty six, pale thin face, large gentle blue eyes, light fair hair, small pointed fair beard, thin gray traveling cloak with a hood"
+   "look_en": "slender young man of twenty six, pale thin face, large gentle blue eyes, light fair hair, small pointed fair beard, thin gray traveling cloak with a hood",
+   "fa": "میشکین",
+   "role_fa": "شاهزادهٔ پاک‌دل"
   },
   {
    "name": "Rogozhin",
-   "look_en": "sturdy man of twenty seven, curly black hair, small fiery gray eyes, high cheekbones, broad nose, mocking mouth, heavy black fur collared coat"
+   "look_en": "sturdy man of twenty seven, curly black hair, small fiery gray eyes, high cheekbones, broad nose, mocking mouth, heavy black fur collared coat",
+   "fa": "روگوژین",
+   "role_fa": "تاجر پرشور"
   },
   {
    "name": "Nastasya",
-   "look_en": "beautiful woman of twenty five, pale skin, deep dark eyes, thick dark brown hair, proud sad mouth, dark plum silk gown"
+   "look_en": "beautiful woman of twenty five, pale skin, deep dark eyes, thick dark brown hair, proud sad mouth, dark plum silk gown",
+   "fa": "ناستاسیا",
+   "role_fa": "زن زیبا و رنج‌دیده"
   },
   {
    "name": "Aglaya",
-   "look_en": "young woman of twenty, fresh rosy face, bright clear eyes, light brown braided hair, firm chin, white summer dress with a blue sash"
+   "look_en": "young woman of twenty, fresh rosy face, bright clear eyes, light brown braided hair, firm chin, white summer dress with a blue sash",
+   "fa": "آگلایا",
+   "role_fa": "دختر کوچک ژنرال"
   },
   {
    "name": "Ganya",
-   "look_en": "handsome ambitious man of twenty eight, neat blond hair, narrow mustache and goatee, sharp gray eyes, tight smile, smart dark blue frock coat"
+   "look_en": "handsome ambitious man of twenty eight, neat blond hair, narrow mustache and goatee, sharp gray eyes, tight smile, smart dark blue frock coat",
+   "fa": "گانیا",
+   "role_fa": "منشی جاه‌طلب"
   }
  ],
  "paras": [

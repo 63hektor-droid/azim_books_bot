@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Elinor",
-   "look_en": "young woman of nineteen, calm oval face, gray blue eyes, neat brown hair in a simple bun, pale blue regency gown"
+   "look_en": "young woman of nineteen, calm oval face, gray blue eyes, neat brown hair in a simple bun, pale blue regency gown",
+   "fa": "الینور",
+   "role_fa": "خواهر خردمند"
   },
   {
    "name": "Marianne",
-   "look_en": "lovely girl of seventeen, bright dark eyes, loose chestnut curls, lively expression, white regency gown with a rose ribbon"
+   "look_en": "lovely girl of seventeen, bright dark eyes, loose chestnut curls, lively expression, white regency gown with a rose ribbon",
+   "fa": "ماریان",
+   "role_fa": "خواهر پرشور"
   },
   {
    "name": "Edward",
-   "look_en": "shy young man of twenty four, mild brown eyes, short light brown hair, plain dark blue coat"
+   "look_en": "shy young man of twenty four, mild brown eyes, short light brown hair, plain dark blue coat",
+   "fa": "ادوارد",
+   "role_fa": "جوان کم‌حرف"
   },
   {
    "name": "Willoughby",
-   "look_en": "dashing young man of twenty five, dark wavy hair, confident smile, green riding coat"
+   "look_en": "dashing young man of twenty five, dark wavy hair, confident smile, green riding coat",
+   "fa": "ویلوبی",
+   "role_fa": "جوان دلربا"
   },
   {
    "name": "Brandon",
-   "look_en": "grave man of thirty five, gray touched dark hair, kind serious eyes, brown coat"
+   "look_en": "grave man of thirty five, gray touched dark hair, kind serious eyes, brown coat",
+   "fa": "براندون",
+   "role_fa": "سرهنگ باوقار"
   }
  ],
  "paras": [

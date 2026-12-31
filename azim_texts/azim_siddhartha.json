@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Siddhartha",
-   "look_en": "handsome young Indian man of twenty, warm brown skin, deep calm dark eyes, long black hair tied up, slim build, simple white cotton cloth, later gray hair and a ragged ochre wrap"
+   "look_en": "handsome young Indian man of twenty, warm brown skin, deep calm dark eyes, long black hair tied up, slim build, simple white cotton cloth, later gray hair and a ragged ochre wrap",
+   "fa": "سیدارتا",
+   "role_fa": "جویندهٔ حقیقت"
   },
   {
    "name": "Govinda",
-   "look_en": "young Indian man of twenty, round gentle face, brown skin, shaved head later, soft eyes, saffron monk robe"
+   "look_en": "young Indian man of twenty, round gentle face, brown skin, shaved head later, soft eyes, saffron monk robe",
+   "fa": "گوویندا",
+   "role_fa": "دوست سیدارتا"
   },
   {
    "name": "Kamala",
-   "look_en": "beautiful Indian woman of twenty five, golden brown skin, large almond eyes, black hair with jasmine flowers, red and gold sari"
+   "look_en": "beautiful Indian woman of twenty five, golden brown skin, large almond eyes, black hair with jasmine flowers, red and gold sari",
+   "fa": "کامالا",
+   "role_fa": "زن زیبای شهر"
   },
   {
    "name": "Vasudeva",
-   "look_en": "old Indian ferryman, white hair and beard, kind wrinkled smiling face, broad shoulders, plain brown loincloth, bamboo pole"
+   "look_en": "old Indian ferryman, white hair and beard, kind wrinkled smiling face, broad shoulders, plain brown loincloth, bamboo pole",
+   "fa": "واسودوا",
+   "role_fa": "قایقران دانا"
   }
  ],
  "paras": [

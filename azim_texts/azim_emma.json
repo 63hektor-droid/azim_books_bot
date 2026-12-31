@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Emma",
-   "look_en": "handsome clever young woman of twenty one, hazel eyes, warm chestnut hair curled, confident smile, cream regency gown"
+   "look_en": "handsome clever young woman of twenty one, hazel eyes, warm chestnut hair curled, confident smile, cream regency gown",
+   "fa": "اما",
+   "role_fa": "دختر ثروتمند و خیال‌پرداز"
   },
   {
    "name": "Knightley",
-   "look_en": "tall sensible man of thirty seven, firm jaw, steady gray eyes, short dark brown hair, dark green coat"
+   "look_en": "tall sensible man of thirty seven, firm jaw, steady gray eyes, short dark brown hair, dark green coat",
+   "fa": "نایتلی",
+   "role_fa": "دوست دیرین خانواده"
   },
   {
    "name": "Harriet",
-   "look_en": "pretty shy girl of seventeen, fair skin, blue eyes, blonde hair, simple pink gown"
+   "look_en": "pretty shy girl of seventeen, fair skin, blue eyes, blonde hair, simple pink gown",
+   "fa": "هریت",
+   "role_fa": "دوست جوان اما"
   },
   {
    "name": "Elton",
-   "look_en": "smooth young clergyman of twenty six, neat brown hair, eager smile, black coat"
+   "look_en": "smooth young clergyman of twenty six, neat brown hair, eager smile, black coat",
+   "fa": "التون",
+   "role_fa": "کشیش دهکده"
   },
   {
    "name": "Frank",
-   "look_en": "charming young man of twenty three, lively eyes, fashionable dark curls, blue coat"
+   "look_en": "charming young man of twenty three, lively eyes, fashionable dark curls, blue coat",
+   "fa": "فرانک",
+   "role_fa": "جوان خوش‌مشرب"
   }
  ],
  "paras": [

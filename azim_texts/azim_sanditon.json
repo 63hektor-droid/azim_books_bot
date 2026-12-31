@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Charlotte",
-   "look_en": "sensible young woman of twenty two, brown hair under a straw bonnet, calm observant eyes, simple white muslin dress"
+   "look_en": "sensible young woman of twenty two, brown hair under a straw bonnet, calm observant eyes, simple white muslin dress",
+   "fa": "شارلوت",
+   "role_fa": "دختر جوان مهمان"
   },
   {
    "name": "Parker",
-   "look_en": "cheerful eager gentleman of thirty five, fair hair, bright restless eyes, blue tailcoat"
+   "look_en": "cheerful eager gentleman of thirty five, fair hair, bright restless eyes, blue tailcoat",
+   "fa": "پارکر",
+   "role_fa": "بنیان‌گذار شهر ساحلی"
   },
   {
    "name": "Lady Denham",
-   "look_en": "stout rich widow of seventy, sharp eyes, lace cap, heavy dark silk gown"
+   "look_en": "stout rich widow of seventy, sharp eyes, lace cap, heavy dark silk gown",
+   "fa": "لیدی دنهم",
+   "role_fa": "بانوی ثروتمند"
   },
   {
    "name": "Sidney",
-   "look_en": "confident young man of twenty seven, dark hair, amused smile, fashionable green coat"
+   "look_en": "confident young man of twenty seven, dark hair, amused smile, fashionable green coat",
+   "fa": "سیدنی",
+   "role_fa": "برادر پارکر"
   },
   {
    "name": "Sir Edward",
-   "look_en": "handsome self satisfied young man of twenty five, curled hair, theatrical gestures, fine waistcoat"
+   "look_en": "handsome self satisfied young man of twenty five, curled hair, theatrical gestures, fine waistcoat",
+   "fa": "سر ادوارد",
+   "role_fa": "خویشاوند بانو"
   },
   {
    "name": "Clara",
-   "look_en": "beautiful quiet young woman of twenty, pale gold hair, downcast blue eyes, modest gray dress"
+   "look_en": "beautiful quiet young woman of twenty, pale gold hair, downcast blue eyes, modest gray dress",
+   "fa": "کلارا",
+   "role_fa": "همدم بانو"
   }
  ],
  "paras": [

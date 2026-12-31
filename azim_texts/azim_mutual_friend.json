@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "John",
-   "look_en": "quiet serious young man of twenty eight, dark short hair, clean shaven, plain black coat"
+   "look_en": "quiet serious young man of twenty eight, dark short hair, clean shaven, plain black coat",
+   "fa": "جان",
+   "role_fa": "جوانی با هویت پنهان"
   },
   {
    "name": "Bella",
-   "look_en": "lively pretty young woman of nineteen, glossy chestnut curls, rose colored dress"
+   "look_en": "lively pretty young woman of nineteen, glossy chestnut curls, rose colored dress",
+   "fa": "بلا",
+   "role_fa": "دختر آرزومند ثروت"
   },
   {
    "name": "Boffin",
-   "look_en": "stout cheerful man of sixty, bald head, bushy gray side whiskers, loose brown coat"
+   "look_en": "stout cheerful man of sixty, bald head, bushy gray side whiskers, loose brown coat",
+   "fa": "بافین",
+   "role_fa": "وارث تازهٔ ثروت"
   },
   {
    "name": "Lizzie",
-   "look_en": "strong graceful young woman of nineteen, long black hair, dark eyes, worn gray shawl"
+   "look_en": "strong graceful young woman of nineteen, long black hair, dark eyes, worn gray shawl",
+   "fa": "لیزی",
+   "role_fa": "دختر قایقران"
   },
   {
    "name": "Eugene",
-   "look_en": "languid elegant barrister of thirty, wavy fair hair, fine blue frock coat"
+   "look_en": "languid elegant barrister of thirty, wavy fair hair, fine blue frock coat",
+   "fa": "یوجین",
+   "role_fa": "وکیل بی‌حوصله"
   },
   {
    "name": "Bradley",
-   "look_en": "stiff tense schoolmaster of twenty six, slicked black hair, pale face, tight black suit and white collar"
+   "look_en": "stiff tense schoolmaster of twenty six, slicked black hair, pale face, tight black suit and white collar",
+   "fa": "بردلی",
+   "role_fa": "معلم مدرسه"
   }
  ],
  "paras": [

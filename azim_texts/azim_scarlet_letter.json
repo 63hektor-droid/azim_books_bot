@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Hester",
-   "look_en": "tall dignified young woman of twenty five, rich dark glossy hair, deep black eyes, pale skin, gray puritan dress with a large embroidered red letter A on the chest"
+   "look_en": "tall dignified young woman of twenty five, rich dark glossy hair, deep black eyes, pale skin, gray puritan dress with a large embroidered red letter A on the chest",
+   "fa": "هستر",
+   "role_fa": "زنی با داغ ننگ"
   },
   {
    "name": "Dimmesdale",
-   "look_en": "young minister of thirty, pale thin face, large brown melancholy eyes, trembling mouth, black clerical coat with white collar"
+   "look_en": "young minister of thirty, pale thin face, large brown melancholy eyes, trembling mouth, black clerical coat with white collar",
+   "fa": "دیمزدیل",
+   "role_fa": "کشیش جوان"
   },
   {
    "name": "Chillingworth",
-   "look_en": "old scholar of sixty, small frame, one shoulder higher than the other, thin gray beard, penetrating eyes, dark fur trimmed robe"
+   "look_en": "old scholar of sixty, small frame, one shoulder higher than the other, thin gray beard, penetrating eyes, dark fur trimmed robe",
+   "fa": "چیلینگورث",
+   "role_fa": "پزشک مرموز"
   },
   {
    "name": "Pearl",
-   "look_en": "little girl of seven, bright black eyes, curly dark hair, lively face, crimson velvet dress"
+   "look_en": "little girl of seven, bright black eyes, curly dark hair, lively face, crimson velvet dress",
+   "fa": "پرل",
+   "role_fa": "دختر هستر"
   }
  ],
  "paras": [

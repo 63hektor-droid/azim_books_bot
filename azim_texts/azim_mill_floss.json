@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Maggie",
-   "look_en": "clever passionate girl then young woman of nineteen, dark untamed hair, large dark eyes, olive skin, simple dark dress"
+   "look_en": "clever passionate girl then young woman of nineteen, dark untamed hair, large dark eyes, olive skin, simple dark dress",
+   "fa": "مگی",
+   "role_fa": "دختر پرشور"
   },
   {
    "name": "Tom",
-   "look_en": "sturdy fair young man, straight light brown hair, stern blue gray eyes, firm mouth, plain work coat"
+   "look_en": "sturdy fair young man, straight light brown hair, stern blue gray eyes, firm mouth, plain work coat",
+   "fa": "تام",
+   "role_fa": "برادر مگی"
   },
   {
    "name": "Tulliver",
-   "look_en": "hot tempered miller of fifty, stout, ruddy face, flour dusted brown coat"
+   "look_en": "hot tempered miller of fifty, stout, ruddy face, flour dusted brown coat",
+   "fa": "تالیور",
+   "role_fa": "پدر خانواده"
   },
   {
    "name": "Philip",
-   "look_en": "small slender young man with a curved back, pale sensitive face, wavy brown hair, soft eyes, dark coat"
+   "look_en": "small slender young man with a curved back, pale sensitive face, wavy brown hair, soft eyes, dark coat",
+   "fa": "فیلیپ",
+   "role_fa": "دوست هنرمند مگی"
   },
   {
    "name": "Stephen",
-   "look_en": "tall handsome young man of twenty five, dark hair, confident eyes, elegant blue coat"
+   "look_en": "tall handsome young man of twenty five, dark hair, confident eyes, elegant blue coat",
+   "fa": "استیون",
+   "role_fa": "جوان خوش‌پوش"
   }
  ],
  "paras": [

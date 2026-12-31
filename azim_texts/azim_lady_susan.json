@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Susan",
-   "look_en": "very beautiful elegant widow of thirty five, fair hair, expressive gray eyes, graceful black silk gown"
+   "look_en": "very beautiful elegant widow of thirty five, fair hair, expressive gray eyes, graceful black silk gown",
+   "fa": "سوزان",
+   "role_fa": "بیوهٔ زیرک"
   },
   {
    "name": "Frederica",
-   "look_en": "shy girl of sixteen, soft brown hair, timid eyes, plain pale blue dress"
+   "look_en": "shy girl of sixteen, soft brown hair, timid eyes, plain pale blue dress",
+   "fa": "فردریکا",
+   "role_fa": "دختر سوزان"
   },
   {
    "name": "Catherine",
-   "look_en": "sensible married woman of thirty, dark hair in a cap, watchful eyes, neat green gown"
+   "look_en": "sensible married woman of thirty, dark hair in a cap, watchful eyes, neat green gown",
+   "fa": "کاترین",
+   "role_fa": "زن‌برادر سوزان"
   },
   {
    "name": "Reginald",
-   "look_en": "earnest young gentleman of twenty three, tall, auburn hair, open face, brown riding coat"
+   "look_en": "earnest young gentleman of twenty three, tall, auburn hair, open face, brown riding coat",
+   "fa": "رجینالد",
+   "role_fa": "برادر کاترین"
   },
   {
    "name": "Sir James",
-   "look_en": "foolish cheerful rich young man, round pink face, bright waistcoat, endless grin"
+   "look_en": "foolish cheerful rich young man, round pink face, bright waistcoat, endless grin",
+   "fa": "سر جیمز",
+   "role_fa": "خواستگار ثروتمند"
   },
   {
    "name": "Alicia",
-   "look_en": "fashionable married woman of thirty four, dark curls, feathered hat, plum colored dress"
+   "look_en": "fashionable married woman of thirty four, dark curls, feathered hat, plum colored dress",
+   "fa": "آلیشا",
+   "role_fa": "دوست رازدار سوزان"
   }
  ],
  "paras": [

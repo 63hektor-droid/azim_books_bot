@@ -4,31 +4,45 @@
  "characters": [
   {
    "name": "Achilles",
-   "look_en": "tall powerful warrior of twenty eight, golden bronze skin, long fair hair, piercing gray eyes, sharp cheekbones, bronze breastplate over a short white tunic and a deep red cloak"
+   "look_en": "tall powerful warrior of twenty eight, golden bronze skin, long fair hair, piercing gray eyes, sharp cheekbones, bronze breastplate over a short white tunic and a deep red cloak",
+   "fa": "آشیل",
+   "role_fa": "بزرگ‌ترین جنگجوی یونان"
   },
   {
    "name": "Hector",
-   "look_en": "strong broad shouldered prince of thirty two, olive skin, dark curly hair, short black beard, warm brown eyes, bronze armor with a tall horsehair crested helmet and a dark blue cloak"
+   "look_en": "strong broad shouldered prince of thirty two, olive skin, dark curly hair, short black beard, warm brown eyes, bronze armor with a tall horsehair crested helmet and a dark blue cloak",
+   "fa": "هکتور",
+   "role_fa": "فرمانده تروا"
   },
   {
    "name": "Agamemnon",
-   "look_en": "heavy imposing king of forty five, ruddy face, thick dark beard with gray, proud small eyes, golden circlet, purple robe over ornate bronze armor"
+   "look_en": "heavy imposing king of forty five, ruddy face, thick dark beard with gray, proud small eyes, golden circlet, purple robe over ornate bronze armor",
+   "fa": "آگاممنون",
+   "role_fa": "فرمانده یونانیان"
   },
   {
    "name": "Patroclus",
-   "look_en": "slender warrior of twenty six, tanned skin, short chestnut hair, gentle hazel eyes, clean shaven, plain bronze armor over an ochre tunic"
+   "look_en": "slender warrior of twenty six, tanned skin, short chestnut hair, gentle hazel eyes, clean shaven, plain bronze armor over an ochre tunic",
+   "fa": "پاتروکلوس",
+   "role_fa": "دوست آشیل"
   },
   {
    "name": "Priam",
-   "look_en": "old king of seventy, long white hair and white beard, frail shoulders, sad deep eyes, simple gray wool cloak over a gold trimmed robe"
+   "look_en": "old king of seventy, long white hair and white beard, frail shoulders, sad deep eyes, simple gray wool cloak over a gold trimmed robe",
+   "fa": "پریام",
+   "role_fa": "پادشاه تروا"
   },
   {
    "name": "Thetis",
-   "look_en": "graceful sea goddess, ageless woman of about thirty five, very long wavy silver hair, pale skin, large sea gray eyes, flowing layered thin gown with a shell clasp"
+   "look_en": "graceful sea goddess, ageless woman of about thirty five, very long wavy silver hair, pale skin, large sea gray eyes, flowing layered thin gown with a shell clasp",
+   "fa": "تتیس",
+   "role_fa": "مادر آشیل"
   },
   {
    "name": "Andromache",
-   "look_en": "young noble woman of twenty five, oval face, black hair braided under a thin veil, large dark eyes, long cream colored dress with an embroidered border"
+   "look_en": "young noble woman of twenty five, oval face, black hair braided under a thin veil, large dark eyes, long cream colored dress with an embroidered border",
+   "fa": "آندروماخه",
+   "role_fa": "همسر هکتور"
   }
  ],
  "paras": [

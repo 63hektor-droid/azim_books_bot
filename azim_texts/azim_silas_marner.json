@@ -5,23 +5,33 @@
  "characters": [
   {
    "name": "Silas",
-   "look_en": "thin pale weaver of forty, large short sighted brown eyes, stooped shoulders, untidy graying brown hair, plain linen shirt and dark apron"
+   "look_en": "thin pale weaver of forty, large short sighted brown eyes, stooped shoulders, untidy graying brown hair, plain linen shirt and dark apron",
+   "fa": "سایلس",
+   "role_fa": "بافندهٔ تنها"
   },
   {
    "name": "Godfrey",
-   "look_en": "tall fair young squire of twenty six, blue eyes, handsome weak face, light brown hair, green riding coat"
+   "look_en": "tall fair young squire of twenty six, blue eyes, handsome weak face, light brown hair, green riding coat",
+   "fa": "گادفری",
+   "role_fa": "پسر ارشد ارباب"
   },
   {
    "name": "Dunstan",
-   "look_en": "heavy sneering young man of twenty four, red face, thick dark hair, muddy riding boots and a whip"
+   "look_en": "heavy sneering young man of twenty four, red face, thick dark hair, muddy riding boots and a whip",
+   "fa": "دانستن",
+   "role_fa": "برادر ولخرج گادفری"
   },
   {
    "name": "Eppie",
-   "look_en": "little girl with golden curls, later a young woman of eighteen with fair hair and bright blue eyes, simple cotton dress"
+   "look_en": "little girl with golden curls, later a young woman of eighteen with fair hair and bright blue eyes, simple cotton dress",
+   "fa": "اپی",
+   "role_fa": "دختر کوچک"
   },
   {
    "name": "Nancy",
-   "look_en": "neat dignified woman, brown curls, clear hazel eyes, silver gray gown"
+   "look_en": "neat dignified woman, brown curls, clear hazel eyes, silver gray gown",
+   "fa": "نانسی",
+   "role_fa": "دختر نجیب دهکده"
   }
  ],
  "paras": [

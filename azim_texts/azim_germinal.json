@@ -4,23 +4,33 @@
  "characters": [
   {
    "name": "Etienne",
-   "look_en": "strong young man of twenty one, dark hair, intense dark eyes, coal smudged face, worn gray wool jacket and a red scarf"
+   "look_en": "strong young man of twenty one, dark hair, intense dark eyes, coal smudged face, worn gray wool jacket and a red scarf",
+   "fa": "اتین",
+   "role_fa": "کارگر تازه‌وارد معدن"
   },
   {
    "name": "Catherine",
-   "look_en": "thin girl faced young woman of nineteen, pale skin, green eyes, red hair under a blue cap, miner's trousers and jacket"
+   "look_en": "thin girl faced young woman of nineteen, pale skin, green eyes, red hair under a blue cap, miner's trousers and jacket",
+   "fa": "کاترین",
+   "role_fa": "دختر معدنچی"
   },
   {
    "name": "Maheu",
-   "look_en": "sturdy miner of forty two, short fair hair, honest tired face, black coal dust in the creases, coarse work shirt"
+   "look_en": "sturdy miner of forty two, short fair hair, honest tired face, black coal dust in the creases, coarse work shirt",
+   "fa": "ماهو",
+   "role_fa": "پدر خانوادهٔ معدنچی"
   },
   {
    "name": "Chaval",
-   "look_en": "rough mustached miner of twenty five, red hair, hard eyes, leather vest"
+   "look_en": "rough mustached miner of twenty five, red hair, hard eyes, leather vest",
+   "fa": "شاوال",
+   "role_fa": "معدنچی تندخو"
   },
   {
    "name": "Souvarine",
-   "look_en": "quiet fair foreigner of thirty, delicate face, calm cold blue eyes, neat brown coat"
+   "look_en": "quiet fair foreigner of thirty, delicate face, calm cold blue eyes, neat brown coat",
+   "fa": "سووارین",
+   "role_fa": "مهاجر انقلابی"
   }
  ],
  "paras": [

@@ -10208,7 +10208,57 @@ def labels_ass(labels, font):
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + rows)
 
 
-def build_video(scenes, durs, out_path, names=None):
+DISSOLVE = float(os.environ.get("AZIM_DISSOLVE") or 0.4)         # seconds: the picture before melts into the next one (0 = hard cut)
+CARD_SECONDS = float(os.environ.get("AZIM_CARD_SECONDS") or 7)    # the "who is who" card of the characters (0 = none)
+CARD_MAX = 6
+
+
+def cast_card_entries(characters, refs):
+    """(Persian name, short relation, English name, portrait) of the main characters that have a Persian name and a portrait."""
+    out = []
+    for c in characters or []:
+        if isinstance(c, dict) and c.get("fa") and c.get("name") in (refs or {}) and Path(refs[c["name"]]).exists():
+            out.append((str(c["fa"]), str(c.get("role_fa") or ""), str(c["name"]), Path(refs[c["name"]])))
+    return out[:CARD_MAX]
+
+
+def make_cast_card(entries, out, font):
+    """One white card with the portraits side by side (the first character on the right, as Persian is read), each with the Persian
+    name, the English name of the subtitles and the relation to the others. The bottom stays free for the subtitle."""
+    n = len(entries)
+    col = 1840 // n
+    pw = min(col - 24, 340)
+    ph = int(pw * 1.25)
+    top = 190
+    inputs, chain, last = [], [], "0:v"
+    ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\n"
+           "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+           "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+           f"Style: T,{font},72,&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,1,0,0,0,100,100,0,0,1,0,0,8,20,20,40,1\n"
+           f"Style: N,{font},{52 if n <= 4 else 44},&H00101010,&H00101010,&H00FFFFFF,&H00FFFFFF,1,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1\n"
+           f"Style: R,{font},{38 if n <= 4 else 32},&H00505050,&H00505050,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,8,0,0,0,1\n\n"
+           "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+           "Dialogue: 0,0:00:00.00,0:00:10.00,T,,0,0,0,,شخصیت‌های داستان\n")
+    for k, (fa, role, name, path) in enumerate(entries):
+        cx = 1920 - 40 - col * k - col // 2
+        x = cx - pw // 2
+        inputs += ["-i", str(path)]
+        chain.append(f"[{k + 1}:v]scale={pw}:{ph}:flags=lanczos:force_original_aspect_ratio=increase,crop={pw}:{ph},hue=s=0,"
+                     f"pad={pw + 8}:{ph + 8}:4:4:color=0x303030[p{k}]")
+        chain.append(f"[{last}][p{k}]overlay={x - 4}:{top}[m{k}]")
+        last = f"m{k}"
+        left, right = cx - col // 2 + 8, 1920 - (cx + col // 2) + 8
+        for style, y, text in (("N", top + ph + 28, fa), ("R", top + ph + 100, name), ("R", top + ph + 150, role)):
+            text = re.sub(r"[{}\\]", "", text).strip()
+            if text:
+                ass += f"Dialogue: 1,0:00:00.00,0:00:10.00,{style},,{left},{right},{y},,{text}\n"
+    (WORK / "azim_card.ass").write_text(ass, encoding="utf-8")
+    chain.append(f"[{last}]subtitles=azim_card.ass:fontsdir=azim_fonts[out]")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0xF6F4EF:s=1920x1080", *inputs,
+        "-filter_complex", ";".join(chain), "-map", "[out]", "-frames:v", "1", str(out)], cwd=WORK)
+
+
+def build_video(scenes, durs, out_path, names=None, cast=None):
     scene_starts = []
     SENT_ENDS.clear()
     clips = []
@@ -10216,8 +10266,12 @@ def build_video(scenes, durs, out_path, names=None):
     labels = []
     n = 0
     t = 0.0
+    prev_clip = None
+    card_at = None
     for i, (s, d) in enumerate(zip(scenes, durs)):
         scene_starts.append(t)
+        if card_at is None and s.get("part") == "story":
+            card_at = (t, t + min(CARD_SECONDS, d))
         length = d + PAD
         total_frames = math.ceil(length * FPS)
         beats = s.get("beats") or [s["narration_fa"]]
@@ -10247,8 +10301,19 @@ def build_video(scenes, durs, out_path, names=None):
                       f"[bg][fg]overlay=(W-w)/2:(H-h)/2,unsharp=5:5:0.6:5:5:0.0,"
                       f"zoompan={motion}:d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
             vname = f"vclip_{i:02d}_{j}.mp4"
-            sh(["ffmpeg", "-y", "-loglevel", "error", "-i", f"img_{i:02d}_{j}.jpg", "-vf", vf,
-                "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", vname], cwd=WORK)
+            picture = ["-i", f"img_{i:02d}_{j}.jpg"]
+            encode = ["-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", vname]
+            fade = min(DISSOLVE, frames / FPS / 3)
+            if prev_clip and fade >= 0.1:      # soft change: the last frame of the picture before melts away over the new one
+                sh(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.5", "-i", prev_clip, "-update", "1", "-q:v", "2",
+                    "azim_prev.jpg"], cwd=WORK)
+                sh(["ffmpeg", "-y", "-loglevel", "error", *picture, "-loop", "1", "-framerate", str(FPS), "-t", f"{fade + 0.1:.2f}",
+                    "-i", "azim_prev.jpg", "-filter_complex",
+                    f"[0:v]{vf}[new];[1:v]format=yuva420p,fade=t=out:st=0:d={fade:.2f}:alpha=1[old];"
+                    f"[new][old]overlay=eof_action=pass,format=yuv420p[out]", "-map", "[out]", *encode], cwd=WORK)
+            else:
+                sh(["ffmpeg", "-y", "-loglevel", "error", *picture, "-vf", vf, *encode], cwd=WORK)
+            prev_clip = vname
             vparts.append(vname)
         (WORK / f"vl_{i:02d}.txt").write_text("".join(f"file '{v}'\n" for v in vparts), encoding="utf-8")
         sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"vl_{i:02d}.txt",
@@ -10323,6 +10388,16 @@ def build_video(scenes, durs, out_path, names=None):
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
             f"Dialogue: 0,0:00:00.00,9:59:59.00,WM,,0,0,0,,{wm}\n", encoding="utf-8")
         vf_final += ",subtitles=wm.ass:fontsdir=azim_fonts"
+    if cast and CARD_SECONDS > 0 and card_at and len(cast) >= 2:
+        try:
+            make_cast_card(cast, "azim_card.png", font_family)
+            a_, b_ = card_at
+            vf_final = (f"movie=azim_card.png,format=yuv420p[card];[in][card]overlay=enable='between(t,{a_:.2f},{b_:.2f})',"
+                        + vf_final)
+            labels = [x for x in labels if x[1] <= a_ or x[0] >= b_]
+            print(f"Character card: {len(cast)} characters.", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"Character card skipped ({str(e)[:100]}).", flush=True)
     if labels:
         (WORK / "labels.ass").write_text(labels_ass(labels, font_family), encoding="utf-8")
         vf_final += ",subtitles=labels.ass:fontsdir=azim_fonts"
@@ -11997,6 +12072,8 @@ def run_self_tests():
               and youtube_titles("الف", "ب", "چرا؟", "", 9, "نمایشنامهٔ")[0] == "نمایشنامهٔ «الف» | چرا؟")
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
         check("مُرد و مَرد", "مُرد" in gemini_voice_text("او سکته کرد و مرد.") and "مُرد" not in gemini_voice_text("آن مرد آمد."))
+        check("کارت شخصیت‌ها", cast_card_entries([{"name": "A", "fa": "الف"}], {"A": Path(__file__)})[0][0] == "الف"
+              and cast_card_entries([{"name": "A"}], {"A": Path(__file__)}) == [])
         check("دستور بازکشی", redraw_request("a boy at an open gate", "show EXACTLY the sentence; other rule").startswith("a boy at an open gate"))
         check("انتظار سهمیه", "quota_wait_is_normal(exc)" in Path(__file__).read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
@@ -12542,7 +12619,8 @@ def main():
     JOBS_FOR_THUMB[:] = [j for j in jobs if not j.get("card")]
     final = WORK / "azim_final.mp4"
     add_personal_scene(scenes, durs, book, kind, script, ready=note_ready)      # the owner's own note, last scene (only when he sent one)
-    total = build_video(scenes, durs, final, script.get("names") or {})
+    total = build_video(scenes, durs, final, script.get("names") or {},
+                        cast=cast_card_entries(script.get("characters"), CAST_REFS))
     print(f"video length = {total:.1f}s, size = {final.stat().st_size / 1e6:.1f} MB", flush=True)
 
     _tfa, _ten = str(book.get("title_fa") or "").strip(), str(book["title_en"]).strip()

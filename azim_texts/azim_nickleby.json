@@ -5,27 +5,39 @@
  "characters": [
   {
    "name": "Nicholas",
-   "look_en": "tall handsome young man of nineteen, wavy dark brown hair, clean shaven, bright eyes, dark green tailcoat"
+   "look_en": "tall handsome young man of nineteen, wavy dark brown hair, clean shaven, bright eyes, dark green tailcoat",
+   "fa": "نیکلاس",
+   "role_fa": "جوان دلیر"
   },
   {
    "name": "Kate",
-   "look_en": "pretty slender young woman of seventeen, auburn ringlets, pale blue dress, white collar"
+   "look_en": "pretty slender young woman of seventeen, auburn ringlets, pale blue dress, white collar",
+   "fa": "کیت",
+   "role_fa": "خواهر نیکلاس"
   },
   {
    "name": "Ralph",
-   "look_en": "hard faced man of sixty, thin gray hair, sharp cold eyes, black coat, white neckcloth"
+   "look_en": "hard faced man of sixty, thin gray hair, sharp cold eyes, black coat, white neckcloth",
+   "fa": "رالف",
+   "role_fa": "عموی سنگدل"
   },
   {
    "name": "Smike",
-   "look_en": "frail thin youth of eighteen, ragged straw blond hair, hollow cheeks, too small patched jacket"
+   "look_en": "frail thin youth of eighteen, ragged straw blond hair, hollow cheeks, too small patched jacket",
+   "fa": "اسمایک",
+   "role_fa": "پسر بی‌پناه"
   },
   {
    "name": "Squeers",
-   "look_en": "stout coarse schoolmaster of fifty, one eye blind, greasy flat hair, rumpled black suit"
+   "look_en": "stout coarse schoolmaster of fifty, one eye blind, greasy flat hair, rumpled black suit",
+   "fa": "اسکوئرز",
+   "role_fa": "مدیر بی‌رحم مدرسه"
   },
   {
    "name": "Madeline",
-   "look_en": "graceful young woman of nineteen, glossy black hair parted in middle, gray mourning style dress"
+   "look_en": "graceful young woman of nineteen, glossy black hair parted in middle, gray mourning style dress",
+   "fa": "مادلین",
+   "role_fa": "دختر فداکار"
   }
  ],
  "paras": [

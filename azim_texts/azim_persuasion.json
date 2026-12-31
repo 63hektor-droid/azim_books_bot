@@ -5,19 +5,27 @@
  "characters": [
   {
    "name": "Anne",
-   "look_en": "slender woman of twenty seven, soft dark eyes, pale gentle face, brown hair parted and pinned, simple lavender regency gown"
+   "look_en": "slender woman of twenty seven, soft dark eyes, pale gentle face, brown hair parted and pinned, simple lavender regency gown",
+   "fa": "آن",
+   "role_fa": "دختر دوم خانواده"
   },
   {
    "name": "Wentworth",
-   "look_en": "handsome naval captain of thirty one, weathered tanned face, bright hazel eyes, dark hair, navy blue naval coat"
+   "look_en": "handsome naval captain of thirty one, weathered tanned face, bright hazel eyes, dark hair, navy blue naval coat",
+   "fa": "ونتورث",
+   "role_fa": "افسر نیروی دریایی"
   },
   {
    "name": "Walter",
-   "look_en": "vain baronet of fifty four, carefully curled gray hair, smooth face, rich plum coat and white cravat"
+   "look_en": "vain baronet of fifty four, carefully curled gray hair, smooth face, rich plum coat and white cravat",
+   "fa": "والتر",
+   "role_fa": "پدر خودپسند آن"
   },
   {
    "name": "Louisa",
-   "look_en": "lively girl of nineteen, rosy cheeks, auburn curls, yellow gown"
+   "look_en": "lively girl of nineteen, rosy cheeks, auburn curls, yellow gown",
+   "fa": "لوئیزا",
+   "role_fa": "دختر پرنشاط"
   }
  ],
  "paras": [

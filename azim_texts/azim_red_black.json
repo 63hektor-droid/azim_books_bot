@@ -4,19 +4,27 @@
  "characters": [
   {
    "name": "Julien",
-   "look_en": "slender handsome young man of nineteen, pale skin, large dark burning eyes, dark curly hair, delicate features, plain black coat"
+   "look_en": "slender handsome young man of nineteen, pale skin, large dark burning eyes, dark curly hair, delicate features, plain black coat",
+   "fa": "ژولین",
+   "role_fa": "جوان جاه‌طلب"
   },
   {
    "name": "Renal",
-   "look_en": "gentle beautiful woman of thirty, soft fair skin, warm hazel eyes, chestnut hair, modest light muslin dress"
+   "look_en": "gentle beautiful woman of thirty, soft fair skin, warm hazel eyes, chestnut hair, modest light muslin dress",
+   "fa": "رنال",
+   "role_fa": "همسر شهردار"
   },
   {
    "name": "Mathilde",
-   "look_en": "proud young woman of nineteen, golden hair, bright blue haughty eyes, tall, elegant black velvet gown"
+   "look_en": "proud young woman of nineteen, golden hair, bright blue haughty eyes, tall, elegant black velvet gown",
+   "fa": "ماتیلد",
+   "role_fa": "دختر اشراف‌زاده"
   },
   {
    "name": "Marquis",
-   "look_en": "dignified aristocrat of fifty five, thin powdered hair, sharp intelligent eyes, dark formal coat with a ribbon"
+   "look_en": "dignified aristocrat of fifty five, thin powdered hair, sharp intelligent eyes, dark formal coat with a ribbon",
+   "fa": "مارکی",
+   "role_fa": "پدر ماتیلد"
   }
  ],
  "paras": [
