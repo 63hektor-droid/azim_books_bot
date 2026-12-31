@@ -1,0 +1,1469 @@
+{
+ "book": {
+  "title_en": "Candide",
+  "title_fa": "کاندید",
+  "author_en": "Voltaire",
+  "author_fa": "ولتر",
+  "wikipedia_title_en": "Candide",
+  "wikipedia_title_fa": "",
+  "book_type": "novel"
+ },
+ "src": {
+  "text": "the old teacher lectures with raised finger while the young man listens and glances at the baron's daughter\nthe young man walks alone and hungry, then two soldiers in uniform invite him to join them\nthe young man recognizes his old teacher, now ragged and sick, and listens in shock\nthe two travelers cling to each other as the city shakes and walls fall\na veiled woman lifts her veil and the wounded young man stares in amazement\nthe young couple and an old woman ride away quickly in the dark\nthe young man and his servant in a disguise ride away from a wooden camp through dense green forest\ntwo travelers lead red llama-like sheep loaded with gems past bright houses\nthe sad young man talks with a gloomy older man by the rail\nthe servant in poor clothes leans close and whispers news to the young man\nthe young man hands jewels to a captain while chained rowers look up\na tired woman with weathered face stops her washing as the young man takes her hand\nan old farmer offers fruit to the travelers beside his garden\nthe young man digs the soil with a spade while the teacher talks and the woman carries bread\nan open old book and a spade beside a garden\nyoung green plants growing in turned soil at sunrise",
+  "text_write": "the old teacher lectures with raised finger while the young man listens and glances at the baron's daughter\nthe young man walks alone and hungry, then two soldiers in uniform invite him to join them\nthe young man recognizes his old teacher, now ragged and sick, and listens in shock\nthe two travelers cling to each other as the city shakes and walls fall\na veiled woman lifts her veil and the wounded young man stares in amazement\nthe young couple and an old woman ride away quickly in the dark\nthe young man and his servant in a disguise ride away from a wooden camp through dense green forest\ntwo travelers lead red llama-like sheep loaded with gems past bright houses\nthe sad young man talks with a gloomy older man by the rail\nthe servant in poor clothes leans close and whispers news to the young man\nthe young man hands jewels to a captain while chained rowers look up\na tired woman with weathered face stops her washing as the young man takes her hand\nan old farmer offers fruit to the travelers beside his garden\nthe young man digs the soil with a spade while the teacher talks and the woman carries bread\nan open old book and a spade beside a garden\nyoung green plants growing in turned soil at sunrise",
+  "en_words": 226,
+  "title": "Candide",
+  "url": "https://en.wikipedia.org/wiki/Candide",
+  "credit": "",
+  "extra_urls": [],
+  "gutenberg": false,
+  "quotes": [],
+  "angle": ""
+ },
+ "script": {
+  "scenes": [
+   {
+    "part": "open",
+    "narration_fa": "می‌خواهیم به چرایی این سوال برسیم که: جوانی ساده‌دل از خانه‌ای امن به دلِ جنگ و زلزله و فریب رانده می‌شود. اگر کسی به تو یاد داده باشد که همه‌چیز در این دنیا به بهترین شکل است، وقتی پشت سر هم بلا بر سرت می‌آید، چه می‌کنی؟ در این ویدیو، رمان «کاندید»، با نام اصلی Candide، نوشتهٔ Voltaire، را مرور می‌کنیم.",
+    "spoken_fa": "می‌خواهیم به چرایی این سوال برسیم که: جوانی ساده‌دل از خانه‌ای امن به دلِ جنگ و زلزله و فریب رانده می‌شود. اگر کسی به تو یاد داده باشد که همه‌چیز در این دنیا به بهترین شکل است، وقتی پشت سر هم بلا بر سرت می‌آید، چه می‌کنی؟ در این ویدیو، رمان «کاندید»، با نام اصلی Candide، نوشتهٔ Voltaire، را مرور می‌کنیم.",
+    "characters_present": [],
+    "setting_en": "",
+    "action_en": "",
+    "mood_en": "",
+    "source_en": "",
+    "beats": [
+     "می‌خواهیم به چرایی این سوال برسیم که: جوانی ساده‌دل از خانه‌ای امن به دلِ جنگ و زلزله و فریب رانده می‌شود. اگر کسی به تو یاد داده باشد که همه‌چیز در این دنیا به بهترین شکل است، وقتی پشت سر هم بلا بر سرت می‌آید، چه می‌کنی؟ در این ویدیو، رمان «کاندید»، با نام اصلی Candide، نوشتهٔ Voltaire، را مرور می‌کنیم."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. Inside the Baron's castle hall, Candide turns the thin paper pages of a small leather-bound book while resting in a carved oak armchair. In the foreground, an ornate wooden side table holds a flickering brass oil lamp, a dark inkwell, and an unrolled parchment map. The middle ground features tall leaded-glass windows, rich heraldic tapestries hanging on plaster walls, and a heavy carved wooden lectern stained with black ink. The background shows manicured courtyard gardens through high glass panes under pale morning daylight. Cool blue and golden lighting highlights his innocent face and plain blue coat. No other person anywhere in the picture.",
+      "event_en": "Candide sits thoughtfully inside a grand castle hall holding a small leather book.",
+      "location": "westphalian_barons_castle",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "leather book",
+       "carved lectern",
+       "heraldic tapestries"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: reflective eyes, slight downturn of lips, calm inquiring expression",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "sitting thoughtfully in an oak chair and holding a leather-bound book in his hands"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Candide جوانی ساده‌دل بود که در قصر یک بارون در وستفالی بزرگ می‌شد. معلم قصر، فیلسوفی به نام Pangloss، هر روز به او می‌گفت که ما در بهترینِ دنیاهای ممکن زندگی می‌کنیم و هر اتفاقی به خیرِ ماست. Candide این حرف را بی‌چون‌وچرا باور داشت. او دلباختهٔ Cunegonde، دختر زیبای بارون، هم بود. قصر برایش تمامِ دنیا بود. بارون را بزرگ‌ترین اربابِ روی زمین می‌دانست و خیال می‌کرد بیرون از آن دیوارها هم همه‌چیز همین‌قدر مرتب است.",
+    "setting_en": "a bright hall of a German castle in the morning",
+    "action_en": "the old teacher lectures with raised finger while the young man listens and glances at the baron's daughter",
+    "mood_en": "innocent, warm",
+    "source_en": "the old teacher lectures with raised finger while the young man listens and glances at the baron's daughter",
+    "characters_present": [
+     "Candide",
+     "Pangloss",
+     "Cunegonde"
+    ],
+    "spoken_fa": "Candide جوانی ساده‌دل بود که در قصر یک بارون در وستفالی بزرگ می‌شد. معلم قصر، فیلسوفی به نام Pangloss، هر روز به او می‌گفت که ما در بهترینِ دنیاهای ممکن زندگی می‌کنیم و هر اتفاقی به خیرِ ماست. Candide این حرف را بی‌چون‌وچرا باور داشت. او دلباختهٔ Cunegonde، دختر زیبای بارون، هم بود. قصر برایش تمامِ دنیا بود. بارون را بزرگ‌ترین اربابِ روی زمین می‌دانست و خیال می‌کرد بیرون از آن دیوارها هم همه‌چیز همین‌قدر مرتب است.",
+    "beats": [
+     "Candide جوانی ساده‌دل بود که در قصر یک بارون در وستفالی بزرگ می‌شد. معلم قصر، فیلسوفی به نام Pangloss، هر روز به او می‌گفت که ما در بهترینِ دنیاهای ممکن زندگی می‌کنیم و هر اتفاقی به خیرِ ماست. Candide این حرف را بی‌چون‌وچرا باور داشت.",
+     "او دلباختهٔ Cunegonde، دختر زیبای بارون، هم بود. قصر برایش تمامِ دنیا بود. بارون را بزرگ‌ترین اربابِ روی زمین می‌دانست و خیال می‌کرد بیرون از آن دیوارها هم همه‌چیز همین‌قدر مرتب است."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Pangloss stands beside a carved oak lectern with his right arm raised toward the ceiling, lecturing enthusiastically, while Candide sits at a nearby wooden table turning his head to listen with wide innocent eyes. In the foreground, open leather-bound folios, a goose-feather quill, and a polished brass candlestick rest on dark oak wood. The middle ground showcases plush carved armchairs, plaster walls hung with faded heraldic tapestries, and a tall stone fireplace. Through high leaded-glass windows in the background, cool daylight illuminates dark forested German hills. Sunlight streams in softly, catching drifting dust motes. No other person anywhere in the picture.",
+      "event_en": "Pangloss lectures with an uplifted finger while Candide listens attentively.",
+      "location": "westphalian_barons_castle",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "raised finger",
+       "carved lectern",
+       "open folios"
+      ],
+      "people_en": "exactly 2 people: Candide and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide trusting eyes, open eager lips; Pangloss: confident smile, raised eyebrows, animated bright eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "sitting at a wooden table, listening eagerly with hands folded",
+       "Pangloss": "standing by a lectern with right forefinger raised, lecturing enthusiastically"
+      }
+     },
+     {
+      "visual_en": "Eye-level shot through a doorway or window. Candide leans near a heavy velvet curtain, turning his body to gaze affectionately toward Cunegonde as she steps gracefully through an ornate carved wooden doorway. In the foreground, an iron candlestick with a lit candle sits on a small marble pedestal beside framed miniature paintings. The middle ground displays dark oak floorboards, leaded-glass windows, and formal carved chairs upholstered in patterned fabric. In the background, green courtyard gardens are visible under cloudy daylight. Soft ambient indoor light casts warm golden highlights across the scene. Exactly 2 people: Candide and Cunegonde, no other person anywhere in the picture.",
+      "event_en": "Candide glances tenderly at Cunegonde near an ornate castle doorway.",
+      "location": "westphalian_barons_castle",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "1 young woman",
+       "velvet curtain",
+       "carved doorway"
+      ],
+      "people_en": "exactly 2 people: Candide and Cunegonde, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: soft tender smile, longing gaze; Cunegonde: blushing cheeks, faint shy smile, warm eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "peering near a curtain, looking affectionately toward Cunegonde",
+       "Cunegonde": "stepping gracefully through a doorway, looking back with a gentle glance"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "یک روز بارون دید که Candide و دخترش پشت یک پرده همدیگر را بوسیده‌اند. برای همین با لگد او را از قصر بیرون انداخت. Candide گرسنه و بی‌پول در سرما آواره شد تا دو سرباز بلغار با مهربانیِ دروغین او را به ارتش خودشان بردند. آنجا زیر مشق و تنبیهِ سخت، جانش به لب رسید و پس از یک جنگِ خونین فرار کرد و به هلند رفت. این اولین بار بود که دنیا روی دیگرش را به او نشان می‌داد. در میدانِ جنگ، هزاران نفر کشته شدند و دهکده‌ها در آتش سوختند. او نه راهِ برگشتی داشت و نه می‌دانست فردا را کجا باید سر کند.",
+    "setting_en": "a snowy road outside the castle, later a military camp",
+    "action_en": "the young man walks alone and hungry, then two soldiers in uniform invite him to join them",
+    "mood_en": "cold, lonely",
+    "source_en": "the young man walks alone and hungry, then two soldiers in uniform invite him to join them",
+    "characters_present": [
+     "Candide"
+    ],
+    "spoken_fa": "یک روز بارون دید که Candide و دخترش پشت یک پرده همدیگر را بوسیده‌اند. برای همین با لگد او را از قصر بیرون انداخت. Candide گرسنه و بی‌پول در سرما آواره شد تا دو سرباز بلغار با مهربانیِ دروغین او را به ارتش خودشان بردند. آنجا زیر مشق و تنبیهِ سخت، جانش به لب رسید و پس از یک جنگِ خونین فرار کرد و به هلند رفت. این اولین بار بود که دنیا روی دیگرش را به او نشان می‌داد. در میدانِ جنگ، هزاران نفر کشته شدند و دهکده‌ها در آتش سوختند. او نه راهِ برگشتی داشت و نه می‌دانست فردا را کجا باید سر کند.",
+    "beats": [
+     "یک روز بارون دید که Candide و دخترش پشت یک پرده همدیگر را بوسیده‌اند. برای همین با لگد او را از قصر بیرون انداخت. Candide گرسنه و بی‌پول در سرما آواره شد تا دو سرباز بلغار با مهربانیِ دروغین او را به ارتش خودشان بردند.",
+     "آنجا زیر مشق و تنبیهِ سخت، جانش به لب رسید و پس از یک جنگِ خونین فرار کرد و به هلند رفت. این اولین بار بود که دنیا روی دیگرش را به او نشان می‌داد. در میدانِ جنگ، هزاران نفر کشته شدند و دهکده‌ها در آتش سوختند. او نه راهِ برگشتی داشت و نه می‌دانست فردا را کجا باید سر کند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Candide walks along a rutted, snow-dusted dirt road shivering with his arms tucked inside his coat sleeves, while two tall soldiers in blue military uniforms stand near a wooden signpost gesturing for him to approach. In the foreground, patches of cold white snow, frozen mud, and bare dark tree roots line the roadside path. The middle ground shows a rustic timber fence, leafless oak trees, and distant wooden village cottages with chimney smoke. In the background, gray overcast winter skies stretch over rolling frosted hills. Crisp pale daylight casts long dim shadows across the snow. Exactly 3 people: Candide and two Bulgarian soldiers, nobody else.",
+      "event_en": "Two uniformed soldiers beckon to Candide as he walks alone on a snowy winter road.",
+      "location": "other",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "2 soldiers in uniform",
+       "snowy road",
+       "wooden signpost"
+      ],
+      "people_en": "exactly 3 people: Candide and two Bulgarian soldiers, nobody else",
+      "others": [
+       "{'gender': 'male', 'age': '30', 'hair': 'red', 'build': 'tall muscular', 'clothes': 'navy blue Bulgarian, slim build, round face, clean-shaven with a bare smooth upper lip and chin",
+       "{'gender': 'male', 'age': '35', 'hair': 'navy blue', 'build': 'broad shoulder', 'clothes': 'red Bulgarian, stocky build, long narrow face, a neat mustache"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: pale tense face, shivering lower lip, worried downturned eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "walking shivering along a snowy path with wrapped arms"
+      }
+     },
+     {
+      "visual_en": "Over-the-shoulder medium-wide shot. Candide runs hurriedly along a muddy country road, turning his head back over his shoulder toward smoke billowing from burning thatched roofs in the distance. In the foreground, a broken wooden wagon wheel, discarded muskets, and trampled mud cover the rutted path. The middle ground features charred timber fences, ruined stone cottage walls, and distant bare oak trees shrouded in thick dark haze. In the background, heavy storm clouds and distant orange fires glow against a dark gray sky. Dim smoky twilight creates a grim dramatic atmosphere across the countryside. Exactly 1 person: Candide, no other person anywhere in the picture.",
+      "event_en": "Candide flees down a muddy road as smoke rises over a ruined burning village.",
+      "location": "other",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "muddy road",
+       "burning village smoke",
+       "broken wagon wheel"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide fearful eyes, breathless open mouth, anxious furrowed brow",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "running hurriedly along a muddy path, turning head back in distress"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در هلند، مردی نیکوکار به نام ژاک به او پناه داد. همان‌جا Candide به گدایی بیمار و ژنده‌پوش برخورد و با حیرت فهمید که او همان معلمش Pangloss است. Pangloss خبر داد که سربازان بلغار قصر بارون را ویران کرده‌اند و خانوادهٔ او، حتی Cunegonde، کشته شده‌اند. با این همه، Pangloss هنوز اصرار داشت که همه‌چیز به بهترین شکل است. شنیدنِ این خبر Candide را از پا انداخت. ژاک هزینهٔ درمانِ معلم را داد و Pangloss کم‌کم سلامتش را به دست آورد، هرچند یک چشم و یک گوشش را از دست داد. با این همه، آموزگارِ رنجور هنوز می‌گفت همهٔ این‌ها دلیلی نیک دارد.",
+    "setting_en": "a canal side street in a Dutch town",
+    "action_en": "the young man recognizes his old teacher, now ragged and sick, and listens in shock",
+    "mood_en": "grief",
+    "source_en": "the young man recognizes his old teacher, now ragged and sick, and listens in shock",
+    "characters_present": [
+     "Candide",
+     "Pangloss"
+    ],
+    "spoken_fa": "در هلند، مردی نیکوکار به نام ژاک به او پناه داد. همان‌جا Candide به گدایی بیمار و ژنده‌پوش برخورد و با حیرت فهمید که او همان معلمش Pangloss است. Pangloss خبر داد که سربازان بلغار قصر بارون را ویران کرده‌اند و خانوادهٔ او، حتی Cunegonde، کشته شده‌اند. با این همه، Pangloss هنوز اصرار داشت که همه‌چیز به بهترین شکل است. شنیدنِ این خبر Candide را از پا انداخت. ژاک هزینهٔ درمانِ معلم را داد و Pangloss کم‌کم سلامتش را به دست آورد، هرچند یک چشم و یک گوشش را از دست داد. با این همه، آموزگارِ رنجور هنوز می‌گفت همهٔ این‌ها دلیلی نیک دارد.",
+    "beats": [
+     "در هلند، مردی نیکوکار به نام ژاک به او پناه داد. همان‌جا Candide به گدایی بیمار و ژنده‌پوش برخورد و با حیرت فهمید که او همان معلمش Pangloss است. Pangloss خبر داد که سربازان بلغار قصر بارون را ویران کرده‌اند و خانوادهٔ او،",
+     "حتی Cunegonde، کشته شده‌اند. با این همه،",
+     "Pangloss هنوز اصرار داشت که همه‌چیز به بهترین شکل است. شنیدنِ این خبر Candide را از پا انداخت. ژاک هزینهٔ درمانِ معلم را داد و Pangloss کم‌کم سلامتش را به دست آورد، هرچند یک چشم و یک گوشش را از دست داد. با این همه، آموزگارِ رنجور هنوز می‌گفت همهٔ این‌ها دلیلی نیک دارد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the head to the hips with the people large in the frame and the place behind them. Candide staggers back in utter shock with his arms held low, while Pangloss stands shivering in tattered, filthy rags, his face drawn, pale, and disfigured. In the foreground, cobblestones wet from rain reflect gray light, beside a wooden tub and a discarded straw basket. The middle ground shows brick Dutch merchant houses with gabled roofs, a stone bridge arching over a calm canal, and tied wooden barges. In the background, misty overcast skies overhang the quiet town channel. Cool gray daylight casts crisp reflections on the wet cobblestones. Pangloss leans weakly on a wooden crutch. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Candide recoils in shock as he recognizes his sick, ragged teacher Pangloss begging.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "ragged clothes",
+       "Dutch canal street",
+       "gabled brick houses"
+      ],
+      "people_en": "exactly 2 people: Candide and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide shocked eyes, raised eyebrows, trembling parted lips; Pangloss: hollow pale cheeks, weary trembling eyes, painful grimace",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Candide",
+       "action": "recognizes and reaches out to",
+       "receiver": "Pangloss",
+       "object": "ragged cloak",
+       "place": "Dutch canal street",
+       "result": "Pangloss leans weakly while Candide stares in utter shock"
+      },
+      "roles": {
+       "Candide": "staggering back in disbelief, staring with a shocked face at Pangloss",
+       "Pangloss": "leaning weakly on a wooden crutch, wearing filthy torn rags"
+      }
+     },
+     {
+      "visual_en": "Side-view medium-wide shot. Candide sits on a stone bench by the canal with his head lowered in intense sorrow, while Pangloss stands beside him extending one frail arm in explanation. In the foreground, damp reddish cobblestones, a fallen yellow autumn leaf, and a small rainwater puddle lie on the ground. The middle ground features steep gabled brick buildings, dark wooden window shutters, and a wooden mooring post by the water's edge. In the background, foggy gray daylight illuminates the quiet Dutch street. Pale cool light diffuses softly through autumn mist. Exactly 2 people: Candide and Pangloss, no other person anywhere in the picture.",
+      "event_en": "Candide buries his face in his hands in deep grief as Pangloss speaks.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Pangloss",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "stone bench",
+       "Dutch brick building",
+       "damp cobblestones"
+      ],
+      "people_en": "exactly 2 people: Candide and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: tearful face hidden in hands, mouth drawn tight in sorrow; Pangloss: solemn downturned mouth, sad hollow eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "sitting on a bench with head bowed low in intense grief",
+       "Pangloss": "standing frail beside him, gesturing solemnly with one thin arm"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Pangloss, with a clean linen bandage covering one eye and ear, sits in a wooden armchair raising one forefinger cheerfully, while Candide stands beside him with a troubled expression and hands in his coat pockets. In the foreground, glass apothecary bottles, a ceramic mortar and pestle, and rolled linen bandages sit on a dark wooden table. The middle ground shows a blue-tiled Dutch fireplace, framed maps on plaster walls, and a small curtained window. In the background, soft morning sunlight streams through small leaded glass panes. Warm ambient indoor light creates a quiet atmosphere. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Pangloss gestures with a bandaged eye while Candide listens solemnly inside a room.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "eye bandage",
+       "apothecary bottles",
+       "tiled fireplace"
+      ],
+      "people_en": "exactly 2 people: Candide and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: skeptical furrowed brow, tight quiet lips; Pangloss: persistent hopeful smile, bright energetic eye",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "standing solemnly beside the armchair with arms resting at his sides",
+       "Pangloss": "sitting in an armchair with eye bandage, raising one finger cheerfully"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "سپس آن‌ها با ژاک راهیِ لیسبون شدند. نزدیک بندر، توفان کشتی را شکست و ژاک که داشت به ملوانی کمک می‌کرد، غرق شد. همین که Candide و Pangloss پا به شهر گذاشتند، زلزله‌ای هولناک لیسبون را ویران کرد و هزاران نفر جان دادند. کنارِ ویرانه‌ها، Pangloss برای مردمِ وحشت‌زده سخنرانی کرد که این فاجعه هم لازم و درست بوده است. همین حرف‌ها گوشِ مأمورانِ خطرناکی را تیز کرد.",
+    "setting_en": "Lisbon harbor, buildings collapsing, dust and smoke",
+    "action_en": "the two travelers cling to each other as the city shakes and walls fall",
+    "mood_en": "terror",
+    "source_en": "the two travelers cling to each other as the city shakes and walls fall",
+    "characters_present": [
+     "Candide",
+     "Pangloss"
+    ],
+    "spoken_fa": "سپس آن‌ها با ژاک راهیِ لیسبون شدند. نزدیک بندر، توفان کشتی را شکست و ژاک که داشت به ملوانی کمک می‌کرد، غرق شد. همین که Candide و Pangloss پا به شهر گذاشتند، زلزله‌ای هولناک لیسبون را ویران کرد و هزاران نفر جان دادند. کنارِ ویرانه‌ها، Pangloss برای مردمِ وحشت‌زده سخنرانی کرد که این فاجعه هم لازم و درست بوده است. همین حرف‌ها گوشِ مأمورانِ خطرناکی را تیز کرد.",
+    "beats": [
+     "سپس آن‌ها با ژاک راهیِ لیسبون شدند. نزدیک بندر، توفان کشتی را شکست و ژاک که داشت به ملوانی کمک می‌کرد، غرق شد. همین که Candide و Pangloss پا به شهر گذاشتند، زلزله‌ای هولناک لیسبون را ویران کرد و هزاران نفر جان دادند.",
+     "کنارِ ویرانه‌ها، Pangloss برای مردمِ وحشت‌زده سخنرانی کرد که این فاجعه هم لازم و درست بوده است. همین حرف‌ها گوشِ مأمورانِ خطرناکی را تیز کرد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Candide and Pangloss crouch together on buckled cobblestones in sheer horror as massive limestone blocks crumble from falling building facades. In the foreground, shattered roof tiles, fallen street lanterns, splintered wooden beams, and deep fissures split the stone ground. The middle ground reveals collapsing arched limestone walls, buckled plaza cobbles, and smoke rising from ruined doorways. In the background, a hazy orange sun is blotted out by massive dust clouds and distant harbor fires. Choked dust, flying debris, and dramatic fiery orange light fill the chaotic square. Candide covers his head with his coat sleeves while Pangloss reaches one arm toward the sky. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Candide and Pangloss cling to each other as stone walls collapse around them.",
+      "location": "lisbon_earthquake_ruins",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "falling masonry",
+       "cracked cobbles",
+       "dust clouds"
+      ],
+      "people_en": "exactly 2 people: Candide and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: terrified wide eyes, screaming open mouth; Pangloss: panicked wide eyes, shocked tense jaw",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Candide and Pangloss",
+       "action": "cling to each other in terror",
+       "receiver": "the falling masonry",
+       "object": "rubble and dust",
+       "place": "Lisbon Ruined Plaza",
+       "result": "walls collapse and ground cracks in open dust"
+      },
+      "roles": {
+       "Candide": "crouching on knees, covering his head with his coat sleeves in terror",
+       "Pangloss": "crouching beside Candide, reaching one arm upward toward falling debris"
+      }
+     },
+     {
+      "visual_en": "Eye-level shot through a doorway or window. Pangloss stands on a mound of stone rubble, raising one arm to explain his optimistic philosophy, while Candide watches nervously beside him and a tall Inquisition officer in a dark velvet cloak listens grimly nearby. In the foreground, cracked masonry fragments, a soot-stained archway piece, and scattered stone dust lay on the ground. The middle ground features shattered stone pillars, open skies choked with drifting gray smoke, and broken wooden doors off iron hinges. In the background, dusty sunlight cuts through haze over ruined Lisbon streets. Harsh sunlight and heavy atmospheric dust create a tense mood. Exactly 3 people: Pangloss, Candide, and an Inquisition officer, nobody else.",
+      "event_en": "Pangloss preaches calmly amidst stone ruins while a dark-cloaked officer watches intently.",
+      "location": "lisbon_earthquake_ruins",
+      "characters_present": [
+       "Pangloss",
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 main men",
+       "1 dark-cloaked officer",
+       "rubble mound",
+       "ruined stone arch"
+      ],
+      "people_en": "exactly 3 people: Pangloss, Candide, and an Inquisition officer, nobody else",
+      "others": [
+       "{'gender': 'male', 'age': '45', 'hair': 'dark red', 'build': 'tall slender', 'clothes': 'long, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: worried darting eyes, tense pressed lips; Pangloss: serene smiling face, confident open eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "standing anxiously near Pangloss with arms at his sides",
+       "Pangloss": "standing on stone rubble, raising one arm in lecture posture"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "دادگاهِ تفتیشِ عقاید برای آن‌که زلزلهٔ دیگری نیاید، تصمیم گرفت چند نفر را مجازات کند. Pangloss را به خاطر حرف‌هایش به دار آویختند و Candide را هم شلاق زدند. وقتی Candide نیمه‌جان مانده بود، پیرزنی او را با خود برد و مداوایش کرد. بعد او را پیش زنی نقاب‌دار برد که کسی نبود جز Cunegonde، زنده و سالم. Candide مبهوت مانده بود و نمی‌دانست بخندد، گریه کند یا چشمانش را باور نکند.",
+    "setting_en": "a quiet candlelit room in a house in Lisbon",
+    "action_en": "a veiled woman lifts her veil and the wounded young man stares in amazement",
+    "mood_en": "wonder, relief",
+    "source_en": "a veiled woman lifts her veil and the wounded young man stares in amazement",
+    "characters_present": [
+     "Candide",
+     "Cunegonde"
+    ],
+    "spoken_fa": "دادگاهِ تفتیشِ عقاید برای آن‌که زلزلهٔ دیگری نیاید، تصمیم گرفت چند نفر را مجازات کند. Pangloss را به خاطر حرف‌هایش به دار آویختند و Candide را هم شلاق زدند. وقتی Candide نیمه‌جان مانده بود، پیرزنی او را با خود برد و مداوایش کرد. بعد او را پیش زنی نقاب‌دار برد که کسی نبود جز Cunegonde، زنده و سالم. Candide مبهوت مانده بود و نمی‌دانست بخندد، گریه کند یا چشمانش را باور نکند.",
+    "beats": [
+     "دادگاهِ تفتیشِ عقاید برای آن‌که زلزلهٔ دیگری نیاید، تصمیم گرفت چند نفر را مجازات کند. Pangloss را به خاطر حرف‌هایش به دار آویختند و Candide را هم شلاق زدند. وقتی Candide نیمه‌جان مانده بود، پیرزنی او را با خود برد و مداوایش کرد.",
+     "بعد او را پیش زنی نقاب‌دار برد که کسی نبود جز Cunegonde، زنده و سالم. Candide مبهوت مانده بود و نمی‌دانست بخندد، گریه کند یا چشمانش را باور نکند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Candide sits weak and weary on a simple wooden bed, his shirt loose and back showing red whip marks, while an old woman with a gentle face tends his wounds with a damp cloth. In the foreground, a ceramic bowl of water, a glass bottle of herbal salve, and folded clean linen sit on a small wooden stool. The middle ground shows plain whitewashed walls, a wooden bedside cabinet, and a lit candle casting warm orange light. In the background, a small arched window shows dark evening skies outside. Soft candlelight illuminates their faces warmly. Exactly 2 people: Candide and the old woman, nobody else.",
+      "event_en": "An old woman gently applies ointment to the bruised back of injured Candide.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "1 old woman",
+       "salve jar",
+       "wooden bed"
+      ],
+      "people_en": "exactly 2 people: Candide and an old woman, nobody else",
+      "others": [
+       "{'gender': 'female', 'age': '65', 'hair': 'black hair under red bonnet', 'build': 'short, slim build, round face"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: wincing tight eyes, pained downturned mouth, pale weary face",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "sitting weak on a bed, leaning forward with a painful expression"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the head to the hips with the people large in the frame and the place behind them. Cunegonde raises her delicate black lace veil with one hand, revealing her radiant face and green eyes, while Candide staggers back slightly in profound awe and joy. In the foreground, a polished mahogany table holds a silver candlestick with flickering flames, a velvet jewelry box, and a porcelain teacup. The middle ground displays rich silk wall hangings, a tall gilded mirror reflecting soft candlelight, and a carved armchair. In the background, dark wooden paneling and draped windows create a cozy interior. Warm golden candlelight bathes both figures. Candide's mouth is open in wonder as Cunegonde smiles warmly. Exactly 2 people: Candide and Cunegonde, nobody else.",
+      "event_en": "Cunegonde lifts her dark veil to reveal her face to a shocked, joyful Candide.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "1 young woman",
+       "black veil",
+       "silver candlestick"
+      ],
+      "people_en": "exactly 2 people: Candide and Cunegonde, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide tearful eyes, open amazed mouth, trembling smile; Cunegonde: tender smiling lips, bright shining green eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Cunegonde",
+       "action": "lifts her dark veil before",
+       "receiver": "Candide",
+       "object": "black veil",
+       "place": "Lisbon elegant candlelit room",
+       "result": "Candide staggers back staring in total amazement"
+      },
+      "roles": {
+       "Candide": "staggering back slightly with a surprised face in utter amazement",
+       "Cunegonde": "lifting veil away from her face with one hand"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Cunegonde تعریف کرد که زخمی شده اما زنده مانده و حالا دو مردِ قدرتمند، یکی تاجری ثروتمند و دیگری رئیسِ دادگاهِ تفتیش، او را در اسارتِ خود نگه داشته‌اند. وقتی آن دو مرد سر رسیدند، Candide از ترسِ جان هر دو را کشت. برای همین او، Cunegonde و پیرزن شبانه گریختند و با کشتی به آمریکای جنوبی رفتند. پیرزن هم سرگذشتِ تلخِ خودش را گفت تا نشان دهد هیچ‌کس بی‌رنج نیست.",
+    "setting_en": "night, a Lisbon stable yard with horses",
+    "action_en": "the young couple and an old woman ride away quickly in the dark",
+    "mood_en": "urgent",
+    "source_en": "the young couple and an old woman ride away quickly in the dark",
+    "characters_present": [
+     "Candide",
+     "Cunegonde"
+    ],
+    "spoken_fa": "Cunegonde تعریف کرد که زخمی شده اما زنده مانده و حالا دو مردِ قدرتمند، یکی تاجری ثروتمند و دیگری رئیسِ دادگاهِ تفتیش، او را در اسارتِ خود نگه داشته‌اند. وقتی آن دو مرد سر رسیدند، Candide از ترسِ جان هر دو را کشت. برای همین او، Cunegonde و پیرزن شبانه گریختند و با کشتی به آمریکای جنوبی رفتند. پیرزن هم سرگذشتِ تلخِ خودش را گفت تا نشان دهد هیچ‌کس بی‌رنج نیست.",
+    "beats": [
+     "Cunegonde تعریف کرد که زخمی شده اما زنده مانده و حالا دو مردِ قدرتمند، یکی تاجری ثروتمند و دیگری رئیسِ دادگاهِ تفتیش، او را در اسارتِ خود نگه داشته‌اند. وقتی آن دو مرد سر رسیدند، Candide از ترسِ جان هر دو را کشت. برای همین او، Cunegonde و پیرزن شبانه گریختند و با کشتی به آمریکای جنوبی رفتند. پیرزن هم سرگذشتِ تلخِ خودش را گفت تا نشان دهد هیچ‌کس بی‌رنج نیست."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. Candide and Cunegonde ride side-by-side on two dark brown horses out of a stone stable yard under cover of darkness, followed closely by the old woman on a third horse. In the foreground, cobblestones glistening under moonlight, leather saddlebags, and a lantern glowing on a wooden post frame the scene. The middle ground features timber barn doors, stone archways, and dark brick walls of the town enclosure. In the background, a deep navy night sky filled with faint stars and a crescent moon hangs overhead. Cool blue moonlight and warm lantern light create high contrast shadows. Exactly 3 people: Candide, Cunegonde, and the old woman, nobody else.",
+      "event_en": "Candide, Cunegonde, and an old woman ride horses hastily through a dark night yard.",
+      "location": "other",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "1 young man",
+       "1 young woman",
+       "1 old woman",
+       "3 horses"
+      ],
+      "people_en": "exactly 3 people: Candide, Cunegonde, and the old woman, nobody else",
+      "others": [
+       "{'gender': 'female', 'age': '65', 'hair': 'black hair under bonnet', 'build': 'short bent', slim build, round face"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: tense alert eyes, tight determined jaw; Cunegonde: anxious wide eyes, fearful pressed lips",
+      "gentle_en": "",
+      "creatures_en": [
+       "three dark brown horses with leather saddles and bridles, standing in the stable yard ready to ride"
+      ],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "riding horse forward, turning head back toward the stable",
+       "Cunegonde": "riding beside Candide, gripping leather reins in haste"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در بوینوس‌آیرس، فرماندار شهر عاشق Cunegonde شد و مأموران هم دنبالِ قاتلِ آن دو مرد بودند. Candide ناچار Cunegonde را همان‌جا گذاشت و با خدمتکارِ وفادارش Cacambo فرار کرد. آن‌ها به اردوگاهی رسیدند که فرمانده‌اش برادرِ Cunegonde بود و همه خیال می‌کردند مرده است. اما وقتی Candide گفت می‌خواهد با خواهرش ازدواج کند، دعوا بالا گرفت و Candide او را با شمشیر زخمی کرد و دوباره گریخت. دنیا انگار هر بار که راهی باز می‌شد، در دیگری را به رویش می‌بست.",
+    "setting_en": "a jungle camp in South America",
+    "action_en": "the young man and his servant in a disguise ride away from a wooden camp through dense green forest",
+    "mood_en": "tense",
+    "source_en": "the young man and his servant in a disguise ride away from a wooden camp through dense green forest",
+    "characters_present": [
+     "Candide",
+     "Cacambo"
+    ],
+    "spoken_fa": "در بوینوس‌آیرس، فرماندار شهر عاشق Cunegonde شد و مأموران هم دنبالِ قاتلِ آن دو مرد بودند. Candide ناچار Cunegonde را همان‌جا گذاشت و با خدمتکارِ وفادارش Cacambo فرار کرد. آن‌ها به اردوگاهی رسیدند که فرمانده‌اش برادرِ Cunegonde بود و همه خیال می‌کردند مرده است. اما وقتی Candide گفت می‌خواهد با خواهرش ازدواج کند، دعوا بالا گرفت و Candide او را با شمشیر زخمی کرد و دوباره گریخت. دنیا انگار هر بار که راهی باز می‌شد، در دیگری را به رویش می‌بست.",
+    "beats": [
+     "در بوینوس‌آیرس، فرماندار شهر عاشق Cunegonde شد و مأموران هم دنبالِ قاتلِ آن دو مرد بودند. Candide ناچار Cunegonde را همان‌جا گذاشت و با خدمتکارِ وفادارش Cacambo فرار کرد.",
+     "آن‌ها به اردوگاهی رسیدند که فرمانده‌اش برادرِ Cunegonde بود و همه خیال می‌کردند مرده است.",
+     "اما وقتی Candide گفت می‌خواهد با خواهرش ازدواج کند، دعوا بالا گرفت و Candide او را با شمشیر زخمی کرد و دوباره گریخت. دنیا انگار هر بار که راهی باز می‌شد، در دیگری را به رویش می‌بست."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Over-the-shoulder medium-wide shot. Candide walks briskly along a narrow muddy jungle trail, turning his head back anxiously, while Cacambo leads the way carrying travel packs over his shoulder. In the foreground, broad tropical fern leaves, damp mossy rocks, and tangled tree roots crowd the dirt path. The middle ground showcases tall rainforest trees with hanging lianas, thick bamboo stalks, and lush green foliage. In the background, humid green jungle mist and morning sunlight filtering through the dense high canopy illuminate the humid air. Golden-green sunbeams cut through tree branches. Exactly 2 people: Candide and Cacambo, no other person anywhere in the picture.",
+      "event_en": "Candide and Cacambo walk hurriedly through dense green jungle trail.",
+      "location": "paraguayan_jesuit_forest",
+      "characters_present": [
+       "Candide",
+       "Cacambo",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "jungle trail",
+       "broad fern leaves",
+       "travel packs"
+      ],
+      "people_en": "exactly 2 people: Candide and Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: sad mournful eyes, downturned sorrowful mouth; Cacambo: vigilant sharp eyes, focused set mouth",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "walking hurriedly along path, looking back sorrowfully over shoulder",
+       "Cacambo": "leading the way forward with travel packs over shoulder"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. The young Jesuit commander steps forward with surprise, gesturing toward Candide, who greets him with open arms while Cacambo stands attentively beside Candide. In the foreground, stacked wooden barrels, leather saddles, and stacked muskets sit on muddy ground. The middle ground shows rough pine log palisade walls, canvas military tents, and flickering wall torches. In the background, dense tropical green foliage and distant mountain mist wrap around the timber camp perimeter. Warm torchlight and morning sun glints on metal equipment. Exactly 3 people: Candide, Cacambo, and the Jesuit commander, nobody else.",
+      "event_en": "Candide meets the Jesuit commander in a wooden camp as Cacambo stands nearby.",
+      "location": "paraguayan_jesuit_forest",
+      "characters_present": [
+       "Candide",
+       "Cacambo",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 main men",
+       "1 Jesuit commander",
+       "pine palisade",
+       "canvas tents"
+      ],
+      "people_en": "exactly 3 people: Candide, Cacambo, and the Jesuit commander, nobody else",
+      "others": [
+       "{'gender': 'male', 'age': '25', 'hair': 'blonde combed hair', 'build': 'athletic tall', 'clothes':, black hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: surprised raised eyebrows, hopeful warm smile; Cacambo: watchful calm eyes, steady expression",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "standing attentively beside Candide",
+       "Candide": "greeting the commander with arms open wide"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Candide and Cacambo, dressed in disguised military cloaks, ride galloping horses frantically away from a rough timber camp gate down a muddy rainforest trail. In the foreground, thick broad-leafed jungle plants, muddy water splashes, and low tree branches frame the fleeing riders. The middle ground displays rough pine log palisade walls, lingering campfire smoke, and crude wooden gateposts. In the background, dense tropical green foliage, high misty mountain peaks, and humid green sunlight fill the distance. Filtered sunlight cuts through thick tree canopy mist as horses kick up mud. Exactly 2 people: Candide and Cacambo, nobody else.",
+      "event_en": "Candide and Cacambo in disguises ride horses rapidly away from a wooden camp into the jungle.",
+      "location": "paraguayan_jesuit_forest",
+      "characters_present": [
+       "Candide",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men in disguise",
+       "2 horses",
+       "timber camp gate",
+       "dense jungle forest"
+      ],
+      "people_en": "exactly 2 people: Candide and Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: panicked wide eyes, breathless tight mouth; Cacambo: alert focused gaze, grim determined lips",
+      "gentle_en": "",
+      "creatures_en": [
+       "two galloping horses, one black and one chestnut, carrying Candide and Cacambo in disguise through the trees"
+      ],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Candide and Cacambo",
+       "action": "ride horses away from the camp gate into dense forest",
+       "receiver": "the wooden camp",
+       "object": "disguised cloaks and horses",
+       "place": "Jesuit Camp Jungle Edge",
+       "result": "the commander lies wounded inside camp while travelers escape"
+      },
+      "roles": {
+       "Cacambo": "riding chestnut horse ahead, urging his mount forward",
+       "Candide": "riding black horse frantically, turning his torso back toward the camp"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Candide و Cacambo پس از راهی سخت، به سرزمینی پنهان میان کوه‌ها به نام الدورادو رسیدند. آنجا سنگ‌ریزه‌ها طلا و جواهر بودند، مردم در آرامش زندگی می‌کردند و خبری از زندان و دادگاه نبود. با این حال، Candide بدون Cunegonde آرام نداشت. برای همین با گوسفندانی سرخ که بارشان طلا و جواهر بود، از آن بهشت بیرون آمدند. پادشاهِ آنجا با مهربانی از آن‌ها پذیرایی کرد و گفت آدم باید جایی بماند که در آن خوشبخت است. اما آن‌ها خیال می‌کردند با این ثروت می‌توانند در دنیای بیرون از همه برتر باشند.",
+    "setting_en": "a golden hidden valley among high mountains",
+    "action_en": "two travelers lead red llama-like sheep loaded with gems past bright houses",
+    "mood_en": "awe",
+    "source_en": "two travelers lead red llama-like sheep loaded with gems past bright houses",
+    "characters_present": [
+     "Candide",
+     "Cacambo"
+    ],
+    "spoken_fa": "Candide و Cacambo پس از راهی سخت، به سرزمینی پنهان میان کوه‌ها به نام الدورادو رسیدند. آنجا سنگ‌ریزه‌ها طلا و جواهر بودند، مردم در آرامش زندگی می‌کردند و خبری از زندان و دادگاه نبود. با این حال، Candide بدون Cunegonde آرام نداشت. برای همین با گوسفندانی سرخ که بارشان طلا و جواهر بود، از آن بهشت بیرون آمدند. پادشاهِ آنجا با مهربانی از آن‌ها پذیرایی کرد و گفت آدم باید جایی بماند که در آن خوشبخت است. اما آن‌ها خیال می‌کردند با این ثروت می‌توانند در دنیای بیرون از همه برتر باشند.",
+    "beats": [
+     "Candide و Cacambo پس از راهی سخت، به سرزمینی پنهان میان کوه‌ها به نام الدورادو رسیدند. آنجا سنگ‌ریزه‌ها طلا و جواهر بودند، مردم در آرامش زندگی می‌کردند و خبری از زندان و دادگاه نبود. با این حال، Candide بدون Cunegonde آرام نداشت.",
+     "برای همین",
+     "با گوسفندانی سرخ که بارشان طلا و جواهر بود، از آن بهشت بیرون آمدند. پادشاهِ آنجا با مهربانی از آن‌ها پذیرایی کرد و گفت آدم باید جایی بماند که در آن خوشبخت است. اما آن‌ها خیال می‌کردند با این ثروت می‌توانند در دنیای بیرون از همه برتر باشند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. Candide and Cacambo walk along a street paved with polished red quartz cobblestones, staring in wonder at bright gold-flecked houses and glistening gemstone pebbles on the ground. In the foreground, sparkling golden pebbles, polished stone fountains with crystal water, and colorful flowering vines decorate the roadside. The middle ground features gilded wooden doorways, arching carved stone windows, and bright tiled roofs. In the background, towering sharp Andean mountain peaks stand against a vivid blue sky. Warm yellow sunlight illuminates the shimmering golden stone walls. Exactly 2 people: Candide and Cacambo, no other person anywhere in the picture.",
+      "event_en": "Candide and Cacambo look in marvel at sparkling gold cobbles and bright golden houses.",
+      "location": "eldorado_golden_city",
+      "characters_present": [
+       "Candide",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "gold-flecked houses",
+       "gemstone pebbles",
+       "red quartz street"
+      ],
+      "people_en": "exactly 2 people: Candide and Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide astonished eyes, slightly parted lips, longing wistful glance; Cacambo: delighted smile, bright joyful eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "walking beside Candide, pointing with one hand at gold pebbles",
+       "Candide": "walking slowly, looking in awe at glittering golden streets"
+      }
+     },
+     {
+      "visual_en": "Side-view medium-wide shot. Candide and Cacambo lead two red llama-like sheep by leather reins down a smooth cobblestone street out of Eldorado, the animals loaded with bulging woven saddlebags overflowing with glowing gems and gold. In the foreground, red quartz cobblestones, scattered gemstone dust, and carved stone gutters line the path. The middle ground shows bright house facades with gilded windows, flowing crystal streams, and decorative archways. In the background, sharp snow-capped Andean peaks rise dramatically beneath a brilliant sunny sky. Rich golden sunlight creates sparkling reflections on the gems and polished stone structures. Candide looks back wistfully while Cacambo steps ahead confidently. Exactly 2 people: Candide and Cacambo, nobody else.",
+      "event_en": "Candide and Cacambo lead red llama-like sheep loaded with gems past bright gold houses.",
+      "location": "eldorado_golden_city",
+      "characters_present": [
+       "Candide",
+       "Cacambo",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "2 men",
+       "2 red llama-like sheep",
+       "gemstone packs",
+       "bright house facades"
+      ],
+      "people_en": "exactly 2 people: Candide and Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: sad melancholy eyes, soft somber downturn of lips; Cacambo: resolute calm brow, steady forward gaze",
+      "gentle_en": "",
+      "creatures_en": [
+       "two red llama-like sheep loaded with woven saddlebags overflowing with sparkling gems and gold"
+      ],
+      "heart_event": false,
+      "event_card": {
+       "doers": "Candide and Cacambo",
+       "action": "lead red llama-like sheep loaded with gems out of the city",
+       "receiver": "the bright golden street",
+       "object": "reins and gem-filled packs",
+       "place": "Eldorado Street",
+       "result": "the travelers leave the golden valley into mountain passes"
+      },
+      "roles": {
+       "Cacambo": "holding leather reins of one red llama, walking forward",
+       "Candide": "leading second red llama, turning back wistfully"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. On a rocky mountain trail, Candide hands a heavy leather pouch filled with Eldorado gems to Cacambo, while one red llama-like sheep stands nearby loaded with packs. In the foreground, scattered quartz stones, mountain scrub, and dusty dirt line the trail. The middle ground shows rugged granite boulders, dry pine bushes, and a winding dirt path fading into the valley. In the background, sharp snow-covered mountain peaks stand against a crisp blue sky. Bright natural sunlight creates crisp shadows across the rocky terrain. Exactly 2 people: Candide and Cacambo, no other person anywhere in the picture.",
+      "event_en": "Candide hands a heavy pouch of gems to Cacambo on a mountain trail beside a red llama.",
+      "location": "eldorado_golden_city",
+      "characters_present": [
+       "Candide",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Cacambo",
+       "leather jewel pouch",
+       "1 red llama-like sheep",
+       "mountain trail"
+      ],
+      "people_en": "exactly 2 people: Candide and his servant Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: wide eyes full of wonder, slight smile; Cacambo: focused, calm expression while guiding the animals",
+      "gentle_en": "",
+      "creatures_en": [
+       "one red llama-like sheep with thick fur, standing calmly beside the mountain trail"
+      ],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "taking the leather pouch with one hand, looking attentively at Candide",
+       "Candide": "handing the pouch of gold and gems to his servant"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "در راه، بیشترِ گوسفندها و طلاها از دست رفت. Candide مقداری از دارایی‌اش را به Cacambo داد تا Cunegonde را از فرماندار بخرد و در ونیز به او برساند. خودش هم با تاجری راهی شد، اما آن تاجر پول‌ها و بارش را دزدید. Candide دلشکسته، پیرمردی بدبین به نام Martin را به همراهی برگزید، مردی که می‌گفت شر بر دنیا حکومت می‌کند. هر ضربهٔ تازه، ایمانِ قدیمی‌اش به خوبیِ دنیا را کمی سست‌تر می‌کرد.",
+    "setting_en": "a wooden ship deck at sea under gray sky",
+    "action_en": "the sad young man talks with a gloomy older man by the rail",
+    "mood_en": "disappointed",
+    "source_en": "the sad young man talks with a gloomy older man by the rail",
+    "characters_present": [
+     "Candide",
+     "Martin"
+    ],
+    "spoken_fa": "در راه، بیشترِ گوسفندها و طلاها از دست رفت. Candide مقداری از دارایی‌اش را به Cacambo داد تا Cunegonde را از فرماندار بخرد و در ونیز به او برساند. خودش هم با تاجری راهی شد، اما آن تاجر پول‌ها و بارش را دزدید. Candide دلشکسته، پیرمردی بدبین به نام Martin را به همراهی برگزید، مردی که می‌گفت شر بر دنیا حکومت می‌کند. هر ضربهٔ تازه، ایمانِ قدیمی‌اش به خوبیِ دنیا را کمی سست‌تر می‌کرد.",
+    "beats": [
+     "در راه، بیشترِ گوسفندها و طلاها از دست رفت. Candide مقداری از دارایی‌اش را به Cacambo داد",
+     "تا Cunegonde را از فرماندار بخرد و در ونیز به او برساند. خودش هم با تاجری راهی شد، اما آن تاجر پول‌ها و بارش را دزدید.",
+     "Candide دلشکسته، پیرمردی بدبین به نام Martin را به همراهی برگزید، مردی که می‌گفت شر بر دنیا حکومت می‌کند. هر ضربهٔ تازه، ایمانِ قدیمی‌اش به خوبیِ دنیا را کمی سست‌تر می‌کرد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Side-view medium-wide shot. On a wooden ship deck, Candide hands a heavy leather pouch to Cacambo as they prepare to part ways. In the foreground, coiled hemp ropes, weathered oak deck planks, and iron cleats frame the scene. The middle ground shows the heavy wooden ship railing, tall wooden masts with canvas sails, and a brass binnacle compass. In the background, the vast blue ocean stretches to an infinite horizon under a gray overcast sky. Cool daylight, salty sea mist, and soft deck shadows accentuate the somber mood. Exactly 2 people: Candide and Cacambo, no other person anywhere in the picture.",
+      "event_en": "Candide gives a heavy pouch of gold to Cacambo on a ship deck.",
+      "location": "ocean_vessel_deck",
+      "characters_present": [
+       "Candide",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Cacambo",
+       "leather pouch",
+       "ship deck",
+       "rigging"
+      ],
+      "people_en": "exactly 2 people: Candide and his servant Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: worried, eyes cast down; Cacambo: serious, accepting the pouch with a firm nod",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "taking the pouch with one hand, listening to Candide",
+       "Candide": "handing a leather pouch to his servant"
+      }
+     },
+     {
+      "visual_en": "Low-angle medium-wide shot. Candide stands alone on the wooden ship deck, turning his head in dismay toward an empty space where his heavy gold chests once rested. In the foreground, rough oak deck planks, a single discarded leather strap, and iron ring bolts line the floor. The middle ground shows Candide leaning his elbow against the thick wooden ship rail, taut rigging ropes, and tall wooden masts. In the background, the open blue ocean stretches out toward a distant silhouette of a departing merchant vessel under a gray overcast sky. Cool daylight and misty sea air highlight his lonely figure. Exactly 1 person: Candide, nobody else.",
+      "event_en": "Candide stares at an empty space where his heavy chests previously stood.",
+      "location": "ocean_vessel_deck",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "empty wooden space on deck",
+       "a departing merchant ship in distance"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: shock, furrowed brows, mouth slightly open in disbelief",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "turning his head in dismay toward the empty deck space"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Candide and Martin stand side-by-side by the ship rail, with Martin gesturing toward the misty ocean horizon with one hand while Candide turns to listen thoughtfully. In the foreground, a dark wooden ship rail, a rusted iron cleat, and coiled hemp rope sit on the deck planks. The middle ground features tall wooden masts, canvas sails, and taut rigging lines swaying in the breeze. In the background, a stormy dark gray sea stretches toward dark heavy clouds on the distant horizon. Cool daylight and somber sea mist fill the air. Exactly 2 people: Candide and Martin, nobody else.",
+      "event_en": "Candide and Martin talk while leaning against the ship rail.",
+      "location": "ocean_vessel_deck",
+      "characters_present": [
+       "Candide",
+       "Martin"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Martin",
+       "ship rail",
+       "ocean"
+      ],
+      "people_en": "exactly 2 people: Candide and the old man Martin, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: sad, weary eyes; Martin: pessimistic, deep forehead lines, stern mouth",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "turning his head to listen intently to Martin",
+       "Martin": "gesturing toward the ocean with one hand while speaking"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "آن‌ها در فرانسه و انگلستان هم جز فریب و خشونت ندیدند و سرانجام به ونیز رسیدند. Candide ماه‌ها منتظر ماند و خبری از Cunegonde نشد. بالاخره Cacambo پیدا شد، اما حالا خودش برده بود. او گفت Cunegonde در قسطنطنیه کنیز شده و بسیار تغییر کرده است. Martin همه‌چیزِ خود را در زندگی از دست داده بود و به هیچ وعده‌ای دل نمی‌بست. در طولِ سفر، آن دو مدام بر سرِ خوبی و بدیِ دنیا بحث می‌کردند. هرجا می‌رفتند، آدم‌هایی می‌دیدند که با وجودِ پول و مقام، ناراضی بودند.",
+    "setting_en": "a Venice inn by the canal in the evening",
+    "action_en": "the servant in poor clothes leans close and whispers news to the young man",
+    "mood_en": "worried",
+    "source_en": "the servant in poor clothes leans close and whispers news to the young man",
+    "characters_present": [
+     "Candide",
+     "Martin",
+     "Cacambo"
+    ],
+    "spoken_fa": "آن‌ها در فرانسه و انگلستان هم جز فریب و خشونت ندیدند و سرانجام به ونیز رسیدند. Candide ماه‌ها منتظر ماند و خبری از Cunegonde نشد. بالاخره Cacambo پیدا شد، اما حالا خودش برده بود. او گفت Cunegonde در قسطنطنیه کنیز شده و بسیار تغییر کرده است. Martin همه‌چیزِ خود را در زندگی از دست داده بود و به هیچ وعده‌ای دل نمی‌بست. در طولِ سفر، آن دو مدام بر سرِ خوبی و بدیِ دنیا بحث می‌کردند. هرجا می‌رفتند، آدم‌هایی می‌دیدند که با وجودِ پول و مقام، ناراضی بودند.",
+    "beats": [
+     "آن‌ها در فرانسه و انگلستان هم جز فریب و خشونت ندیدند و سرانجام به ونیز رسیدند. Candide ماه‌ها منتظر ماند و خبری از Cunegonde نشد.",
+     "بالاخره Cacambo پیدا شد، اما حالا خودش برده بود.",
+     "او گفت Cunegonde در قسطنطنیه کنیز شده و بسیار تغییر کرده است. Martin همه‌چیزِ خود را در زندگی از دست داده بود و به هیچ وعده‌ای دل نمی‌بست. در طولِ سفر، آن دو مدام بر سرِ خوبی و بدیِ دنیا بحث می‌کردند. هرجا می‌رفتند، آدم‌هایی می‌دیدند که با وجودِ پول و مقام، ناراضی بودند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. Candide steps out of the archway of a Venetian inn, gazing anxiously across the canal water for any sign of Cunegonde. In the foreground, damp stone steps lead down to the dark canal water, beside a striped wooden mooring post. The middle ground shows the timber-framed entrance of the inn, arching stone windows, and a small wrought-iron balcony. In the background, historic Venetian buildings with tiled roofs line the opposite canal bank beneath a sunset sky. Evening twilight and soft shadows reflect across the calm water. Exactly 1 person: Candide, no other person anywhere in the picture.",
+      "event_en": "Candide waits at a canal-side Venice inn, scanning the busy street.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Venetian canal",
+       "inn doorway",
+       "gondola mooring post"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: anxious, searching eyes, tense jaw",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "stepping out of an inn doorway, looking out over the canal"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Cacambo, dressed in worn slave clothes with heavy iron chains around his wrists, whispers urgent news to Candide as Candide steps forward in surprise. In the foreground, the damp stone wall of a Venetian building and a weathered wooden bench frame the path. The middle ground shows Candide in his travel coat, stone canal walls, and a moored gondola swaying in the water. In the background, warm sunset colors bleed across the Venetian sky over distant tiled roofs. Twilight light and deep shadows accentuate the somber reunion. Exactly 2 people: Candide and Cacambo, nobody else.",
+      "event_en": "Cacambo appears before Candide in worn clothes and iron chains.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Cacambo",
+       "iron chains",
+       "Venetian canal street"
+      ],
+      "people_en": "exactly 2 people: Candide and his servant Cacambo, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: shocked, wide eyes; Cacambo: exhausted, head bowed",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "standing in chains, turning his head toward Candide",
+       "Candide": "stepping forward in surprise with arms at his sides"
+      }
+     },
+     {
+      "visual_en": "Side-view medium-wide shot. Candide turns his body to point toward the distant coast of Constantinople while debating philosophy with Martin, who leans against the wooden ship rail with a skeptical expression. In the foreground, weathered wooden deck planks, iron floor shackles, and coiled ropes lie in shadow. The middle ground shows tall wooden masts, rigging ropes, and the ship's elevated stern. In the background, distant minarets and domes of Constantinople emerge along the turquoise sea beneath a clear bright sky. Bright sunlight, sea breeze, and crisp reflections illuminate the deck. Exactly 2 people: Candide and Martin, nobody else.",
+      "event_en": "Candide and Martin argue on the deck of a boat moving towards Constantinople.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Martin",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Martin",
+       "ship deck",
+       "distant minarets"
+      ],
+      "people_en": "exactly 2 people: Candide and the old man Martin, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: frustrated, eyebrows furrowed; Martin: cynical, shaking his head",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "turning his body to point toward the distant coast",
+       "Martin": "leaning against the ship rail, looking skeptically at Candide"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Candide فوراً راهِ قسطنطنیه را پیش گرفت. در میانِ پاروزنانِ زنجیرشدهٔ کشتی، با حیرت Pangloss و برادرِ Cunegonde را دید. معلوم شد طنابِ دارِ Pangloss خوب کار نکرده و او زنده مانده است. Candide با جواهرهایی که برایش مانده بود، آن دو و Cacambo را آزاد کرد. او هنوز امید داشت دیدارِ معشوق همهٔ رنج‌های گذشته را جبران کند.",
+    "setting_en": "the rowing deck of a galley ship",
+    "action_en": "the young man hands jewels to a captain while chained rowers look up",
+    "mood_en": "surprise, hope",
+    "source_en": "the young man hands jewels to a captain while chained rowers look up",
+    "characters_present": [
+     "Candide",
+     "Pangloss",
+     "Cacambo",
+     "Martin"
+    ],
+    "spoken_fa": "Candide فوراً راهِ قسطنطنیه را پیش گرفت. در میانِ پاروزنانِ زنجیرشدهٔ کشتی، با حیرت Pangloss و برادرِ Cunegonde را دید. معلوم شد طنابِ دارِ Pangloss خوب کار نکرده و او زنده مانده است. Candide با جواهرهایی که برایش مانده بود، آن دو و Cacambo را آزاد کرد. او هنوز امید داشت دیدارِ معشوق همهٔ رنج‌های گذشته را جبران کند.",
+    "beats": [
+     "Candide فوراً راهِ قسطنطنیه را پیش گرفت. در میانِ پاروزنانِ زنجیرشدهٔ کشتی، با حیرت Pangloss و برادرِ Cunegonde را دید.",
+     "معلوم شد طنابِ دارِ Pangloss خوب کار نکرده و او زنده مانده است.",
+     "Candide با جواهرهایی که برایش مانده بود، آن دو و Cacambo را آزاد کرد. او هنوز امید داشت دیدارِ معشوق همهٔ رنج‌های گذشته را جبران کند."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Low-angle medium-wide shot. Candide steps down into the lower rowing deck and turns his head in utter shock as he recognizes his old teacher Pangloss chained to a rowing bench. In the foreground, heavy iron shackles, wooden oars extending out through oar ports, and sweat-stained deck beams frame the scene. The middle ground shows Pangloss in tattered dark robes pulling a heavy wooden oar beside other rowing benches. In the background, bright sunbeams cut through open oar ports revealing sparkling blue Mediterranean water outside. Clear daylight illuminates the rustic timber interior. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Candide recognizes Pangloss among the rowers on the galley ship.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Pangloss",
+       "rowing benches",
+       "iron chains",
+       "oars"
+      ],
+      "people_en": "exactly 2 people: Candide and the teacher Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: shocked, eyes wide; Pangloss: weary, head raised from the bench",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "stepping down a wooden step, turning head in shock toward Pangloss",
+       "Pangloss": "sitting on a rowing bench, pulling on a wooden oar"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Pangloss sits on a wooden rowing bench and points one finger to his neck to explain how he survived the hanging, while Candide listens in deep wonder beside him. In the foreground, a brass oil lamp hanging from a cedar beam and a wooden oar handle lie in shadow. The middle ground displays Pangloss in his worn black academic robe, Candide in his blue coat, and low timber ceiling beams. In the background, oar ports open to turquoise sea water and a sunlit distant coastline. Bright Mediterranean sunlight casts crisp warm light. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Pangloss gestures to his neck while talking to Candide.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Pangloss",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Pangloss",
+       "rowing deck",
+       "iron chains"
+      ],
+      "people_en": "exactly 2 people: Candide and the teacher Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: relieved, slight smile; Pangloss: scholarly, earnest expression",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "listening intently with arms resting at his sides",
+       "Pangloss": "pointing one finger to a mark on his neck while explaining"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Candide hands a heavy leather jewel pouch to the Ottoman ship captain on the galley deck to secure freedom for his companions, while Cacambo stands nearby watching the transaction. In the foreground, dark wooden deck planks and unlocked iron shackles lie on the floor. The middle ground features Candide in his blue coat, the captain in his loose Ottoman robes, Cacambo standing free, and wooden oar ports behind them. In the background, bright sunlight streams through open ports showing calm turquoise Mediterranean water. Warm daylight creates an atmosphere of hope and relief. Exactly 3 people: Candide, the captain, and Cacambo, nobody else.",
+      "event_en": "Candide hands a pouch of jewels to the ship captain to free the others.",
+      "location": "bosporus_galley_ship",
+      "characters_present": [
+       "Candide",
+       "Pangloss",
+       "Cacambo"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "ship captain",
+       "jewel pouch",
+       "Pangloss",
+       "Cacambo"
+      ],
+      "people_en": "exactly 3 people: Candide, the ship captain, and Cacambo, nobody else",
+      "others": [
+       "ship captain, middle-aged, stern face, dark beard, wearing a loose Ottoman robe, gray hair, clothes in red and navy blue, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: hopeful, eyes shining; Captain: greedy, grasping for the pouch",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Cacambo": "standing freely beside Candide, turning his head to watch",
+       "Candide": "handing a leather jewel pouch to the Ottoman captain",
+       "Captain": "reaching one hand forward to receive the jewel pouch"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "وقتی به Cunegonde رسیدند، دیدند رنج و کارِ سخت زیبایی‌اش را گرفته و بدخلق شده است. Candide دیگر مثل قبل عاشقش نبود، اما سرِ قولِ خود ماند. برادرِ مغرورِ Cunegonde باز هم با ازدواج مخالفت کرد، پس او را دوباره به کشتی برگرداندند و Candide با Cunegonde ازدواج کرد. عشقی که سال‌ها دنبالش دویده بود، دیگر آن شکلِ رؤیایی را نداشت.",
+    "setting_en": "a riverside yard near Constantinople with hanging laundry",
+    "action_en": "a tired woman with weathered face stops her washing as the young man takes her hand",
+    "mood_en": "bittersweet",
+    "source_en": "a tired woman with weathered face stops her washing as the young man takes her hand",
+    "characters_present": [
+     "Candide",
+     "Cunegonde"
+    ],
+    "spoken_fa": "وقتی به Cunegonde رسیدند، دیدند رنج و کارِ سخت زیبایی‌اش را گرفته و بدخلق شده است. Candide دیگر مثل قبل عاشقش نبود، اما سرِ قولِ خود ماند. برادرِ مغرورِ Cunegonde باز هم با ازدواج مخالفت کرد، پس او را دوباره به کشتی برگرداندند و Candide با Cunegonde ازدواج کرد. عشقی که سال‌ها دنبالش دویده بود، دیگر آن شکلِ رؤیایی را نداشت.",
+    "beats": [
+     "وقتی به Cunegonde رسیدند، دیدند رنج و کارِ سخت زیبایی‌اش را گرفته و بدخلق شده است. Candide دیگر مثل قبل عاشقش نبود، اما سرِ قولِ خود ماند. برادرِ مغرورِ Cunegonde باز هم با ازدواج مخالفت کرد، پس او را دوباره به کشتی برگرداندند و Candide با Cunegonde ازدواج کرد. عشقی که سال‌ها دنبالش دویده بود، دیگر آن شکلِ رؤیایی را نداشت."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up with the place clearly visible behind. Candide reaches one hand toward Cunegonde as she stops washing clothes in a zinc tub, her face weathered and stern from harsh labor. In the foreground, a zinc washing tub filled with sudsy water and wet laundry hanging on a rope line frame the scene. The middle ground features whitewashed mud-brick farm walls, a rustic wooden grape trellis, and stacked ceramic jars. In the background, rolling green Ottoman farmland stretches toward a golden sunrise horizon. Golden morning light casts a bittersweet ambiance across the rustic farm yard. Exactly 2 people: Candide and Cunegonde, nobody else.",
+      "event_en": "Candide takes Cunegonde's hand near a washing station.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide",
+       "Cunegonde"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Cunegonde",
+       "washing tub",
+       "laundry"
+      ],
+      "people_en": "exactly 2 people: Candide and Cunegonde, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: resigned, gentle expression; Cunegonde: weary, weathered face, tired eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "reaching one hand out toward Cunegonde near the washing station",
+       "Cunegonde": "turning her body away from the washing tub with a weathered face"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "آن‌ها با آخرین پولشان مزرعهٔ کوچکی خریدند. اما بیکاری و بحث‌های بی‌پایان همه را کلافه کرده بود. روزی به پیرمردی کشاورز برخوردند که با آرامش روی زمینِ کوچکش کار می‌کرد. او گفت کار سه بلا را از انسان دور می‌کند: ملال، فساد و نیاز.",
+    "setting_en": "a small orchard near Constantinople at golden hour",
+    "action_en": "an old farmer offers fruit to the travelers beside his garden",
+    "mood_en": "calm",
+    "source_en": "an old farmer offers fruit to the travelers beside his garden",
+    "characters_present": [
+     "Candide",
+     "Martin",
+     "Pangloss"
+    ],
+    "spoken_fa": "آن‌ها با آخرین پولشان مزرعهٔ کوچکی خریدند. اما بیکاری و بحث‌های بی‌پایان همه را کلافه کرده بود. روزی به پیرمردی کشاورز برخوردند که با آرامش روی زمینِ کوچکش کار می‌کرد. او گفت کار سه بلا را از انسان دور می‌کند: ملال، فساد و نیاز.",
+    "beats": [
+     "آن‌ها با آخرین پولشان مزرعهٔ کوچکی خریدند. اما بیکاری و بحث‌های بی‌پایان همه را کلافه کرده بود. روزی به پیرمردی کشاورز برخوردند که با آرامش روی زمینِ کوچکش کار می‌کرد. او گفت کار سه بلا را از انسان دور می‌کند: ملال، فساد و نیاز."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. An old Ottoman farmer offers a woven basket of fresh figs and pomegranates to Candide beside his thriving garden plot. In the foreground, dark tilled soil, a wooden spade handle, and scattered green leaves lie at their feet. The middle ground shows Candide listening attentively, the old farmer in a simple linen tunic, a rustic grape trellis, and a whitewashed cottage wall. In the background, neat rows of young vegetable plants stretch toward the distant Bosporus horizon under golden afternoon light. Warm golden-hour illumination creates a peaceful, tranquil atmosphere. Exactly 2 people: Candide and the old farmer, nobody else.",
+      "event_en": "An old farmer offers fruit to Candide beside his garden.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "old farmer",
+       "fruit basket",
+       "garden"
+      ],
+      "people_en": "exactly 2 people: Candide and the old farmer, nobody else",
+      "others": [
+       "old farmer, age seventy, gray hair, tanned skin, wearing a simple linen, slim build, round face, clean-shaven with a bare smooth upper lip and chin"
+      ],
+      "time_en": "",
+      "emotion_en": "Candide: interested, listening; Farmer: calm, serene smile",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "listening respectfully to the old farmer",
+       "Farmer": "holding out a woven basket of fresh fruit with one hand"
+      }
+     }
+    ]
+   },
+   {
+    "part": "story",
+    "narration_fa": "Candide این حرف را به دل گرفت. هر کس در مزرعه کاری را به دست گرفت: Cunegonde شیرینی پخت، دیگران دوختند و ساختند و کاشتند. Pangloss باز هم می‌خواست ثابت کند که همهٔ آن بلاها به خیرشان تمام شده است. Candide در جواب گفت حرفت قشنگ است، اما باید باغِ خودمان را بکاریم. از آن پس هر کس کاری بر عهده گرفت و زندگی کم‌کم قابلِ تحمل شد.",
+    "setting_en": "a small farm garden in warm sunlight",
+    "action_en": "the young man digs the soil with a spade while the teacher talks and the woman carries bread",
+    "mood_en": "peaceful",
+    "source_en": "the young man digs the soil with a spade while the teacher talks and the woman carries bread",
+    "characters_present": [
+     "Candide",
+     "Cunegonde",
+     "Pangloss",
+     "Martin"
+    ],
+    "spoken_fa": "Candide این حرف را به دل گرفت. هر کس در مزرعه کاری را به دست گرفت: Cunegonde شیرینی پخت، دیگران دوختند و ساختند و کاشتند. Pangloss باز هم می‌خواست ثابت کند که همهٔ آن بلاها به خیرشان تمام شده است. Candide در جواب گفت حرفت قشنگ است، اما باید باغِ خودمان را بکاریم. از آن پس هر کس کاری بر عهده گرفت و زندگی کم‌کم قابلِ تحمل شد.",
+    "beats": [
+     "Candide این حرف را به دل گرفت. هر کس در مزرعه کاری را به دست گرفت: Cunegonde شیرینی پخت، دیگران دوختند و ساختند و کاشتند.",
+     "Pangloss باز هم می‌خواست ثابت کند که همهٔ آن بلاها به خیرشان تمام شده است.",
+     "Candide در جواب گفت حرفت قشنگ است، اما باید باغِ خودمان را بکاریم. از آن پس هر کس کاری بر عهده گرفت و زندگی کم‌کم قابلِ تحمل شد."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up with the garden clearly visible behind. Candide turns dark soil with a wooden spade while Cunegonde carries a woven basket of freshly baked bread and Pangloss gestures with one raised forefinger while talking. In the foreground, turned dark earth and small green vegetable sprouts frame the garden bed. The middle ground shows a rustic wooden grape trellis, a whitewashed cottage wall, and a wooden bench. In the background, lush green garden rows stretch under warm morning sunlight. Bright golden light creates a productive, energetic mood across the farm plot. Exactly 3 people: Candide, Cunegonde, and Pangloss, nobody else.",
+      "event_en": "Candide digs soil while Cunegonde carries bread.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide",
+       "Cunegonde",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Cunegonde",
+       "Pangloss",
+       "spade",
+       "bread basket"
+      ],
+      "people_en": "exactly 3 people: Candide, Cunegonde, and Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: focused, calm; Cunegonde: content, busy",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "turning dark soil with a wooden spade",
+       "Cunegonde": "carrying a woven basket of baked bread",
+       "Pangloss": "standing nearby, gesturing with one raised forefinger while talking"
+      }
+     },
+     {
+      "visual_en": "Medium-wide shot from head to knees. Pangloss sits on a rustic bench in the farm garden raising his right forefinger to lecture on optimism, while Candide stands listening with his hand resting on a spade handle. In the foreground, an open leather-bound book rests on the wooden bench beside a iron trowel on turned dark earth. The middle ground showcases leafy fig trees, a whitewashed mud-brick garden wall, and a wooden grape trellis. In the background, neat rows of sprouting vegetables extend under a clear morning sky. Golden sunrise light diffuses softly through garden foliage. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Pangloss lectures Candide with a raised finger while sitting in the garden.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Pangloss",
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Pangloss",
+       "Candide",
+       "old book",
+       "garden bench"
+      ],
+      "people_en": "exactly 2 people: Candide and the teacher Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Pangloss: emphatic, raised finger; Candide: thoughtful, looking away",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "resting his hand on a wooden spade while listening",
+       "Pangloss": "lecturing with his right forefinger raised high"
+      }
+     },
+     {
+      "visual_en": "Medium shot from the waist up with the garden clearly visible behind. Candide points one hand toward the turned garden soil as he tells Pangloss that they must cultivate their garden, while Pangloss listens and nods thoughtfully. In the foreground, a wooden spade resting upright in rich brown earth and small green shoots line the plot. The middle ground features a wooden grape trellis covered in green leaves, a whitewashed cottage wall, and a rustic garden bench. In the background, flourishing vegetable rows glow beneath warm morning sunlight. Bright golden light creates a hopeful, purposeful atmosphere. Exactly 2 people: Candide and Pangloss, nobody else.",
+      "event_en": "Candide stands with a spade in his hand, speaking to Pangloss.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide",
+       "Pangloss"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "Pangloss",
+       "spade",
+       "garden"
+      ],
+      "people_en": "exactly 2 people: Candide and the teacher Pangloss, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: resolute, calm; Pangloss: pensive, listening",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "pointing one hand toward the garden soil while speaking",
+       "Pangloss": "nodding thoughtfully with arms resting in his lap"
+      }
+     }
+    ]
+   },
+   {
+    "part": "analysis",
+    "narration_fa": "Voltaire با خنده و اغراق، خوش‌بینیِ کورکورانه را به محاکمه می‌کشد. وقتی رنج واقعی است، توجیهِ آن فقط دست‌ها را می‌بندد. بدبینیِ کامل هم چیزی را درست نمی‌کند. راهِ کتاب میانِ این دو است: کمتر فلسفه ببافیم و کاری مفید انجام دهیم.",
+    "setting_en": "a writer's desk facing a garden",
+    "action_en": "an open old book and a spade beside a garden",
+    "mood_en": "",
+    "source_en": "an open old book and a spade beside a garden",
+    "characters_present": [],
+    "spoken_fa": "Voltaire با خنده و اغراق، خوش‌بینیِ کورکورانه را به محاکمه می‌کشد. وقتی رنج واقعی است، توجیهِ آن فقط دست‌ها را می‌بندد. بدبینیِ کامل هم چیزی را درست نمی‌کند. راهِ کتاب میانِ این دو است: کمتر فلسفه ببافیم و کاری مفید انجام دهیم.",
+    "beats": [
+     "Voltaire با خنده و اغراق، خوش‌بینیِ کورکورانه را به محاکمه می‌کشد. وقتی رنج واقعی است، توجیهِ آن فقط دست‌ها را می‌بندد. بدبینیِ کامل هم چیزی را درست نمی‌کند. راهِ کتاب میانِ این دو است: کمتر فلسفه ببافیم و کاری مفید انجام دهیم."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium-wide shot from head to knees. Candide works diligently alone in his farm garden, turning rich brown soil with a heavy wooden spade. In the foreground, freshly turned earth and an open old leather-bound book sitting on a rustic bench frame the bottom of the shot. The middle ground displays Candide leaning into his spade work, a wooden grape trellis, and the clean whitewashed wall of his modest cottage. In the background, long rows of young green sprouts stretch toward the rising sun on a distant horizon. Warm golden morning light fills the peaceful farm environment. Exactly 1 person: Candide, no other person anywhere in the picture.",
+      "event_en": "Candide works in his garden with a spade.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "spade",
+       "turned soil",
+       "open old book"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: content, focused, steady gaze",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "turning rich brown soil with a heavy wooden spade"
+      }
+     }
+    ]
+   },
+   {
+    "part": "wrap",
+    "narration_fa": "در جمع‌بندی، این کتاب می‌گوید امید بدونِ عمل، فقط حرف است. هر انسان می‌تواند گوشه‌ای از جهان را بهتر کند. باغِ خودت را بکار.",
+    "setting_en": "a quiet garden",
+    "action_en": "young green plants growing in turned soil at sunrise",
+    "mood_en": "",
+    "source_en": "young green plants growing in turned soil at sunrise",
+    "characters_present": [],
+    "spoken_fa": "در جمع‌بندی، این کتاب می‌گوید امید بدونِ عمل، فقط حرف است. هر انسان می‌تواند گوشه‌ای از جهان را بهتر کند. باغِ خودت را بکار.",
+    "beats": [
+     "در جمع‌بندی، این کتاب می‌گوید امید بدونِ عمل، فقط حرف است. هر انسان می‌تواند گوشه‌ای از جهان را بهتر کند. باغِ خودت را بکار."
+    ],
+    "beat_visuals": [
+     {
+      "visual_en": "Medium shot from the waist up with the garden clearly visible behind. Candide leans over carefully in his garden plot at sunrise to inspect young green plants emerging from the rich turned soil. In the foreground, small green sprouts dusted with morning dew and a wooden spade handle sit in rich brown earth. The middle ground features Candide focused on his task, a wooden grape trellis with green leaves, and a whitewashed cottage wall. In the background, the rising sun casts a golden glow over distant hills and the Bosporus horizon. Quiet golden morning light reflects off the dew-covered leaves. Exactly 1 person: Candide, nobody else.",
+      "event_en": "Candide tends to young green plants in his garden at sunrise.",
+      "location": "ottoman_farm_and_garden",
+      "characters_present": [
+       "Candide"
+      ],
+      "kind": "event",
+      "must_show": [
+       "Candide",
+       "young green plants",
+       "turned soil",
+       "spade"
+      ],
+      "people_en": "exactly 1 person: Candide, nobody else",
+      "others": [],
+      "time_en": "",
+      "emotion_en": "Candide: peaceful, slight smile, calm eyes",
+      "gentle_en": "",
+      "creatures_en": [],
+      "heart_event": false,
+      "event_card": {},
+      "roles": {
+       "Candide": "leaning over to inspect green sprouts growing in turned soil"
+      }
+     }
+    ]
+   }
+  ],
+  "characters": [
+   {
+    "name": "Candide",
+    "look_en": "young man of twenty, slim, fair skin, round innocent face, wide light brown eyes, short curly chestnut hair, small dimple in chin, plain blue eighteenth century coat, cream shirt, brown knee breeches"
+   },
+   {
+    "name": "Cunegonde",
+    "look_en": "young woman of seventeen, rosy cheeks, oval face, large green eyes, long golden hair tied loosely with a red ribbon, small beauty mark on left cheek, rose pink eighteenth century gown with white lace"
+   },
+   {
+    "name": "Pangloss",
+    "look_en": "thin old scholar of sixty, long narrow face, pointed nose, small round spectacles, bald crown with gray tufts, raised forefinger habit, long worn black academic robe with a white collar"
+   },
+   {
+    "name": "Martin",
+    "look_en": "stout man of fifty, weathered olive skin, heavy tired eyelids, thick gray eyebrows, short gray beard, deep forehead lines, dark green wool coat and a flat black cap"
+   },
+   {
+    "name": "Cacambo",
+    "look_en": "sturdy man of thirty, warm brown skin, square jaw, bright black eyes, straight black hair in a short tail, wide brimmed straw hat, orange scarf, leather vest over a white shirt"
+   }
+  ],
+  "era_en": "18th century, around 1756, Europe, South America and Ottoman lands",
+  "polished": true,
+  "manual": true,
+  "second_opinion": true,
+  "analysis_done": true,
+  "proofread": true,
+  "hook": "جوانی ساده‌دل از خانه‌ای امن به دلِ جنگ و زلزله و فریب رانده می‌شود. اگر کسی به تو یاد داده باشد که همه‌چیز در این دنیا به بهترین شکل است، وقتی پشت سر هم بلا بر سرت می‌آید، چه می‌کنی؟",
+  "names": {
+   "Cacambo": "کاکامبو",
+   "Candide": "کاندید",
+   "Cunegonde": "کونِگوند",
+   "Martin": "مارتَن",
+   "Pangloss": "پانگلوس",
+   "Voltaire": "وُلتِر"
+  },
+  "title_q": "آیا واقعاً همه‌چیز به خیر است؟",
+  "yt_desc": "جوانی باور دارد در بهترینِ دنیاها زندگی می‌کند، تا بلاها یکی‌یکی از راه می‌رسند. خلاصه و تحلیل طنزِ مشهورِ ولتر دربارهٔ خوش‌بینی و رنج.",
+  "yt_thumb": "طنزِ تلخِ خوش‌بینی",
+  "locations": [
+   {
+    "id": "westphalian_barons_castle",
+    "name_en": "Baron's Castle Hall",
+    "detail_en": "A grand 18th-century German castle hall of moderate size. Plaster walls are hung with faded heraldic tapestries above dark oak floorboards and high timber-beamed ceilings, all well-maintained but showing age. Tall leaded-glass windows illuminate a heavy carved oak lectern, leather-bound folios, brass oil lamps, and plush carved armchairs. Manicured courtyard gardens are visible outside beneath pale cool daylight and cloudy German skies, with dark distant forested hills on the horizon. Ink stains mark the wooden lectern, while light scratches cover the furniture. Features include a raised wooden podium for lectures, an ornate doorway for discreet glances, and formal carved chairs."
+   },
+   {
+    "id": "lisbon_earthquake_ruins",
+    "name_en": "Lisbon Ruined Plaza",
+    "detail_en": "An expansive urban square in 18th-century Lisbon undergoing destruction. Collapsing limestone masonry walls surround buckled stone cobbles beneath an open sky choked with thick dust and falling roof tiles. Shattered arched windows, splintered wooden doors hanging off iron hinges, fallen street lanterns, and iron braziers lie scattered across the square. Choked air carries smoke under a hazy orange sun blotted by dust clouds, while the distant harbor shows burning vessels. Deep cracks split the stone ground amid rubble piles and soot marks. Features include falling wall fragments, a crumbling plaza center where travelers cling, and a cracked archway."
+   },
+   {
+    "id": "paraguayan_jesuit_forest",
+    "name_en": "Jesuit Camp Jungle Edge",
+    "detail_en": "A sprawling colonial wooden military camp bordering a dense South American rainforest. Rough pine log palisade walls enclose a muddy unpaved earth floor beneath an open canopy of thick jungle foliage. Crude wooden gates, canvas tents, flickering torches, leather saddles, stacked muskets, and wooden water barrels populate the campsite. Dense green trees, broad-leafed plants, humid mist, and filtered green-gold sunlight surround the clearing, with distant misty mountain peaks. Mud splatters cover the timber logs alongside lingering campfire smoke. Features include a perimeter wooden camp gate, a concealed mud trail, thick forest foliage for disguise, and tied horses."
+   },
+   {
+    "id": "eldorado_golden_city",
+    "name_en": "Eldorado Street",
+    "detail_en": "A picturesque Andean mountain village street surrounded by bright architectural dwellings. Polished gold-flecked stone masonry walls frame clean paved red quartz cobble streets beneath bright tiled roofs under an open sky. Arching carved windows, gilded wooden doorways, stone fountains, woven wool blankets, and polished brass harness gear line the thoroughfare. Exotic flowering vines grow near crystal-clear streams under vivid blue skies and warm yellow sunlight, framed by sharp distant mountain peaks. Polished stone surfaces shine brightly with minor water splashes near fountains. Features include bright house facades, a smooth cobblestone street, red llama-like sheep carrying gems, and wide gateways."
+   },
+   {
+    "id": "ocean_vessel_deck",
+    "name_en": "Merchant Ship Deck",
+    "detail_en": "The main deck of an 18th-century ocean sailing vessel. Weathered oak deck planks and pitch-sealed timber bulwarks are framed by towering wooden masts, rigging, and broad canvas sails under an expansive sky. Glass skylights lead to lower cabins, beside a brass compass binnacle, heavy wooden ship rails, coiled hemp ropes, and iron anchors. Open blue sea waves and salty mist extend to an infinite ocean horizon beneath gray overcast skies and cool daylight. White salt stains coat dark wood alongside sun-bleached varnish. Features include a sturdy wooden ship rail for leaning, an open deck area, and tall rigged masts."
+   },
+   {
+    "id": "bosporus_galley_ship",
+    "name_en": "Ottoman Galley Deck",
+    "detail_en": "The wooden lower rower deck of an 18th-century Ottoman rowing galley. Damp cedar timber hull walls meet a dark stained wooden deck floor beneath a low exposed beam ceiling. Narrow oar ports admit bright sunbeams alongside iron oil lamps, an elevated wooden captain's quarter platform, iron chains, and heavy wooden rowers' benches. Calming blue seawater is visible through oar slots under clear turquoise skies and bright Mediterranean sunlight, with distant coastal minarets. Rust stains mark iron shackles near sweat-stained benches. Features include heavy iron chains, long wooden oars, an elevated captain's deck, and leather jewel pouches."
+   },
+   {
+    "id": "ottoman_farm_and_garden",
+    "name_en": "Ottoman Garden Farmstead",
+    "detail_en": "A modest rural Ottoman farmstead and garden plot outside Constantinople. Low whitewashed mud-brick walls frame rich dark tilled soil beds under an open sky with a wooden grape trellis. Small shuttered windows adorn the cottage beside a wooden gate, zinc washing tubs, wooden spades, an open leather-bound old book on a rustic bench, and fruit baskets. Young green shoots sprout in straight rows near leafy fig trees under golden sunrise light, with the distant Bosporus horizon. Dirt coats garden tools near wet splashes around washing tubs. Features include freshly turned soil beds, a spade, an open old book, and an outdoor washing station."
+   }
+  ],
+  "visual_version": 32,
+  "story_defers": 0
+ },
+ "attempts": 0,
+ "version": 26,
+ "date": "2026-12-31",
+ "prep_done_date": "2026-12-31"
+}
