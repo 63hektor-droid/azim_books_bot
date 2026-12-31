@@ -1,17 +1,12 @@
 name: azim-market
-# Gold / bitcoin Telegram bot (folder azim_market). Started by the Cloudflare clock (azim-clock) and, as a backup, by GitHub's schedule.
-# A push to azim_market/ runs the checks and a "probe" of the live data sources (no Telegram needed).
+# Gold / bitcoin Telegram bot (folder azim_market). Manual start only: no schedule and no push trigger,
+# so that frequent runs cannot put the account (and the other bots) at risk.
 on:
   workflow_dispatch:
     inputs:
       mode:
         description: "scan, reply or probe"
         default: "scan"
-  schedule:
-    - cron: "7,22,37,52 * * * *"
-  push:
-    branches: [main]
-    paths: ["azim_market/**", ".github/workflows/azim-market.yml"]
 permissions:
   contents: write
 concurrency:

@@ -1,0 +1,30 @@
+name: azim-market-optimize
+# One-off research run (manual, or when the optimiser itself changes). Results go to branch azim-market-probe.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["azim_market/azim_market_optimize.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy requests
+      - name: Optimise
+        working-directory: azim_market
+        run: mkdir -p ../out && python azim_market_optimize.py ../out
+      - name: Save the results
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b azim-market-probe "$url" ../res
+          cp out/azim_market_models.json out/azim_market_report.txt ../res/
+          cd ../res && git add -A
+          git -c user.name=azim-bot -c user.email=azim-bot@users.noreply.github.com commit -q -m "azim: optimiser results" || exit 0
+          git push -q origin HEAD:azim-market-probe
