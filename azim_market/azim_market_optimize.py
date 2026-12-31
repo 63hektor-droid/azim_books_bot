@@ -3,11 +3,16 @@
 Walk-forward: for each test block, indicator settings, stop/target and entry threshold are chosen from
 the data BEFORE it, then applied to it. Writes azim_market_models.json and azim_market_report.txt.
 """
+import datetime as dt
 import json
+import lzma
+import struct
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+import requests
 
 import azim_market_core as M
 
@@ -32,6 +37,46 @@ def history(pair, tf, limit):
         end = got[0][0] - 1
     a = np.array([[r[0] // 1000, r[1], r[2], r[3], r[4], r[5]] for r in rows if r[6] < time.time() * 1000], float)
     return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4], "v": a[:, 5]}
+
+
+DUKA = "https://datafeed.dukascopy.com/datafeed/XAUUSD/{}/{:02d}/{:02d}/BID_candles_min_1.bi5"
+
+
+def duka_day(day):
+    for attempt in range(4):
+        try:
+            r = requests.get(DUKA.format(day.year, day.month - 1, day.day), headers=M.UA, timeout=30)
+            if r.status_code == 404:
+                return []
+            r.raise_for_status()
+            raw = lzma.decompress(r.content) if r.content else b""
+            start = int(dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc).timestamp())
+            return [(start + s, op / 1000, hi / 1000, lo / 1000, cl / 1000, vol)
+                    for s, op, cl, lo, hi, vol in struct.iter_unpack(">IIIIIf", raw) if vol > 0]
+        except Exception as e:
+            error = e
+            time.sleep(3 * (attempt + 1))
+    print("day failed", day, error)
+    return []
+
+
+def duka_minutes(days=1500):
+    today = dt.date.today()
+    wanted = [today - dt.timedelta(d) for d in range(days, 0, -1)]
+    wanted = [d for d in wanted if d.weekday() != 5]
+    with ThreadPoolExecutor(6) as pool:
+        rows = [row for chunk in pool.map(duka_day, wanted) for row in chunk]
+    a = np.array(rows, float)
+    print("real gold minutes", len(a), flush=True)
+    return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4], "v": a[:, 5]}
+
+
+def merge(b, sec):
+    key = b["t"] // sec * sec
+    starts = np.flatnonzero(np.r_[True, key[1:] != key[:-1]])
+    out = M.resample(b, sec)
+    out["v"] = np.add.reduceat(b["v"], starts)
+    return out
 
 
 def roll(x, n, fn):
@@ -293,23 +338,32 @@ def judge(oos):
 
 def main():
     models, lines = {}, []
-    for sym in ("XAU", "BTC"):
+    real = None
+    try:
+        real = duka_minutes()
+    except Exception as e:
+        lines.append(f"real gold data failed: {type(e).__name__} {e}")
+    for sym, source in (("XAU", "real"), ("XAU", "token"), ("BTC", "binance")):
         for tf, limit in HISTORY.items():
             try:
-                b = history(PAIR[sym], tf, limit)
+                if source == "real":
+                    b = merge(real, {"5m": 300, "15m": 900, "1h": 3600, "4h": 14400}[tf])
+                    b = {k: v[-limit:] for k, v in b.items()}
+                else:
+                    b = history(PAIR[sym], tf, limit)
                 oos, live = walk_forward(sym, b)
             except Exception as e:
-                lines.append(f"{sym} {tf} FAILED {type(e).__name__} {e}")
+                lines.append(f"{sym} {source} {tf} FAILED {type(e).__name__} {e}")
                 print(lines[-1], flush=True)
                 continue
             s = judge(oos)
             days = int((b["t"][-1] - b["t"][int(len(b['t']) * 0.4)]) // 86400)
-            lines.append(f"{sym} {tf} unseen_days={days} trades={s['n']} win={s['win']}% total={s['total']}R "
+            lines.append(f"{sym} {source} {tf} unseen_days={days} trades={s['n']} win={s['win']}% total={s['total']}R "
                          f"avg={s['avg']} pf={s['pf']} halves={s['first']}/{s['second']} maxDD={s['drawdown']} "
                          f"t={s['t']} exit={live and live['exit']} {'APPROVED' if s['approved'] else 'rejected'}")
             print(lines[-1], flush=True)
             if live:
-                models[f"{sym}:{tf}"] = {"stats": s, "exit": live["exit"], "thr": live["thr"], "choice": live["choice"],
+                models[f"{sym}:{source}:{tf}"] = {"stats": s, "exit": live["exit"], "thr": live["thr"], "choice": live["choice"],
                                          "wl": live["wl"].tolist(), "ws": live["ws"].tolist(),
                                          "mean": live["mean"].tolist(), "std": live["std"].tolist()}
     out = sys.argv[1] if len(sys.argv) > 1 else "."
