@@ -42,10 +42,13 @@ def history(pair, tf, limit):
 DUKA = "https://datafeed.dukascopy.com/datafeed/XAUUSD/{}/{:02d}/{:02d}/BID_candles_min_1.bi5"
 
 
-def duka_day(day):
-    for attempt in range(4):
+def duka_day(day, stop_at):
+    """One day of 1-minute candles. None = not fetched (server slow or time budget used up)."""
+    for attempt in range(3):
+        if time.time() > stop_at:
+            return None
         try:
-            r = requests.get(DUKA.format(day.year, day.month - 1, day.day), headers=M.UA, timeout=30)
+            r = requests.get(DUKA.format(day.year, day.month - 1, day.day), headers=M.UA, timeout=(6, 10))
             if r.status_code == 404:
                 return []
             r.raise_for_status()
@@ -55,19 +58,29 @@ def duka_day(day):
                     for s, op, cl, lo, hi, vol in struct.iter_unpack(">IIIIIf", raw) if vol > 0]
         except Exception as e:
             error = e
-            time.sleep(3 * (attempt + 1))
-    print("day failed", day, error)
-    return []
+            time.sleep(2 * (attempt + 1))
+    print("day failed", day, type(error).__name__, str(error)[:80], flush=True)
+    return None
 
 
-def duka_minutes(days=1500):
+def duka_minutes(days=1100, budget=14 * 60):
+    """Newest days first, so a slow server still leaves an unbroken recent history."""
     today = dt.date.today()
-    wanted = [today - dt.timedelta(d) for d in range(days, 0, -1)]
+    wanted = [today - dt.timedelta(d) for d in range(1, days + 1)]
     wanted = [d for d in wanted if d.weekday() != 5]
-    with ThreadPoolExecutor(6) as pool:
-        rows = [row for chunk in pool.map(duka_day, wanted) for row in chunk]
-    a = np.array(rows, float)
-    print("real gold minutes", len(a), flush=True)
+    stop_at = time.time() + budget
+    rows, missing = [], 0
+    with ThreadPoolExecutor(8) as pool:
+        for i in range(0, len(wanted), 40):
+            got = list(pool.map(lambda d: duka_day(d, stop_at), wanted[i:i + 40]))
+            missing += sum(x is None for x in got)
+            rows += [row for chunk in got if chunk for row in chunk]
+            print("real gold: days asked", i + len(got), "candles", len(rows), "missing", missing, flush=True)
+            if time.time() > stop_at or missing > 60:
+                break
+    if len(rows) < 100000:
+        raise ValueError(f"only {len(rows)} real candles")
+    a = np.array(sorted(rows), float)
     return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4], "v": a[:, 5]}
 
 
