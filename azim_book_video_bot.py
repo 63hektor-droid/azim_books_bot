@@ -11996,6 +11996,7 @@ def run_self_tests():
               and "حماسهٔ «ب»" in open_line({"title_en": "A", "title_fa": "ب", "author_en": "C", "book_type": "epic"})
               and youtube_titles("الف", "ب", "چرا؟", "", 9, "نمایشنامهٔ")[0] == "نمایشنامهٔ «الف» | چرا؟")
         check("صدای تکراری", "Length repair changed nothing" in inspect.getsource(main))
+        check("مُرد و مَرد", "مُرد" in gemini_voice_text("او سکته کرد و مرد.") and "مُرد" not in gemini_voice_text("آن مرد آمد."))
         check("دستور بازکشی", redraw_request("a boy at an open gate", "show EXACTLY the sentence; other rule").startswith("a boy at an open gate"))
         check("انتظار سهمیه", "quota_wait_is_normal(exc)" in Path(__file__).read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
