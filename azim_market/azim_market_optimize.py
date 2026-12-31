@@ -5,11 +5,9 @@ the data BEFORE it, then applied to it. Writes azim_market_models.json and azim_
 """
 import datetime as dt
 import json
-import lzma
-import struct
+import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import requests
@@ -39,57 +37,42 @@ def history(pair, tf, limit):
     return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4], "v": a[:, 5]}
 
 
-DUKA = "https://datafeed.dukascopy.com/datafeed/XAUUSD/{}/{:02d}/{:02d}/BID_candles_min_1.bi5"
+HF = "https://huggingface.co"
+HF_SET = "ZombitX64/xauusd-gold-price-historical-data-2004-2025"   # real spot XAUUSD candles
 
 
-def duka_day(day, stop_at):
-    """One day of 1-minute candles. None = not fetched (server slow or time budget used up)."""
-    for attempt in range(3):
-        if time.time() > stop_at:
-            return None
+def real_gold(tf):
+    """Candles of real XAUUSD from a public dataset (independent of the token data)."""
+    files = [x["path"] for x in M.get_json(f"{HF}/api/datasets/{HF_SET}/tree/main", {"recursive": "true"})
+             if x.get("type") == "file"]
+    tag = tf.replace("m", "") + "m" if tf.endswith("m") else tf
+    match = [f for f in files if re.search(rf"(^|[_/ -]){tag}([_. -]|$)", f, re.I) and f.lower().endswith((".csv", ".jsonl", ".json"))]
+    if not match:
+        raise ValueError(f"no file for {tf} in {files}")
+    r = requests.get(f"{HF}/datasets/{HF_SET}/resolve/main/{match[0]}", headers=M.UA, timeout=300)
+    r.raise_for_status()
+    lines = r.text.splitlines()
+    print("real gold file", match[0], "lines", len(lines), "first", lines[:2], flush=True)
+    rows = []
+    for line in lines:
+        line = line.strip().rstrip(",")
+        if line.startswith("{"):
+            d = {k.lower(): v for k, v in json.loads(line).items()}
+            if len(d) == 1:
+                parts = re.split("[;,\t]", str(next(iter(d.values()))))
+            else:
+                parts = [d.get(k) for k in ("date", "open", "high", "low", "close", "volume")]
+        else:
+            parts = re.split("[;,\t]", line)
         try:
-            r = requests.get(DUKA.format(day.year, day.month - 1, day.day), headers=M.UA, timeout=(6, 10))
-            if r.status_code == 404:
-                return []
-            r.raise_for_status()
-            raw = lzma.decompress(r.content) if r.content else b""
-            start = int(dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc).timestamp())
-            return [(start + s, op / 1000, hi / 1000, lo / 1000, cl / 1000, vol)
-                    for s, op, cl, lo, hi, vol in struct.iter_unpack(">IIIIIf", raw) if vol > 0]
-        except Exception as e:
-            error = e
-            time.sleep(2 * (attempt + 1))
-    print("day failed", day, type(error).__name__, str(error)[:80], flush=True)
-    return None
-
-
-def duka_minutes(days=1100, budget=14 * 60):
-    """Newest days first, so a slow server still leaves an unbroken recent history."""
-    today = dt.date.today()
-    wanted = [today - dt.timedelta(d) for d in range(1, days + 1)]
-    wanted = [d for d in wanted if d.weekday() != 5]
-    stop_at = time.time() + budget
-    rows, missing = [], 0
-    with ThreadPoolExecutor(8) as pool:
-        for i in range(0, len(wanted), 40):
-            got = list(pool.map(lambda d: duka_day(d, stop_at), wanted[i:i + 40]))
-            missing += sum(x is None for x in got)
-            rows += [row for chunk in got if chunk for row in chunk]
-            print("real gold: days asked", i + len(got), "candles", len(rows), "missing", missing, flush=True)
-            if time.time() > stop_at or missing > 60:
-                break
-    if len(rows) < 100000:
-        raise ValueError(f"only {len(rows)} real candles")
+            text = str(parts[0]).strip('" ').replace(".", "-").replace("T", " ")[:16]
+            t = dt.datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            rows.append((int(t.timestamp()), *(float(x) for x in parts[1:6])))
+        except (ValueError, IndexError, TypeError):
+            continue
     a = np.array(sorted(rows), float)
+    print("real gold", tf, len(a), "until", dt.datetime.fromtimestamp(a[-1, 0], dt.timezone.utc).date(), flush=True)
     return {"t": a[:, 0].astype(np.int64), "o": a[:, 1], "h": a[:, 2], "l": a[:, 3], "c": a[:, 4], "v": a[:, 5]}
-
-
-def merge(b, sec):
-    key = b["t"] // sec * sec
-    starts = np.flatnonzero(np.r_[True, key[1:] != key[:-1]])
-    out = M.resample(b, sec)
-    out["v"] = np.add.reduceat(b["v"], starts)
-    return out
 
 
 def roll(x, n, fn):
@@ -351,17 +334,11 @@ def judge(oos):
 
 def main():
     models, lines = {}, []
-    real = None
-    try:
-        real = duka_minutes()
-    except Exception as e:
-        lines.append(f"real gold data failed: {type(e).__name__} {e}")
     for sym, source in (("XAU", "real"), ("XAU", "token"), ("BTC", "binance")):
         for tf, limit in HISTORY.items():
             try:
                 if source == "real":
-                    b = merge(real, {"5m": 300, "15m": 900, "1h": 3600, "4h": 14400}[tf])
-                    b = {k: v[-limit:] for k, v in b.items()}
+                    b = {k: v[-limit:] for k, v in real_gold(tf).items()}
                 else:
                     b = history(PAIR[sym], tf, limit)
                 oos, live = walk_forward(sym, b)
