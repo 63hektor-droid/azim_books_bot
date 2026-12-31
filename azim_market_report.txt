@@ -1,13 +1,12 @@
-real gold data failed: ValueError only 0 real candles
-XAU real 5m FAILED TypeError 'NoneType' object is not subscriptable
-XAU real 15m FAILED TypeError 'NoneType' object is not subscriptable
-XAU real 1h FAILED TypeError 'NoneType' object is not subscriptable
-XAU real 4h FAILED TypeError 'NoneType' object is not subscriptable
-XAU token 5m unseen_days=124 trades=274 win=41% total=-8.4R avg=-0.031 pf=0.95 halves=-9.8/1.4 maxDD=28.9 t=-0.4 exit=(1.5, 2.0) rejected
+XAU real 5m unseen_days=316 trades=277 win=39% total=-16.7R avg=-0.06 pf=0.9 halves=-1.6/-15.2 maxDD=41.0 t=-0.8 exit=(1.5, 1.5) rejected
+XAU real 15m unseen_days=778 trades=406 win=41% total=2.5R avg=0.006 pf=1.01 halves=2.0/0.6 maxDD=21.3 t=0.09 exit=(1.5, 2.0) rejected
+XAU real 1h unseen_days=1462 trades=258 win=39% total=-10.5R avg=-0.041 pf=0.93 halves=-2.4/-8.1 maxDD=29.7 t=-0.52 exit=(3.0, 1.0) rejected
+XAU real 4h unseen_days=1968 trades=149 win=54% total=27.9R avg=0.187 pf=1.41 halves=21.8/6.1 maxDD=9.8 t=2.03 exit=(1.5, 1.0) APPROVED
+XAU token 5m unseen_days=124 trades=251 win=41% total=-12.4R avg=-0.05 pf=0.92 halves=-10.8/-1.7 maxDD=29.9 t=-0.62 exit=(1.5, 2.0) rejected
 XAU token 15m unseen_days=437 trades=250 win=53% total=24.8R avg=0.099 pf=1.21 halves=21.6/3.2 maxDD=16.6 t=1.46 exit=(3.0, 1.0) rejected
 XAU token 1h unseen_days=899 trades=549 win=55% total=58.7R avg=0.107 pf=1.23 halves=62.4/-3.7 maxDD=21.6 t=2.4 exit=(2.0, 1.5) rejected
 XAU token 4h unseen_days=1299 trades=95 win=44% total=-2.8R avg=-0.03 pf=0.95 halves=1.5/-4.3 maxDD=11.0 t=-0.25 exit=(3.0, 1.0) rejected
-BTC binance 5m unseen_days=124 trades=104 win=38% total=-18.5R avg=-0.178 pf=0.73 halves=-14.0/-4.4 maxDD=23.3 t=-1.47 exit=(3.0, 1.5) rejected
-BTC binance 15m unseen_days=437 trades=265 win=45% total=7.2R avg=0.027 pf=1.05 halves=6.6/0.6 maxDD=28.5 t=0.35 exit=(2.0, 2.0) rejected
+BTC binance 5m unseen_days=124 trades=109 win=38% total=-20.0R avg=-0.183 pf=0.73 halves=-16.4/-3.6 maxDD=24.8 t=-1.52 exit=(3.0, 1.5) rejected
+BTC binance 15m unseen_days=437 trades=240 win=42% total=0.3R avg=0.001 pf=1.0 halves=10.5/-10.2 maxDD=26.5 t=0.01 exit=(2.0, 2.0) rejected
 BTC binance 1h unseen_days=899 trades=271 win=47% total=13.3R avg=0.049 pf=1.09 halves=3.4/10.0 maxDD=16.1 t=0.68 exit=(3.0, 1.5) rejected
 BTC binance 4h unseen_days=1299 trades=101 win=48% total=18.1R avg=0.179 pf=1.34 halves=17.1/1.0 maxDD=12.2 t=1.4 exit=(2.0, 1.5) rejected
