@@ -943,5 +943,16 @@
   "wiki": "The Iliad",
   "date": "2026-12-30",
   "posted_at": "2026-12-30T07:42+03:30"
+ },
+ {
+  "title_en": "Candide",
+  "title_fa": "کاندید",
+  "type": "novel",
+  "voice": "female",
+  "engine": "gemini",
+  "date_pt": "2027-01-01",
+  "wiki": "Candide",
+  "date": "2027-01-02",
+  "posted_at": "2027-01-02T07:52+03:30"
  }
 ]

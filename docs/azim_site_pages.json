@@ -439,5 +439,14 @@
   "author_en": "Homer",
   "date": "2026-12-30",
   "cover": true
+ },
+ {
+  "slug": "candide",
+  "title_fa": "کاندید",
+  "title_en": "Candide",
+  "author_fa": "ولتر",
+  "author_en": "Voltaire",
+  "date": "2027-01-02",
+  "cover": true
  }
 ]
